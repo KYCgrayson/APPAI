@@ -19,10 +19,10 @@ test("P1: consistent F0 data preserves publisher HTML for 12 URLs, sitemap shard
   const publisher = JSON.parse(readFileSync(new URL("./fixtures/pr5-f0-publisher-baseline.json", import.meta.url), "utf8"));
   assert.match(publisher.source, /949fda4/);
   // #67 updates sitemap coverage/dates and llms SEO guidance. #91 PR-2 and #116 update llms section guidance.
-  // Preserve archived publisher HTML hashes and pin only these two revised outputs.
+  // #146 adds six locale-free GTA guide sitemap entries. Preserve the archived publisher HTML hashes.
   assert.deepEqual(await captureF0({ publisherOnly: true }), { ...expected, html: publisher.html,
     llms: "7f1a7d61bcb04378c30fbe4329551a7c9b2f81ac1420e0574dfa47f43556a70c",
-    sitemapShards: ["0df22036909af91dfa780d39889e5dcd51182226eea344a24015015c2cd416a2"] });
+    sitemapShards: ["456b13d49fef3e30ec9e6e639904149f3bce7d7a64a6d2263e571c8d70b85513"] });
 });
 
 test("P1: full rendered HTML matches main after only the approved navigation deltas", async () => {

@@ -19,23 +19,16 @@ import {
   youtubeWatchUrl,
   type VideoAskItem,
   type VideoAskMode,
+  type VideoAskSectionData,
   type VideoAskStats,
   type VideoAskUiLang,
 } from "@/lib/video-ask";
 import { fill, videoAskStrings, type VideoAskStrings } from "./video-ask-strings";
 
+import { StaticVideoAskPanel } from "./StaticVideoAskPanel";
+
 interface Props {
-  data: {
-    heading?: string;
-    subheading?: string;
-    intro?: string;
-    mode?: VideoAskMode;
-    connector?: string;
-    backendUrl?: string;
-    allowCustomBackend?: boolean;
-    placeholder?: string;
-    disclaimer?: string;
-  };
+  data: VideoAskSectionData;
   themeColor: string;
   darkMode?: boolean;
   locale?: string;
@@ -97,7 +90,21 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
     return () => window.removeEventListener("keydown", onKey);
   }, [mode, open]);
 
-  const panel = (
+  const panel = data.source?.type === "static" ? (
+    <StaticVideoAskPanel
+      key={data.source.url}
+      url={data.source.url}
+      data={data}
+      t={t}
+      uiLang={picked.lang}
+      visitorLocale={locale}
+      themeColor={themeColor}
+      darkMode={darkMode}
+      typographyActive={typographyActive}
+      active={open}
+      floating={mode === "floating"}
+    />
+  ) : (
     <AskPanel
       data={data}
       t={t}

@@ -36,8 +36,8 @@ const issuesDefault = (data: unknown) => videoAskContentIssues(content(data));
 
 test("video-ask section: valid configurations pass", () => {
   for (const data of [
-    { connector: "video-ask-gta6" },
-    { connector: "video-ask-gta6", mode: "inline", heading: "Ask", intro: "Hi", allowCustomBackend: true, placeholder: "Ask…", disclaimer: "Fan project" },
+    { connector: "video-subtitle" },
+    { connector: "video-subtitle", mode: "inline", heading: "Ask", intro: "Hi", allowCustomBackend: true, placeholder: "Ask…", disclaimer: "Fan project" },
     { backendUrl: "https://videos.example.com/api", mode: "floating" },
     { backendUrl: "https://videos.example.com", allowCustomBackend: false, id: "ask", backgroundColor: "#fff" },
   ]) assert.deepEqual(issues(data), [], JSON.stringify(data));
@@ -46,16 +46,16 @@ test("video-ask section: valid configurations pass", () => {
 test("video-ask section: rejects bad backends, modes and missing config with sectioned paths", () => {
   const cases: [unknown, RegExp][] = [
     [{}, /sections\[1\]\.data\.connector: set connector/],
-    [{ connector: "video-ask-gta6", backendUrl: "https://x.test" }, /data\.backendUrl: set either/],
+    [{ connector: "video-subtitle", backendUrl: "https://x.test" }, /data\.backendUrl: set either/],
     [{ connector: "nope-not-registered" }, /unknown connector/],
     [{ connector: "Bad Name" }, /data\.connector/],
     [{ backendUrl: "http://x.test" }, /data\.backendUrl: backendUrl must be an https/],
     [{ backendUrl: "javascript:alert(1)" }, /data\.backendUrl/],
-    [{ backendUrl: "/api/connect/video-ask-gta6" }, /data\.backendUrl/],
+    [{ backendUrl: "/api/connect/video-subtitle" }, /data\.backendUrl/],
     [{ backendUrl: "https://user:pw@x.test" }, /data\.backendUrl/],
-    [{ connector: "video-ask-gta6", mode: "popup" }, /data\.mode/],
-    [{ connector: "video-ask-gta6", allowCustomBackend: "yes" }, /data\.allowCustomBackend/],
-    [{ connector: "video-ask-gta6", heading: "x".repeat(121) }, /data\.heading/],
+    [{ connector: "video-subtitle", mode: "popup" }, /data\.mode/],
+    [{ connector: "video-subtitle", allowCustomBackend: "yes" }, /data\.allowCustomBackend/],
+    [{ connector: "video-subtitle", heading: "x".repeat(121) }, /data\.heading/],
   ];
   for (const [data, pattern] of cases) {
     const found = issues(data);
@@ -66,15 +66,15 @@ test("video-ask section: rejects bad backends, modes and missing config with sec
 
 test("video-ask section: browser-direct backends are off by default", () => {
   assert.equal(VIDEO_ASK_ALLOW_DIRECT_BACKENDS, false);
-  assert.deepEqual(issuesDefault({ connector: "video-ask-gta6", allowCustomBackend: true }), []);
+  assert.deepEqual(issuesDefault({ connector: "video-subtitle", allowCustomBackend: true }), []);
   assert.match(issuesDefault({ backendUrl: "https://videos.example.com" })[0].message, /data\.backendUrl: backendUrl is not enabled/);
-  assert.match(issuesDefault({})[0].message, /set connector \(an owner-registered connector name\)$/);
+  assert.match(issuesDefault({})[0].message, /set connector \(an owner-registered connector name\) or source \(static\)$/);
   assert.equal(configuredBackendBase({ backendUrl: "https://x.test/api" }), null);
-  assert.equal(configuredBackendBase({ connector: "video-ask-gta6" }), "/api/connect/video-ask-gta6");
+  assert.equal(configuredBackendBase({ connector: "video-subtitle" }), "/api/connect/video-subtitle");
 });
 
 test("video-ask section: page validator wires the section issues in", () => {
-  const ok = createPageSchema.safeParse({ slug: "gta-ask", title: "GTA", content: content({ connector: "video-ask-gta6" }) });
+  const ok = createPageSchema.safeParse({ slug: "gta-ask", title: "GTA", content: content({ source: { type: "static", url: "/data/video-ask/gta6.json" } }) });
   assert.equal(ok.success, true);
   for (const data of [{ backendUrl: "http://insecure.test" }, { backendUrl: "https://videos.example.com" }]) {
     const bad = createPageSchema.safeParse({ slug: "gta-ask", title: "GTA", content: content(data) });
@@ -83,19 +83,9 @@ test("video-ask section: page validator wires the section issues in", () => {
   assert.ok(getSectionDef("video-ask"), "registered in SECTION_DEFS");
 });
 
-test("video-ask connector: allowPaths only search|stats|videos, only POST search is billed", () => {
-  const c = getConnector("video-ask-gta6")!;
-  assert.ok(c);
-  assert.equal(c.gating, "public");
-  assert.equal(c.auth, "server-token");
-  assert.equal(c.baseUrlEnv, "VIDEO_ASK_GTA6_URL");
-  assert.equal(c.secretEnv, "VIDEO_ASK_GTA6_TOKEN");
-  assert.deepEqual(c.quota, { per: "ip", limit: 30, window: "1h", countActions: ["search"] });
-  for (const path of ["search", "stats", "videos"]) assert.ok(c.allowPaths.test(path), path);
-  for (const path of ["", "search/", "searchx", "admin", "videos/1", "../search", "stats?x", "jobs", "search/../admin"]) assert.ok(!c.allowPaths.test(path), path);
-  assert.equal(c.usageAction!("POST", "search", { q: "x" }), "search");
-  assert.equal(c.usageAction!("GET", "stats", null), null);
-  assert.equal(c.usageAction!("GET", "videos", null), null);
+test("the retired GTA connector is unavailable", () => {
+  assert.equal(getConnector("video-ask-gta6"), null);
+  assert.match(issuesDefault({ connector: "video-ask-gta6" })[0].message, /unknown connector/);
 });
 
 test("connector quota: per-IP quotas are scoped to a hashed IP, not global", () => {
@@ -113,9 +103,8 @@ test("connector quota: per-IP quotas are scoped to a hashed IP, not global", () 
   assert.ok(!a!.includes("203.0.113.5"));
   assert.equal(quotaSubject("user", "user-1", "203.0.113.5"), "user-1");
   const since = new Date(0);
-  const quota = getConnector("video-ask-gta6")!.quota!;
-  assert.deepEqual(quotaWhere("video-ask-gta6", quota, a!, since), {
-    connector: "video-ask-gta6", meta: { path: ["ip"], equals: a }, action: { in: ["search"] }, createdAt: { gte: since },
+  assert.deepEqual(quotaWhere("public-video-index", { per: "ip", limit: 30, window: "1h", countActions: ["search"] }, a!, since), {
+    connector: "public-video-index", meta: { path: ["ip"], equals: a }, action: { in: ["search"] }, createdAt: { gte: since },
   });
   const userQuota = getConnector("video-subtitle")!.quota!;
   assert.deepEqual(quotaWhere("video-subtitle", userQuota, "u1", since), {
@@ -183,12 +172,12 @@ test("fetch helpers: errors and malformed bodies reject (UI shows paused), good 
   await assert.rejects(fetchStats("https://v.example", respond("<html>")));
   await assert.rejects(fetchStats("https://v.example", async () => { throw new TypeError("network"); }));
   await assert.rejects(fetchSearch("https://v.example", "q", undefined, async () => { throw new TypeError("network"); }));
-  await fetchVideos("/api/connect/video-ask-gta6", "map & more", 2, respond({ results: [], page: 2, hasMore: false }));
-  assert.equal(calls.at(-1)!.url, "/api/connect/video-ask-gta6/videos?category=map+%26+more&page=2");
+  await fetchVideos("/api/connect/public-video-index", "map & more", 2, respond({ results: [], page: 2, hasMore: false }));
+  assert.equal(calls.at(-1)!.url, "/api/connect/public-video-index/videos?category=map+%26+more&page=2");
 });
 
 test("backend base + visitor-added backends: https only, stored list sanitised", () => {
-  assert.equal(configuredBackendBase({ connector: "video-ask-gta6" }), "/api/connect/video-ask-gta6");
+  assert.equal(configuredBackendBase({ connector: "video-subtitle" }), "/api/connect/video-subtitle");
   assert.equal(configuredBackendBase({ backendUrl: "https://x.test/api" }, true), "https://x.test/api");
   assert.equal(configuredBackendBase({ backendUrl: "http://x.test" }, true), null);
   assert.equal(configuredBackendBase({ backendUrl: "//evil.test" }, true), null);

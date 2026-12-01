@@ -43,26 +43,38 @@ export function isHttpsBackendUrl(value: unknown): value is string {
   return url.protocol === "https:" && !!url.hostname && !url.username && !url.password;
 }
 
+export function isStaticVideoSourceUrl(value: string): boolean {
+  if (/[\\\s\u0000-\u001f\u007f]/.test(value)) return false;
+  return /^\/(?!\/)/.test(value) || (value.startsWith("https://") && isHttpsBackendUrl(value));
+}
+
 export const videoAskSectionSchemaFor = (allowDirect: boolean) => z.object({
   heading: z.string().min(1).max(120).optional(),
   subheading: z.string().min(1).max(200).optional(),
   intro: z.string().min(1).max(500).optional(),
   mode: z.enum(VIDEO_ASK_MODES).optional(),
+  source: z.object({
+    type: z.literal("static"),
+    url: z.string().refine(isStaticVideoSourceUrl, "source URL must be a same-origin /path or https:// URL without credentials"),
+  }).optional(),
   connector: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/, "connector must be a registered connector name").optional(),
   backendUrl: z.string().refine(isHttpsBackendUrl, "backendUrl must be an https:// URL without credentials (max 2048 characters)").optional(),
   allowCustomBackend: z.boolean().optional(),
   placeholder: z.string().min(1).max(120).optional(),
   disclaimer: z.string().min(1).max(500).optional(),
 }).superRefine((data, ctx) => {
+  if (data.source && (data.connector || data.backendUrl)) {
+    ctx.addIssue({ code: "custom", path: ["source"], message: "set source, connector, or backendUrl individually" });
+  }
   if (data.backendUrl && !allowDirect) {
     ctx.addIssue({ code: "custom", path: ["backendUrl"], message: "backendUrl is not enabled on AppAI; use connector (an owner-registered connector name)" });
   }
   if (data.connector && data.backendUrl) {
     ctx.addIssue({ code: "custom", path: ["backendUrl"], message: "set either connector or backendUrl, not both" });
-  } else if (!data.connector && !data.backendUrl) {
+  } else if (!data.source && !data.connector && !data.backendUrl) {
     ctx.addIssue({ code: "custom", path: ["connector"], message: allowDirect
-      ? "set connector (an owner-registered connector name) or backendUrl (https)"
-      : "set connector (an owner-registered connector name)" });
+      ? "set connector (an owner-registered connector name) or backendUrl (https) or source (static)"
+      : "set connector (an owner-registered connector name) or source (static)" });
   }
   if (data.connector && !getConnector(data.connector)) {
     ctx.addIssue({ code: "custom", path: ["connector"], message: `unknown connector "${data.connector}"` });

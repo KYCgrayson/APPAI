@@ -13,7 +13,7 @@ test("sitemap uses stable static dates, true update times and excludes login and
     { ...root, privacyPolicy: "Privacy" },
     { ...root, slug: "external", canonicalUrl: "https://example.org/official", privacyPolicy: "Privacy" },
   ], [{ id: "demo", updatedAt, hostedPageSlug: null }]);
-  assert.equal(entries.length, 11 * 9 + 11 + 3 + 9); // platform locales, spec, hosted/policies, app locales
+  assert.equal(entries.length, 11 * 9 + 11 + 6 + 3 + 9); // platform locales, spec, GTA guides, hosted/policies, app locales
   assert.ok(!entries.some(entry => /login/.test(entry.url) || entry.url.endsWith("/p/external")));
   assert.ok(entries.some(entry => entry.url.endsWith("/p/external/privacy")));
   assert.equal(entries.find(entry => entry.url === "https://appai.info/")?.lastModified, undefined);

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { GAMES, OWN_GAME_SLUGS } from "./src/lib/games-catalog";
+import { GTA6_GUIDE_ROOT, GTA6_GUIDE_SLUGS } from "./src/lib/gta6-guide-routes";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const ownGameSlugPattern = OWN_GAME_SLUGS.map((slug) =>
@@ -112,11 +113,28 @@ const nextConfig: NextConfig = {
     "/spec/examples/*": ["./docs/examples/**"],
     "/games/*/runtime": ["./public/games/**/index.html"],
   },
+  // Keep Next's default slash redirect except at the GTA 6 index.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [{
+      source: `/:path((?!${GTA6_GUIDE_ROOT.slice(1)}/$).+)/`,
+      destination: "/:path",
+      permanent: true,
+    }];
+  },
   // The handler reads the existing static index (three puzzle slugs share it)
   // and injects platform navigation without moving the game into an iframe.
   async rewrites() {
     return {
       beforeFiles: [
+        ...[GTA6_GUIDE_ROOT, `${GTA6_GUIDE_ROOT}/`].map(source => ({
+          source,
+          destination: `${GTA6_GUIDE_ROOT}/index.html`,
+        })),
+        {
+          source: `${GTA6_GUIDE_ROOT}/:slug(${GTA6_GUIDE_SLUGS.join("|")})`,
+          destination: `${GTA6_GUIDE_ROOT}/:slug.html`,
+        },
         {
           source: `/games/:slug(${ownGameSlugPattern})/play`,
           destination: "/games/:slug/runtime",
