@@ -52,7 +52,7 @@ test("F1: every platform locale is a loc, reciprocal alternates, bound app detai
     for (const target of Object.values(entry.alternates!.languages!)) assert.ok(entries.some(e => e.url === target));
   }
   assert.equal(new Set(entries.map(e => e.url)).size, entries.length);
-  assert.equal(buildSitemapEntries([], []).length, 11 * locales.length + SPEC_TOPICS.length + 1);
+  assert.equal(buildSitemapEntries([], []).length, 11 * locales.length + SPEC_TOPICS.length + 1 + 6);
   const { GET } = await import("../src/app/spec/[topic]/route.ts");
   for (const topic of SPEC_TOPICS) {
     assert.ok(entries.some(e => e.url === `https://appai.info/spec/${topic}`));
@@ -212,7 +212,13 @@ test("F6/F7: precise raw HTML noindex headers, crawlable auth noindex shells and
   const raw = rules.filter(rule => rule.headers.some(h => h.key === "X-Robots-Tag"));
   assert.deepEqual(raw.map(rule => rule.source), ["river-crossing", "guess-duel", "werewolf"].map(slug => `/games/${slug}/index.html`));
   assert.ok(raw.every(rule => rule.headers[0].value === "noindex, follow"));
-  assert.deepEqual(await config.rewrites!(), await oldConfig.rewrites());
+  const rewrites = await config.rewrites!();
+  assert.ok(!Array.isArray(rewrites));
+  assert.ok(rewrites.beforeFiles);
+  assert.deepEqual({
+    ...rewrites,
+    beforeFiles: rewrites.beforeFiles.filter(rule => !rule.source.startsWith("/guides/gta6")),
+  }, await oldConfig.rewrites());
   assert.deepEqual(rules.filter(rule => !raw.includes(rule)), await oldConfig.headers());
   const { metadata: logout } = await import("../src/app/(legacy)/[locale]/logout/page.tsx");
   const { metadata: device } = await import("../src/app/(legacy)/[locale]/auth/device/layout.tsx");

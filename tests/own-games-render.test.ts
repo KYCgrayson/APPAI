@@ -207,10 +207,11 @@ test("Next rewrites only own /play URLs to the HTML navigation handler", async (
   const rewrites = await config.rewrites();
   assert.ok(!Array.isArray(rewrites));
   assert.ok(rewrites.beforeFiles);
-  const ownRule = rewrites.beforeFiles.find((rule) => rule.destination === "/games/:slug/runtime");
+  const gameRules = rewrites.beforeFiles.filter(rule => rule.source.startsWith("/games/") || rule.destination.startsWith("/games/"));
+  const ownRule = gameRules.find(rule => rule.destination === "/games/:slug/runtime");
   assert.ok(ownRule);
   assert.equal(ownRule.source, `/games/:slug(${GAMES.map((game) => game.slug).join("|")})/play`);
-  assert.equal(rewrites.beforeFiles.length, 1);
+  assert.equal(gameRules.length, 1);
   assert.ok(!ownRule.source.includes("tabletop-puzzles"));
   assert.deepEqual(config.outputFileTracingIncludes?.["/games/*/runtime"], ["./public/games/**/index.html"]);
 });

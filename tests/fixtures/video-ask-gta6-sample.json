@@ -1,0 +1,191 @@
+{
+  "format": "video-ask-static/1",
+  "topic": "gta6",
+  "title": {
+    "en": "GTA 6 guide videos",
+    "zh-TW": "GTA 6 攻略影片整理",
+    "zh-CN": "GTA 6 攻略视频整理",
+    "ja": "GTA 6 攻略動画まとめ",
+    "es": "Vídeos guía de GTA 6"
+  },
+  "generated_at": "2026-12-01T09:00:00Z",
+  "stats": {
+    "videos": 6,
+    "languages": {
+      "en": 2,
+      "ja": 2,
+      "zh": 2
+    }
+  },
+  "categories": [
+    {
+      "code": "money",
+      "count": 3,
+      "labels": {
+        "en": "Making money",
+        "zh-TW": "賺錢",
+        "zh-CN": "赚钱",
+        "ja": "金策",
+        "es": "Ganar dinero"
+      }
+    },
+    {
+      "code": "cars",
+      "count": 3,
+      "labels": {
+        "en": "Cars",
+        "zh-TW": "車輛",
+        "zh-CN": "车辆",
+        "ja": "車両",
+        "es": "Coches"
+      }
+    },
+    {
+      "code": "missables",
+      "count": 1,
+      "labels": {
+        "en": "Missables",
+        "zh-TW": "可錯過內容",
+        "zh-CN": "可错过内容",
+        "ja": "取り逃し",
+        "es": "Contenido perdible"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "G6Money0001",
+      "url": "https://www.youtube.com/watch?v=G6Money0001",
+      "thumb": "https://i.ytimg.com/vi/G6Money0001/hqdefault.jpg",
+      "title": "GTA 6 Beginner Money Guide: First Jobs and What to Save",
+      "channel": "Vice City Guidebook",
+      "lang": "en",
+      "category": "money",
+      "categories": [
+        "money",
+        "cars"
+      ],
+      "views": 86430,
+      "upload_date": "2026-11-29",
+      "duration": 688,
+      "embeddable": true,
+      "points": {
+        "zh-TW": "先比較差事花費的時間和報酬，再留一筆錢給裝備升級。開局可先用容易取得的車代步。"
+      },
+      "summary": {
+        "en": "Compare early job payouts, set aside upgrade funds, and learn when a getaway car is worth buying.",
+        "zh-TW": "比較前期差事報酬、預留升級預算，並挑一台適合前期任務的逃亡車。"
+      },
+      "search": "starter jobs cash early-game getaway"
+    },
+    {
+      "id": "G6Money0002",
+      "url": "https://www.youtube.com/watch?v=G6Money0002",
+      "thumb": "https://i.ytimg.com/vi/G6Money0002/hqdefault.jpg",
+      "title": "GTA 6 序盤の金策：報酬と装備代の考え方",
+      "channel": "バイスシティ攻略ノート",
+      "lang": "ja",
+      "category": "money",
+      "categories": [
+        "money"
+      ],
+      "views": 58120,
+      "upload_date": "2026-11-28",
+      "duration": 754,
+      "embeddable": true,
+      "summary": {
+        "en": "A route for making money early and budgeting for gear.",
+        "zh-TW": "整理開局賺錢路線，並用任務報酬扣除裝備成本來比較收益。",
+        "ja": "序盤で資金を稼ぐルートと装備代の管理を解説。"
+      },
+      "search": "金策 序盤 報酬 budget"
+    },
+    {
+      "id": "G6Cars00001",
+      "url": "https://www.youtube.com/watch?v=G6Cars00001",
+      "thumb": "https://i.ytimg.com/vi/G6Cars00001/hqdefault.jpg",
+      "title": "GTA 6 新手選車：操控、速度和改裝費",
+      "channel": "雷奧奈達攻略站",
+      "lang": "zh",
+      "category": "cars",
+      "categories": [
+        "cars"
+      ],
+      "views": 43770,
+      "upload_date": "2026-11-27",
+      "duration": 512,
+      "embeddable": true,
+      "summary": {
+        "en": "Compare handling, top speed, and upgrade costs before choosing a car.",
+        "zh-TW": "按照操控、極速和改裝成本比較新手用車。",
+        "zh": "比較入門車款的操控、極速與改裝開銷。"
+      },
+      "search": "新手 車輛 handling upgrades"
+    },
+    {
+      "id": "G6Miss00001",
+      "url": "https://www.youtube.com/watch?v=G6Miss00001",
+      "thumb": "https://i.ytimg.com/vi/G6Miss00001/hqdefault.jpg",
+      "title": "GTA 6 Missables: A Checklist Before Moving the Story Forward",
+      "channel": "Leonida Field Notes",
+      "lang": "en",
+      "category": "missables",
+      "categories": [
+        "missables"
+      ],
+      "views": 36410,
+      "upload_date": "2026-11-26",
+      "duration": 892,
+      "embeddable": true,
+      "summary": {
+        "en": "Keep a checklist of optional missions and collectibles so you can revisit them before the next story chapter.",
+        "zh-TW": "列出可錯過的支線任務和收藏品，提醒在哪些主線節點先回頭檢查。"
+      },
+      "search": "missable side missions collectibles chapter checklist"
+    },
+    {
+      "id": "G6Cars00002",
+      "url": "https://www.youtube.com/watch?v=G6Cars00002",
+      "thumb": "https://i.ytimg.com/vi/G6Cars00002/hqdefault.jpg",
+      "title": "GTA 6 逃走車の選び方：加速とハンドリング",
+      "channel": "レオナイダ走行メモ",
+      "lang": "ja",
+      "category": "cars",
+      "categories": [
+        "cars"
+      ],
+      "views": 24750,
+      "upload_date": "2026-11-25",
+      "duration": 593,
+      "embeddable": true,
+      "summary": {
+        "en": "Compare acceleration and handling for getaways through city streets.",
+        "zh-TW": "比較市區逃亡時實用的加速與轉向表現。",
+        "ja": "街中での逃走に向いた加速と操作性を比較。"
+      },
+      "search": "getaway car acceleration handling 逃走車"
+    },
+    {
+      "id": "G6Money0003",
+      "url": "https://www.youtube.com/watch?v=G6Money0003",
+      "thumb": "https://i.ytimg.com/vi/G6Money0003/hqdefault.jpg",
+      "title": "GTA 6 賺錢指南：怎麼比較差事的時間和報酬",
+      "channel": "街頭任務筆記",
+      "lang": "zh",
+      "category": "money",
+      "categories": [
+        "money"
+      ],
+      "views": 19860,
+      "upload_date": "2026-11-24",
+      "duration": 628,
+      "embeddable": true,
+      "summary": {
+        "en": "Work out the payout per minute when picking repeatable jobs.",
+        "zh-TW": "把任務報酬除以耗時，找出值得重複挑戰的差事。",
+        "zh": "用每分鐘收入比較可重複差事，優先挑時間短、收益穩定的任務。"
+      },
+      "search": "金錢 報酬 任務 money payout per minute"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { SPEC_TOPICS } from "./spec-topics.ts";
 import { hostedAlternates, hostedPageUrl, hasExternalCanonical, type HostedUrlPage } from "./hosted-page-urls.ts";
 import { platformAlternates, platformUrl } from "./platform-seo.ts";
 import { PLATFORM_ORIGIN } from "./platform-identity.ts";
+import { GTA6_GUIDE_PATHS } from "./gta6-guide-routes.ts";
 import { GAMES, TABLETOP_COLLECTION, gamePageHref, isPlayableGame } from "./games-catalog.ts";
 
 export const SITEMAP_URL_LIMIT = 45_000;
@@ -82,6 +83,9 @@ export function buildSitemapEntries(pages: readonly SitemapPage[], apps: readonl
       changeFrequency: "weekly", priority: 0.7,
       alternates: { languages: platformAlternates(path, origin) },
     });
+  }
+  for (const path of GTA6_GUIDE_PATHS) {
+    entries.push({ url: `${origin.replace(/\/$/, "")}${path}` });
   }
   // Text/plain agent documents are public, locale-free routes. Unknown dates are omitted.
   for (const path of ["/spec", ...SPEC_TOPICS.map(topic => `/spec/${topic}`)]) {
