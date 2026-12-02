@@ -321,7 +321,8 @@
         "src/app/api/dev/video-ask-mock/**",
         "src/app/api/dev/video-ask-local/**",
         "src/app/(site)/[locale]/dev/video-ask/**",
-        "tests/video-ask*.test.ts"
+        "tests/video-ask*.test.ts",
+        "tests/fixtures/video-ask-*.json"
       ]
     },
     {
