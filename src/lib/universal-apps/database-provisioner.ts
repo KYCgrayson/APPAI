@@ -234,6 +234,54 @@ function parseMetadata(value: unknown): ProvisionMetadata | null {
     ? candidate as ProvisionMetadata : null;
 }
 
+export type RetargetedDatabaseProvision = {
+  appId: string;
+  databaseProvision: ProvisionMetadata;
+  changed: boolean;
+  /** Role passwords recovered from the stored URLs, to set on the target cluster. */
+  credentials: { role: string; password: string }[];
+};
+
+/**
+ * Database move (#92-F): rewrite a deployment's encrypted migration/runtime
+ * URLs so they reach `targetAdminUrl`'s cluster (host, port, database, pooler
+ * tenant suffix) while keeping the same role, password and schema. The result
+ * is what fresh provisioning against the target would have stored. Metadata
+ * is treated as hostile: each decrypted URL must name the role and schema the
+ * metadata claims.
+ */
+export function retargetDatabaseProvision(value: unknown, targetAdminUrl: string, crypto: {
+  encryptSecret: (value: string) => string;
+  decryptSecret: (value: string) => string;
+}): RetargetedDatabaseProvision {
+  const metadata = parseMetadata(value);
+  if (!metadata) throw new Error("Unrecognized managed database metadata.");
+  const credentials: RetargetedDatabaseProvision["credentials"] = [];
+  let changed = false;
+  const retarget = (ciphertext: string, role: string) => {
+    quotedIdentifier(role);
+    const current = crypto.decryptSecret(ciphertext);
+    const url = new URL(current);
+    const username = decodeURIComponent(url.username);
+    if (username !== role && !username.startsWith(`${role}.`)) throw new Error("Stored database URL does not match its role.");
+    if (url.searchParams.get("schema") !== metadata.schema) throw new Error("Stored database URL does not match its schema.");
+    const password = decodeURIComponent(url.password);
+    credentials.push({ role, password });
+    const next = databaseUrlForRole(targetAdminUrl, role, password, metadata.schema);
+    if (next === current) return ciphertext;
+    changed = true;
+    return crypto.encryptSecret(next);
+  };
+  const migrationUrlCiphertext = retarget(metadata.migrationUrlCiphertext, metadata.migrationRole);
+  const runtimeUrlCiphertext = retarget(metadata.runtimeUrlCiphertext, metadata.runtimeRole);
+  return {
+    appId: metadata.appId,
+    databaseProvision: { ...metadata, migrationUrlCiphertext, runtimeUrlCiphertext },
+    changed,
+    credentials,
+  };
+}
+
 /**
  * Removes login access from an old deployment without dropping its schema or
  * data. Metadata is treated as hostile storage: role names must exactly match
