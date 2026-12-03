@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-// @ts-expect-error plain .mjs script without type declarations
 import { parseDbQueryLine, percentile, summarise } from "../scripts/db-query-report.mjs";
 
 // #92-E: the 24-hour measurement script reads [db-query] lines from plain
