@@ -109,6 +109,8 @@ Start at https://appai.info/spec — the short overview.
 | Connected tool | A tool that needs a backend, login or quota — wrapped as above and connected to an owner-maintained connector. | https://appai.info/spec/tools |
 | Universal App | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | https://appai.info/spec/apps |
 
+Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Read ${baseUrl}/spec/tools#video-ask.
+
 Do not turn a database application into a landing-page section.
 
 ## Agent authorization
@@ -264,7 +266,7 @@ Copyable payload: ${baseUrl}/spec/examples/guess-duel.example.json.
 
 ## What you can build
 
-- 30 section types: profile-header, project-cards, entries, hero, features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, game
+- 31 section types: profile-header, project-cards, entries, hero, features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, game
 - Project cards support item date (YYYY-MM-DD), publishedAt (ISO datetime), sort "date-desc", and pagination {defaultSize: 10} or {defaultSize: 20} on one section per page. Hosted URLs accept ?page=N&size=10|20. See ${baseUrl}/spec/sections#project-cards for validation, SEO, and examples.
 - Multi-page sites with automatic header navigation (root page + child pages like /p/my-app/my-app-faq, /p/my-app/my-app-contact, /p/my-app/my-app-delete-account; prefix child slugs with the root slug because (slug, locale) is globally unique; privacy/terms use privacyPolicy/termsOfService fields)
 - Contact and account-deletion forms that work on any device
@@ -283,7 +285,7 @@ ${baseUrl} (always use this, never use www.appai.info)
 
 - POST /api/v1/auth/device — Start authentication
 - POST /api/v1/auth/token — Poll for API key
-- GET /api/v1/sections — All 30 section schemas (add ?format=jsonschema for JSON Schema)
+- GET /api/v1/sections — All 31 section schemas (add ?format=jsonschema for JSON Schema)
 - GET /api/v1/presets — Preset templates
 - POST /api/v1/pages — Create a page (?upsert=true to overwrite)
 - PATCH /api/v1/pages/:slug — Partial update with deep section merge

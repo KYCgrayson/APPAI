@@ -104,3 +104,14 @@ test("published GTA 6 catalog file parses and a Chinese question finds a money v
   const top = createStaticVideoSearch(catalog!)("怎麼快速賺錢", "zh-TW").slice(0, 3);
   assert.ok(top.some((v) => v.category === "money"));
 });
+
+test("dry-run accepts a static-source video-ask section without unknown-field warnings", async () => {
+  const { checkPagePreview } = await import("../src/lib/page-preview.ts");
+  const data = {
+    heading: "Ask the guide", subheading: "Search the catalog", intro: "Ask in any language.", mode: "inline",
+    source: { type: "static", url: "/data/video-ask/gta6.json" }, placeholder: "What do you want to know?", disclaimer: "Videos belong to their creators.",
+  };
+  const preview = checkPagePreview({ slug: "guide", title: "Guide", content: { sections: [{ type: "hero", order: 0, data: { headline: "Guide" } }, { type: "video-ask", order: 1, data }] } });
+  assert.equal(preview.valid, true);
+  assert.deepEqual(preview.warnings.filter(warning => warning.path.includes("video-ask")), []);
+});

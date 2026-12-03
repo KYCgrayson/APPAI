@@ -131,7 +131,7 @@ Apps open through `/app/{appId}` and then run at the AppAI-managed `https://{app
 
 ## Available Page Sections
 
-Build any page by combining these 29 section types:
+Build any page by combining these section types:
 
 | Section | Description |
 |---------|-------------|
@@ -159,6 +159,7 @@ Build any page by combining these 29 section types:
 | `form` | Contact/account-management form with email or webhook submission |
 | `media-downloader` | Interactive media download tool (YouTube, IG, TikTok, 1000+ platforms) |
 | `video-subtitle` | Login-gated YouTube subtitle generator backed by the approved connector |
+| `video-ask` | Video Q&A / catalog: ask in any language or browse categories; static JSON catalog searched in the browser |
 | `tool` | Universal interactive tool (file upload, processing, download — connect any API) |
 | `pdf-viewer` | PDF viewer with password unlock and save-as-unlocked (client-side, no backend) |
 | `embed` | TikTok / Loom / YouTube / Vimeo / Spotify / CodePen / Figma. Auto-detects provider |
