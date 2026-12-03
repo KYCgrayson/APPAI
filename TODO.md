@@ -1,3 +1,8 @@
+## Video catalog v2 (ops #169)
+
+- [x] M0: Add a multilingual top-three gold set with owner cases, cross-language cases and negative queries, and record the main baseline.
+- [x] M1: Add optional v1 search metadata, weighted search evidence, catalog filters/sorting, shareable state and the public spec.
+
 ## Platform design rules (ops #22, 2026-11-18; documentation only)
 
 - [x] Add root DESIGN.md with source-backed tokens/components, three benchmark principles, 14 known deviations and an 18-item review checklist; hook CLAUDE.md, hosted style guidance and both feature maps; regenerate AGENT_INSTRUCTIONS.md. No UI/CSS/component changes.

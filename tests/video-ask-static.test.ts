@@ -16,9 +16,10 @@ const catalog = parseStaticVideoCatalog(raw)!;
 
 test("static video-ask tokenizes lowercase words and overlapping CJK bigrams", () => {
   assert.deepEqual(staticVideoTokens("How do I get GTA 6 GETAWAY-car gear's 搶銀行、車 ひらがな 한글"), [
-    "getaway-car", "gear's", "搶銀", "銀行", "車", "ひら", "らが", "がな", "한글",
+    "gta", "6", "getaway-car", "gear's", "抢银", "银行", "车", "ひら", "らが", "がな", "한글",
   ]);
-  assert.deepEqual(staticVideoTokens("GTA6 and the gta 6"), []);
+  assert.deepEqual(staticVideoTokens("GTA6 and the gta 6"), ["gta6", "gta", "6"]);
+  assert.deepEqual(staticVideoTokens("ＡＢＣ飛碟"), ["abc", "飞碟"]);
 });
 
 test("static question language prefers kana, then Han, then the visitor's locale", () => {
@@ -40,7 +41,7 @@ test("static BM25 favors rare terms and discounts long documents", () => {
     item("engine third"),
   ];
   const search = createStaticVideoSearch({ ...catalog, videos });
-  assert.deepEqual(search("engine gearbox", "en").map(video => video.title).slice(0, 4), [
+  assert.deepEqual(search("engine gearbox", "en").map(({ item }) => item.title).slice(0, 4), [
     "gearbox", videos[0].title, "engine engine", "engine",
   ]);
   assert.deepEqual(search("gta 6", "en"), []);
@@ -50,18 +51,18 @@ test("static BM25 favors rare terms and discounts long documents", () => {
 
 test("static ranking finds an English video through its Chinese summary", () => {
   const search = createStaticVideoSearch(catalog);
-  assert.equal(search("逃亡車", "zh-TW")[0]?.id, "G6Money0001");
-  assert.equal(search("逃亡車", "zh-TW")[0]?.lang, "en");
-  assert.ok(search("車両", "ja").some(video => video.id === "G6Money0001"), "matches a secondary category label");
-  assert.equal(search("裝備升級", "zh-TW")[0]?.id, "G6Money0001");
+  assert.equal(search("逃亡車", "zh-TW")[0]?.item.id, "G6Money0001");
+  assert.equal(search("逃亡車", "zh-TW")[0]?.item.lang, "en");
+  assert.ok(search("車両", "ja").some(({ item }) => item.id === "G6Money0001"), "matches a secondary category label");
+  assert.equal(search("裝備升級", "zh-TW")[0]?.item.id, "G6Money0001");
 });
 
-test("static ranking uses language only to break near-ties and returns at most 12 hits", () => {
+test("static ranking uses language only to break near-ties and returns every hit", () => {
   const base = { ...catalog.videos[0], title: "roadtrip", categories: [], points: {}, summary: {}, search: "" };
   const videos = Array.from({ length: 15 }, (_, i) => ({ ...base, id: String(i), lang: i === 14 ? "ja" : "en" }));
   const search = createStaticVideoSearch({ ...catalog, videos });
-  assert.deepEqual(search("roadtrip", "ja").map(({ id }) => id), ["14", ...videos.slice(0, 11).map(({ id }) => id)]);
-  assert.deepEqual(search("roadtrip", "en"), videos.slice(0, 12));
+  assert.deepEqual(search("roadtrip", "ja").map(({ item }) => item.id), ["14", ...videos.slice(0, 14).map(({ id }) => id)]);
+  assert.deepEqual(search("roadtrip", "en").map(({ item }) => item), videos);
 });
 
 test("the page validator accepts only same-origin paths and HTTPS static sources", () => {
@@ -102,5 +103,93 @@ test("published GTA 6 catalog file parses and a Chinese question finds a money v
   const catalog = parseStaticVideoCatalog(real);
   assert.ok(catalog && catalog.videos.length >= 48);
   const top = createStaticVideoSearch(catalog!)("怎麼快速賺錢", "zh-TW").slice(0, 3);
-  assert.ok(top.some((v) => v.category === "money"));
+  assert.ok(top.some(({ item }) => item.category === "money"));
+});
+
+test("static search expands whole alias phrases and reports the words found in each field", () => {
+  const base = { ...catalog.videos[0], title: "", summary: {}, points: {}, categories: [], search: "" };
+  const videos = [
+    { ...base, title: "Evening Railway", points: { en: "night train" }, terms: { "zh-TW": "夜間列車" }, search: "night train" },
+    { ...base, title: "Night bus" },
+    { ...base, title: "Evening sky" },
+    { ...base, title: "Lightning train" },
+  ];
+  const search = createStaticVideoSearch({ ...catalog, videos, aliases: [["night train", "夜間列車", "夜行列車"]] });
+  for (const question of ["想搭夜行列車", "夜间列车", "night train"]) {
+    const hits = search(question, "zh-CN");
+    assert.equal(hits.length, 1);
+    assert.deepEqual(hits[0].matches, [
+      { field: "summary", terms: ["night train"] },
+      { field: "terms", terms: ["夜間列車"] },
+      { field: "keywords", terms: ["night train"] },
+    ]);
+  }
+  assert.deepEqual(search("railroads", "en"), []);
+});
+
+test("Chinese script folds in both directions without aliases", () => {
+  const base = { ...catalog.videos[0], summary: {}, points: {}, categories: [], search: "" };
+  const search = createStaticVideoSearch({ ...catalog, videos: [
+    { ...base, title: "觀賞蝴蝶" },
+    { ...base, title: "观赏蝴蝶" },
+  ] });
+  for (const question of ["觀賞", "观赏"]) {
+    assert.deepEqual(search(question, "zh-TW").map(({ matches }) => matches), [
+      [{ field: "title", terms: ["觀賞"] }],
+      [{ field: "title", terms: ["观赏"] }],
+    ]);
+  }
+});
+
+test("static search weights titles, summaries, transcript terms and keywords in that order", () => {
+  const base = { ...catalog.videos[0], title: "Nightfall", summary: {}, points: {}, categories: [], search: "" };
+  const videos = [
+    { ...base, search: "Starlight" },
+    { ...base, terms: { en: "Starlight" } },
+    { ...base, summary: { en: "Starlight" } },
+    { ...base, title: "Starlight" },
+  ];
+  const results = createStaticVideoSearch({ ...catalog, videos })("starlight", "en");
+  assert.deepEqual(results.map(({ matches }) => matches), ["title", "summary", "terms", "keywords"]
+    .map(field => [{ field, terms: ["Starlight"] }]));
+});
+
+test("catalog stopwords apply to indexed content and queries only for that catalog", () => {
+  const item = { ...catalog.videos[0], title: "Sea Lab 海洋科學", summary: {}, points: {}, categories: [], search: "" };
+  const search = createStaticVideoSearch({ ...catalog, videos: [item], stopwords: ["sea lab", "海洋"] });
+  assert.deepEqual(search("sea lab", "en"), []);
+  assert.deepEqual(search("海洋", "zh-CN"), []);
+  assert.equal(search("sea", "en").length, 0);
+  assert.equal(search("科学", "zh-CN").length, 1);
+  assert.equal(createStaticVideoSearch({ ...catalog, videos: [item] })("sea", "en").length, 1);
+});
+
+test("v1 accepts optional catalog metadata and validates its shape", () => {
+  const extended = {
+    ...raw,
+    aliases: [["night train", "夜行列車"]],
+    stopwords: ["catalog name"],
+    videos: [{ ...raw.videos[0], terms: { en: "rail service" } }],
+  };
+  assert.deepEqual(parseStaticVideoCatalog(extended), extended);
+  assert.equal(parseStaticVideoCatalog({ ...extended, aliases: ["night train"] }), null);
+  assert.equal(parseStaticVideoCatalog({ ...extended, stopwords: [4] }), null);
+  assert.equal(parseStaticVideoCatalog({ ...extended, videos: [{ ...extended.videos[0], terms: { en: 4 } }] }), null);
+});
+
+test("overlapping alias groups expand transitively regardless of the query spelling", () => {
+  const item = { ...catalog.videos[0], title: "Nightline", summary: {}, points: {}, categories: [], search: "" };
+  const search = createStaticVideoSearch({
+    ...catalog, videos: [item],
+    aliases: [["moonlight", "night train"], ["rail service", "Nightline"], ["night train", "rail service"]],
+  });
+  for (const query of ["moonlight", "night train", "rail service"]) {
+    assert.deepEqual(search(query, "en").map(({ matches }) => matches), [[{ field: "title", terms: ["Nightline"] }]]);
+  }
+});
+
+test("match evidence stays valid when normalization shifts offsets", () => {
+  const item = { ...catalog.videos[0], title: "ﬃ Moon   x", summary: {}, points: {}, categories: [], search: "" };
+  const search = createStaticVideoSearch({ ...catalog, videos: [item] });
+  assert.deepEqual(search("moon", "en")[0].matches, [{ field: "title", terms: ["moon"] }]);
 });

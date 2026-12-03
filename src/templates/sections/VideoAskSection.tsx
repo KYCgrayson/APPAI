@@ -33,6 +33,7 @@ interface Props {
   darkMode?: boolean;
   locale?: string;
   typographyActive?: boolean;
+  catalogNamespace?: string;
 }
 
 type StatsState = { status: "loading" } | { status: "ok"; data: VideoAskStats } | { status: "absent" } | { status: "error" };
@@ -64,7 +65,7 @@ function writeStorage(key: string, value: string, session = false) {
   }
 }
 
-export function VideoAskSection({ data, themeColor, darkMode = false, locale = "en", typographyActive = false }: Props) {
+export function VideoAskSection({ data, themeColor, darkMode = false, locale = "en", typographyActive = false, catalogNamespace = "va" }: Props) {
   // UI language: page locale if supported, else the browser's (client only, so
   // the first render matches the server), else en as a switchable fallback.
   const browserLangs = useSyncExternalStore(noopSubscribe, () => browserLanguages().join(","), () => "");
@@ -92,8 +93,9 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
 
   const panel = data.source?.type === "static" ? (
     <StaticVideoAskPanel
-      key={data.source.url}
+      key={`${catalogNamespace}:${data.source.url}`}
       url={data.source.url}
+      namespace={catalogNamespace}
       data={data}
       t={t}
       uiLang={picked.lang}

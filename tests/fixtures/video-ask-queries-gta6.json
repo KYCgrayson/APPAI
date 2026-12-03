@@ -1,0 +1,268 @@
+[
+  {
+    "query": "幽浮",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "rLiAyXAqqhw",
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "ZFrCo6qbDPw"
+    ],
+    "rationale": "The guides cover the UFO event, an alien encounter, or its stat-boost reward.",
+    "owner": true,
+    "crossLanguage": true
+  },
+  {
+    "query": "飛碟",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "rLiAyXAqqhw",
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "ZFrCo6qbDPw"
+    ],
+    "rationale": "The guides cover the UFO event or a related alien encounter.",
+    "owner": true,
+    "crossLanguage": true
+  },
+  {
+    "query": "UFO 在哪",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "rLiAyXAqqhw",
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "ZFrCo6qbDPw"
+    ],
+    "rationale": "The guides give locations or triggers for UFO and alien events.",
+    "owner": true,
+    "crossLanguage": true
+  },
+  {
+    "query": "外星人",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "rLiAyXAqqhw",
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "ZFrCo6qbDPw"
+    ],
+    "rationale": "The guides cover encounters, abduction, and the alien bunker.",
+    "owner": true,
+    "crossLanguage": true
+  },
+  {
+    "query": "飞碟",
+    "locale": "zh-CN",
+    "expectedIds": [
+      "rLiAyXAqqhw",
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "ZFrCo6qbDPw"
+    ],
+    "rationale": "The titles and summaries describe UFO or alien events.",
+    "crossLanguage": true
+  },
+  {
+    "query": "拳击沙袋练体能",
+    "locale": "zh-CN",
+    "expectedIds": [
+      "l9R8U6aOYYo",
+      "_G_DlgccA3w"
+    ],
+    "rationale": "Both summaries mention using the punching bag to train fitness or increase stats.",
+    "crossLanguage": true
+  },
+  {
+    "query": "冥想地点",
+    "locale": "zh-CN",
+    "expectedIds": [
+      "PfiQ5OKqLPc"
+    ],
+    "rationale": "The walkthrough gives all 18 meditation locations.",
+    "crossLanguage": true
+  },
+  {
+    "query": "收藏卡片",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "pswoO1qeYM0",
+      "V9JgeA64VYE"
+    ],
+    "rationale": "These guides map collectible cards or identify card sets and where to sell them.",
+    "crossLanguage": true
+  },
+  {
+    "query": "三菱 Eclipse",
+    "locale": "ja",
+    "expectedIds": [
+      "g6pNfpij-JE",
+      "_ij9mpMHB2A"
+    ],
+    "rationale": "Both titles cover the Eclipse, and the English title identifies it as a Mitsubishi.",
+    "crossLanguage": true
+  },
+  {
+    "query": "how to keep teammates alive in the Wujing Bank heist",
+    "locale": "en",
+    "expectedIds": [
+      "fLnDS-tjbSs"
+    ],
+    "rationale": "The Chinese guide walks through this bank heist with every teammate alive.",
+    "crossLanguage": true
+  },
+  {
+    "query": "チュートリアル 無傷で行きたい",
+    "locale": "ja",
+    "expectedIds": [
+      "NP81tcSLpIc"
+    ],
+    "rationale": "The title promises a safe tutorial route, and the summary describes avoiding combat and alligators."
+  },
+  {
+    "query": "第1章 取り返しのつかない要素",
+    "locale": "ja",
+    "expectedIds": [
+      "89Ay2_X4l60",
+      "RbH6LN1MYHA"
+    ],
+    "rationale": "Both titles list missable items or actions from the first chapter."
+  },
+  {
+    "query": "お金稼ぎ",
+    "locale": "ja",
+    "expectedIds": [
+      "W7scQrB0lW8",
+      "1Rxg5HXDIps",
+      "baCa1XytGPM",
+      "tfAJ9RrqGhM",
+      "lE3aDUFlsRI"
+    ],
+    "rationale": "The titles or summaries describe early-game methods, specific farming routes, or infinite money."
+  },
+  {
+    "query": "どうやって永続アップ？",
+    "locale": "ja",
+    "expectedIds": [
+      "S-QH5jscC0A",
+      "7eExSHaCWyI",
+      "rLiAyXAqqhw"
+    ],
+    "rationale": "These guides cover permanent boosts and the events that award them."
+  },
+  {
+    "query": "best cars and upgrades",
+    "locale": "en",
+    "expectedIds": [
+      "jORAO1TJ9_I"
+    ],
+    "rationale": "The guide names specific cars and engine, nitrous, and transmission upgrades."
+  },
+  {
+    "query": "Randy's wish list car locations",
+    "locale": "en",
+    "expectedIds": [
+      "FeZgt7pZ7NI"
+    ],
+    "rationale": "The title explicitly covers vehicle locations for this list."
+  },
+  {
+    "query": "how do I keep guns after dying",
+    "locale": "en",
+    "expectedIds": [
+      "Dlc5mFokEWY"
+    ],
+    "rationale": "The summary explains which weapons remain after death and how to store them."
+  },
+  {
+    "query": "Cartel Heist vault puzzle",
+    "locale": "en",
+    "expectedIds": [
+      "nzqHry-jks8"
+    ],
+    "rationale": "The guide explains the vault cable puzzle and sensors."
+  },
+  {
+    "query": "secret Mitsubishi Eclipse",
+    "locale": "en",
+    "expectedIds": [
+      "g6pNfpij-JE",
+      "_ij9mpMHB2A"
+    ],
+    "rationale": "Both titles identify the Eclipse and promise its location."
+  },
+  {
+    "query": "VCIA takedown prep work",
+    "locale": "en",
+    "expectedIds": [
+      "zp1-8v1HtO8"
+    ],
+    "rationale": "The title and summary explain how to finish the prep mission."
+  },
+  {
+    "query": "第三章銀行任務隊友怎麼全活",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "fLnDS-tjbSs"
+    ],
+    "rationale": "The title and summary promise a bank heist run with every teammate alive."
+  },
+  {
+    "query": "車壞了怎麼免費修",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "nSO-pArlHIA"
+    ],
+    "rationale": "The summary explains free car repairs by reloading the save."
+  },
+  {
+    "query": "第三章专属手枪",
+    "locale": "zh-CN",
+    "expectedIds": [
+      "dSV10cxL8IU"
+    ],
+    "rationale": "The Chinese title identifies two exclusive pistols available during Chapter 3 missions."
+  },
+  {
+    "query": "怎么点亮全地图",
+    "locale": "zh-CN",
+    "expectedIds": [
+      "cni5Y0VtxBQ"
+    ],
+    "rationale": "The guide reveals the full map with a free plane."
+  },
+  {
+    "query": "無限刷錢 紅色倉庫",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "wnm6wB1ZZu8"
+    ],
+    "rationale": "The summary explains infinite item respawns at the red warehouse."
+  },
+  {
+    "query": "如何替蘭迪找齊車輛",
+    "locale": "zh-TW",
+    "expectedIds": [
+      "FeZgt7pZ7NI"
+    ],
+    "rationale": "This guide locates all the vehicles on Randy's wish list."
+  },
+  {
+    "query": "sourdough",
+    "locale": "en",
+    "expectedIds": [],
+    "rationale": "The catalog has no bread-making guides."
+  },
+  {
+    "query": "量子糾纏",
+    "locale": "zh-TW",
+    "expectedIds": [],
+    "rationale": "The catalog does not cover quantum entanglement."
+  },
+  {
+    "query": "俳句",
+    "locale": "ja",
+    "expectedIds": [],
+    "rationale": "The catalog does not cover haiku."
+  }
+]

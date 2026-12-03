@@ -157,6 +157,7 @@ function renderSection(
   videoPriority: boolean,
   cardPagination?: ProjectCardsControls,
   cardSeekQuery?: string,
+  catalogNamespace?: string,
 ) {
   const renderVersion = asPageContent(page.content).renderVersion;
   const modern = typeof renderVersion === "number" && renderVersion >= 2;
@@ -265,7 +266,7 @@ function renderSection(
       content = <VideoSubtitleSection typographyActive={props.typographyActive} data={data as never} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} isAdmin={viewer.isAdmin} />;
       break;
     case "video-ask":
-      content = <VideoAskSection typographyActive={props.typographyActive} data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
+      content = <VideoAskSection catalogNamespace={catalogNamespace} typographyActive={props.typographyActive} data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
       break;
     case "tool":
       content = <ToolSection {...props} />;
@@ -353,14 +354,15 @@ function renderSection(
 
 // /p is dynamically rendered via auth(): errored RSC chunks reach the client
 // boundary. This catch only covers synchronous section setup (e.g. identity).
-function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery }: {
+function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, catalogNamespace }: {
   section: PageSection; index: number; themeColor: string; themeColorSecondary: string;
   darkMode: boolean; page: PageData; viewer: PageViewer; videoPriority: boolean;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
+  catalogNamespace?: string;
 }) {
   try {
-    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery);
+    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, catalogNamespace);
   } catch {
     console.error("Hosted section failed:", section.type);
     return null;
@@ -425,6 +427,7 @@ export function PageRenderer({
     ...(darkMode ? { backgroundColor: "#111827", color: "#f9fafb" } : {}),
   };
 
+  let catalogNumber = 0;
   return (
     <div style={wrapperStyle} data-heading-color={pageContent.headingColor === "dark" ? "dark" : undefined} data-dark={darkMode} data-typography={activeTypography ? "active" : undefined}>
       {pageContent.headingColor === "dark" && <style>{neutralHeadingCss}</style>}
@@ -432,6 +435,9 @@ export function PageRenderer({
       {fontUrl && <link rel="stylesheet" href={fontUrl} />}
       {page.template === "GAME" && <header className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 break-words"><h1 className="text-3xl sm:text-5xl font-bold mb-4" data-typography-role={activeTypography ? "display" : undefined}>{page.title}</h1>{page.tagline && <p className="text-lg">{page.tagline}</p>}</header>}
       {sortedSections.map((section, index) => {
+        const source = section.data?.source as { type?: string } | undefined;
+        const isCatalog = section.type === "video-ask" && source?.type === "static";
+        const catalogNamespace = isCatalog && ++catalogNumber > 1 ? `va.${catalogNumber}` : undefined;
         // Gating primitive: a section may declare data.access="login" or
         // "admin". Either way the section keeps its place on the page and a
         // card explains the wall — the hero and FAQ around it are already
@@ -459,7 +465,7 @@ export function PageRenderer({
         }
         return <SectionErrorBoundary key={index} sectionType={section.type}>
           <Suspense fallback={null}>
-            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} />
+            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} catalogNamespace={catalogNamespace} />
           </Suspense>
         </SectionErrorBoundary>;
       })}

@@ -312,6 +312,7 @@
         "tests/helpers/iframe-session-hook-fixture.mjs",
         "src/lib/video-ask.ts",
         "src/lib/video-ask-static.ts",
+        "src/lib/video-ask-catalog-state.ts",
         "src/lib/gta6-guide-routes.ts",
         "public/data/video-ask/**",
         "public/guides/gta6/**",

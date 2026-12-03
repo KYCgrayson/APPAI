@@ -173,6 +173,29 @@ Requires a yt-dlp backend API with `POST /download` and `GET /file/{id}` endpoin
 ```
 Requires the Video Subtitle backend service implementing the AppAI Video Subtitle API (OpenAPI 3.1 — job kinds `transcribe` + `render`, AIP-151 LRO, RFC 7807 errors). MVP caps the trim window at 5 minutes and uses one embedded subtitle font (Noto Sans JP).
 
+### video-ask
+
+Set `source` for a browser-searchable video catalog, or `connector` for an owner-registered search backend. Use `mode: "inline"` to show the catalog on the page. The default floating mode opens it from the Ask button.
+
+```json
+{ "type": "video-ask", "data": {
+    "mode": "inline",
+    "source": { "type": "static", "url": "/data/video-ask/example.json" }
+}}
+```
+
+A static source accepts a same-origin path or an HTTPS URL. A cross-origin host must allow browser reads via CORS. Existing `video-ask-static/1` catalogs can add these optional fields.
+
+| Field | Type | Behavior |
+|---|---|---|
+| `aliases` | `string[][]` | Each group contains equivalent words or phrases, including translations. Searching one phrase can match another phrase in the group. Overlapping groups merge. |
+| `stopwords` | `string[]` | Catalog-specific words or phrases to ignore in queries and indexed text. |
+| `videos[].terms` | `Record<locale, string>` | Searchable transcript terms by locale. Add them when supported by the video transcript. |
+
+Search folds Traditional and Simplified Chinese and weights title, summary (including points), transcript terms, and keywords in descending order. Cards list the matched fields and highlight the matched terms. Language and category chips combine selections with OR within a group and AND across groups and with the query. A single-language catalog hides the language chips. Results default to relevance during search and to views while browsing. Views and newest are always available. The list shows 24 at a time and suggests clearing a filter group when doing so would reveal matches.
+
+Shareable URL parameters are `va.q`, repeated `va.lang` and `va.cat`, and `va.sort` (`relevance`, `views`, or `newest`). Additional static video catalogs use `va.2`, `va.3`, and so on in section order. Typing updates the current history entry after a short pause. Filter and sort changes add an entry so Back and Forward can restore the selections.
+
 ### tool
 ```json
 { "type": "tool", "order": 21, "data": {

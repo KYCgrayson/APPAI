@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categoryLabel, isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
-import { createStaticVideoSearch, parseStaticVideoCatalog, staticVideoSummary, type StaticVideo, type StaticVideoCatalog } from "@/lib/video-ask-static";
+import { createStaticVideoSearch, parseStaticVideoCatalog, staticVideoSummary, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
+import {
+  CATALOG_PAGE_SIZE, CATALOG_QUERY_LIMIT, catalogFilterHints, catalogSort, filterCatalogResults,
+  parseCatalogState, serializeCatalogState, type CatalogSort, type CatalogState,
+} from "@/lib/video-ask-catalog-state";
 import { fill, type VideoAskStrings } from "./video-ask-strings";
 
 interface Props {
   url: string;
+  namespace: string;
   data: VideoAskSectionData;
   t: VideoAskStrings;
   uiLang: VideoAskUiLang;
@@ -53,26 +58,92 @@ export function StaticVideoAskPanel(props: Props) {
   return <StaticCatalog {...props} catalog={catalog} />;
 }
 
-function StaticCatalog({ catalog, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating }: Props & { catalog: StaticVideoCatalog }) {
+function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating }: Props & { catalog: StaticVideoCatalog }) {
   const search = useMemo(() => createStaticVideoSearch(catalog), [catalog]);
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState("");
   const categories = useMemo(() => [...catalog.categories].sort((a, b) => b.count - a.count), [catalog]);
+  const options = useMemo(() => ({
+    lang: [...new Set(catalog.videos.map(({ lang }) => lang))].sort(),
+    cat: categories.map(({ code }) => code),
+  }), [catalog, categories]);
+  // Mounted only after the client catalog request resolves.
+  const [state, setState] = useState(() => parseCatalogState(new URLSearchParams(window.location.search), namespace, options));
+  const [limit, setLimit] = useState(CATALOG_PAGE_SIZE);
+  const typingTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    function cancelPendingWrite() {
+      window.clearTimeout(typingTimer.current);
+      typingTimer.current = undefined;
+    }
+    function restore() {
+      cancelPendingWrite();
+      const next = parseCatalogState(new URLSearchParams(window.location.search), namespace, options);
+      setState(next);
+      setLimit(CATALOG_PAGE_SIZE);
+    }
+    window.addEventListener("popstate", restore);
+    return () => {
+      cancelPendingWrite();
+      window.removeEventListener("popstate", restore);
+    };
+  }, [namespace, options]);
+
+  function writeUrl(next: CatalogState, method: "replaceState" | "pushState") {
+    const url = new URL(window.location.href);
+    url.search = serializeCatalogState(url.searchParams, namespace, next).toString();
+    if (url.href !== window.location.href) window.history[method](null, "", url);
+  }
+
+  function flushQuery() {
+    if (typingTimer.current === undefined) return;
+    window.clearTimeout(typingTimer.current);
+    typingTimer.current = undefined;
+    writeUrl(state, "replaceState");
+  }
+
+  function update(next: CatalogState, typing = false) {
+    setState(next);
+    setLimit(CATALOG_PAGE_SIZE);
+    if (typing) {
+      // Coalesce history writes during fast typing while keeping results live.
+      window.clearTimeout(typingTimer.current);
+      typingTimer.current = window.setTimeout(() => {
+        typingTimer.current = undefined;
+        writeUrl(next, "replaceState");
+      }, 350);
+    } else {
+      flushQuery();
+      writeUrl(next, "pushState");
+    }
+  }
+
   const labels = new Map(categories.map(category => [category.code, categoryLabel(category.labels, visitorLocale) || category.code]));
   const displayNames = new Intl.DisplayNames(uiLang, { type: "language" });
   const number = new Intl.NumberFormat(uiLang);
   const languageLabel = (code: string) => {
-    const base = code.toLowerCase().split(/[-_]/)[0];
-    return /^[a-z]{2,3}$/.test(base) ? `${displayNames.of(base)} ${code.toUpperCase()}` : code.toUpperCase();
+    try {
+      return displayNames.of(code.replaceAll("_", "-")) ?? code;
+    } catch {
+      return code;
+    }
   };
   const muted = darkMode ? "text-gray-400" : "text-gray-600";
-  const chip = darkMode ? "border-gray-700 bg-gray-800 hover:bg-gray-700" : "border-gray-200 bg-gray-50 hover:bg-gray-100";
-  const isSearching = query.trim().length > 0;
-  const results = useMemo(() => isSearching ? search(query, visitorLocale) : [], [isSearching, query, search, visitorLocale]);
-  const groups = isSearching ? [{ code: "", label: t.results, videos: results }]
-    : categories.filter(({ code }) => !selected || selected === code).map(({ code }) => ({
-      code, label: labels.get(code), videos: catalog.videos.filter(item => item.categories.includes(code)),
-    }));
+  const chip = `min-h-11 min-w-11 shrink-0 rounded-full border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:font-semibold aria-pressed:ring-1 ${darkMode
+    ? "border-gray-700 bg-gray-800 hover:bg-gray-700 aria-pressed:border-gray-200"
+    : "border-gray-300 bg-gray-50 hover:bg-gray-100 aria-pressed:border-gray-800"}`;
+  const chipRow = "flex min-w-0 gap-2 overflow-x-auto p-1";
+  const isSearching = Boolean(state.query.trim());
+  const candidates = useMemo(() => state.query.trim() ? search(state.query, visitorLocale)
+    : catalog.videos.map(item => ({ item, matches: [] })), [catalog, state.query, search, visitorLocale]);
+  const results = filterCatalogResults(candidates, state);
+  const hints = results.length ? [] : catalogFilterHints(candidates, state);
+  const activeCount = state.lang.length + state.cat.length;
+  const sortOptions: CatalogSort[] = isSearching ? ["relevance", "views", "newest"] : ["views", "newest"];
+  const sort = catalogSort(state);
+  const toggle = (key: "lang" | "cat", value: string) => update({
+    ...state,
+    [key]: state[key].includes(value) ? state[key].filter(selected => selected !== value) : [...state[key], value],
+  });
 
   return (
     <div className="space-y-4 p-4">
@@ -90,49 +161,92 @@ function StaticCatalog({ catalog, data, darkMode, themeColor, t, uiLang, visitor
         <input
           type="search"
           enterKeyHint="search"
-          maxLength={300}
+          maxLength={CATALOG_QUERY_LIMIT}
           aria-label={data.placeholder || t.placeholder}
-          value={query}
-          onChange={event => setQuery(event.target.value)}
+          value={state.query}
+          onChange={event => update({ ...state, query: event.target.value }, true)}
+          onBlur={flushQuery}
           placeholder={data.placeholder || t.placeholder}
-          className={`w-full rounded-xl border px-4 py-3 text-base focus:outline-none focus:ring-2 ${darkMode ? "border-gray-700 bg-gray-800 placeholder-gray-500" : "border-gray-300 bg-white placeholder-gray-400"}`}
+          className={`min-h-11 w-full rounded-xl border px-4 py-3 text-base focus:outline-none focus:ring-2 ${darkMode ? "border-gray-700 bg-gray-800 placeholder-gray-500" : "border-gray-300 bg-white placeholder-gray-400"}`}
           style={{ ["--tw-ring-color" as string]: themeColor }}
         />
       </div>
-      <div role="group" aria-label={t.browse} className="flex flex-wrap gap-2">
-        {categories.map(({ code, count }) => (
-          <button
-            key={code}
-            type="button"
-            aria-pressed={!isSearching && selected === code}
-            onClick={() => { setSelected(!isSearching && selected === code ? "" : code); setQuery(""); }}
-            className={`rounded-full border px-3 py-2 text-sm aria-pressed:font-semibold aria-pressed:ring-1 ${chip}`}
-          >
-            {labels.get(code)} <span className={muted}>{number.format(count)}</span>
-          </button>
-        ))}
+      <div className="min-w-0 space-y-2">
+        {options.lang.length > 1 && (
+          <div>
+            <p className={`text-xs font-medium ${muted}`}>{t.catalog.language}</p>
+            <div role="group" aria-label={t.catalog.language} className={chipRow}>
+              {options.lang.map(code => (
+                <button key={code} type="button" aria-pressed={state.lang.includes(code)} onClick={() => toggle("lang", code)} className={`${chip} whitespace-nowrap`}>
+                  {languageLabel(code)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {categories.length > 0 && (
+          <div>
+            <p className={`text-xs font-medium ${muted}`}>{t.catalog.category}</p>
+            <div role="group" aria-label={t.catalog.category} className={chipRow}>
+              {categories.map(({ code, count }) => (
+                <button key={code} type="button" aria-pressed={state.cat.includes(code)} onClick={() => toggle("cat", code)} className={`${chip} whitespace-nowrap`}>
+                  {labels.get(code)} <span className={muted}>{number.format(count)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div>
+          <p className={`text-xs font-medium ${muted}`}>{t.catalog.sort}</p>
+          <div role="group" aria-label={t.catalog.sort} className={chipRow}>
+            {sortOptions.map(option => (
+              <button key={option} type="button" aria-pressed={sort === option} onClick={() => {
+                if (sort !== option) update({ ...state, sort: option });
+              }} className={chip}>{t.catalog[option]}</button>
+            ))}
+          </div>
+        </div>
       </div>
       <p className={`text-xs ${muted}`}>{t.staticDisclaimer}</p>
       {data.disclaimer && <p className={`text-xs ${muted}`}>{data.disclaimer}</p>}
-      {isSearching && !results.length && <p role="status" className={`text-sm ${muted}`}>{t.noResults}</p>}
-      {groups.filter(group => group.videos.length).map(group => (
-        <section key={group.code} className="space-y-2">
-          <h3 className="text-sm font-semibold">{group.label}</h3>
-          <ul className={`grid gap-3 ${floating ? "" : "sm:grid-cols-2"}`}>
-            {group.videos.map(item => (
-              <li key={item.id} className={`overflow-hidden rounded-xl border ${darkMode ? "border-gray-700" : "border-gray-200"}`}>
-                <StaticVideoCard item={item} label={labels.get(item.category) ?? item.category} language={languageLabel(item.lang)} locale={visitorLocale} muted={muted} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p role="status" className={`text-sm font-medium ${muted}`}>{fill(t.catalog.resultCount, { count: number.format(results.length) })}</p>
+        {activeCount > 0 && (
+          <>
+            <p className={`text-sm ${muted}`}>{fill(t.catalog.filterCount, { count: number.format(activeCount) })}</p>
+            <button type="button" onClick={() => update({ ...state, lang: [], cat: [] })} className={chip}>{t.catalog.clear}</button>
+          </>
+        )}
+      </div>
+      {!results.length && (
+        <div className="space-y-2">
+          <p className={`text-sm ${muted}`}>{t.noResults}</p>
+          {hints.map(({ key, count }) => (
+            <button key={key} type="button" onClick={() => update({ ...state, [key]: [] })} className={`${chip} max-w-full whitespace-normal text-left`}>
+              {fill(t.catalog[key === "lang" ? "removeLanguage" : "removeCategory"], { count: number.format(count) })}
+            </button>
+          ))}
+        </div>
+      )}
+      {results.length > 0 && (
+        <ul className={`grid gap-3 ${floating ? "" : "sm:grid-cols-2"}`}>
+          {results.slice(0, limit).map(result => (
+            <li key={result.item.id} className={`min-w-0 overflow-hidden rounded-xl border ${darkMode ? "border-gray-700" : "border-gray-200"}`}>
+              <StaticVideoCard result={result} label={labels.get(result.item.category) ?? result.item.category} language={languageLabel(result.item.lang)} locale={visitorLocale} muted={muted} t={t} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {results.length > limit && (
+        <button type="button" onClick={() => setLimit(count => count + CATALOG_PAGE_SIZE)} className={chip}>{t.catalog.showMore}</button>
+      )}
     </div>
   );
 }
 
-function StaticVideoCard({ item, label, language, locale, muted }: {
-  item: StaticVideo;
+function StaticVideoCard({ result: { item, matches }, label, language, locale, muted, t }: {
+  result: StaticVideoResult;
+  t: VideoAskStrings;
   label: string;
   language: string;
   locale: string;
@@ -152,6 +266,19 @@ function StaticVideoCard({ item, label, language, locale, muted }: {
         <p lang={item.lang} className="font-semibold">{item.title}</p>
         <p className={`text-sm ${muted}`}>{item.channel}</p>
         {summary && <p className={`line-clamp-4 text-sm ${muted}`}>{summary}</p>}
+        {matches.length > 0 && (
+          <p className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs ${muted}`}>
+            <span>{t.catalog.matchedIn}</span>
+            {matches.map(({ field, terms }) => (
+              <span key={field}>
+                {t.catalog[field]}{" "}
+                {terms.slice(0, 3).map(term => (
+                  <mark key={term} className="mr-1 rounded bg-amber-100 px-1 text-amber-950">{term}</mark>
+                ))}
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     </a>
   );
