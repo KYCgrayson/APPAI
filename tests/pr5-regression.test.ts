@@ -20,8 +20,9 @@ test("P1: consistent F0 data preserves publisher HTML for 12 URLs, sitemap shard
   assert.match(publisher.source, /949fda4/);
   // #67 updates sitemap coverage/dates and llms SEO guidance. #91 PR-2 and #116 update llms section guidance.
   // #146 adds six locale-free GTA guide sitemap entries. Preserve the archived publisher HTML hashes.
+  // #147 adds video-ask to the llms section list, plus a video Q&A pointer and validate step.
   assert.deepEqual(await captureF0({ publisherOnly: true }), { ...expected, html: publisher.html,
-    llms: "7f1a7d61bcb04378c30fbe4329551a7c9b2f81ac1420e0574dfa47f43556a70c",
+    llms: "014de5392da9bbe45735ac8868c24b328bc383e95ca19c40d935329bc1802c6a",
     sitemapShards: ["456b13d49fef3e30ec9e6e639904149f3bce7d7a64a6d2263e571c8d70b85513"] });
 });
 

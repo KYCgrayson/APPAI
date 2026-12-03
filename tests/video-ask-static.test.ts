@@ -123,7 +123,7 @@ test("dry-run accepts a static-source video-ask section without unknown-field wa
 });
 
 test("catalog stopwords come from the catalog, not from code", () => {
-  const { stopwords: _drop, ...plain } = catalog;
+  const plain = { ...catalog, stopwords: undefined };
   assert.deepEqual(catalog.stopwords, ["gta", "6", "gta6"]);
   assert.deepEqual(createStaticVideoSearch(catalog)("gta 6", "en"), []);
   assert.ok(createStaticVideoSearch(plain)("gta 6", "en").length > 0);
@@ -165,6 +165,7 @@ test("catalog JSON Schema is generated from the parser and served publicly", () 
   const validate = readFileSync(new URL("../src/app/api/v1/video-ask/validate/route.ts", import.meta.url), "utf8");
   assert.match(validate, /validateApiKey\(.*readOnly: true/);
   assert.match(validate, /validateStaticVideoCatalog\(body\)/);
+  assert.ok(validate.indexOf("content-length") < validate.indexOf("request.text()"), "oversize bodies are refused before reading");
   assert.doesNotMatch(validate, /fetch\(/, "validate never fetches agent-supplied URLs");
 });
 
