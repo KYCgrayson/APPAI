@@ -3,6 +3,7 @@ import { neutralHeadingCss, sectionHeadingColor } from "@/lib/heading-color";
 import { buildPagePath } from "@/lib/parse-page-segments";
 import { PLATFORM_ORIGIN } from "@/lib/platform-identity";
 import { GameSection } from "../sections/GameSection";
+import { ArticleHeaderSection } from "../sections/ArticleHeaderSection";
 import { typographyFactors, typographyCss, hasTypography, ROLES, typographySettings } from "@/lib/typography";
 import {
   ProfileHeaderSection,
@@ -157,6 +158,7 @@ function renderSection(
   videoPriority: boolean,
   cardPagination?: ProjectCardsControls,
   cardSeekQuery?: string,
+  previousType?: string,
 ) {
   const renderVersion = asPageContent(page.content).renderVersion;
   const modern = typeof renderVersion === "number" && renderVersion >= 2;
@@ -170,7 +172,10 @@ function renderSection(
   const darkBg = darkMode ? "#111827" : undefined;
   const darkBgAlt = darkMode ? "#1f2937" : "#f9fafb";
   const editorial = ["profile-header", "project-cards", "entries"].includes(section.type);
-  const bg = section.data?.backgroundColor || (editorial ? undefined : index % 2 === 1 ? darkBgAlt : darkBg);
+  // An article header and the body right after it read as one article: both
+  // sit on the page background instead of starting an alternating band.
+  const articleFlow = section.type === "article-header" || previousType === "article-header";
+  const bg = section.data?.backgroundColor || (editorial ? undefined : articleFlow ? darkBg : index % 2 === 1 ? darkBgAlt : darkBg);
 
   const sectionId = section.data?.id || section.id || (
     section.type === "video" && Array.isArray(section.data?.moments) && section.data.moments.length ? `video-${index}` : undefined
@@ -194,6 +199,9 @@ function renderSection(
       break;
     case "hero":
       content = <HeroSection {...props} />;
+      break;
+    case "article-header":
+      content = <ArticleHeaderSection {...props} />;
       break;
     case "video":
       // Older render versions hide headings, but authored copy still names the video for SEO.
@@ -253,7 +261,7 @@ function renderSection(
       content = <LinksSection {...props} />;
       break;
     case "about":
-      content = <AboutSection {...props} />;
+      content = <AboutSection {...props} followsArticleHeader={previousType === "article-header"} />;
       break;
     case "action":
       content = <ActionSection {...props} />;
@@ -353,14 +361,15 @@ function renderSection(
 
 // /p is dynamically rendered via auth(): errored RSC chunks reach the client
 // boundary. This catch only covers synchronous section setup (e.g. identity).
-function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery }: {
+function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, previousType }: {
   section: PageSection; index: number; themeColor: string; themeColorSecondary: string;
   darkMode: boolean; page: PageData; viewer: PageViewer; videoPriority: boolean;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
+  previousType?: string;
 }) {
   try {
-    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery);
+    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, previousType);
   } catch {
     console.error("Hosted section failed:", section.type);
     return null;
@@ -459,7 +468,7 @@ export function PageRenderer({
         }
         return <SectionErrorBoundary key={index} sectionType={section.type}>
           <Suspense fallback={null}>
-            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} />
+            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} previousType={sortedSections[index - 1]?.type} />
           </Suspense>
         </SectionErrorBoundary>;
       })}

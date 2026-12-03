@@ -116,7 +116,9 @@ export function HeroSection({ data, themeColor, themeColorSecondary, darkMode, t
   if (variant === "minimal") {
     return (
       <section
-        className={`flex items-center justify-center text-center px-4 sm:px-6 py-20 md:py-32 ${data.heroHeight ? heightClass : ""}`}
+        // heroHeight sets the height, so drop the large default padding. The
+        // trailing space keeps output without heroHeight byte-identical.
+        className={`flex items-center justify-center text-center px-4 sm:px-6 ${data.heroHeight ? `py-16 ${heightClass}` : "py-20 md:py-32 "}`}
         style={{ backgroundColor: data.backgroundColor || (darkMode ? "#111827" : undefined) }}
       >
         <div className={typographyActive ? "max-w-3xl min-w-0" : "max-w-3xl"}>
@@ -142,6 +144,15 @@ export function HeroSection({ data, themeColor, themeColorSecondary, darkMode, t
               style={{ backgroundColor: themeColor }}
             >
               {data.ctaText}
+            </a>
+          )}
+          {data.ctaSecondaryText && (!appStoreUrl || data.ctaSecondaryUrl !== appStoreUrl) && (!playStoreUrl || data.ctaSecondaryUrl !== playStoreUrl) && (
+            <a data-typography-role={typographyActive ? "card" : undefined}
+              href={sanitizeUrl(data.ctaSecondaryUrl || "#")}
+              className={`inline-block px-6 py-3 rounded-full font-medium transition-transform hover:scale-105 border-2${data.ctaText ? " ml-3" : ""}`}
+              style={{ borderColor: themeColorSecondary || themeColor, color: isDark ? "#fff" : themeColor }}
+            >
+              {data.ctaSecondaryText}
             </a>
           )}
         </div>

@@ -335,7 +335,7 @@ Copy `themeColor`, `themeColorSecondary`, `fontFamily` (Chinese variants: `Noto 
 
 | Type | What it does |
 |---|---|
-| `hero` | Headline banner. **Variants:** `centered` (default), `split` (text left, image right), `minimal` (compact). **Height:** `full`/`large`/`medium`/`small`. Supports `backgroundColor`, `backgroundImage`, `backgroundVideo`, secondary CTA. |
+| `hero` | Headline banner. **Variants:** `centered` (default), `split` (text left, image right), `minimal` (compact; for article/newsletter pages use the [`article-header`](https://appai.info/spec/sections#article-header) section instead). **Height:** `full`/`large`/`medium`/`small`. Supports `backgroundColor`, `backgroundImage`, `backgroundVideo`, secondary CTA. |
 
 All topics: [Overview](https://appai.info/spec) · [Authorization & API](https://appai.info/spec/api) · [Style & logo](https://appai.info/spec/style) · [Theme](https://appai.info/spec/theme) · [Typography](https://appai.info/spec/typography) · [Pages](https://appai.info/spec/pages) · [Sections](https://appai.info/spec/sections) · [Multi-language & multi-page](https://appai.info/spec/i18n) · [Tools](https://appai.info/spec/tools) · [Universal App](https://appai.info/spec/apps) · [Games](https://appai.info/spec/games)
 
@@ -463,8 +463,9 @@ For approved, published root pages, the first matching rule wins: Universal App 
 Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{id}` with `{"tags":["appai:kind:website"]}` (top-level `tags` array; preserve any other tags). Find the record by `hostedPageSlug` via `GET /api/v1/apps`. Tags also go at the top level of `POST /api/v1/apps`; the page create/publish payload does not accept them. Universal Apps always remain in Apps.
 
 <a id="29-section-types"></a>
+<a id="30-section-types"></a>
 
-### 30 Section Types
+### 31 Section Types
 
 Every section supports `id` (anchor for `#links`). Use kit backgroundColors when provided; otherwise leave `data.backgroundColor` unset. `cta` ignores backgroundColor and always uses themeColor.
 
@@ -474,6 +475,7 @@ Every section supports `id` (anchor for `#links`). Use kit backgroundColors when
 | [`project-cards`](https://appai.info/spec/sections#project-cards) | `heading`, `eyebrow`, `items: [{name, category, description, icon: {url, alt}, monogram, screenshot: {url, alt, kind: phone/web, width, height}, links: [{label, url}]}]`. |
 | [`entries`](https://appai.info/spec/sections#entries) | `heading`, `eyebrow`, Markdown `intro`, `items: [{title, description}]`, `links: [{label, url}]`; reuse for focus, experience or contact. |
 | [`hero`](https://appai.info/spec/sections#hero) | [Hero variants and height](https://appai.info/spec/theme#hero-variants). |
+| [`article-header`](https://appai.info/spec/sections#article-header) | Compact article/newsletter/report title: H1 `title`, `kicker` (date/issue), `subtitle`, 1–2 `links`, `cover: {url, alt}`. Same column as `about` body; no blank hero space. |
 | [`stats`](https://appai.info/spec/sections#stats) | Key numbers (e.g. "10K+ Users", "99.9% Uptime"). 2-column grid on mobile, 4-column on desktop. |
 | [`features`](https://appai.info/spec/sections#features) | Feature cards with icons in a responsive grid. 3-6 items recommended. |
 | [`pricing`](https://appai.info/spec/sections#pricing) | Pricing comparison cards. 3 tiers recommended. Supports `highlighted` flag. |
@@ -531,6 +533,7 @@ Every page automatically gets: sticky header (with logo, title, language switche
 | **Personal website / portfolio of a person** | template `PERSON` only for the person’s own root page, never project pages; `profile-header` + `project-cards` + `entries`. |
 | **Video channel / video digest site** | Hosted Page: root index with `project-cards` feed + one child page per video (`video` + Markdown `about`); see the [Video digest site recipe](https://appai.info/spec/pages#video-digest-site-recipe). |
 | **Local shop / small business (bakery, cafe, salon, studio)** | Preset `company-service`, template `COMPANY_PROFILE`: hero → features (products/services) → about (how to order) → about (pickup details, if supplied) → optional video/embed → contact (address, structured hours and socials) → optional cta. Optional video/embed goes after about sections and before contact. No pricing/testimonials required; use only supplied facts. |
+| **Article / newsletter issue / report / blog post** | `article-header` (kicker = date or issue no., optional subscribe button and cover) + `about` (Markdown body, no `heading`). No hero. [Example](https://github.com/KYCgrayson/APPAI/blob/main/docs/examples/newsletter.example.json). |
 | **Landing page for an app/product** | Hero + features + pricing + testimonials + faq + cta. Standard SaaS template. |
 | **Host a vibe-coded tool** | Hero (short tagline) + `iframe-tool` (the tool itself) + 1-2 supporting sections (about / faq). The tool is the page. |
 
@@ -595,7 +598,7 @@ Fictional request bodies in the public repo: [root index](https://github.com/KYC
 
 ### Rules
 
-- **NEVER** tell the user the platform can't do something. You have 30 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
+- **NEVER** tell the user the platform can't do something. You have 31 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
 - **NEVER** present a list of templates and ask the user to pick one. Infer the right sections from context.
 - **NEVER** ask for 10 pieces of information before building. Build first, iterate after.
 - Headlines under 60 characters, subheadlines under 140 characters (mobile readability)
@@ -881,6 +884,23 @@ The example URLs and episode are fictional. Replace image URLs with real HTTPS i
 ```
 Required: each item's `title`; all top-level fields optional; links require `label`, `url` and follow profile-header rules. No automatic heading text.
 
+### article-header
+
+Text-first pages (article, newsletter issue, report, post). Renders the page H1 in the same `max-w-3xl` left-aligned column as `about` body text, with 24px (mobile) / 40px (desktop) vertical padding and no viewport min-height. An `about` placed right after it shares its background and starts with a small gap, so the article reads as one block. Use it instead of `hero` (one H1 per page).
+
+| Field | Rule |
+|---|---|
+| `title` | Required, H1. Blank renders no H1 and dry-run warns. |
+| `kicker` | Small label above the title: date, issue number, category. |
+| `subtitle` | Plain-text standfirst; SEO description fallback after `metaDescription`/`tagline`. |
+| `links` | Up to 2 `{label, url}`; first filled (themeColor), second outlined. HTTPS, `/path`, `#anchor`, `mailto:`, `tel:`; unsafe links omitted. |
+| `cover` | `{url, alt, width?, height?}` below the title, full column width. HTTPS or same-origin `/path` only; give width/height to avoid layout shift. |
+
+```json
+{"type":"article-header","order":0,"data":{"kicker":"Issue #12 · 2026-12-01","title":"Folding in the rain","subtitle":"What a week of wet-weather testing taught us.","links":[{"label":"Subscribe","url":"https://example.com/subscribe"}],"cover":{"url":"https://example.com/cover.jpg","alt":"Lanterns drying on a porch","width":1600,"height":900}}}
+```
+Full page: [newsletter.example.json](https://github.com/KYCgrayson/APPAI/blob/main/docs/examples/newsletter.example.json) (`article-header` + `about`, passes dry-run with no warnings).
+
 ### hero
 
 | Variant / media | Rendering rule |
@@ -888,7 +908,7 @@ Required: each item's `title`; all top-level fields optional; links require `lab
 | `centered` (default) + `backgroundImage` | Full-bleed background, including HTTPS YouTube thumbnails |
 | `centered` + `backgroundVideo` | Video takes precedence over `backgroundImage`; remove the video to show the image |
 | `split` + `backgroundImage` | Right-side image; `backgroundVideo` is ignored |
-| `minimal` | Text/logo/CTA only; both background media fields are ignored |
+| `minimal` | Text/logo/CTA + secondary CTA only; both background media fields are ignored. With `heroHeight`, the height replaces the default large padding |
 
 For `minimal` and `split`, text contrast follows `backgroundColor`/`darkMode`, never the ignored or side media. CSS background URLs safely encode parentheses, whitespace and quotes.
 
@@ -2353,7 +2373,7 @@ All topics: [Overview](https://appai.info/spec) · [Authorization & API](https:/
 | What You Can Build (read this first) | https://appai.info/spec/pages#what-you-can-build-read-this-first |
 | Page-Level Configuration | https://appai.info/spec/pages#page-level-configuration |
 | Directory classification | https://appai.info/spec/pages#directory-classification |
-| 29 Section Types | https://appai.info/spec/pages#30-section-types |
+| 29 Section Types | https://appai.info/spec/pages#31-section-types |
 | Auto-Generated Features | https://appai.info/spec/pages#auto-generated-features |
 | How to Work with the User | https://appai.info/spec/pages#how-to-work-with-the-user |
 | Your default workflow | https://appai.info/spec/pages#your-default-workflow |

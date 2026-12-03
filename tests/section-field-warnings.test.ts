@@ -29,6 +29,14 @@ test('H1 warnings follow hero, profile, legacy and public access rendering', () 
   assert.match(pageHeadingWarnings({ sections: [{ type: 'hero' }, { type: 'hero' }, { type: 'profile-header', data: { name: 'Jordan' } }] })[0].message, /renders 3 H1/);
 });
 
+test('article-header with a title counts as the page H1 and its fields are known', () => {
+  const header = { type: 'article-header', data: { kicker: 'Issue #12', title: 'Folding in the rain', subtitle: 'A standfirst.', links: [{ label: 'Subscribe', url: 'https://example.com' }], cover: { url: 'https://example.com/c.jpg', alt: '' } } };
+  assert.deepEqual(pageHeadingWarnings({ sections: [header, { type: 'about', data: { text: 'Body' } }] }), []);
+  assert.deepEqual(sectionFieldWarnings([header]), []);
+  assert.match(pageHeadingWarnings({ sections: [{ type: 'article-header', data: { title: '  ' } }] })[0].message, /renders 0 H1/);
+  assert.match(pageHeadingWarnings({ sections: [header, { type: 'hero', data: {} }] })[0].message, /renders 2 H1/);
+});
+
 test('dry-run warns without blocking or altering content for missing and duplicate H1s', () => {
   for (const [sections, count] of [
     [[{ type: 'features', data: { items: [] } }], 0],

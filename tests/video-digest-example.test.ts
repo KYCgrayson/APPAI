@@ -8,6 +8,7 @@ for (const filename of [
   "video-digest.example.json",
   "video-digest-youtube.example.json",
   "video-digest-mp4.example.json",
+  "newsletter.example.json",
 ]) {
   test(`${filename} passes the API preview validator without warnings`, () => {
     const payload: unknown = JSON.parse(readFileSync(new URL(`../docs/examples/${filename}`, import.meta.url), "utf8"));

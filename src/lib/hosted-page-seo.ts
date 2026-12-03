@@ -44,8 +44,9 @@ export function resolveHostedDescription(page: { metaDescription?: unknown; tagl
   for (const section of orderedHostedSections(page.content)) {
     if (decideSectionAccess(section.data.access, { isLoggedIn: false, isAdmin: false }) !== "render") continue;
     const value = section.type === "hero" ? section.data.subheadline
+      : section.type === "article-header" ? section.data.subtitle
       : ["profile-header", "entries"].includes(section.type) ? section.data.intro : undefined;
-    const description = summaryText(value, section.type !== "hero");
+    const description = summaryText(value, section.type !== "hero" && section.type !== "article-header");
     if (description) return description;
   }
   return undefined;

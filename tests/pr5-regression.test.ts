@@ -18,10 +18,10 @@ test("P1: consistent F0 data preserves publisher HTML for 12 URLs, sitemap shard
   // preserving the historical full-page snapshot above and SEO checks below.
   const publisher = JSON.parse(readFileSync(new URL("./fixtures/pr5-f0-publisher-baseline.json", import.meta.url), "utf8"));
   assert.match(publisher.source, /949fda4/);
-  // #67 updates sitemap coverage/dates and llms SEO guidance. #91 PR-2 and #116 update llms section guidance.
+  // #67 updates sitemap coverage/dates and llms SEO guidance. #91 PR-2, #116 and #141 update llms section guidance.
   // #146 adds six locale-free GTA guide sitemap entries. Preserve the archived publisher HTML hashes.
   assert.deepEqual(await captureF0({ publisherOnly: true }), { ...expected, html: publisher.html,
-    llms: "7f1a7d61bcb04378c30fbe4329551a7c9b2f81ac1420e0574dfa47f43556a70c",
+    llms: "ac196370c6d99c6800fee6ffca6075261893cb19e02d40b3659149d1ae23d755",
     sitemapShards: ["456b13d49fef3e30ec9e6e639904149f3bce7d7a64a6d2263e571c8d70b85513"] });
 });
 

@@ -23,7 +23,7 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   const sanitizedContent = sanitizePageContent(storeTypography(parsed.data).content, undefined, warnings, context.existingContent) as Record<string, unknown>;
 
   if (!resolveHostedDescription({ ...parsed.data, content: sanitizedContent })) {
-    warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });
+    warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / article-header subtitle / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });
   }
   const computedTypography = computeTypography(typographySettings(sanitizedContent));
   warnings.push(...computedTypography.warnings);
