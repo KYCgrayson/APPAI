@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode }
 import { Popover } from "radix-ui";
 import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { StaticVideoDetail } from "./StaticVideoDetail";
-import { categoryLabel, isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
-import { createStaticVideoSearch, parseStaticVideoCatalog, staticVideoSummary, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
+import { isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
+import { STATIC_VIDEO_CATALOG_FORMAT, createStaticVideoSearch, parseStaticVideoCatalog, pickLocalized, staticVideoSummary, validateStaticVideoCatalog, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
 import {
   CATALOG_PAGE_SIZE, CATALOG_QUERY_LIMIT, catalogFilterHints, catalogSort, filterCatalogResults,
   parseCatalogState, serializeCatalogState, type CatalogSort, type CatalogState,
@@ -30,8 +30,13 @@ async function loadCatalog(url: string) {
   if (!isStaticVideoSourceUrl(url)) throw new Error("Invalid video catalog URL");
   const response = await fetch(url, { credentials: "omit" });
   if (!response.ok) throw new Error("Video catalog unavailable");
-  const catalog = parseStaticVideoCatalog(await response.json());
-  if (!catalog) throw new Error("Invalid video catalog");
+  const raw: unknown = await response.json();
+  const catalog = parseStaticVideoCatalog(raw);
+  if (!catalog) {
+    // Visitors see "search paused"; publishers get the reasons in the console.
+    console.warn(`video-ask: catalog ${url} is not valid ${STATIC_VIDEO_CATALOG_FORMAT}`, validateStaticVideoCatalog(raw).errors);
+    throw new Error("Invalid video catalog");
+  }
   return catalog;
 }
 
@@ -172,7 +177,7 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
 
   const detail = active ? catalog.videos.find(item => item.id === state.videoId) : undefined;
 
-  const labels = new Map(categories.map(category => [category.code, categoryLabel(category.labels, visitorLocale) || category.code]));
+  const labels = new Map(categories.map(category => [category.code, pickLocalized(category.labels, visitorLocale) || category.code]));
   const displayNames = new Intl.DisplayNames(uiLang, { type: "language" });
   const number = new Intl.NumberFormat(uiLang);
   const languageLabel = (code: string) => {
@@ -271,7 +276,7 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
     <div className={wide ? "space-y-4" : "space-y-4 p-4"}>
       <header className="space-y-2">
         <h2 data-typography-role={typographyActive ? "heading" : undefined} className="text-xl font-bold">
-          {categoryLabel(catalog.title, visitorLocale) || t.title}
+          {pickLocalized(catalog.title, visitorLocale) || t.title}
         </h2>
         {data.intro && <p className={`text-sm ${muted}`}>{data.intro}</p>}
         <p className={`text-sm ${muted}`}>{[

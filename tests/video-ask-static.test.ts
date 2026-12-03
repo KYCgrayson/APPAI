@@ -4,9 +4,12 @@ import { readFileSync } from "node:fs";
 import {
   createStaticVideoSearch,
   parseStaticVideoCatalog,
+  pickLocalized,
   staticQuestionLanguage,
+  staticVideoCatalogJsonSchema,
   staticVideoSummary,
   staticVideoTokens,
+  validateStaticVideoCatalog,
   type StaticVideo,
 } from "../src/lib/video-ask-static.ts";
 import { createPageSchema } from "../src/lib/validations/page.ts";
@@ -86,7 +89,10 @@ test("static cards use the visitor's summary locale, including locales without U
   assert.equal(staticVideoSummary(item, "de"), "English");
   assert.equal(staticVideoSummary(item, "zh-TW"), item.points!["zh-TW"]);
   assert.equal(staticVideoSummary({ ...item, points: undefined }, "zh-TW"), "摘要");
-  assert.equal(staticVideoSummary({ ...item, points: undefined, summary: { en: "English" } }, "zh-TW"), undefined);
+  assert.equal(staticVideoSummary({ ...item, points: undefined, summary: { en: "English" } }, "zh-TW"), "English");
+  assert.equal(staticVideoSummary({ ...item, points: undefined, summary: { "zh-TW": "摘要" } }, "zh-CN"), "摘要", "same language, other region");
+  assert.equal(staticVideoSummary({ ...item, points: undefined, summary: { ja: "日本語" } }, "de"), "日本語", "any summary rather than none");
+  assert.equal(staticVideoSummary({ ...item, points: { fr: "Points" } }, "fr"), "Points", "points in the exact locale win");
 });
 
 test("static catalog requires the declared format and a valid catalog shape", () => {
@@ -220,4 +226,98 @@ test("catalog mode accepts static sources and requires one through the page vali
   const result = createPageSchema.safeParse(page({ mode: "catalog", connector: "video-subtitle" }));
   assert.equal(result.success, false);
   if (!result.success) assert.ok(result.error.issues.some(issue => issue.path.join(".") === "content.sections.0.data.source"));
+});
+
+test("dry-run accepts a static-source video-ask section without unknown-field warnings", async () => {
+  const { checkPagePreview } = await import("../src/lib/page-preview.ts");
+  const data = {
+    heading: "Ask the guide", subheading: "Search the catalog", intro: "Ask in any language.", mode: "inline",
+    source: { type: "static", url: "/data/video-ask/gta6.json" }, placeholder: "What do you want to know?", disclaimer: "Videos belong to their creators.",
+    id: "ask", backgroundColor: "#111827", access: "login",
+  };
+  const preview = checkPagePreview({ slug: "guide", title: "Guide", content: { sections: [{ type: "hero", order: 0, data: { headline: "Guide" } }, { type: "video-ask", order: 1, data }] } });
+  assert.equal(preview.valid, true);
+  assert.deepEqual(preview.warnings.filter(warning => warning.path.includes("video-ask")), []);
+});
+
+test("catalog stopwords come from the catalog, not from code", () => {
+  const plain = { ...catalog, stopwords: undefined };
+  assert.deepEqual(catalog.stopwords, ["gta", "6", "gta6"]);
+  assert.deepEqual(createStaticVideoSearch(catalog)("gta 6", "en"), []);
+  assert.ok(createStaticVideoSearch(plain)("gta 6", "en").length > 0);
+  const real = parseStaticVideoCatalog(JSON.parse(readFileSync(new URL("../public/data/video-ask/gta6.json", import.meta.url), "utf8")));
+  for (const word of ["gta", "6", "gta6", "哪裡", "どこ"]) {
+    assert.ok(real?.stopwords?.includes(word), word);
+  }
+});
+
+test("catalog validator names the failing field and reports consistency warnings", () => {
+  assert.deepEqual(validateStaticVideoCatalog(raw), { valid: true, errors: [], warnings: [] });
+  const real = JSON.parse(readFileSync(new URL("../public/data/video-ask/gta6.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateStaticVideoCatalog(real), { valid: true, errors: [], warnings: [] });
+
+  const bad = validateStaticVideoCatalog({ ...raw, videos: [{ ...raw.videos[0], points: { en: ["a", "b"] } }] });
+  assert.equal(bad.valid, false);
+  assert.deepEqual(bad.errors.map(({ path }) => path), ["videos[0].points.en"]);
+  assert.match(bad.errors[0].message, /one string per locale.*not an array/);
+  assert.equal(validateStaticVideoCatalog({ ...raw, format: "video-ask-static/2" }).errors[0].path, "format");
+
+  const first = raw.videos[0];
+  const messy = validateStaticVideoCatalog({
+    ...raw,
+    stats: { ...raw.stats, videos: 99, languages: { ...raw.stats.languages, en: 99 } },
+    videos: [{ ...first, id: raw.videos[1].id, category: "nope", categories: ["ghost"], summary: { ja: "x" }, upload_date: "2026/11/19" }, ...raw.videos.slice(1)],
+  });
+  assert.equal(messy.valid, true);
+  const paths = messy.warnings.map(({ path }) => path);
+  for (const path of ["stats.videos", "stats.languages.en", "videos[0].category", "videos[0].categories", "videos[0].summary", "videos[0].upload_date", "videos[1].id"]) assert.ok(paths.includes(path), path);
+  assert.ok(paths.some(path => /^categories\[\d+\]\.count$/.test(path)), "category count mismatch");
+});
+
+test("catalog validator checks alias groups, transcript terms and guide links", () => {
+  const videos = [{ ...raw.videos[0], terms: { en: " " }, guides: [{ href: "/guides/example", title: "Guide" }] }, ...raw.videos.slice(1)];
+  const input = { ...raw, aliases: [[" UFO ", "ufo"]], videos };
+  const result = validateStaticVideoCatalog(input);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.warnings.map(({ path }) => path), ["aliases[0]", "videos[0].terms.en"]);
+
+  for (const href of ["http://example.com/guide", "//example.com/guide", "https://user@example.com/guide"]) {
+    const result = validateStaticVideoCatalog({ ...input, videos: [{ ...videos[0], guides: [{ href, title: "Guide" }] }] });
+    assert.equal(result.valid, false);
+    assert.equal(result.errors[0].path, "videos[0].guides[0].href");
+  }
+});
+
+test("catalog JSON Schema is generated from the parser and served publicly", () => {
+  const schema = staticVideoCatalogJsonSchema() as { properties: Record<string, { const?: string; items?: { properties: Record<string, { additionalProperties?: { type: string } }> } }>; required: string[] };
+  assert.equal(schema.properties.format.const, "video-ask-static/1");
+  assert.deepEqual(schema.required, ["format", "topic", "title", "generated_at", "stats", "categories", "videos"]);
+  assert.equal(schema.properties.videos.items!.properties.points.additionalProperties!.type, "string");
+  assert.ok(schema.properties.stopwords);
+  assert.ok(schema.properties.aliases.items);
+  assert.equal(schema.properties.videos.items!.properties.terms.additionalProperties!.type, "string");
+  assert.ok(schema.properties.videos.items!.properties.guides);
+  const route = readFileSync(new URL("../src/app/api/v1/video-ask/catalog-schema/route.ts", import.meta.url), "utf8");
+  assert.match(route, /staticVideoCatalogJsonSchema\(\)/);
+  const validate = readFileSync(new URL("../src/app/api/v1/video-ask/validate/route.ts", import.meta.url), "utf8");
+  assert.match(validate, /validateApiKey\(.*readOnly: true/);
+  assert.match(validate, /validateStaticVideoCatalog\(body\)/);
+  assert.ok(validate.indexOf("content-length") < validate.indexOf("request.text()"), "oversize bodies are refused before reading");
+  assert.doesNotMatch(validate, /fetch\(/, "validate never fetches agent-supplied URLs");
+});
+
+test("localized text falls back exact → language → en → first", () => {
+  const map = { en: "English", "zh-TW": "繁體", ja: "日本語" };
+  assert.equal(pickLocalized(map, "ZH_tw"), "繁體");
+  assert.equal(pickLocalized(map, "zh-CN"), "繁體");
+  assert.equal(pickLocalized(map, "ja-JP"), "日本語");
+  assert.equal(pickLocalized(map, "fr"), "English");
+  assert.equal(pickLocalized({ ja: "日本語" }, "fr"), "日本語");
+  assert.equal(pickLocalized({}, "fr"), undefined);
+});
+
+test("the spec's example catalog validates with no warnings", () => {
+  const spec = readFileSync(new URL("../docs/spec/tools.md", import.meta.url), "utf8");
+  const block = spec.split("Trimmed from the live catalog")[1].split("```json\n")[1].split("\n```")[0];
+  assert.deepEqual(validateStaticVideoCatalog(JSON.parse(block)), { valid: true, errors: [], warnings: [] });
 });

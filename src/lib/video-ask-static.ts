@@ -2,19 +2,29 @@ import { Converter } from "opencc-js/t2cn";
 import { z } from "zod";
 import { isPublisherLink } from "./publisher-link.ts";
 
-const localizedText = z.record(z.string(), z.string());
+export const STATIC_VIDEO_CATALOG_FORMAT = "video-ask-static/1";
+
+const localizedText = z.record(
+  z.string(),
+  z.string({ error: "must be one string per locale (join list items into one string, not an array)" }),
+  { error: "must be an object of locale → string, e.g. {\"en\": \"…\"}" },
+);
 const count = z.number().int().nonnegative();
 const category = z.object({ code: z.string(), count, labels: localizedText });
 const guide = z.object({
-  href: z.string().refine(isPublisherLink, "Expected an HTTPS URL or same-site /path"),
+  href: z.string()
+    .regex(/^(?:[Hh][Tt][Tt][Pp][Ss]:\/\/|\/(?!\/))[^\\\s\u0000-\u001f\u007f]*$/, "Expected an HTTPS URL or same-site /path")
+    .refine(isPublisherLink, "Expected an HTTPS URL without credentials or a same-site /path"),
   title: z.string().trim().min(1),
   t: count.optional(),
   anchor: z.string().regex(/^[^#\s\p{Cc}]+$/u, "Expected a fragment without its leading #").optional(),
 });
 const video = z.object({
-  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
-  url: z.url({ protocol: /^https$/, hostname: /^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/ }),
-  thumb: z.url({ protocol: /^https$/ }),
+  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/, "must be an 11-character YouTube video id"),
+  url: z.url({ protocol: /^https$/, hostname: /^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/, error: "must be an https:// URL on youtube.com, www.youtube.com, m.youtube.com or youtu.be" })
+    .describe("HTTPS URL on youtube.com, www.youtube.com, m.youtube.com or youtu.be. The validator checks the scheme and host."),
+  thumb: z.url({ protocol: /^https$/, error: "must be an https:// image URL" })
+    .describe("HTTPS image URL. The validator checks the scheme."),
   title: z.string(),
   channel: z.string(),
   lang: z.string(),
@@ -31,19 +41,19 @@ const video = z.object({
   guides: z.array(guide).optional(),
 });
 
-const catalog = z.object({
-  format: z.literal("video-ask-static/1"),
+export const staticVideoCatalogSchema = z.object({
+  format: z.literal(STATIC_VIDEO_CATALOG_FORMAT),
   topic: z.string(),
   title: localizedText,
   generated_at: z.string(),
   aliases: z.array(z.array(z.string())).optional(),
+  /** Extra words or phrases to ignore in queries and indexed text. */
   stopwords: z.array(z.string()).optional(),
   stats: z.object({ videos: count, languages: z.record(z.string(), count) }),
   categories: z.array(category),
   videos: z.array(video),
 });
-
-export type StaticVideoCatalog = z.infer<typeof catalog>;
+export type StaticVideoCatalog = z.infer<typeof staticVideoCatalogSchema>;
 export type StaticVideo = z.infer<typeof video>;
 
 export function videoGuideHref({ href, anchor }: StaticVideoGuide): string {
@@ -53,14 +63,101 @@ export function videoGuideHref({ href, anchor }: StaticVideoGuide): string {
 type StaticVideoGuide = z.infer<typeof guide>;
 
 export function parseStaticVideoCatalog(value: unknown): StaticVideoCatalog | null {
-  const result = catalog.safeParse(value);
+  const result = staticVideoCatalogSchema.safeParse(value);
   return result.success ? result.data : null;
 }
 
+export interface CatalogIssue { path: string; message: string }
+
+function issuePath(path: readonly PropertyKey[]): string {
+  return path.reduce<string>((out, key) => typeof key === "number" ? `${out}[${key}]` : out ? `${out}.${String(key)}` : String(key), "") || "(root)";
+}
+
+const UPLOAD_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Full check for agents: schema errors (any error rejects the whole file on
+ * the page) plus consistency warnings the page tolerates but renders badly.
+ */
+export function validateStaticVideoCatalog(value: unknown): { valid: boolean; errors: CatalogIssue[]; warnings: CatalogIssue[] } {
+  const result = staticVideoCatalogSchema.safeParse(value);
+  if (!result.success) {
+    return { valid: false, errors: result.error.issues.slice(0, 50).map(issue => ({ path: issuePath(issue.path), message: issue.message })), warnings: [] };
+  }
+  const data = result.data;
+  const warnings: CatalogIssue[] = [];
+  const codes = new Set(data.categories.map(({ code }) => code));
+  const categoryCounts = new Map<string, number>();
+  const languageCounts = new Map<string, number>();
+  const videoIds = new Set<string>();
+  if (!data.title.en) warnings.push({ path: "title", message: "add an \"en\" title; it is the fallback for locales you did not translate" });
+  if (data.stats.videos !== data.videos.length) warnings.push({ path: "stats.videos", message: `is ${data.stats.videos} but the file has ${data.videos.length} videos` });
+  data.aliases?.forEach((group, i) => {
+    if (normalizedAliasForms(group).size < 2) {
+      warnings.push({ path: `aliases[${i}]`, message: "include at least two distinct, nonblank phrases after search normalization" });
+    }
+  });
+  data.videos.forEach((item, i) => {
+    const at = `videos[${i}]`;
+    if (videoIds.has(item.id)) warnings.push({ path: `${at}.id`, message: `duplicate video ID "${item.id}" makes its detail link ambiguous` });
+    videoIds.add(item.id);
+    languageCounts.set(item.lang, (languageCounts.get(item.lang) ?? 0) + 1);
+    if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]` });
+    for (const code of item.categories) {
+      if (!codes.has(code)) warnings.push({ path: `${at}.categories`, message: `"${code}" is not a code in categories[]; the video will not appear when browsing it` });
+      categoryCounts.set(code, (categoryCounts.get(code) ?? 0) + 1);
+    }
+    if (!item.categories.includes(item.category)) warnings.push({ path: `${at}.categories`, message: `should include the primary category "${item.category}"` });
+    if (!item.summary.en) warnings.push({ path: `${at}.summary`, message: "add an \"en\" summary; it is the fallback for locales you did not translate" });
+    if (!UPLOAD_DATE.test(item.upload_date)) warnings.push({ path: `${at}.upload_date`, message: "use YYYY-MM-DD" });
+    for (const [locale, text] of Object.entries(item.terms ?? {})) {
+      if (!text.trim()) warnings.push({ path: `${at}.terms.${locale}`, message: "add searchable terms or omit this locale" });
+    }
+  });
+  data.categories.forEach(({ code, count: declared }, i) => {
+    const actual = categoryCounts.get(code) ?? 0;
+    if (declared !== actual) warnings.push({ path: `categories[${i}].count`, message: `is ${declared} but ${actual} videos list "${code}" in categories` });
+  });
+  const declaredLanguages = new Map(Object.entries(data.stats.languages));
+  for (const lang of new Set([...declaredLanguages.keys(), ...languageCounts.keys()])) {
+    const declared = declaredLanguages.get(lang);
+    const actual = languageCounts.get(lang) ?? 0;
+    if (declared !== actual) {
+      warnings.push({ path: `stats.languages.${lang}`, message: `is ${declared ?? "missing"} but ${actual} videos use "${lang}"` });
+    }
+  }
+  return { valid: true, errors: [], warnings };
+}
+
+/** JSON Schema (draft 2020-12) of the catalog format, generated from the parser. */
+export function staticVideoCatalogJsonSchema() {
+  return {
+    ...z.toJSONSchema(staticVideoCatalogSchema, { io: "input", unrepresentable: "any" }),
+    $id: "https://appai.info/api/v1/video-ask/catalog-schema",
+    title: STATIC_VIDEO_CATALOG_FORMAT,
+    description: "AppAI video-ask static catalog. Spec: https://appai.info/spec/tools#static-catalog-format. Consistency checks: POST https://appai.info/api/v1/video-ask/validate",
+  };
+}
+
+/** Locale → text: exact (case-insensitive) → bare language → same language, any region → en → first. */
+export function pickLocalized(map: Record<string, string> | undefined, locale: string): string | undefined {
+  if (!map) return undefined;
+  const entries = Object.entries(map).filter(([, text]) => text);
+  if (!entries.length) return undefined;
+  const lower = locale.toLowerCase().replaceAll("_", "-");
+  const primary = lower.split("-")[0];
+  return entries.find(([key]) => key.toLowerCase() === lower)?.[1]
+    ?? entries.find(([key]) => key.toLowerCase() === primary)?.[1]
+    ?? entries.find(([key]) => key.toLowerCase().split("-")[0] === primary)?.[1]
+    ?? (map.en || undefined)
+    ?? entries[0][1];
+}
+
+/** Card text: points in the exact visitor locale, else the summary with the usual fallback. */
 export function staticVideoSummary(item: StaticVideo, locale: string): string | undefined {
-  const language = locale.toLowerCase().replaceAll("_", "-");
-  const localized = Object.entries(item.summary).find(([key]) => key.toLowerCase() === language)?.[1];
-  return language === "zh-tw" ? item.points?.["zh-TW"] || localized : localized || item.summary.en;
+  const lower = locale.toLowerCase().replaceAll("_", "-");
+  const points = Object.entries(item.points ?? {}).find(([key, text]) => key.toLowerCase() === lower && text)?.[1];
+  return points || pickLocalized(item.summary, locale);
 }
 
 const CJK_CHAR = "[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}ー]";
@@ -73,6 +170,10 @@ const simplifyChinese = Converter({ from: "tw", to: "cn" });
 function fold(text: string): string {
   const normalized = text.normalize("NFKC").toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");
   return /\p{Script=Han}/u.test(normalized) ? simplifyChinese(normalized) : normalized;
+}
+
+function normalizedAliasForms(group: string[]): Set<string> {
+  return new Set(group.map(word => fold(word).trim()).filter(Boolean));
 }
 
 function phrasePattern(phrase: string): RegExp {
@@ -126,7 +227,7 @@ type Index = { terms: Map<string, Occurrence>; length: number };
 function aliasPhrases(aliases: string[][]) {
   const groups = new Map<string, Set<string>>();
   for (const group of aliases) {
-    const forms = new Set(group.map(word => fold(word).trim()).filter(Boolean));
+    const forms = normalizedAliasForms(group);
     // Merge groups that share a spelling, so expansion works in both directions.
     for (const form of forms) {
       for (const synonym of groups.get(form) ?? []) forms.add(synonym);
