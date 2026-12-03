@@ -34,6 +34,7 @@
         "public/ishift/**",
         "scripts/dev-frontend.sh",
         "scripts/db-move/**",
+        "tests/db-move*",
         "scripts/qa-header-harness.cjs",
         "scripts/qa-platform-directory.cjs",
         "scripts/qa-public-directory-cache.cjs",
