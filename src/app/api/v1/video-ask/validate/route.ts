@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateApiKey } from "@/lib/api-auth";
-import { validateStaticVideoCatalog } from "@/lib/video-ask-static";
+import { containsHan, loadStaticVideoHanFold, validateStaticVideoCatalog } from "@/lib/video-ask-static";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -36,5 +36,6 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ valid: false, errors: [{ path: "(root)", message: "not valid JSON" }], warnings: [] });
   }
-  return NextResponse.json(validateStaticVideoCatalog(body));
+  const foldHan = await loadStaticVideoHanFold(containsHan(JSON.stringify(body)));
+  return NextResponse.json(validateStaticVideoCatalog(body, foldHan));
 }

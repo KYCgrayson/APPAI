@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  containsHan,
   createStaticVideoSearch,
+  loadStaticVideoHanFold,
   parseStaticVideoCatalog,
   pickLocalized,
   staticQuestionLanguage,
@@ -10,6 +12,8 @@ import {
   staticVideoSummary,
   staticVideoTokens,
   validateStaticVideoCatalog,
+  videoGuideHref,
+  videoGuideTitle,
   type StaticVideo,
 } from "../src/lib/video-ask-static.ts";
 import { createPageSchema } from "../src/lib/validations/page.ts";
@@ -17,12 +21,14 @@ import { createPageSchema } from "../src/lib/validations/page.ts";
 const raw = JSON.parse(readFileSync(new URL("./fixtures/video-ask-gta6-sample.json", import.meta.url), "utf8"));
 const catalog = parseStaticVideoCatalog(raw)!;
 
-test("static video-ask tokenizes lowercase words and overlapping CJK bigrams", () => {
-  assert.deepEqual(staticVideoTokens("How do I get GTA 6 GETAWAY-car gear's 搶銀行、車 ひらがな 한글"), [
+test("static video-ask tokenizes lowercase words and overlapping CJK bigrams", async () => {
+  const foldHan = await loadStaticVideoHanFold(true);
+  assert.deepEqual(staticVideoTokens("How do I get GTA 6 GETAWAY-car gear's 搶銀行、車 ひらがな 한글", foldHan), [
     "gta", "6", "getaway-car", "gear's", "抢银", "银行", "车", "ひら", "らが", "がな", "한글",
   ]);
   assert.deepEqual(staticVideoTokens("GTA6 and the gta 6"), ["gta6", "gta", "6"]);
-  assert.deepEqual(staticVideoTokens("ＡＢＣ飛碟"), ["abc", "飞碟"]);
+  assert.deepEqual(staticVideoTokens("ＡＢＣ飛碟", foldHan), ["abc", "飞碟"]);
+  assert.deepEqual(staticVideoTokens("は の が を に で へ と も や か ア ー 的 了 嗎 車 槍"), ["車", "槍"]);
 });
 
 test("static question language prefers kana, then Han, then the visitor's locale", () => {
@@ -52,8 +58,8 @@ test("static BM25 favors rare terms and discounts long documents", () => {
   assert.deepEqual(createStaticVideoSearch({ ...catalog, videos: [] })("engine", "en"), []);
 });
 
-test("static ranking finds an English video through its Chinese summary", () => {
-  const search = createStaticVideoSearch(catalog);
+test("static ranking finds an English video through its Chinese summary", async () => {
+  const search = createStaticVideoSearch(catalog, await loadStaticVideoHanFold(true));
   assert.equal(search("逃亡車", "zh-TW")[0]?.item.id, "G6Money0001");
   assert.equal(search("逃亡車", "zh-TW")[0]?.item.lang, "en");
   assert.ok(search("車両", "ja").some(({ item }) => item.id === "G6Money0001"), "matches a secondary category label");
@@ -104,15 +110,15 @@ test("static catalog requires the declared format and a valid catalog shape", ()
   }]) assert.equal(parseStaticVideoCatalog(value), null);
 });
 
-test("published GTA 6 catalog file parses and a Chinese question finds a money video", () => {
+test("published GTA 6 catalog file parses and a Chinese question finds a money video", async () => {
   const real = JSON.parse(readFileSync(new URL("../public/data/video-ask/gta6.json", import.meta.url), "utf8"));
   const catalog = parseStaticVideoCatalog(real);
   assert.ok(catalog && catalog.videos.length >= 48);
-  const top = createStaticVideoSearch(catalog!)("怎麼快速賺錢", "zh-TW").slice(0, 3);
+  const top = createStaticVideoSearch(catalog, await loadStaticVideoHanFold(true))("怎麼快速賺錢", "zh-TW").slice(0, 3);
   assert.ok(top.some(({ item }) => item.category === "money"));
 });
 
-test("static search expands whole alias phrases and reports the words found in each field", () => {
+test("static search expands whole alias phrases and reports the words found in each field", async () => {
   const base = { ...catalog.videos[0], title: "", summary: {}, points: {}, categories: [], search: "" };
   const videos = [
     { ...base, title: "Evening Railway", points: { en: "night train" }, terms: { "zh-TW": "夜間列車" }, search: "night train" },
@@ -120,7 +126,9 @@ test("static search expands whole alias phrases and reports the words found in e
     { ...base, title: "Evening sky" },
     { ...base, title: "Lightning train" },
   ];
-  const search = createStaticVideoSearch({ ...catalog, videos, aliases: [["night train", "夜間列車", "夜行列車"]] });
+  const search = createStaticVideoSearch(
+    { ...catalog, videos, aliases: [["night train", "夜間列車", "夜行列車"]] }, await loadStaticVideoHanFold(true),
+  );
   for (const question of ["想搭夜行列車", "夜间列车", "night train"]) {
     const hits = search(question, "zh-CN");
     assert.equal(hits.length, 1);
@@ -133,12 +141,24 @@ test("static search expands whole alias phrases and reports the words found in e
   assert.deepEqual(search("railroads", "en"), []);
 });
 
-test("Chinese script folds in both directions without aliases", () => {
+test("Han folding is optional and a rebuilt index matches both scripts", async () => {
   const base = { ...catalog.videos[0], summary: {}, points: {}, categories: [], search: "" };
-  const search = createStaticVideoSearch({ ...catalog, videos: [
+  assert.equal(containsHan("night train ひらがな 한글"), false);
+  assert.equal(containsHan("觀賞"), true);
+  assert.equal(await loadStaticVideoHanFold(false), undefined);
+  const input = { ...catalog, videos: [
     { ...base, title: "觀賞蝴蝶" },
     { ...base, title: "观赏蝴蝶" },
-  ] });
+    { ...base, title: "Night train" },
+  ] };
+  const fallback = createStaticVideoSearch(input);
+  assert.deepEqual(fallback("night train", "en").map(({ item }) => item.title), ["Night train"]);
+  assert.deepEqual(fallback("觀賞", "zh-TW").map(({ item }) => item.title), ["觀賞蝴蝶"]);
+  const loading = loadStaticVideoHanFold(true);
+  assert.equal(loadStaticVideoHanFold(true), loading);
+  const foldHan = await loading;
+  assert.ok(foldHan);
+  const search = createStaticVideoSearch(input, foldHan);
   for (const question of ["觀賞", "观赏"]) {
     assert.deepEqual(search(question, "zh-TW").map(({ matches }) => matches), [
       [{ field: "title", terms: ["觀賞"] }],
@@ -160,9 +180,11 @@ test("static search weights titles, summaries, transcript terms and keywords in 
     .map(field => [{ field, terms: ["Starlight"] }]));
 });
 
-test("catalog stopwords apply to indexed content and queries only for that catalog", () => {
+test("catalog stopwords apply to indexed content and queries only for that catalog", async () => {
   const item = { ...catalog.videos[0], title: "Sea Lab 海洋科學", summary: {}, points: {}, categories: [], search: "" };
-  const search = createStaticVideoSearch({ ...catalog, videos: [item], stopwords: ["sea lab", "海洋"] });
+  const search = createStaticVideoSearch(
+    { ...catalog, videos: [item], stopwords: ["sea lab", "海洋"] }, await loadStaticVideoHanFold(true),
+  );
   assert.deepEqual(search("sea lab", "en"), []);
   assert.deepEqual(search("海洋", "zh-CN"), []);
   assert.equal(search("sea", "en").length, 0);
@@ -200,21 +222,27 @@ test("match evidence stays valid when normalization shifts offsets", () => {
   assert.deepEqual(search("moon", "en")[0].matches, [{ field: "title", terms: ["moon"] }]);
 });
 
-test("guide metadata validates same-site and HTTPS destinations, timestamps and anchors", async () => {
-  const { videoGuideHref } = await import("../src/lib/video-ask-static.ts");
+test("guide metadata validates destinations, titles, timestamps and anchors", () => {
   const guides = [
     { href: "/guide?t=1#old", title: "Guide", t: 0, anchor: "scene-1" },
-    { href: "https://guides.example/guide", title: "Guide" },
-  ];
+    { href: "https://guides.example/guide", title: { en: "Guide", "zh-TW": "攻略" } },
+  ] as const;
   const parseWith = (value: unknown) => parseStaticVideoCatalog({ ...raw, videos: [{ ...raw.videos[0], guides: value }] });
-  assert.deepEqual(parseWith(guides)?.videos[0].guides, guides);
+  const parsed = parseWith(guides)?.videos[0].guides;
+  assert.deepEqual(parsed, guides);
+  assert.ok(parsed);
+  assert.equal(videoGuideTitle(parsed[0], "ja"), "Guide");
+  assert.equal(videoGuideTitle(parsed[1], "zh-CN"), "攻略");
+  assert.equal(videoGuideTitle(parsed[1], "ja"), "Guide");
+  assert.equal(videoGuideTitle({ ...parsed[1], title: { ja: "攻略" } }, "en"), "攻略");
   assert.equal(videoGuideHref(guides[0]), "/guide?t=1#scene-1");
   assert.equal(videoGuideHref(guides[1]), guides[1].href);
   for (const invalid of [
     { href: "javascript:alert(1)" }, { href: "//offsite.example" }, { href: "/\\offsite.example" },
     { href: "http://guide.example" }, { href: "https://user:pass@guide.example" },
     { href: "/" + String.fromCharCode(9) + "/offsite.example" },
-    { title: "  " }, { t: -1 }, { t: 0.5 }, { anchor: "#scene" }, { anchor: "bad fragment" },
+    { title: "  " }, { title: {} }, { title: { en: " " } }, { title: { en: ["Guide"] } },
+    { t: -1 }, { t: 0.5 }, { anchor: "#scene" }, { anchor: "bad fragment" },
   ]) assert.equal(parseWith([{ ...guides[0], ...invalid }]), null, JSON.stringify(invalid));
   assert.equal(parseWith({ href: "/guide", title: "Guide" }), null);
   assert.ok(parseWith(undefined));
@@ -255,6 +283,12 @@ test("catalog validator names the failing field and reports consistency warnings
   assert.deepEqual(validateStaticVideoCatalog(raw), { valid: true, errors: [], warnings: [] });
   const real = JSON.parse(readFileSync(new URL("../public/data/video-ask/gta6.json", import.meta.url), "utf8"));
   assert.deepEqual(validateStaticVideoCatalog(real), { valid: true, errors: [], warnings: [] });
+  const links = parseStaticVideoCatalog(real)!.videos.flatMap(video => video.guides ?? []);
+  assert.ok(links.length > 0);
+  for (const guide of links) {
+    assert.match(videoGuideTitle(guide, "en") ?? "", /^GTA 6 /);
+    assert.notEqual(videoGuideTitle(guide, "en"), videoGuideTitle(guide, "zh-TW"));
+  }
 
   const bad = validateStaticVideoCatalog({ ...raw, videos: [{ ...raw.videos[0], points: { en: ["a", "b"] } }] });
   assert.equal(bad.valid, false);
@@ -301,7 +335,7 @@ test("catalog JSON Schema is generated from the parser and served publicly", () 
   assert.match(route, /staticVideoCatalogJsonSchema\(\)/);
   const validate = readFileSync(new URL("../src/app/api/v1/video-ask/validate/route.ts", import.meta.url), "utf8");
   assert.match(validate, /validateApiKey\(.*readOnly: true/);
-  assert.match(validate, /validateStaticVideoCatalog\(body\)/);
+  assert.match(validate, /validateStaticVideoCatalog\(body, foldHan\)/);
   assert.ok(validate.indexOf("content-length") < validate.indexOf("request.text()"), "oversize bodies are refused before reading");
   assert.doesNotMatch(validate, /fetch\(/, "validate never fetches agent-supplied URLs");
 });

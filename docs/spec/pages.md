@@ -46,11 +46,11 @@ PERSON pages are live at `/p/{slug}` when published with `isPublished: true`, bu
 
 | Field | Behavior |
 |---|---|
-| `content.layout` | `"stack"` (default) renders sections in one column. `"sidebar"` adds a sticky rail from 1024px with its own scroll area. Phones show the rail's content above the sections and keep a button for its sheet below the site header. |
+| `content.layout` | `"stack"` (default) renders sections in one column. `"sidebar"` adds a sticky rail from 1024px with its own scroll area. Phones show the rail above the sections and reveal its sticky sheet button when the rail scrolls out of view. |
 | `content.sidebar.position` | `"left"` (default) or `"right"` on desktop. |
 | `content.sidebar.title` | Optional title for the rail and mobile button. Defaults to localized “Guides”. |
 | `content.sidebar.text` | Optional Markdown, up to 600 characters. |
-| `content.sidebar.links` | Optional `[{ label, href, description? }]`; href is HTTPS or a same-site `/path`. Omit to list visible published child pages in navigation order (`navOrder`, then creation order), using their localized titles. Use `[]` for an intentionally empty list. |
+| `content.sidebar.links` | Optional `[{ label, href, description? }]`. Use HTTPS or a same-site `/path` for href. Omit to list the site's visible published child pages in navigation order (`navOrder`, then creation order), using their localized titles. On a child page, the list starts with a link to the root. Use `[]` for an intentionally empty list. |
 
 `POST /api/v1/pages/preview` and `?dryRun=true` report invalid layout and sidebar fields as warnings. Discover the fields in `pageContentFields` from `GET /api/v1/sections`. See the [catalog and sidebar example](https://appai.info/spec/examples/video-catalog.example.json).
 

@@ -8,7 +8,7 @@ import { hostedBreadcrumbs } from "@/lib/hosted-breadcrumbs";
 import { hostedNavigationCopy } from "@/lib/hosted-navigation-copy";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { resolvePage, resolveChildPage } from "@/lib/hosted-page-resolver";
-import { hostedPageUrl, hostedAlternates, hasExternalCanonical } from "@/lib/hosted-page-urls";
+import { hostedPagePath, hostedPageUrl, hostedAlternates, hasExternalCanonical } from "@/lib/hosted-page-urls";
 import { hostedLegalCopy } from "@/lib/hosted-legal-copy";
 import { PLATFORM_ORIGIN } from "@/lib/platform-identity";
 import { buildJsonLd, hostedOgImage, projectCardsCanonical, resolveHostedDescription } from "@/lib/hosted-page-seo";
@@ -393,9 +393,14 @@ export default async function HostedPage({ params, searchParams }: Props) {
   }
 
   const jsonLd = buildJsonLd(page, pageUrl, baseUrl, breadcrumb, pagination);
-  const sidebarLinks = !childSlug && usesDefaultSidebarLinks(page.content)
-    ? sidebarChildLinks(await loadSiblings(slug, page.organizationId, explicitLocale || page.locale), slug, explicitLocale)
+  const sidebarLinks = usesDefaultSidebarLinks(page.content)
+    ? sidebarChildLinks(await loadSiblings(slug, rootPage.organizationId, explicitLocale || page.locale), slug, explicitLocale)
     : undefined;
+  if (sidebarLinks && childSlug) {
+    const sidebarRoot = roots.find(root => root.locale === (explicitLocale || page.locale)) ?? rootPage;
+    const rootHref = hostedPagePath(sidebarRoot, roots);
+    if (rootHref) sidebarLinks.unshift({ href: rootHref, label: sidebarRoot.title });
+  }
   const catalogQuery = Object.keys(query).length ? serializeSearchParams(query).toString() : undefined;
 
   return (

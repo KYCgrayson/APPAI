@@ -1,4 +1,3 @@
-import { Converter } from "opencc-js/t2cn";
 import { z } from "zod";
 import { isPublisherLink } from "./publisher-link.ts";
 
@@ -11,11 +10,14 @@ const localizedText = z.record(
 );
 const count = z.number().int().nonnegative();
 const category = z.object({ code: z.string(), count, labels: localizedText });
+const guideTitle = z.string().trim().regex(/\S/u, "Expected a nonblank guide title");
 const guide = z.object({
   href: z.string()
     .regex(/^(?:[Hh][Tt][Tt][Pp][Ss]:\/\/|\/(?!\/))[^\\\s\u0000-\u001f\u007f]*$/, "Expected an HTTPS URL or same-site /path")
     .refine(isPublisherLink, "Expected an HTTPS URL without credentials or a same-site /path"),
-  title: z.string().trim().min(1),
+  title: z.union([guideTitle, z.record(z.string(), guideTitle).refine(
+    titles => Object.keys(titles).length > 0, "Expected at least one localized guide title",
+  ).meta({ minProperties: 1 })]),
   t: count.optional(),
   anchor: z.string().regex(/^[^#\s\p{Cc}]+$/u, "Expected a fragment without its leading #").optional(),
 });
@@ -60,6 +62,10 @@ export function videoGuideHref({ href, anchor }: StaticVideoGuide): string {
   return anchor ? `${href.split("#", 1)[0]}#${anchor}` : href;
 }
 
+export function videoGuideTitle({ title }: StaticVideoGuide, locale: string): string | undefined {
+  return typeof title === "string" ? title : pickLocalized(title, locale);
+}
+
 type StaticVideoGuide = z.infer<typeof guide>;
 
 export function parseStaticVideoCatalog(value: unknown): StaticVideoCatalog | null {
@@ -79,7 +85,7 @@ const UPLOAD_DATE = /^\d{4}-\d{2}-\d{2}$/;
  * Full check for agents: schema errors (any error rejects the whole file on
  * the page) plus consistency warnings the page tolerates but renders badly.
  */
-export function validateStaticVideoCatalog(value: unknown): { valid: boolean; errors: CatalogIssue[]; warnings: CatalogIssue[] } {
+export function validateStaticVideoCatalog(value: unknown, foldHan?: HanFold): { valid: boolean; errors: CatalogIssue[]; warnings: CatalogIssue[] } {
   const result = staticVideoCatalogSchema.safeParse(value);
   if (!result.success) {
     return { valid: false, errors: result.error.issues.slice(0, 50).map(issue => ({ path: issuePath(issue.path), message: issue.message })), warnings: [] };
@@ -93,7 +99,7 @@ export function validateStaticVideoCatalog(value: unknown): { valid: boolean; er
   if (!data.title.en) warnings.push({ path: "title", message: "add an \"en\" title; it is the fallback for locales you did not translate" });
   if (data.stats.videos !== data.videos.length) warnings.push({ path: "stats.videos", message: `is ${data.stats.videos} but the file has ${data.videos.length} videos` });
   data.aliases?.forEach((group, i) => {
-    if (normalizedAliasForms(group).size < 2) {
+    if (normalizedAliasForms(group, word => fold(word, foldHan)).size < 2) {
       warnings.push({ path: `aliases[${i}]`, message: "include at least two distinct, nonblank phrases after search normalization" });
     }
   });
@@ -165,15 +171,39 @@ const CJK = new RegExp(CJK_CHAR, "u");
 const WORD_CHAR = `(?!${CJK_CHAR})[\\p{L}\\p{M}\\p{N}]`;
 const RUN = new RegExp(`${CJK_CHAR}+|(?:${WORD_CHAR})+(?:['-](?:${WORD_CHAR})+)*`, "gu");
 const STOP = new Set("the a an of to in for and or is are how do i my can where what with on at get".split(" "));
-const simplifyChinese = Converter({ from: "tw", to: "cn" });
+const HAN = /\p{Script=Han}/u;
+const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
+const HAN_PARTICLES = new Set("的了嗎吗呢吧啊".split(""));
+const TRAILING_JA_PARTICLE = /(?<=\p{Script=Han})[はのがをにでへともやか]$/u;
 
-function fold(text: string): string {
-  const normalized = text.normalize("NFKC").toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");
-  return /\p{Script=Han}/u.test(normalized) ? simplifyChinese(normalized) : normalized;
+type HanFold = (text: string) => string;
+let hanFoldRequest: Promise<HanFold | undefined> | undefined;
+
+export function containsHan(text: string): boolean {
+  return HAN.test(text.normalize("NFKC"));
 }
 
-function normalizedAliasForms(group: string[]): Set<string> {
-  return new Set(group.map(word => fold(word).trim()).filter(Boolean));
+export function loadStaticVideoHanFold(needed: boolean): Promise<HanFold | undefined> {
+  if (!needed) return Promise.resolve(undefined);
+  return hanFoldRequest ??= import("opencc-js/t2cn")
+    .then(({ Converter }) => Converter({ from: "tw", to: "cn" }))
+    .catch(() => {
+      hanFoldRequest = undefined;
+      return undefined;
+    });
+}
+
+function fold(text: string, foldHan?: HanFold): string {
+  const normalized = text.normalize("NFKC").toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");
+  return foldHan && HAN.test(normalized) ? foldHan(normalized) : normalized;
+}
+
+function isSingleCjkStopword(text: string): boolean {
+  return KANA.test(text) || HAN_PARTICLES.has(text);
+}
+
+function normalizedAliasForms(group: string[], normalize: HanFold): Set<string> {
+  return new Set(group.map(word => normalize(word).trim()).filter(word => word && !isSingleCjkStopword(word)));
 }
 
 function phrasePattern(phrase: string): RegExp {
@@ -194,10 +224,14 @@ function tokens(text: string, includeCjkCharacters = false) {
       if (!STOP.has(run)) result.push({ key: run, offset: match.index });
       continue;
     }
-    const chars = Array.from(run);
+    // After removing question phrases, a trailing particle can cling to a
+    // noun ("車は"). Drop it from the query run so "車" can match on its own.
+    const chars = Array.from(includeCjkCharacters ? run : run.replace(TRAILING_JA_PARTICLE, ""));
     let offset = match.index;
     for (let i = 0; i < chars.length; i++) {
-      if (includeCjkCharacters || chars.length === 1) result.push({ key: chars[i], offset });
+      if ((includeCjkCharacters || chars.length === 1) && !isSingleCjkStopword(chars[i])) {
+        result.push({ key: chars[i], offset });
+      }
       if (i + 1 < chars.length) result.push({ key: chars[i] + chars[i + 1], offset });
       offset += chars[i].length;
     }
@@ -205,8 +239,8 @@ function tokens(text: string, includeCjkCharacters = false) {
   return result;
 }
 
-export function staticVideoTokens(text: string): string[] {
-  return tokens(fold(text)).map(({ key }) => key);
+export function staticVideoTokens(text: string, foldHan?: HanFold): string[] {
+  return tokens(fold(text, foldHan)).map(({ key }) => key);
 }
 
 export function staticQuestionLanguage(question: string, locale: string): string {
@@ -224,10 +258,10 @@ export type StaticVideoResult = { item: StaticVideo; matches: StaticVideoMatch[]
 type Occurrence = { count: number; words: Set<string>; forms: Set<string> };
 type Index = { terms: Map<string, Occurrence>; length: number };
 
-function aliasPhrases(aliases: string[][]) {
+function aliasPhrases(aliases: string[][], normalize: HanFold) {
   const groups = new Map<string, Set<string>>();
   for (const group of aliases) {
-    const forms = normalizedAliasForms(group);
+    const forms = normalizedAliasForms(group, normalize);
     // Merge groups that share a spelling, so expansion works in both directions.
     for (const form of forms) {
       for (const synonym of groups.get(form) ?? []) forms.add(synonym);
@@ -241,10 +275,11 @@ function aliasPhrases(aliases: string[][]) {
   })).sort((a, b) => b.form.length - a.form.length);
 }
 
-export function createStaticVideoSearch({ videos, categories, aliases = [], stopwords = [] }: StaticVideoCatalog) {
+export function createStaticVideoSearch({ videos, categories, aliases = [], stopwords = [] }: StaticVideoCatalog, foldHan?: HanFold) {
+  const normalize = (text: string) => fold(text, foldHan);
   const categoryLabels = new Map(categories.map(({ code, labels }) => [code, Object.values(labels)]));
-  const stopPatterns = stopwords.map(word => fold(word).trim()).filter(Boolean).map(phrasePattern);
-  const synonyms = aliasPhrases(aliases);
+  const stopPatterns = stopwords.map(word => normalize(word).trim()).filter(Boolean).map(phrasePattern);
+  const synonyms = aliasPhrases(aliases, normalize);
   const documentFrequency = new Map<string, number>();
   const lengths = new Map<StaticVideoField, number>();
   const documents = videos.map(item => {
@@ -258,14 +293,14 @@ export function createStaticVideoSearch({ videos, categories, aliases = [], stop
     const fields = FIELDS.map(field => {
       const index: Index = { length: 0, terms: new Map() };
       for (const original of new Set(sources[field])) {
-        const normalized = withoutStopwords(fold(original));
+        const normalized = withoutStopwords(normalize(original));
         for (const { key, form, pattern } of synonyms) {
           const hit = pattern.exec(normalized);
           pattern.lastIndex = 0;
-          if (hit) record(index, key, originalWord(original, normalized, hit.index, form), form);
+          if (hit) record(index, key, originalWord(original, normalized, hit.index, form, normalize), form);
         }
         const fieldTokens = tokens(normalized, true);
-        for (const { key, offset } of fieldTokens) record(index, key, originalWord(original, normalized, offset, key));
+        for (const { key, offset } of fieldTokens) record(index, key, originalWord(original, normalized, offset, key, normalize));
         index.length += fieldTokens.length;
       }
       lengths.set(field, (lengths.get(field) ?? 0) + index.length);
@@ -283,7 +318,7 @@ export function createStaticVideoSearch({ videos, categories, aliases = [], stop
 
   return (question: string, locale: string): StaticVideoResult[] => {
     const language = staticQuestionLanguage(question, locale);
-    const query = withoutStopwords(fold(question));
+    const query = withoutStopwords(normalize(question));
     const queryTerms = new Map<string, Set<string>>();
     let remainder = query;
     for (const { key, form, pattern } of synonyms) {
@@ -327,9 +362,9 @@ export function createStaticVideoSearch({ videos, categories, aliases = [], stop
   };
 }
 
-function originalWord(original: string, normalized: string, offset: number, key: string) {
+function originalWord(original: string, normalized: string, offset: number, key: string, normalize: HanFold) {
   const slice = original.slice(offset, offset + key.length);
-  return original.length === normalized.length && (slice.toLowerCase() === key || fold(slice) === key) ? slice : key;
+  return original.length === normalized.length && (slice.toLowerCase() === key || normalize(slice) === key) ? slice : key;
 }
 
 function record(index: Index, key: string, word: string, form?: string) {

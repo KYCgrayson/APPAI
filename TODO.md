@@ -5,7 +5,13 @@
 - [x] M2: Add video details, tap-to-load playback, shareable selections and guide citations.
 - [x] M3: Add the opt-in sidebar and wide catalog grid, a public example and preview validation.
 - [x] Address the first browser review with a server-rendered Guides trigger, opaque sticky surfaces and detail panels, compact desktop filter popovers, and a compact mobile guide rail. Register the no-database preview and add render coverage.
-- [ ] Verify the redesigned layout and panels in a browser at 375×667 and 1440×900. Rebuild the guide articles as hosted children separately.
+- [x] Address independent-review findings D1–D5 for Japanese queries, localized guide titles, mobile controls, child-page sidebar defaults and lazy Han folding.
+- [ ] Verify the redesigned layout and panels in a browser at 375×667 and 1440×900.
+- [ ] Acceptance 3: Test a 500-video synthetic catalog and verify a shell of ≤200 KB gzip and <100 ms per keystroke. Support splitting catalog files above roughly 100 videos.
+- [ ] Rebuild the guide articles as hosted child pages.
+- [ ] Add the `video-ask` section options `filters` and `defaultSort`.
+- [ ] M4: Automate daily catalog updates.
+- [ ] Add a semantic search backend.
 
 ## Platform design rules (ops #22, 2026-11-18; documentation only)
 

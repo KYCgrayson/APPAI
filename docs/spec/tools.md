@@ -212,7 +212,7 @@ Set exactly one source for the videos:
 
 `subheading` is free text and is not checked against the catalog; if it states numbers (e.g. "48 videos in 3 languages"), keep them equal to `stats` and update both together. Page setup: `template: "PRODUCT_SHOWCASE"` for a standalone video guide or Q&A page (a video digest index keeps `PORTFOLIO`), hero first, `video-ask` in `inline` mode right after it, then `faq`. For a wide catalog with a guide rail, use `mode: "catalog"` and the [sidebar page layout](https://appai.info/spec/pages#page-layout). Directory: `video-ask` is not a Tools signal, so a page whose only interactive section is `video-ask` is listed under **Websites**; tag it `appai:kind:tool` ([how](https://appai.info/spec/pages#directory-classification)) if the Q&A is the product.
 
-Locales: one catalog serves every locale of the page. Publish the same `source.url` in all locale variants and put each locale's text in the catalog's locale maps. Both source types pick the UI language from the page locale, else the browser (en, zh-TW, zh-CN, es, ja; otherwise English). Catalog title, category labels and card summaries follow the page locale with one fallback order: exact key (case-insensitive) → bare language (`fr-CA` → `fr`) → same language with another region (`zh-CN` → `zh-TW`) → `en` → the first key. For card text, `points[locale]` (exact key only) comes before the summary.
+Locales: one catalog serves every locale of the page. Publish the same `source.url` in all locale variants and put each locale's text in the catalog's locale maps. Both source types pick the UI language from the page locale, else the browser (en, zh-TW, zh-CN, es, ja; otherwise English). Catalog title, category labels, card summaries and localized guide titles follow the page locale with one fallback order: exact key (case-insensitive) → bare language (`fr-CA` → `fr`) → same language with another region (`zh-CN` → `zh-TW`) → `en` → the first key. For card text, `points[locale]` (exact key only) comes before the summary.
 
 #### Static catalog format
 Host one JSON file over https on your own host. Outside agents cannot put files on appai.info (`POST /api/v1/upload` takes images only), so a `/path` URL is only for files the owner ships. Externally hosted catalogs load in the visitor's browser without cookies when the panel first opens. Bundled catalogs under `/data/video-ask/` also render video links in the initial HTML. A file that fails to load or validate shows visitors "search paused" (the reasons go to the browser console), and page dry-run does not fetch the file, so validate it before publishing:
@@ -265,7 +265,7 @@ Content type is not checked (the body is parsed as JSON whatever the header says
 | `videos[].points` | object | no | Locale → one string (not an array; join list items yourself). Indexed; `points[locale]` replaces the summary on cards for that exact locale |
 | `videos[].search` | string | yes | Extra keywords (other spellings, translations); indexed, not shown |
 | `videos[].terms` | object | no | Locale → searchable transcript terms. Omit locales with no terms (warning for blank entries) |
-| `videos[].guides` | array | no | Links in video details, each with `href` and `title`, plus optional `t` and `anchor`. Use an HTTPS URL without credentials or a same-site `/path` for `href`. `t` is the cited second in the video (integer ≥ 0). `anchor` is the guide fragment without the leading `#` |
+| `videos[].guides` | array | no | Links in video details, each with `href` and `title`, plus optional `t` and `anchor`. Use an HTTPS URL without credentials or a same-site `/path` for `href`. `title` is a nonblank string or a nonempty locale map of nonblank strings. `t` is the cited second in the video (integer ≥ 0). `anchor` is the guide fragment without the leading `#` |
 
 All locale maps (`title`, `labels`, `summary`, `points`, `terms`) are objects of BCP 47 code → one string. Errors are all-or-nothing: one invalid field rejects the whole file. Unknown fields are ignored; there are no length or count limits, but the browser downloads the whole file, so keep it small (the live example is 48 videos).
 
@@ -304,7 +304,7 @@ Trimmed from the live catalog (1 of 48 videos):
       },
       "search": "secrets easter eggs military base jet collectible cards pawn shop money radio tower",
       "terms": { "en": "radio towers, collectible cards, pawn shops" },
-      "guides": [{ "href": "/guides/gta6/money", "title": "Making money" }]
+      "guides": [{ "href": "/guides/gta6/money", "title": { "en": "Making money", "zh-TW": "賺錢" } }]
     }
   ]
 }
@@ -312,13 +312,15 @@ Trimmed from the live catalog (1 of 48 videos):
 
 #### Static catalog browsing and search
 
-Catalog mode shows one column on phones, two from 640px, and three from 1024px. Mobile filters open in a sheet and apply as visitors select them. Search folds Traditional and Simplified Chinese, matches overlapping CJK character pairs, and uses weighted BM25 over titles, summaries and points, transcript terms, and keywords and category labels, in descending weight. Alias groups let a phrase match its translations. Cards show matched fields and highlight matched terms.
+Catalog mode shows one column on phones, two from 640px, and three from 1024px. The mobile toolbar shows the result count. Mobile filters open in a sheet and apply as visitors select them. Search matches overlapping CJK character pairs and accepts standalone Han terms such as `車`. It skips isolated kana and common single-character Chinese particles. The catalog or a query containing Han triggers loading Traditional/Simplified Chinese folding. Search works with the original script during loading and refreshes when folding is ready. Search uses weighted BM25 over titles, summaries and points, transcript terms, and keywords and category labels, in descending weight. Alias groups let a phrase match its translations. Cards show matched fields and highlight matched terms.
 
 Language and category choices are combined with OR within a filter group and AND across groups and with the search query. Single-language catalogs hide the language filter. Results default to relevance during search and to views while browsing. Views and newest are available in either case. Results appear in batches of 24. When there are no matches, the panel suggests clearing a filter group if that would reveal results.
 
 An ordinary click opens the details panel and preserves the original YouTube link for modified clicks. Details include metadata, localized text and guide links. If the video is embeddable, tapping the thumbnail loads the privacy-enhanced YouTube player.
 
 Share links use `va.q`, repeated `va.lang` and `va.cat`, `va.sort` (`relevance`, `views`, or `newest`), and `va.v` (video ID). Additional catalogs use prefixes `va.2`, `va.3`, and so on in section order. Typing updates the current history entry after a short pause. Filters, sorting, and opening a video add entries so Back and Forward restore the selections or close and reopen details.
+
+Open work for #169 includes acceptance 3 (a 500-video synthetic catalog, a shell of ≤200 KB gzip, splitting catalog files above roughly 100 videos, and <100 ms per keystroke), migrating the example guide articles to hosted child pages, adding the section options `filters` and `defaultSort`, automating daily catalog updates (M4), and adding a semantic search backend.
 
 #### Connector mode
 Only for a backend the owner has registered as a connector; no video-ask connector is registered right now. The section calls `/api/connect/{connector}/…` with no cookies and a 12-second timeout. Errors, timeouts and malformed bodies show "search paused".

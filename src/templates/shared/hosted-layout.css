@@ -43,27 +43,21 @@
 }
 
 @media (width < 1024px) {
-  .hosted-sidebar-main {
-    --hosted-sidebar-bar: 2.875rem;
+  .hosted-sidebar-layout {
+    --hosted-sidebar-bar-height: 2.875rem;
   }
 
-  .hosted-sidebar-intro {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    max-block-size: 2lh;
-    overflow: hidden;
-    line-height: 1.25rem;
+  .hosted-sidebar-bar {
+    /* Keep the content in place when the sticky bar appears or disappears. */
+    margin-block-end: calc(-1 * var(--hosted-sidebar-bar-height));
   }
 
-  .hosted-sidebar-intro > * {
-    margin-block: 0;
+  .hosted-sidebar-bar[data-rail-visible="true"] {
+    visibility: hidden;
   }
 
-  .hosted-sidebar-intro:focus-within {
-    display: block;
-    max-block-size: none;
-    overflow: visible;
+  .hosted-sidebar-bar[data-rail-visible="false"] + .hosted-sidebar-main {
+    --hosted-sidebar-bar: var(--hosted-sidebar-bar-height);
   }
 }
 

@@ -3,7 +3,7 @@ import { Popover } from "radix-ui";
 import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { StaticVideoDetail } from "./StaticVideoDetail";
 import { isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
-import { STATIC_VIDEO_CATALOG_FORMAT, createStaticVideoSearch, parseStaticVideoCatalog, pickLocalized, staticVideoSummary, validateStaticVideoCatalog, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
+import { STATIC_VIDEO_CATALOG_FORMAT, containsHan, createStaticVideoSearch, loadStaticVideoHanFold, parseStaticVideoCatalog, pickLocalized, staticVideoSummary, validateStaticVideoCatalog, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
 import {
   CATALOG_PAGE_SIZE, CATALOG_QUERY_LIMIT, catalogFilterHints, catalogSort, filterCatalogResults,
   parseCatalogState, serializeCatalogState, type CatalogSort, type CatalogState,
@@ -74,7 +74,6 @@ export function StaticVideoAskPanel(props: Props) {
 }
 
 function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating, active, initialQuery }: Props & { catalog: StaticVideoCatalog }) {
-  const search = useMemo(() => createStaticVideoSearch(catalog), [catalog]);
   const categories = useMemo(() => [...catalog.categories].sort((a, b) => b.count - a.count), [catalog]);
   const options = useMemo(() => ({
     lang: [...new Set(catalog.videos.map(({ lang }) => lang))].sort(),
@@ -85,6 +84,18 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
   const [state, setState] = useState(() => parseCatalogState(
     new URLSearchParams(initialQuery), namespace, options,
   ));
+  const catalogHasHan = useMemo(() => containsHan(JSON.stringify(catalog)), [catalog]);
+  const needsHanFold = catalogHasHan || containsHan(state.query);
+  const [foldHan, setFoldHan] = useState<Awaited<ReturnType<typeof loadStaticVideoHanFold>>>();
+  useEffect(() => {
+    if (!active || !needsHanFold || foldHan) return;
+    let current = true;
+    void loadStaticVideoHanFold(needsHanFold).then(fold => {
+      if (current && fold) setFoldHan(() => fold);
+    });
+    return () => { current = false; };
+  }, [active, needsHanFold, foldHan]);
+  const search = useMemo(() => createStaticVideoSearch(catalog, foldHan), [catalog, foldHan]);
   const opener = useRef<HTMLAnchorElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const cardList = useRef<HTMLUListElement>(null);
@@ -253,7 +264,8 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
       ))}
     </div>
   );
-  const resultCount = fill(t.catalog.resultCount, { count: number.format(results.length) });
+  const formattedCount = number.format(results.length);
+  const resultCount = fill(t.catalog.resultCount, { count: formattedCount });
   const activeSort = sort !== (isSearching ? "relevance" : "views");
   const activeChips = [
     ...state.lang.map(code => ({ kind: "lang" as const, code, label: languageLabel(code) })),
@@ -292,11 +304,15 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
               <div className="lg:hidden">
                 <HostedSheet title={t.catalog.filters} closeLabel={t.close} darkMode={darkMode} trigger={{
                   className: `${chip} max-w-36 break-words`,
-                  children: fill(t.catalog.filtersButton, { count: number.format(activeCount) }),
+                  children: activeCount ? fill(t.catalog.filtersButton, { count: number.format(activeCount) }) : t.catalog.filters,
                 }}>
                   <div className="space-y-3">{resultStatus}{filterControls}</div>
                 </HostedSheet>
               </div>
+              <p role="status" className={`hosted-catalog-result-count shrink-0 text-sm font-medium tabular-nums lg:hidden ${muted}`}>
+                <span aria-hidden="true">{formattedCount}</span>
+                <span className="sr-only">{resultCount}</span>
+              </p>
               <div className="hidden min-w-0 items-center gap-2 lg:flex">
                 {filterGroups.map(({ label, choices }) => (
                   <CatalogFilterPopover key={label} label={label} chip={chip} surface={surface}>{choices}</CatalogFilterPopover>
@@ -326,7 +342,6 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
               </div>
             )}
           </div>
-          <p role="status" className={`text-sm ${muted} lg:hidden`}>{resultCount}</p>
         </>
       ) : <>{searchField}{filterControls}{resultStatus}</>}
       {data.disclaimer && <p className={`text-xs ${muted}`}>{data.disclaimer}</p>}

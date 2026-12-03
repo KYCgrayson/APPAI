@@ -16,6 +16,7 @@ const { PageRenderer } = await import("../src/templates/shared/PageRenderer.tsx"
 const { AboutSection } = await import("../src/templates/sections/AboutSection.tsx");
 const { NextRequest } = await import("next/server");
 const { GET: sectionRegistry } = await import("../src/app/api/v1/sections/route.ts");
+const { GET: catalogSchema } = await import("../src/app/api/v1/video-ask/catalog-schema/route.ts");
 const { GET: servedExample } = await import("../src/app/spec/examples/[name]/route.ts");
 const { default: HostedPage } = await import("../src/app/(legacy)/p/[...segments]/page.tsx");
 const examplesDir = new URL("../docs/examples/", import.meta.url);
@@ -39,20 +40,41 @@ test("catalog/sidebar example passes preview with zero warnings and renders dire
 test("hosted catalog server-renders responsive triggers and opaque sticky surfaces", async () => {
   for (const darkMode of [false, true]) {
     const html = await renderHtml(createElement(PageRenderer, { page: { ...example, darkMode } }));
+    const inlineRail = html.match(/<aside[^>]*class="hosted-sidebar-rail[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
     const sidebarBar = html.match(/<div class="hosted-sidebar-bar[^>]*>([\s\S]*?)<\/button>/)?.[0] ?? "";
     const toolbar = html.match(/<div[^>]*class="hosted-catalog-toolbar[^>]*>/)?.[0] ?? "";
     const background = darkMode ? /\bbg-gray-900\b/ : /\bbg-white\b/;
     assert.match(sidebarBar, background);
+    assert.match(sidebarBar, /data-rail-visible="true"/);
+    assert.match(inlineRail, /One scene to discuss after each screening\./);
+    assert.doesNotMatch(inlineRail, /(?:truncate|line-clamp)/);
     assert.match(sidebarBar, /<button[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"/);
     assert.match(toolbar, background);
-    assert.match(html, /<button[^>]*aria-haspopup="dialog"[^>]*>Filters \(0\)<\/button>/);
+    assert.match(html, /<button[^>]*aria-haspopup="dialog"[^>]*>Filters<\/button>/);
+    assert.match(html, /<p role="status"[^>]*\blg:hidden[^>]*><span aria-hidden="true">3<\/span><span class="sr-only">3 results<\/span><\/p>/);
   }
+
+  const filtered = await renderHtml(createElement(PageRenderer, { page: example, catalogQuery: "va.cat=comedy" }));
+  assert.match(filtered, /<button[^>]*aria-haspopup="dialog"[^>]*>Filters \(1\)<\/button>/);
+  assert.match(filtered, /<p role="status"[^>]*\blg:hidden[^>]*><span aria-hidden="true">1<\/span><span class="sr-only">1 results?<\/span><\/p>/);
 
   const css = readFileSync(new URL("../src/templates/shared/hosted-layout.css", import.meta.url), "utf8");
   assert.match(css, /\.hosted-sheet,\s*\.hosted-sidebar-bar\s*{\s*background-color: #fff;/);
   assert.match(css, /\.hosted-sheet\[data-dark="true"\][^{]*{\s*background-color: var\(--color-gray-900, #111827\);/);
   assert.match(css, /\.hosted-sheet-backdrop\s*{\s*background-color: rgb\(0 0 0 \/ 60%\);/);
   assert.match(css, /top: calc\(var\(--hosted-header-height, 0px\) \+ var\(--hosted-sidebar-bar, 0px\)\);/);
+});
+
+test("the public catalog schema exposes guide titles as a string or locale map", async () => {
+  const response = catalogSchema();
+  assert.equal(response.status, 200);
+  const schema = await response.json();
+  const title = schema.properties.videos.items.properties.guides.items.properties.title;
+  assert.deepEqual(title.anyOf.map((entry: { type: string }) => entry.type), ["string", "object"]);
+  assert.equal(title.anyOf[1].minProperties, 1);
+  assert.equal(title.anyOf[1].additionalProperties.type, "string");
+  assert.equal(new RegExp(title.anyOf[0].pattern, "u").test(" "), false);
+  assert.equal(new RegExp(title.anyOf[1].additionalProperties.pattern, "u").test(" "), false);
 });
 
 test("public discovery exposes the catalog mode, layout fields and example", async () => {
@@ -102,29 +124,37 @@ test("explicit sidebar links win, including an empty list, and invalid links can
   assert.deepEqual(sidebar?.links, [{ label: "Read", href: "/p/workshop#read" }]);
 });
 
-test("hosted route defaults to visible localized child pages in nav order", async () => {
+test("hosted route lists visible localized child pages in nav order and links back to the root from children", async () => {
   const content = { layout: "sidebar", sidebar: { title: "Topics" } };
   fixtureDb.rows = [
     page("workshop", { locale: "en", content }),
-    page("workshop", { id: "jp-root", isDefault: false, locale: "ja", content }),
+    page("workshop", { id: "jp-root", isDefault: false, locale: "ja", title: "工房", content }),
     page("repair-notes", { parentSlug: "workshop", title: "Repair notes", navOrder: 2, content }),
     page("assembly-notes", { parentSlug: "workshop", title: "Assembly notes", navOrder: 1 }),
-    page("assembly-notes", { parentSlug: "workshop", id: "jp-assembly", title: "組み立て", isDefault: false, locale: "ja", navOrder: 1 }),
+    page("assembly-notes", { parentSlug: "workshop", id: "jp-assembly", title: "組み立て", isDefault: false, locale: "ja", navOrder: 1, content }),
     page("hidden-notes", { parentSlug: "workshop", hideFromNav: true }),
     page("draft-notes", { parentSlug: "workshop", isPublished: false }),
   ];
+  const railFor = async (segments: string[]) => {
+    const html = await renderHtml(await HostedPage({ params: Promise.resolve({ segments }) }));
+    return html.match(/<aside[^>]*class="hosted-sidebar-rail[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+  };
+  const railHrefs = (rail: string) => [...rail.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   try {
-    const html = await renderHtml(await HostedPage({ params: Promise.resolve({ segments: ["workshop", "ja"] }) }));
-    const rail = html.match(/<aside[^>]*class="hosted-sidebar-rail[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
-    const hrefs = [...rail.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    const rail = await railFor(["workshop", "ja"]);
+    const hrefs = railHrefs(rail);
     assert.deepEqual(hrefs, ["/p/workshop/ja/assembly-notes", "/p/workshop/repair-notes"]);
     for (const href of hrefs) {
       assert.ok(await HostedPage({ params: Promise.resolve({ segments: href.split("/").slice(2) }) }));
     }
     assert.match(rail, /組み立て/);
     assert.match(rail, /Repair notes/);
-    const child = await renderHtml(await HostedPage({ params: Promise.resolve({ segments: ["workshop", "repair-notes"] }) }));
-    assert.doesNotMatch(child, /href="\/p\/workshop\/assembly-notes"/);
+    const child = await railFor(["workshop", "ja", "assembly-notes"]);
+    assert.deepEqual(railHrefs(child), ["/p/workshop/ja", ...hrefs]);
+    assert.match(child, /工房/);
+    assert.deepEqual(railHrefs(await railFor(["workshop", "repair-notes"])), [
+      "/p/workshop", "/p/workshop/assembly-notes", "/p/workshop/repair-notes",
+    ]);
   } finally {
     fixtureDb.rows = [];
   }

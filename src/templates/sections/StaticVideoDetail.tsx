@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { youtubeEmbedUrl } from "@/lib/video-ask";
-import { staticVideoSummary, videoGuideHref, type StaticVideo } from "@/lib/video-ask-static";
+import { staticVideoSummary, videoGuideHref, videoGuideTitle, type StaticVideo } from "@/lib/video-ask-static";
 import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { fill, type VideoAskStrings } from "./video-ask-strings";
 
@@ -83,7 +83,7 @@ export function StaticVideoDetail({ item, language, locale, uiLang, t, darkMode,
               {item.guides.map((guide, index) => (
                 <li key={index}>
                   <a href={videoGuideHref(guide)} className="flex min-h-11 items-center gap-3 py-2 underline underline-offset-2 focus-visible:outline-2">
-                    <span>{guide.title}</span>
+                    <span>{videoGuideTitle(guide, locale)}</span>
                     {guide.t !== undefined && <span className={`shrink-0 text-xs tabular-nums ${muted}`}>{durationLabel(guide.t)}</span>}
                   </a>
                 </li>
