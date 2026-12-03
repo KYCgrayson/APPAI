@@ -459,7 +459,7 @@ Sitemap and origin discovery caches are invalidated after publishing changes. Ex
 
 Pages without a logo show a generated letter tile and are listed after pages with a logo (within each homepage section; featured stays first).
 
-For approved, published root pages, the first matching rule wins: Universal App (`appType` set) → **Apps**; explicit `appai:kind:website|tool|app` tag → **Websites / Tools / Apps**; `iframe-tool`, `tool`, `media-downloader` or `video-subtitle` section → **Tools**; `download` section, App record `iosUrl`/`androidUrl`, or a link anywhere in content to `apps.apple.com`, `itunes.apple.com`, `play.google.com` or `testflight.apple.com` → **Apps**; otherwise → **Websites**, including `APP_LANDING` without app signals. PERSON profiles appear only in **All** and **Personal pages**.
+For approved, published root pages, the first matching rule wins: Universal App (`appType` set) → **Apps**; explicit `appai:kind:website|tool|app` tag → **Websites / Tools / Apps**; `iframe-tool`, `tool`, `media-downloader` or `video-subtitle` section → **Tools** (`video-ask` is not a Tools signal); `download` section, App record `iosUrl`/`androidUrl`, or a link anywhere in content to `apps.apple.com`, `itunes.apple.com`, `play.google.com` or `testflight.apple.com` → **Apps**; otherwise → **Websites**, including `APP_LANDING` without app signals. PERSON profiles appear only in **All** and **Personal pages**.
 
 Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{id}` with `{"tags":["appai:kind:website"]}` (top-level `tags` array; preserve any other tags). Find the record by `hostedPageSlug` via `GET /api/v1/apps`. Tags also go at the top level of `POST /api/v1/apps`; the page create/publish payload does not accept them. Universal Apps always remain in Apps.
 
@@ -1566,24 +1566,47 @@ Set exactly one data mode:
 | `intro` | string 1–500 | Text above the search box |
 | `placeholder` | string 1–120 | Search box placeholder |
 | `disclaimer` | string 1–500 | Small print in the panel |
+| `id` | string | Anchor id for `#links` (common field) |
+| `backgroundColor` | string | Section background (common field); visible in `inline` mode |
+| `access` | `login` \| `admin` | Optional gate; gated visitors get a sign-in card in the section's place |
 | `backendUrl`, `allowCustomBackend` | — | Disabled on AppAI: `backendUrl` is rejected, `allowCustomBackend` is ignored |
 
-Both modes pick the UI language from the page locale, else the browser (en, zh-TW, zh-CN, es, ja; otherwise English). Catalog title, category labels and summaries follow the page locale; title and labels fall back to the bare language, then `en`, then the first key.
+`subheading` is free text and is not checked against the catalog; if it states numbers (e.g. "48 videos in 3 languages"), keep them equal to `stats` and update both together. Page setup: `template: "PRODUCT_SHOWCASE"` for a standalone video guide or Q&A page (a video digest index keeps `PORTFOLIO`), hero first, `video-ask` in `inline` mode right after it, then `faq`. Directory: `video-ask` is not a Tools signal, so a page whose only interactive section is `video-ask` is listed under **Websites**; tag it `appai:kind:tool` ([how](https://appai.info/spec/pages#directory-classification)) if the Q&A is the product.
+
+Locales: one catalog serves every locale of the page. Publish the same `source.url` in all locale variants and put each locale's text in the catalog's locale maps. Both modes pick the UI language from the page locale, else the browser (en, zh-TW, zh-CN, es, ja; otherwise English). Catalog title, category labels and card summaries follow the page locale with one fallback order: exact key (case-insensitive) → bare language (`fr-CA` → `fr`) → same language with another region (`zh-CN` → `zh-TW`) → `en` → the first key. For card text, `points[locale]` (exact key only) comes before the summary.
 
 #### Static catalog format
-Host one JSON file over https on your own host. Outside agents cannot put files on appai.info (`POST /api/v1/upload` takes images only), so a `/path` URL is only for files the owner ships. The panel fetches it from the visitor's browser without cookies when the panel first opens, so a cross-origin host must send `Access-Control-Allow-Origin: *` (GitHub Pages does by default; on Vercel, Netlify or Cloudflare Pages add the header). A file that fails to load or validate shows "search paused"; dry-run does not fetch or check the file, so validate it yourself.
+Host one JSON file over https on your own host. Outside agents cannot put files on appai.info (`POST /api/v1/upload` takes images only), so a `/path` URL is only for files the owner ships. The panel fetches it from the visitor's browser without cookies when the panel first opens. A file that fails to load or validate shows visitors "search paused" (the reasons go to the browser console), and page dry-run does not fetch the file, so validate it before publishing:
+
+| Check | How |
+|---|---|
+| Schema + consistency | `curl -s -X POST https://appai.info/api/v1/video-ask/validate -H "Authorization: Bearer appai_sk_YOUR_KEY" -H "Content-Type: application/json" --data-binary @catalog.json` → `{valid, errors[{path,message}], warnings[{path,message}]}`. Fix every error (any error rejects the whole file on the page) and every warning. Max 2 MB |
+| JSON Schema | `GET https://appai.info/api/v1/video-ask/catalog-schema` (draft 2020-12, public), generated from the same parser; types only, no consistency checks |
+| Hosting | `curl -sI https://you.github.io/my-guide/catalog.json` must show `HTTP/2 200` and `access-control-allow-origin: *` (or `https://appai.info`) after redirects |
+
+Hosting rules:
+
+| Host | CORS | Notes |
+|---|---|---|
+| GitHub Pages | `access-control-allow-origin: *` by default | Recommended |
+| `raw.githubusercontent.com`, gist raw URLs | `access-control-allow-origin: *` (checked) | Work; served as `text/plain`, cached 5 minutes (`max-age=300`) and rate-limited. Fine for small, rarely changing catalogs; prefer Pages. Use a fixed commit URL or expect a short delay after pushes |
+| Vercel | add it | `vercel.json`: `{"headers":[{"source":"/(.*)","headers":[{"key":"Access-Control-Allow-Origin","value":"*"}]}]}` (merge into existing `headers`) |
+| Netlify / Cloudflare Pages | add it | `_headers` file at the publish root: a line `/*` then the indented line `  Access-Control-Allow-Origin: *` |
+
+Content type is not checked (the body is parsed as JSON whatever the header says); `application/json` is best. appai.info's Content-Security-Policy has `connect-src 'self' https:`, so any https host is allowed; `http://` is not.
 
 | Field | Type | Req | Rules / use |
 |---|---|---|---|
 | `format` | string | yes | Exactly `"video-ask-static/1"` |
 | `topic` | string | yes | Your identifier (not shown) |
 | `title` | object | yes | Locale → text, e.g. `{"en":"…","zh-TW":"…"}`. Shown as the panel title |
-| `generated_at` | string | yes | Build time, ISO 8601 recommended (not shown) |
-| `stats.videos` | integer ≥ 0 | yes | Total shown in the header |
-| `stats.languages` | object | yes | Language code → integer ≥ 0, shown as per-language counts |
+| `generated_at` | string | yes | Build time, ISO 8601 UTC, e.g. `2026-12-01T02:37:16Z` (not shown) |
+| `stats.videos` | integer ≥ 0 | yes | Total shown in the header; must equal `videos.length` (warning) |
+| `stats.languages` | object | yes | BCP 47 language code (same codes as `videos[].lang`) → number of videos in it; shown as per-language counts |
+| `stopwords` | string[] | no | Extra lowercase words search ignores, typically the topic's own name (the live example uses `["gta","6","gta6"]`). Default: none |
 | `categories[]` | array | yes | Chips, sorted by `count` descending |
-| `categories[].code` | string | yes | Referenced by videos |
-| `categories[].count` | integer ≥ 0 | yes | Shown on the chip; not recomputed, keep it accurate |
+| `categories[].code` | string | yes | Referenced by `videos[].category` and `videos[].categories` |
+| `categories[].count` | integer ≥ 0 | yes | Number of videos whose `categories` array contains this code. Shown on the chip and not recomputed by the page (warning when wrong) |
 | `categories[].labels` | object | yes | Locale → label; also indexed for search |
 | `videos[]` | array | yes | Browse order = file order; equal search scores keep it |
 | `videos[].id` | string | yes | YouTube id, `^[A-Za-z0-9_-]{11}$` |
@@ -1591,18 +1614,18 @@ Host one JSON file over https on your own host. Outside agents cannot put files 
 | `videos[].thumb` | string | yes | Any `https://` image, e.g. `https://i.ytimg.com/vi/{id}/hqdefault.jpg` |
 | `videos[].title` | string | yes | Card title; indexed |
 | `videos[].channel` | string | yes | Shown under the title |
-| `videos[].lang` | string | yes | Video language badge; a question in that language wins ties |
-| `videos[].category` | string | yes | Category code shown as the card label |
-| `videos[].categories` | string[] | yes | Category codes the video is listed under when browsing |
+| `videos[].lang` | string | yes | BCP 47 code of the spoken language (`en`, `ja`, `zh`, `zh-TW`); badge; a question in that language wins ties |
+| `videos[].category` | string | yes | Primary category, shown as the card label; must be a `categories[].code` and be in `videos[].categories` (warnings) |
+| `videos[].categories` | string[] | yes | Every category the video is listed under when browsing; each must be a `categories[].code` (warning) |
 | `videos[].views` | integer ≥ 0 | yes | Required, not shown |
-| `videos[].upload_date` | string | yes | Required, not shown |
+| `videos[].upload_date` | string | yes | `YYYY-MM-DD` (warning otherwise); not shown |
 | `videos[].duration` | integer ≥ 0 | yes | Seconds; required, not shown |
 | `videos[].embeddable` | boolean | yes | Required; static cards always link out |
-| `videos[].summary` | object | yes | Locale → summary. Card text: exact page locale, else `en`; for `zh-TW` no English fallback |
-| `videos[].points` | object | no | Locale → key points; indexed. `points["zh-TW"]` replaces the zh-TW summary |
+| `videos[].summary` | object | yes | Locale → one string. Must include `en` (warning). Card text, with the locale fallback above |
+| `videos[].points` | object | no | Locale → one string (not an array; join list items yourself). Indexed; `points[locale]` replaces the summary on cards for that exact locale |
 | `videos[].search` | string | yes | Extra keywords (other spellings, translations); indexed, not shown |
 
-Validation is all-or-nothing: one invalid field rejects the whole file. Unknown fields are ignored; there are no length or count limits, but the browser downloads the whole file, so keep it small (the live example is 48 videos). Search: BM25 over title, summaries, points, `search` and category labels; Latin words are lowercased and common English stop words dropped, Chinese/Japanese/Korean text is split into two-character pairs. Put translations and synonyms in `search` so questions in other languages match. Locale keys match exactly (case-insensitive): `fr-CA` does not fall back to `fr`.
+All locale maps (`title`, `labels`, `summary`, `points`) are objects of BCP 47 code → one string. Errors are all-or-nothing: one invalid field rejects the whole file. Unknown fields are ignored; there are no length or count limits, but the browser downloads the whole file, so keep it small (the live example is 48 videos). Search: BM25 over title, summaries, points, `search` and category labels; Latin words are lowercased and common English stop words plus `stopwords` dropped, Chinese/Japanese/Korean text is split into two-character pairs. Put translations and synonyms in `search` so questions in other languages match.
 
 Trimmed from the live catalog (1 of 48 videos):
 
@@ -1610,6 +1633,7 @@ Trimmed from the live catalog (1 of 48 videos):
 {
   "format": "video-ask-static/1",
   "topic": "gta6",
+  "stopwords": ["gta", "6", "gta6"],
   "title": { "en": "GTA 6 guide videos", "zh-TW": "GTA 6 攻略影片整理" },
   "generated_at": "2026-12-01T02:37:16Z",
   "stats": { "videos": 1, "languages": { "en": 1 } },

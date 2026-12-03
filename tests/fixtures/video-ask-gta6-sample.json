@@ -1,6 +1,7 @@
 {
   "format": "video-ask-static/1",
   "topic": "gta6",
+  "stopwords": ["gta", "6", "gta6"],
   "title": {
     "en": "GTA 6 guide videos",
     "zh-TW": "GTA 6 攻略影片整理",

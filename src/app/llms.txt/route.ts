@@ -109,7 +109,7 @@ Start at https://appai.info/spec — the short overview.
 | Connected tool | A tool that needs a backend, login or quota — wrapped as above and connected to an owner-maintained connector. | https://appai.info/spec/tools |
 | Universal App | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | https://appai.info/spec/apps |
 
-Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Read ${baseUrl}/spec/tools#video-ask.
+Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Validate the catalog with POST ${baseUrl}/api/v1/video-ask/validate before publishing. Read ${baseUrl}/spec/tools#video-ask.
 
 Do not turn a database application into a landing-page section.
 

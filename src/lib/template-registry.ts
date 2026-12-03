@@ -800,7 +800,7 @@ export const SECTION_DEFS: SectionDef[] = [
       { name: "intro", type: "string", required: false, minLength: 1, maxLength: 500, description: "Short text shown above the search box." },
       { name: "mode", type: "string", required: false, enum: ["floating", "inline"], description: "'floating' (default): Ask launcher bottom-right, slide-out panel, collapsible. 'inline': panel rendered open at the section's position (put it first for top of page)." },
       {
-        name: "source", type: "object", required: false, additionalProperties: false, description: "Static catalog mode (recommended). The section fetches one video-ask-static/1 JSON file from the visitor's browser when the panel opens and searches it locally. Set exactly one of source or connector. Format: https://appai.info/spec/tools#static-catalog-format", fields: [
+        name: "source", type: "object", required: false, additionalProperties: false, description: "Static catalog mode (recommended). The section fetches one video-ask-static/1 JSON file from the visitor's browser when the panel opens and searches it locally. Set exactly one of source or connector. Format: https://appai.info/spec/tools#static-catalog-format; check a catalog with POST /api/v1/video-ask/validate.", fields: [
           { name: "type", type: "string", required: true, enum: ["static"], description: "Always \"static\"." },
           { name: "url", type: "string", required: true, maxLength: 2048, description: "Catalog URL: a same-site path starting with a single \"/\" (e.g. /data/video-ask/my-topic.json) or an https:// URL without credentials or whitespace. A cross-origin https host must send CORS headers allowing https://appai.info." },
         ],
@@ -809,7 +809,8 @@ export const SECTION_DEFS: SectionDef[] = [
       { name: "backendUrl", type: "url", required: false, maxLength: 2048, description: "Currently disabled on AppAI (rejected). When enabled by the owner: https:// base URL of a third-party backend called directly from the visitor's browser (must allow CORS); exactly one of connector or backendUrl." },
       { name: "allowCustomBackend", type: "boolean", required: false, description: "Currently ignored on AppAI. When enabled by the owner: shows a 'Where to ask' selector where visitors may add their own https backend URL, stored only in the visitor's browser." },
       { name: "placeholder", type: "string", required: false, minLength: 1, maxLength: 120, description: "Search box placeholder." },
-      { name: "disclaimer", type: "string", required: false, minLength: 1, maxLength: 500, description: "Small print shown under the panel." },
+      { name: "disclaimer", type: "string", required: false, minLength: 1, maxLength: 500, description: "Small print shown in the panel." },
+      { name: "access", type: "string", required: false, enum: ["login", "admin"], description: "Omit for public access. 'login' requires an AppAI sign-in; 'admin' requires an AppAI administrator. Gated visitors see a sign-in card in the section's place." },
     ],
   },
   {

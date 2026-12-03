@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categoryLabel, isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
-import { createStaticVideoSearch, parseStaticVideoCatalog, staticVideoSummary, type StaticVideo, type StaticVideoCatalog } from "@/lib/video-ask-static";
+import { STATIC_VIDEO_CATALOG_FORMAT, createStaticVideoSearch, parseStaticVideoCatalog, staticVideoSummary, validateStaticVideoCatalog, type StaticVideo, type StaticVideoCatalog } from "@/lib/video-ask-static";
 import { fill, type VideoAskStrings } from "./video-ask-strings";
 
 interface Props {
@@ -20,8 +20,13 @@ async function loadCatalog(url: string) {
   if (!isStaticVideoSourceUrl(url)) throw new Error("Invalid video catalog URL");
   const response = await fetch(url, { credentials: "omit" });
   if (!response.ok) throw new Error("Video catalog unavailable");
-  const catalog = parseStaticVideoCatalog(await response.json());
-  if (!catalog) throw new Error("Invalid video catalog");
+  const raw: unknown = await response.json();
+  const catalog = parseStaticVideoCatalog(raw);
+  if (!catalog) {
+    // Visitors see "search paused"; publishers get the reasons in the console.
+    console.warn(`video-ask: catalog ${url} is not valid ${STATIC_VIDEO_CATALOG_FORMAT}`, validateStaticVideoCatalog(raw).errors);
+    throw new Error("Invalid video catalog");
+  }
   return catalog;
 }
 
