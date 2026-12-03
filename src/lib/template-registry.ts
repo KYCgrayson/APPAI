@@ -463,14 +463,14 @@ export const SECTION_DEFS: SectionDef[] = [
     description: "Compact title block for articles, newsletters, reports and posts: page H1 with optional kicker, subtitle, 1–2 buttons and a cover image. Same column as `about` body text (max-w-3xl, left-aligned), ~24px/40px vertical padding, no viewport min-height. Use instead of hero on text-first pages; follow it with `about`.",
     fields: [
       { name: "title", type: "string", required: true, minLength: 1, maxLength: 200, description: "Article title; rendered as the page H1." },
-      { name: "kicker", type: "string", required: false, maxLength: 80, description: "Small label above the title, e.g. date or issue number (\"Issue #12 · 2026-12-01\")." },
+      { name: "kicker", type: "string", required: false, maxLength: 80, description: "Small label above the title, max 80 characters, e.g. date or issue number (\"Issue #12 · 2026-12-01\"). Longer values warn in preview." },
       { name: "subtitle", type: "string", required: false, maxLength: 300, description: "Plain-text standfirst below the title. Also the SEO description fallback when no metaDescription/tagline is set." },
-      { name: "links", type: "array", required: false, maxItems: 2, description: "Up to 2 buttons below the subtitle; the first is filled (themeColor), the second outlined. HTTPS, /path, #anchor, mailto: or tel:.", items: [
+      { name: "links", type: "array", required: false, maxItems: 2, description: "Up to 2 buttons below the subtitle; the first is filled (themeColor), the second outlined. Extra items warn in preview and do not render.", items: [
         { name: "label", type: "string", required: true, minLength: 1, maxLength: 60, description: "Button text." },
-        { name: "url", type: "url", required: true, description: "Button link." },
+        { name: "url", type: "url", required: true, description: "HTTPS URL (no credentials) or same-site /path. Anything else is omitted and warns in preview." },
       ] },
       { name: "cover", type: "object", required: false, description: "Optional cover image below the title, full body-column width.", fields: [
-        { name: "url", type: "url", required: true, description: "HTTPS image URL or same-origin /path (e.g. from POST /api/v1/upload)." },
+        { name: "url", type: "url", required: true, description: "HTTPS image URL (no credentials) or same-site /path (e.g. from POST /api/v1/upload). Anything else (http://, data:) does not render and warns in preview." },
         { name: "alt", type: "string", required: true, description: "Accessible image description; empty for decorative images." },
         { name: "width", type: "integer", required: false, minimum: 1, description: "Intrinsic width in px; with height, reserves space and avoids layout shift." },
         { name: "height", type: "integer", required: false, minimum: 1, description: "Intrinsic height in px." },

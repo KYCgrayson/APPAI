@@ -439,11 +439,24 @@ test("article-header drops unsafe links and non-HTTPS covers", async () => {
   assert.ok(!html.includes(">Bad</a>") && !html.includes("<img"));
 });
 
+// The gated-header case lives in article-header-gate.test.ts (LoginGate needs translation fixtures).
+test("article-header buttons share a 2px border", async () => {
+  const header = { type: "article-header", data: { title: "T", links: [{ label: "Solid", url: "https://example.com/a" }, { label: "Outline", url: "/p/b" }] } };
+  const render = async (sections: unknown[]) => (await stream(createElement(PageRenderer, { page: { slug: "fixture", title: "Fixture", template: "PORTFOLIO", content: { sections } } }))).html;
+  const open = await render([header, { type: "about", data: { text: "Body" } }]);
+  assert.match(open, /class="[^"]*border-2 border-transparent text-white"[^>]*>Solid</);
+  assert.match(open, /class="[^"]*border-2"[^>]*>Outline</);
+});
+
 test("hero minimal renders ctaSecondary and does not stack py-32 on heroHeight", async () => {
   const { HeroSection } = await import("../src/templates/app-landing/sections/HeroSection.tsx");
   const render = async (data: Record<string, unknown>) => (await stream(createElement(HeroSection, { themeColor: "#0077bb", data: { headline: "H", variant: "minimal", ...data } }))).html;
   const both = await render({ ctaText: "Primary", ctaUrl: "https://example.com/a", ctaSecondaryText: "Secondary", ctaSecondaryUrl: "https://example.com/b" });
   assert.ok(both.includes(">Primary</a>") && both.includes(">Secondary</a>") && both.includes('href="https://example.com/b"'));
+  // Buttons wrap with a gap on narrow screens; the solid one matches the outline's 2px border.
+  assert.match(both, /<div class="flex flex-wrap justify-center gap-3"><a [^>]*border-2 border-transparent[^>]*>Primary<\/a><a [^>]*border-2"[^>]*>Secondary<\/a><\/div>/);
+  const single = await render({ ctaText: "Primary", ctaUrl: "https://example.com/a" });
+  assert.ok(!single.includes("border-transparent") && single.includes('<div class="flex flex-wrap justify-center gap-3"><a'));
   const sized = await render({ heroHeight: "small" });
   assert.ok(sized.includes("min-h-[35vh]") && !sized.includes("py-32") && sized.includes("py-16"));
   assert.ok((await render({})).includes("py-20 md:py-32"));

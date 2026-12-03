@@ -376,6 +376,11 @@ function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode
   }
 }
 
+/** The section's type only when it actually renders; a gated section shows a login card instead. */
+function renderedType(section: PageSection | undefined, viewer: PageViewer) {
+  return section && decideSectionAccess(section.data?.access, viewer) === "render" ? section.type : undefined;
+}
+
 // Re-export NavItem from the canonical location so existing imports keep working.
 export type { NavItem } from "@/lib/site-nav";
 
@@ -468,7 +473,7 @@ export function PageRenderer({
         }
         return <SectionErrorBoundary key={index} sectionType={section.type}>
           <Suspense fallback={null}>
-            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} previousType={sortedSections[index - 1]?.type} />
+            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} previousType={renderedType(sortedSections[index - 1], viewer)} />
           </Suspense>
         </SectionErrorBoundary>;
       })}

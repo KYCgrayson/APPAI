@@ -114,6 +114,28 @@ export function HeroSection({ data, themeColor, themeColorSecondary, darkMode, t
   }
 
   if (variant === "minimal") {
+    const minimalButtons = [
+      data.ctaText && (!appStoreUrl || data.ctaUrl !== appStoreUrl) && (!playStoreUrl || data.ctaUrl !== playStoreUrl) && (
+        <a key="primary" data-typography-role={typographyActive ? "card" : undefined}
+          href={sanitizeUrl(data.ctaUrl || "#download")}
+          // Match the outlined button's 2px border only when both render, so a
+          // lone primary button keeps its existing size.
+          className={`inline-block px-6 py-3 rounded-full text-white font-medium transition-transform hover:scale-105${data.ctaSecondaryText ? " border-2 border-transparent" : ""}`}
+          style={{ backgroundColor: themeColor }}
+        >
+          {data.ctaText}
+        </a>
+      ),
+      data.ctaSecondaryText && (!appStoreUrl || data.ctaSecondaryUrl !== appStoreUrl) && (!playStoreUrl || data.ctaSecondaryUrl !== playStoreUrl) && (
+        <a key="secondary" data-typography-role={typographyActive ? "card" : undefined}
+          href={sanitizeUrl(data.ctaSecondaryUrl || "#")}
+          className="inline-block px-6 py-3 rounded-full font-medium transition-transform hover:scale-105 border-2"
+          style={{ borderColor: themeColorSecondary || themeColor, color: isDark ? "#fff" : themeColor }}
+        >
+          {data.ctaSecondaryText}
+        </a>
+      ),
+    ].filter(Boolean);
     return (
       <section
         // heroHeight sets the height, so drop the large default padding. The
@@ -137,23 +159,9 @@ export function HeroSection({ data, themeColor, themeColorSecondary, darkMode, t
             </p>
           )}
           {storeBadges}
-          {data.ctaText && (!appStoreUrl || data.ctaUrl !== appStoreUrl) && (!playStoreUrl || data.ctaUrl !== playStoreUrl) && (
-            <a data-typography-role={typographyActive ? "card" : undefined}
-              href={sanitizeUrl(data.ctaUrl || "#download")}
-              className="inline-block px-6 py-3 rounded-full text-white font-medium transition-transform hover:scale-105"
-              style={{ backgroundColor: themeColor }}
-            >
-              {data.ctaText}
-            </a>
-          )}
-          {data.ctaSecondaryText && (!appStoreUrl || data.ctaSecondaryUrl !== appStoreUrl) && (!playStoreUrl || data.ctaSecondaryUrl !== playStoreUrl) && (
-            <a data-typography-role={typographyActive ? "card" : undefined}
-              href={sanitizeUrl(data.ctaSecondaryUrl || "#")}
-              className={`inline-block px-6 py-3 rounded-full font-medium transition-transform hover:scale-105 border-2${data.ctaText ? " ml-3" : ""}`}
-              style={{ borderColor: themeColorSecondary || themeColor, color: isDark ? "#fff" : themeColor }}
-            >
-              {data.ctaSecondaryText}
-            </a>
+          {minimalButtons.length > 0 && (
+            // Wraps with a gap on narrow screens; one centered row on desktop.
+            <div className="flex flex-wrap justify-center gap-3">{minimalButtons}</div>
           )}
         </div>
       </section>

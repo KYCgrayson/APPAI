@@ -10,6 +10,7 @@ import { createPageSchemaFor } from "./validations/page.ts";
 import { sanitizePageContent, type SanitizeWarning } from "./sanitize.ts";
 import { sectionFieldWarnings, pageHeadingWarnings } from "./section-field-warnings.ts";
 import { pageLogoWarnings } from "./page-logo.ts";
+import { articleHeaderWarnings } from "./article-header.ts";
 import { SECTION_DEFS, type SectionFieldDef } from "./template-registry.ts";
 
 export function checkPagePreview(body: unknown, iconNames: readonly string[] = [], context: { origin?: string; isDefault?: boolean; exists?: boolean; existingContent?: unknown } = {}) {
@@ -40,6 +41,7 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   if (Array.isArray(rawSections) && sections.length !== rawSections.length) warnings.push({ path: "content.sections", message: "Each section must be an object." });
   if (Array.isArray(sections)) {
     warnings.push(...sectionFieldWarnings(Array.isArray(rawSections) ? rawSections : []));
+    warnings.push(...articleHeaderWarnings(Array.isArray(rawSections) ? rawSections : []));
     for (const section of sections) {
       const path = `sections[${(rawSections as unknown[]).indexOf(section)}](${section.type})`;
       if (!SECTION_DEFS.some(def => def.type === section?.type)) warnings.push({ path, message: `Unknown section type "${section?.type}"; it will not render. See GET /api/v1/sections.` });

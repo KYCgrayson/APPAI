@@ -37,6 +37,24 @@ test('article-header with a title counts as the page H1 and its fields are known
   assert.match(pageHeadingWarnings({ sections: [header, { type: 'hero', data: {} }] })[0].message, /renders 2 H1/);
 });
 
+test('article-header preview warns for long kicker, extra links, and links/cover that will not render', () => {
+  const preview = (data: Record<string, unknown>) => checkPagePreview({ slug: 'example', title: 'Example', content: { sections: [{ type: 'article-header', data: { title: 'T', ...data } }] } })
+    .warnings.filter(warning => warning.path.includes('(article-header)'));
+  assert.deepEqual(preview({ kicker: 'x'.repeat(80), links: [{ label: 'A', url: 'https://example.com/a' }, { label: 'B', url: '/p/archive' }], cover: { url: '/uploads/c.jpg', alt: '' } }), []);
+  const warnings = preview({
+    kicker: 'x'.repeat(81),
+    links: [{ label: 'Mail', url: 'mailto:hi@example.com' }, { label: 'Plain', url: 'http://example.com' }, { label: 'Third', url: 'https://example.com' }],
+    cover: { url: 'http://example.com/c.jpg', alt: '' },
+  });
+  const byPath = Object.fromEntries(warnings.map(warning => [warning.path.replace(/^content\./, ''), warning.message]));
+  assert.match(byPath['sections[0](article-header).kicker'], /81 characters.*at most 80/);
+  assert.match(byPath['sections[0](article-header).links'], /3 items; only the first 2 render/);
+  assert.match(byPath['sections[0](article-header).links[0].url'], /will not render.*HTTPS.*\/path/);
+  assert.match(byPath['sections[0](article-header).links[1].url'], /will not render/);
+  assert.match(byPath['sections[0](article-header).cover.url'], /cover will not render/);
+  assert.equal(warnings.length, 5);
+});
+
 test('dry-run warns without blocking or altering content for missing and duplicate H1s', () => {
   for (const [sections, count] of [
     [[{ type: 'features', data: { items: [] } }], 0],

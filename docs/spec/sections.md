@@ -145,10 +145,10 @@ Text-first pages (article, newsletter issue, report, post). Renders the page H1 
 | Field | Rule |
 |---|---|
 | `title` | Required, H1. Blank renders no H1 and dry-run warns. |
-| `kicker` | Small label above the title: date, issue number, category. |
+| `kicker` | Small label above the title: date, issue number, category. Max 80 characters (longer warns). |
 | `subtitle` | Plain-text standfirst; SEO description fallback after `metaDescription`/`tagline`. |
-| `links` | Up to 2 `{label, url}`; first filled (themeColor), second outlined. HTTPS, `/path`, `#anchor`, `mailto:`, `tel:`; unsafe links omitted. |
-| `cover` | `{url, alt, width?, height?}` below the title, full column width. HTTPS or same-origin `/path` only; give width/height to avoid layout shift. |
+| `links` | Up to 2 `{label, url}`; first filled (themeColor), second outlined. `url`: HTTPS or same-site `/path` only. Extra items and other URLs are omitted and warn in preview. |
+| `cover` | `{url, alt, width?, height?}` below the title, full column width. HTTPS or same-site `/path` only; `http://` and other URLs do not render and warn in preview. Give width/height to avoid layout shift. |
 
 ```json
 {"type":"article-header","order":0,"data":{"kicker":"Issue #12 · 2026-12-01","title":"Folding in the rain","subtitle":"What a week of wet-weather testing taught us.","links":[{"label":"Subscribe","url":"https://example.com/subscribe"}],"cover":{"url":"https://example.com/cover.jpg","alt":"Lanterns drying on a porch","width":1600,"height":900}}}

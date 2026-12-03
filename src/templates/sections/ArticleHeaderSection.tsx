@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Publisher images use arbitrary HTTPS hosts. */
-import { sanitizeUrl } from "@/lib/sanitize";
+import { ARTICLE_HEADER_LINKS_MAX, articleHeaderUrl } from "@/lib/article-header";
 
 interface Props {
   data: {
@@ -41,12 +41,13 @@ export function ArticleHeaderSection({ data, themeColor, themeColorSecondary, da
   const kicker = text(data.kicker);
   const subtitle = text(data.subtitle);
   const isDark = data.backgroundColor ? isColorDark(data.backgroundColor) : darkMode;
+  // Same policy as the preview warnings: the first 2 links, HTTPS or /path only.
   const links = (Array.isArray(data.links) ? data.links : [])
-    .map(link => ({ label: text(link?.label), url: sanitizeUrl(text(link?.url)) }))
-    .filter(link => link.label && link.url !== "#")
-    .slice(0, 2);
-  const coverUrl = data.cover && typeof data.cover === "object" ? sanitizeUrl(text(data.cover.url)) : "#";
-  const cover = coverUrl !== "#" && /^(https:\/\/|\/(?![/\\]))/i.test(coverUrl) ? {
+    .slice(0, ARTICLE_HEADER_LINKS_MAX)
+    .map(link => ({ label: text(link?.label), url: articleHeaderUrl(link?.url) }))
+    .filter((link): link is { label: string; url: string } => Boolean(link.label && link.url));
+  const coverUrl = data.cover && typeof data.cover === "object" ? articleHeaderUrl(data.cover.url) : undefined;
+  const cover = coverUrl ? {
     url: coverUrl,
     alt: text(data.cover?.alt),
     width: dimension(data.cover?.width),
@@ -85,7 +86,7 @@ export function ArticleHeaderSection({ data, themeColor, themeColorSecondary, da
             {links.map((link, index) => (
               <a key={index} data-typography-role={typographyActive ? "card" : undefined}
                 href={link.url}
-                className={`inline-block px-5 py-2.5 rounded-full font-semibold transition-transform hover:scale-105 ${index === 0 ? "text-white" : "border-2"}`}
+                className={`inline-block px-5 py-2.5 rounded-full font-semibold transition-transform hover:scale-105 border-2${index === 0 ? " border-transparent text-white" : ""}`}
                 style={index === 0
                   ? { backgroundColor: themeColor }
                   : { borderColor: themeColorSecondary || themeColor, color: isDark ? "#fff" : themeColor }}
