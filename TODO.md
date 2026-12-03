@@ -4,6 +4,7 @@
 - [x] M1: Add optional v1 search metadata, weighted search evidence, catalog filters/sorting, shareable state and the public spec.
 - [x] M2: Add video details, tap-to-load playback, shareable selections and guide citations.
 - [x] M3: Add the opt-in sidebar and wide catalog grid, a public example and preview validation.
+- [x] Address the first browser review with a server-rendered Guides trigger, opaque sticky surfaces and detail panels, compact desktop filter popovers, and a compact mobile guide rail. Register the no-database preview and add render coverage.
 - [ ] Verify the redesigned layout and panels in a browser at 375×667 and 1440×900. Rebuild the guide articles as hosted children separately.
 
 ## Platform design rules (ops #22, 2026-11-18; documentation only)

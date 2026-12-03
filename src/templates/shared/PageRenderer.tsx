@@ -42,7 +42,7 @@ import { normalizeHostedContent, orderedHostedSections } from "@/lib/hosted-cont
 import { usesEditorialScreenshots } from "@/lib/screenshot-layout";
 import { normalizeVideoData } from "@/lib/video-data";
 import { parseVideoUrl } from "@/lib/video-url";
-import { proseThemeVariables } from "@/lib/prose-theme";
+import { normalizeOpaqueHex, proseThemeVariables, readableTextColor } from "@/lib/prose-theme";
 import { LoginGate } from "./LoginGate";
 import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
@@ -353,8 +353,17 @@ function renderSection(
     return <div key={index} id={sectionId} data-heading-color={headingFallback} style={headingStyle}>{content}</div>;
   }
 
+  const catalogBackground = section.type === "video-ask" && data.mode === "catalog" ? normalizeOpaqueHex(bg) : undefined;
+  const sectionStyle = headingStyle || bg ? {
+    ...headingStyle,
+    backgroundColor: bg,
+    ...(catalogBackground ? {
+      "--hosted-catalog-background": catalogBackground,
+      "--hosted-catalog-foreground": readableTextColor(catalogBackground),
+    } : {}),
+  } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} style={headingStyle ? { ...headingStyle, ...(bg ? { backgroundColor: bg } : {}) } : bg ? { backgroundColor: bg } : undefined}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} style={sectionStyle}>
       {content}
     </div>
   );

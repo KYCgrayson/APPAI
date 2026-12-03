@@ -1,0 +1,58 @@
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { PageRenderer } from "@/templates/shared/PageRenderer";
+
+/**
+ * DEV ONLY: render a hosted page through PageRenderer without a database, for
+ * visual checks of layouts (e.g. content.layout "sidebar" + video-ask catalog).
+ *   /dev/page-preview            → catalog demo with sidebar, static GTA catalog
+ *   /dev/page-preview?layout=stack&dark=1
+ * 404s in production builds.
+ */
+export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
+
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function PagePreview({ params, searchParams }: Props) {
+  if (process.env.NODE_ENV === "production") notFound();
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const query = await searchParams;
+  const one = (key: string) => (Array.isArray(query[key]) ? query[key]?.[0] : query[key]) as string | undefined;
+  const guide = (label: string, slug: string, description: string) => ({ label, href: `/guides/gta6/${slug}`, description });
+  const page = {
+    slug: "dev-preview",
+    template: "PORTFOLIO",
+    title: "Video guide catalog (dev preview)",
+    locale,
+    themeColor: "#d9467a",
+    darkMode: one("dark") === "1",
+    content: {
+      layout: one("layout") === "stack" ? "stack" : "sidebar",
+      sidebar: {
+        title: "Written guides",
+        text: "Each guide merges several videos into one page; every claim links to its source video.",
+        links: [
+          guide("Making money fast", "money", "Early-game income routes"),
+          guide("Missables, chapters 1–3", "missables", "Things you can't come back for"),
+          guide("Free and hidden cars", "cars", "Where to find them"),
+          guide("Hidden events that raise stats", "stats", "Permanent stat boosts"),
+          guide("Unique weapons", "weapons", "Mission-only pickups"),
+        ],
+      },
+      sections: [
+        { type: "hero", order: 0, data: { headline: "Video guide catalog", subheadline: "Unofficial fan index. Videos belong to their creators.", variant: "minimal", heroHeight: "small" } },
+        { type: "video-ask", order: 1, data: { mode: "catalog", source: { type: "static", url: "/data/video-ask/gta6.json" } } },
+      ],
+    },
+  };
+  const catalogQuery = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    for (const entry of Array.isArray(value) ? value : value === undefined ? [] : [value]) catalogQuery.append(key, entry);
+  }
+  return <PageRenderer page={page} catalogQuery={catalogQuery.toString()} />;
+}

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Popover } from "radix-ui";
 import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { StaticVideoDetail } from "./StaticVideoDetail";
 import { categoryLabel, isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang } from "@/lib/video-ask";
@@ -67,7 +68,7 @@ export function StaticVideoAskPanel(props: Props) {
   return <StaticCatalog {...props} catalog={catalog} />;
 }
 
-function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating, active, initialCatalog, initialQuery }: Props & { catalog: StaticVideoCatalog }) {
+function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating, active, initialQuery }: Props & { catalog: StaticVideoCatalog }) {
   const search = useMemo(() => createStaticVideoSearch(catalog), [catalog]);
   const categories = useMemo(() => [...catalog.categories].sort((a, b) => b.count - a.count), [catalog]);
   const options = useMemo(() => ({
@@ -77,7 +78,7 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
   }), [catalog, categories]);
   const wide = data.mode === "catalog";
   const [state, setState] = useState(() => parseCatalogState(
-    new URLSearchParams(initialCatalog ? initialQuery : window.location.search), namespace, options,
+    new URLSearchParams(initialQuery), namespace, options,
   ));
   const opener = useRef<HTMLAnchorElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -100,14 +101,14 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
       // Both history entries can have the same filters; keep any expanded
       // batch mounted so Back can return focus to the triggering card.
     }
-    // A statically rendered catalog can also be mounted on a client navigation.
-    if (initialCatalog && window.location.search.slice(1) !== (initialQuery ?? "")) restore();
+    // Read the browser URL after hydration for client-loaded catalogs and navigation.
+    if (window.location.search.slice(1) !== (initialQuery ?? "")) restore();
     window.addEventListener("popstate", restore);
     return () => {
       cancelPendingWrite();
       window.removeEventListener("popstate", restore);
     };
-  }, [initialCatalog, initialQuery, namespace, options]);
+  }, [initialQuery, namespace, options]);
 
   function writeUrl(next: CatalogState, method: "replaceState" | "pushState", openedVideo = false) {
     const url = new URL(window.location.href);
@@ -186,7 +187,7 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
     ? "border-gray-700 bg-gray-800 hover:bg-gray-700 aria-pressed:border-gray-200"
     : "border-gray-300 bg-gray-50 hover:bg-gray-100 aria-pressed:border-gray-800"}`;
   const chipRow = "flex min-w-0 gap-2 overflow-x-auto p-1";
-  const responsiveChips = wide ? "flex min-w-0 flex-wrap gap-2 p-1 lg:flex-nowrap lg:overflow-x-auto" : chipRow;
+  const wrapChips = "flex min-w-0 flex-wrap gap-2 p-1";
   const isSearching = Boolean(state.query.trim());
   const candidates = useMemo(() => state.query.trim() ? search(state.query, visitorLocale)
     : catalog.videos.map(item => ({ item, matches: [] })), [catalog, state.query, search, visitorLocale]);
@@ -217,47 +218,46 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
       />
     </div>
   );
+  const languageChoices = options.lang.map(code => (
+    <button key={code} type="button" aria-pressed={state.lang.includes(code)} onClick={() => toggle("lang", code)} className={`${chip} max-w-full break-words`}>
+      {languageLabel(code)} <span className={muted}>{number.format(catalog.stats.languages[code] ?? 0)}</span>
+    </button>
+  ));
+  const categoryChoices = categories.map(({ code, count }) => (
+    <button key={code} type="button" aria-pressed={state.cat.includes(code)} onClick={() => toggle("cat", code)} className={`${chip} max-w-full break-words`}>
+      {labels.get(code)} <span className={muted}>{number.format(count)}</span>
+    </button>
+  ));
+  const sortChoices = sortOptions.map(option => (
+    <button key={option} type="button" aria-pressed={sort === option} onClick={() => {
+      if (sort !== option) update({ ...state, sort: option });
+    }} className={chip}>{t.catalog[option]}</button>
+  ));
+  const filterGroups = [
+    ...(options.lang.length > 1 ? [{ label: t.catalog.language, choices: languageChoices, row: chipRow }] : []),
+    ...(categories.length > 0 ? [{ label: t.catalog.category, choices: categoryChoices, row: wide ? wrapChips : chipRow }] : []),
+    { label: t.catalog.sort, choices: sortChoices, row: wide ? wrapChips : chipRow },
+  ];
   const filterControls = (
     <div className="min-w-0 space-y-2">
-      {options.lang.length > 1 && (
-        <div>
-          <p className={`text-xs font-medium ${muted}`}>{t.catalog.language}</p>
-          <div role="group" aria-label={t.catalog.language} className={chipRow}>
-            {options.lang.map(code => (
-              <button key={code} type="button" aria-pressed={state.lang.includes(code)} onClick={() => toggle("lang", code)} className={`${chip} whitespace-nowrap`}>
-                {languageLabel(code)}
-              </button>
-            ))}
-          </div>
+      {filterGroups.map(({ label, choices, row }) => (
+        <div key={label}>
+          <p className={`text-xs font-medium ${muted}`}>{label}</p>
+          <div role="group" aria-label={label} className={row}>{choices}</div>
         </div>
-      )}
-      {categories.length > 0 && (
-        <div>
-          <p className={`text-xs font-medium ${muted}`}>{t.catalog.category}</p>
-          <div role="group" aria-label={t.catalog.category} className={responsiveChips}>
-            {categories.map(({ code, count }) => (
-              <button key={code} type="button" aria-pressed={state.cat.includes(code)} onClick={() => toggle("cat", code)} className={`${chip} ${wide ? "max-w-full break-words lg:whitespace-nowrap" : "whitespace-nowrap"}`}>
-                {labels.get(code)} <span className={muted}>{number.format(count)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      <div>
-        <p className={`text-xs font-medium ${muted}`}>{t.catalog.sort}</p>
-        <div role="group" aria-label={t.catalog.sort} className={responsiveChips}>
-          {sortOptions.map(option => (
-            <button key={option} type="button" aria-pressed={sort === option} onClick={() => {
-              if (sort !== option) update({ ...state, sort: option });
-            }} className={chip}>{t.catalog[option]}</button>
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
   );
+  const resultCount = fill(t.catalog.resultCount, { count: number.format(results.length) });
+  const activeSort = sort !== (isSearching ? "relevance" : "views");
+  const activeChips = [
+    ...state.lang.map(code => ({ kind: "lang" as const, code, label: languageLabel(code) })),
+    ...state.cat.map(code => ({ kind: "cat" as const, code, label: labels.get(code) ?? code })),
+    ...(activeSort ? [{ kind: "sort" as const, code: sort, label: t.catalog[sort] }] : []),
+  ];
   const resultStatus = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <p role="status" className={`text-sm font-medium ${muted}`}>{fill(t.catalog.resultCount, { count: number.format(results.length) })}</p>
+      <p role="status" className={`text-sm font-medium ${muted}`}>{resultCount}</p>
       {activeCount > 0 && (
         <>
           <p className={`text-sm ${muted}`}>{fill(t.catalog.filterCount, { count: number.format(activeCount) })}</p>
@@ -281,19 +281,47 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
       </header>
       {wide ? (
         <>
-          <div className={`sticky top-[calc(var(--hosted-header-height,0px)+var(--hosted-sidebar-bar,0px))] z-20 rounded-xl border px-1 py-[3px] lg:space-y-1 lg:p-2 ${surface}`}>
+          <div data-dark={darkMode} className={`hosted-catalog-toolbar sticky z-20 space-y-1 rounded-xl border px-2 py-1 shadow-sm lg:py-1.5 ${surface}`}>
             <div className="flex min-w-0 items-center gap-2">
               {searchField}
               <div className="lg:hidden">
-                <HostedSheet title={t.catalog.filters} closeLabel={t.close} darkMode={darkMode}
-                  trigger={<button type="button" className={`${chip} max-w-36 break-words`}>{fill(t.catalog.filtersButton, { count: number.format(activeCount) })}</button>}>
+                <HostedSheet title={t.catalog.filters} closeLabel={t.close} darkMode={darkMode} trigger={{
+                  className: `${chip} max-w-36 break-words`,
+                  children: fill(t.catalog.filtersButton, { count: number.format(activeCount) }),
+                }}>
                   <div className="space-y-3">{resultStatus}{filterControls}</div>
                 </HostedSheet>
               </div>
+              <div className="hidden min-w-0 items-center gap-2 lg:flex">
+                {filterGroups.map(({ label, choices }) => (
+                  <CatalogFilterPopover key={label} label={label} chip={chip} surface={surface}>{choices}</CatalogFilterPopover>
+                ))}
+              </div>
+              <p role="status" className={`hosted-catalog-result-count hidden shrink-0 text-sm font-medium lg:block ${muted}`}>{resultCount}</p>
             </div>
-            <div className="hidden lg:block">{filterControls}{resultStatus}</div>
+            {activeChips.length > 0 && (
+              <div className="hidden min-w-0 items-center gap-2 lg:flex">
+                <ul className="flex min-w-0 gap-2 overflow-x-auto p-0.5 [scrollbar-width:thin]">
+                  {activeChips.map(({ kind, code, label }) => (
+                    <li key={`${kind}:${code}`} className="max-w-full shrink-0">
+                      <button type="button" onClick={() => {
+                        searchInput.current?.focus({ preventScroll: true });
+                        if (kind === "sort") update({ ...state, sort: null });
+                        else toggle(kind, code);
+                      }} aria-label={fill(t.catalog.removeFilter, { filter: label })} className={`${chip} inline-flex max-w-full items-center gap-1`}>
+                        <span className="truncate">{label}</span><span aria-hidden="true">×</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" onClick={() => {
+                  searchInput.current?.focus({ preventScroll: true });
+                  update({ ...state, lang: [], cat: [], sort: null });
+                }} className={chip}>{t.catalog.clear}</button>
+              </div>
+            )}
           </div>
-          <p role="status" className={`text-sm ${muted} lg:hidden`}>{fill(t.catalog.resultCount, { count: number.format(results.length) })}</p>
+          <p role="status" className={`text-sm ${muted} lg:hidden`}>{resultCount}</p>
         </>
       ) : <>{searchField}{filterControls}{resultStatus}</>}
       {data.disclaimer && <p className={`text-xs ${muted}`}>{data.disclaimer}</p>}
@@ -326,6 +354,26 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
             : cardList.current?.querySelector<HTMLAnchorElement>(`[data-video-id="${detail.id}"]`) ?? searchInput.current} />
       )}
     </div>
+  );
+}
+
+function CatalogFilterPopover({ label, chip, surface, children }: {
+  label: string;
+  chip: string;
+  surface: string;
+  children: ReactNode;
+}) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger className={`${chip} inline-flex items-center gap-1 whitespace-nowrap`}>
+        {label}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg>
+      </Popover.Trigger>
+      <Popover.Content align="start" sideOffset={8} collisionPadding={8} aria-label={label}
+        className={`max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[var(--radix-popover-content-available-width)] overflow-y-auto overscroll-contain rounded-xl border p-2 shadow-lg ${surface}`}>
+        <div role="group" aria-label={label} className="flex flex-wrap gap-2 p-1">{children}</div>
+      </Popover.Content>
+    </Popover.Root>
   );
 }
 

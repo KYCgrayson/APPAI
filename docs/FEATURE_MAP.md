@@ -128,6 +128,8 @@ Video ask (#146, #169) supports floating, inline and wide catalog layouts. Set `
 The [GTA 6 guides](../public/guides/gta6) are static HTML. [next.config.ts](../next.config.ts) rewrites the index and five named guide paths to public files, [middleware](../src/middleware.ts) bypasses locale routing, and [sitemap-entries.ts](../src/lib/sitemap-entries.ts) emits one locale-free URL per guide. The route list lives in [static-guides.ts](../config/static-guides.ts).
 Watch out: iframe URL allowlists and CSP in `next.config.ts` must agree; connectors are owner-maintained, and iframe-tool sessions differ from Universal App runtime sessions.
 
+The development-only, no-database [hosted page preview](../src/app/(site)/[locale]/dev/page-preview/page.tsx) combines the sidebar and video catalog at `/dev/page-preview`. Use `?dark=1` for dark mode or `?layout=stack` to preview the catalog without the sidebar.
+
 ### video-moments — Hosted videos and timestamped key moments
 
 Validates provider/file URLs, normalizes moments and optional SEO metadata, and renders server-side timestamp links, VideoObject/Clip JSON-LD and click-to-load players. SDK-free provider control, native file seeking and same-page history navigation share localized status and fallback links. Legacy provider/file rows retain their media rendering; unknown stored web URLs use external link cards.

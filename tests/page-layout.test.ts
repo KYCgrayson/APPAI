@@ -36,6 +36,25 @@ test("catalog/sidebar example passes preview with zero warnings and renders dire
   assert.doesNotMatch(html, /aria-label="Language"/);
 });
 
+test("hosted catalog server-renders responsive triggers and opaque sticky surfaces", async () => {
+  for (const darkMode of [false, true]) {
+    const html = await renderHtml(createElement(PageRenderer, { page: { ...example, darkMode } }));
+    const sidebarBar = html.match(/<div class="hosted-sidebar-bar[^>]*>([\s\S]*?)<\/button>/)?.[0] ?? "";
+    const toolbar = html.match(/<div[^>]*class="hosted-catalog-toolbar[^>]*>/)?.[0] ?? "";
+    const background = darkMode ? /\bbg-gray-900\b/ : /\bbg-white\b/;
+    assert.match(sidebarBar, background);
+    assert.match(sidebarBar, /<button[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"/);
+    assert.match(toolbar, background);
+    assert.match(html, /<button[^>]*aria-haspopup="dialog"[^>]*>Filters \(0\)<\/button>/);
+  }
+
+  const css = readFileSync(new URL("../src/templates/shared/hosted-layout.css", import.meta.url), "utf8");
+  assert.match(css, /\.hosted-sheet,\s*\.hosted-sidebar-bar\s*{\s*background-color: #fff;/);
+  assert.match(css, /\.hosted-sheet\[data-dark="true"\][^{]*{\s*background-color: var\(--color-gray-900, #111827\);/);
+  assert.match(css, /\.hosted-sheet-backdrop\s*{\s*background-color: rgb\(0 0 0 \/ 60%\);/);
+  assert.match(css, /top: calc\(var\(--hosted-header-height, 0px\) \+ var\(--hosted-sidebar-bar, 0px\)\);/);
+});
+
 test("public discovery exposes the catalog mode, layout fields and example", async () => {
   const registry = await sectionRegistry(new NextRequest("https://appai.info/api/v1/sections?format=jsonschema&type=video-ask"));
   const schema = await registry.json();
