@@ -7,7 +7,8 @@ import { ACCESS_REFRESH_SECONDS, refreshAccessToken, tokenAccess } from "../src/
 // Next installs this global in its runtime; its request store needs it.
 (globalThis as { AsyncLocalStorage?: unknown }).AsyncLocalStorage = AsyncLocalStorage;
 const { workAsyncStorage } = await import("next/dist/server/app-render/work-async-storage.external.js");
-const { dbQueryLine, dbQueryLogEnabled, logDbQuery } = await import("../src/lib/db-query-log.ts");
+const { workUnitAsyncStorage } = await import("next/dist/server/app-render/work-unit-async-storage.external.js");
+const { dbQueryLine, dbQueryLogEnabled, logDbQuery, readQueryContext } = await import("../src/lib/db-query-log.ts");
 
 // #92-E: public traffic must not reach the database.
 
@@ -94,12 +95,12 @@ test("tokens without claims fall back like a missing database user", () => {
   assert.deepEqual(tokenAccess({ role: "USER", organizationId: 5 as unknown as string }), { organizationId: null, role: "USER" });
 });
 
-test("query log lines carry route, model, operation and duration only", async () => {
+test("query log lines carry route, auth class, model, operation and duration only", async () => {
   assert.equal(dbQueryLogEnabled({}), true);
   assert.equal(dbQueryLogEnabled({ DB_QUERY_LOG: "0" }), false);
   assert.equal(dbQueryLogEnabled({ NEXT_PHASE: "phase-production-build" }), false);
-  assert.equal(dbQueryLine({ route: "/p/[...segments]", model: "HostedPage", operation: "findFirst", ms: 3.6, ok: true }),
-    '[db-query] {"route":"/p/[...segments]","model":"HostedPage","op":"findFirst","ms":4,"ok":true}');
+  assert.equal(dbQueryLine({ route: "/p/[...segments]", auth: "anon", model: "HostedPage", operation: "findFirst", ms: 3.6, ok: true }),
+    '[db-query] {"route":"/p/[...segments]","auth":"anon","model":"HostedPage","op":"findFirst","ms":4,"ok":true}');
   const lines: string[] = [];
   const originalLog = console.log;
   console.log = (line: string) => { lines.push(line); };
@@ -110,9 +111,59 @@ test("query log lines carry route, model, operation and duration only", async ()
     await assert.rejects(logDbQuery(undefined, "$queryRaw", async () => { throw new Error("boom"); }));
   } finally { console.log = originalLog; }
   assert.equal(lines.length, 2);
-  assert.deepEqual(JSON.parse(lines[0].slice("[db-query] ".length)), { route: "/[locale]/login", model: "User", op: "findUnique", ms: JSON.parse(lines[0].slice(11)).ms, ok: true });
+  assert.deepEqual(JSON.parse(lines[0].slice("[db-query] ".length)), { route: "/[locale]/login", auth: "(none)", model: "User", op: "findUnique", ms: JSON.parse(lines[0].slice(11)).ms, ok: true });
   assert.doesNotMatch(lines.join("\n"), /secret/);
-  assert.deepEqual({ ...JSON.parse(lines[1].slice(11)), ms: 0 }, { route: "(none)", model: "$raw", op: "$queryRaw", ms: 0, ok: false });
+  assert.deepEqual({ ...JSON.parse(lines[1].slice(11)), ms: 0 }, { route: "(none)", auth: "(none)", model: "$raw", op: "$queryRaw", ms: 0, ok: false });
+});
+
+// Minimal stand-ins for Next's request store: cookie and header names only.
+function requestStore(cookieNames: string[], headerNames: string[] = []) {
+  return {
+    type: "request",
+    cookies: { getAll: () => cookieNames.map((name) => ({ name, value: "never-logged-value" })) },
+    headers: { has: (name: string) => headerNames.includes(name) },
+  } as unknown as Parameters<typeof workUnitAsyncStorage.run>[0];
+}
+
+test("query log tells cookieless public requests from signed-in ones", async () => {
+  const work = { route: "/p/[...segments]" } as Parameters<typeof workAsyncStorage.run>[0];
+  const inRequest = (store: Parameters<typeof workUnitAsyncStorage.run>[0]) =>
+    workAsyncStorage.run(work, () => workUnitAsyncStorage.run(store, () => readQueryContext()));
+
+  assert.deepEqual(await inRequest(requestStore([])), { route: "/p/[...segments]", auth: "anon" });
+  assert.deepEqual(await inRequest(requestStore(["NEXT_LOCALE", "_ga"])), { route: "/p/[...segments]", auth: "anon" });
+  for (const name of ["authjs.session-token", "__Secure-authjs.session-token", "__Secure-authjs.session-token.0", "next-auth.session-token"]) {
+    assert.equal((await inRequest(requestStore(["NEXT_LOCALE", name]))).auth, "session", name);
+  }
+  assert.equal((await inRequest(requestStore(["authjs.csrf-token", "authjs.callback-url"]))).auth, "anon", "CSRF cookies are not a session");
+  assert.equal((await inRequest(requestStore([], ["authorization"]))).auth, "bearer");
+  assert.equal((await inRequest(requestStore(["authjs.session-token"], ["authorization"]))).auth, "session");
+  const cacheFill = { type: "unstable-cache" } as unknown as Parameters<typeof workUnitAsyncStorage.run>[0];
+  assert.equal((await inRequest(cacheFill)).auth, "shared", "cache fills are not attributed to a visitor");
+
+  const lines: string[] = [];
+  const originalLog = console.log;
+  console.log = (line: string) => { lines.push(line); };
+  try {
+    await workAsyncStorage.run(work, () => workUnitAsyncStorage.run(requestStore(["__Secure-authjs.session-token"]),
+      () => logDbQuery("User", "findUnique", async () => null)));
+  } finally { console.log = originalLog; }
+  assert.equal(JSON.parse(lines[0].slice(11)).auth, "session");
+  assert.doesNotMatch(lines[0], /never-logged-value|session-token/, "cookie names and values stay out of the log");
+});
+
+test("query log degrades to (unknown) when Next's request stores change shape", () => {
+  assert.deepEqual(readQueryContext(null, null), { route: "(unknown)", auth: "(unknown)" });
+  assert.deepEqual(readQueryContext({}, {}), { route: "(unknown)", auth: "(unknown)" });
+  assert.deepEqual(readQueryContext({ workAsyncStorage: { getStore: "renamed" } }, { workUnitAsyncStorage: null }),
+    { route: "(unknown)", auth: "(unknown)" });
+  const throwing = { getStore() { throw new Error("internal API changed"); } };
+  assert.deepEqual(readQueryContext({ workAsyncStorage: throwing }, { workUnitAsyncStorage: throwing }),
+    { route: "(unknown)", auth: "(unknown)" });
+  const badCookies = { getStore: () => ({ cookies: { getAll: () => { throw new Error("changed"); } } }) };
+  assert.deepEqual(readQueryContext({ workAsyncStorage: { getStore: () => ({ route: 42 }) } }, { workUnitAsyncStorage: badCookies }),
+    { route: "(none)", auth: "(unknown)" });
+  assert.deepEqual(readQueryContext(), { route: "(none)", auth: "(none)" }, "outside a request, the real stores are empty");
 });
 
 test("public pages refresh on publish, with only a one-day safety timer", () => {
