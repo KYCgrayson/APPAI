@@ -1,0 +1,18 @@
+{
+  "app-landing.example.json": "d0000904e4aa404b9eb5e4d9f5eaa79ec3cbf63b15940a7bf2ee055ff5a59473",
+  "company-service.example.json": "4dbf85369b33495fc7a39e43c69117e547f055188ec060b80b5fd8ff53d03cfe",
+  "event.example.json": "df01d7f9a70b0aa7b4e2d391a5d12b077af85894c25220a15f70e3135e005c9f",
+  "game.example.json": "7e2457af5c08da8b267a4bc78ec5ffade4f5161b0d4789a43d954619a3a19712",
+  "guess-duel.example.json": "cfec18203fb779f19a626fbcdd24ca226420b5d965af6099808a1e120d4fd84a",
+  "hiring.example.json": "f430528ded3f1b99d3621c7fff6975abd2f1b0e2c68ee47a649ea59d6cb8fe23",
+  "iframe-tool.example.json": "9ab4d0f2055a8660f7be27f535ba909c2cc4a14999f1585068f04a9e9d4f8efc",
+  "link-in-bio.example.json": "490aa1e2b5035bf636cbf61b79c094d4481c0a7fcc4598065b9444429db98f15",
+  "person-site.example.json": "1a4db3207748f99a821b094694bbe7414ba9de307910fd3a133340ddd7e16a93",
+  "portfolio.example.json": "a670679862fa24fb857210ea38e11e00df2af6df0c5fe5520f5cb414485be683",
+  "product.example.json": "e3e2f69463e4d4a37f40ab833b3a512a7866e559dd687ebc1ceed2f23b94137e",
+  "profile.example.json": "14bbef6bcf9eb62e6fb3bd7a3603db1c1ca502a09590a08eaa6844efe32c8f0c",
+  "saas-landing.example.json": "52419c8a238e046ebeffc82d5f7d66addb700c9e5d3e95c50b9cd265a653eb3f",
+  "video-digest-mp4.example.json": "e6a45f957d7c299374ea660028664c01d52827699b4ac92efd3c44fea778b9af",
+  "video-digest-youtube.example.json": "007a0ff96e445c18aaea19854ea89fb607e004da3d3d0b7013a88613a8eb1952",
+  "video-digest.example.json": "2d7a341e05161ce54cb83816a749f78d4e6fedded04372c03f7511488cdca328"
+}

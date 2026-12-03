@@ -65,6 +65,9 @@ export default async function HostedPageLayout({ params, children }: Props) {
   const darkMode = !parsed.subpage && !!renderedPage.darkMode;
   const themeColor = (darkMode ? renderedPage.themeColor : page.themeColor) || "#000000";
   const content = normalizeHostedContent(page.content);
+  const displayedContent = childPage ? normalizeHostedContent(childPage.content) : content;
+  const hasStickyBodyControls = !parsed.subpage && (displayedContent.layout === "sidebar"
+    || displayedContent.sections.some(section => section.type === "video-ask" && section.data.mode === "catalog"));
   const logo = hostedHeaderLogo({ ...page, content }, darkMode);
   const downloadSection = content.sections.find(s => s.type === "download");
   const appStoreUrl = contentString(downloadSection?.data.appStoreUrl) || contentString(content.appStoreUrl);
@@ -244,7 +247,7 @@ export default async function HostedPageLayout({ params, children }: Props) {
           header runs out of space use group-data-[cramped=true]/chrome:!hidden.
           The hamburger shows when cramped OR below the md breakpoint. */}
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b">
-        <AdaptiveChrome compact={!isRootPage}>
+        <AdaptiveChrome compact={!isRootPage} trackStickyOffset={hasStickyBodyControls}>
           {isRootPage ? branding : (
             <div className="flex min-w-0 shrink items-center gap-1 md:gap-2 md:shrink-0 group-data-[cramped=true]/chrome:!shrink">
               <a href={rootHref} aria-label={navigation.home} title={navigation.home} data-chrome-aria-label="home" data-chrome-title="home"

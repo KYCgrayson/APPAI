@@ -42,6 +42,18 @@ This platform gives you full control over visual design. Every parameter below i
 
 PERSON pages are live at `/p/{slug}` when published with `isPublished: true`, but appear in the AppAI directory only after AppAI review. POST defaults to `isPublished: false` (a draft).
 
+### Page layout
+
+| Field | Behavior |
+|---|---|
+| `content.layout` | `"stack"` (default) renders sections in one column. `"sidebar"` adds a sticky rail from 1024px with its own scroll area. Phones show the rail's content above the sections and keep a button for its sheet below the site header. |
+| `content.sidebar.position` | `"left"` (default) or `"right"` on desktop. |
+| `content.sidebar.title` | Optional title for the rail and mobile button. Defaults to localized “Guides”. |
+| `content.sidebar.text` | Optional Markdown, up to 600 characters. |
+| `content.sidebar.links` | Optional `[{ label, href, description? }]`; href is HTTPS or a same-site `/path`. Omit to list visible published child pages in navigation order (`navOrder`, then creation order), using their localized titles. Use `[]` for an intentionally empty list. |
+
+`POST /api/v1/pages/preview` and `?dryRun=true` report invalid layout and sidebar fields as warnings. Discover the fields in `pageContentFields` from `GET /api/v1/sections`. See the [catalog and sidebar example](https://appai.info/spec/examples/video-catalog.example.json).
+
 ### Public visibility and App bindings
 
 | Record | Public when |
@@ -92,7 +104,7 @@ Every section supports `id` (anchor for `#links`). Use kit backgroundColors when
 | [`sponsors`](https://appai.info/spec/sections#sponsors) | Logo wall for partners/sponsors. |
 | [`contact`](https://appai.info/spec/sections#contact) | Contact info (email, phone, address) with optional external form link. |
 | [`links`](https://appai.info/spec/sections#links) | Link buttons (Linktree-style). Max 6 items recommended. |
-| [`about`](https://appai.info/spec/sections#about) | Long-form text content (Markdown supported). |
+| [`about`](https://appai.info/spec/sections#about) | Long-form Markdown, including GFM tables and inline timestamp links. |
 | [`action`](https://appai.info/spec/tools#action) | Interactive buttons that send HTTP requests to custom URLs (webhooks, API triggers). |
 | [`form`](https://appai.info/spec/tools#form) | Real HTML form with server-side relay. Supports `mailto:` and `https://` webhook destinations. |
 | [`media-downloader`](https://appai.info/spec/tools#media-downloader) | Interactive video/audio downloader. Requires a yt-dlp backend API. |

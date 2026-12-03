@@ -175,26 +175,42 @@ Requires the Video Subtitle backend service implementing the AppAI Video Subtitl
 
 ### video-ask
 
-Set `source` for a browser-searchable video catalog, or `connector` for an owner-registered search backend. Use `mode: "inline"` to show the catalog on the page. The default floating mode opens it from the Ask button.
+Set `source` for a browser-searchable video catalog or `connector` for an owner-registered search backend.
+
+| `data.mode` | Behavior |
+|---|---|
+| `"floating"` (default) | Opens from the Ask button. |
+| `"inline"` | Renders an open panel at the section's position. |
+| `"catalog"` | Requires `source.type: "static"`. Wide grid with sticky search, filters and sorting. One column on phones, two from 640px and three from 1024px. Mobile filters open in a sheet and apply live. |
 
 ```json
 { "type": "video-ask", "data": {
-    "mode": "inline",
-    "source": { "type": "static", "url": "/data/video-ask/example.json" }
+    "mode": "catalog",
+    "source": { "type": "static", "url": "/data/video-ask/open-film-example.json" }
 }}
 ```
 
-A static source accepts a same-origin path or an HTTPS URL. A cross-origin host must allow browser reads via CORS. Existing `video-ask-static/1` catalogs can add these optional fields.
+A static source accepts a same-origin path or an HTTPS URL. Cross-origin hosts must allow anonymous browser reads via CORS. See the [example page](https://appai.info/spec/examples/video-catalog.example.json) and its [catalog JSON](https://appai.info/data/video-ask/open-film-example.json).
+
+| Required `video-ask-static/1` fields | Shape |
+|---|---|
+| Catalog | `format: "video-ask-static/1"`, `topic`, localized `title`, `generated_at`, `stats: { videos, languages }`, `categories: [{ code, count, labels }]`, `videos`. |
+| Video | 11-character YouTube `id`, HTTPS YouTube `url`, HTTPS `thumb`, `title`, `channel`, `lang`, primary `category`, `categories`, `views`, `upload_date` (ISO date), `duration` (seconds), `embeddable` (boolean), localized `summary`, `search` (keywords). |
+
+Optional fields:
 
 | Field | Type | Behavior |
 |---|---|---|
 | `aliases` | `string[][]` | Each group contains equivalent words or phrases, including translations. Searching one phrase can match another phrase in the group. Overlapping groups merge. |
 | `stopwords` | `string[]` | Catalog-specific words or phrases to ignore in queries and indexed text. |
 | `videos[].terms` | `Record<locale, string>` | Searchable transcript terms by locale. Add them when supported by the video transcript. |
+| `videos[].guides` | `[{ href, title, t?, anchor? }]` | Guide links shown on the video detail panel. `href` is an HTTPS URL or same-site `/path`. `t` is the non-negative integer second cited in the source video. `anchor` is the guide fragment without `#`; the renderer adds it to the guide URL. |
+
+Static cards keep their original YouTube link for modified clicks. An ordinary click opens the video details, localized summary and guide links. If `embeddable` is true, tapping the thumbnail loads an official privacy-enhanced YouTube embed from the start. Bundled catalogs under `/data/video-ask/` also render direct video links in the initial HTML. Other catalogs load in the browser.
 
 Search folds Traditional and Simplified Chinese and weights title, summary (including points), transcript terms, and keywords in descending order. Cards list the matched fields and highlight the matched terms. Language and category chips combine selections with OR within a group and AND across groups and with the query. A single-language catalog hides the language chips. Results default to relevance during search and to views while browsing. Views and newest are always available. The list shows 24 at a time and suggests clearing a filter group when doing so would reveal matches.
 
-Shareable URL parameters are `va.q`, repeated `va.lang` and `va.cat`, and `va.sort` (`relevance`, `views`, or `newest`). Additional static video catalogs use `va.2`, `va.3`, and so on in section order. Typing updates the current history entry after a short pause. Filter and sort changes add an entry so Back and Forward can restore the selections.
+Shareable URL parameters are `va.q`, repeated `va.lang` and `va.cat`, `va.sort` (`relevance`, `views`, or `newest`), and `va.v` (video ID). Opening a card adds a history entry so Back closes the details. Additional static video catalogs use `va.2`, `va.3`, and so on in section order. Typing updates the current history entry after a short pause. Filter and sort changes add an entry so Back and Forward can restore the selections.
 
 ### tool
 ```json

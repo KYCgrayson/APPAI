@@ -5,6 +5,7 @@ export type CatalogFilter = "lang" | "cat";
 export type CatalogState = Record<CatalogFilter, string[]> & {
   query: string;
   sort: CatalogSort | null;
+  videoId?: string;
 };
 
 export const CATALOG_QUERY_LIMIT = 300;
@@ -18,13 +19,15 @@ export function catalogSort({ query, sort }: CatalogState): CatalogSort {
 export function parseCatalogState(
   params: URLSearchParams,
   namespace: string,
-  options: Record<CatalogFilter, readonly string[]>,
+  options: Record<CatalogFilter, readonly string[]> & { videos?: ReadonlySet<string> },
 ): CatalogState {
   const selected = (key: CatalogFilter) =>
     [...new Set(params.getAll(`${namespace}.${key}`))].filter(value => options[key].includes(value));
   const query = (params.get(`${namespace}.q`) ?? "").slice(0, CATALOG_QUERY_LIMIT);
   const sort = params.get(`${namespace}.sort`);
+  const videoId = params.get(`${namespace}.v`);
   return {
+    ...(videoId && options.videos?.has(videoId) ? { videoId } : {}),
     query,
     lang: options.lang.length > 1 ? selected("lang") : [],
     cat: selected("cat"),
@@ -34,12 +37,13 @@ export function parseCatalogState(
 
 export function serializeCatalogState(params: URLSearchParams, namespace: string, state: CatalogState): URLSearchParams {
   const result = new URLSearchParams(params);
-  for (const key of ["q", ...FILTERS, "sort"]) result.delete(`${namespace}.${key}`);
+  for (const key of ["q", ...FILTERS, "sort", "v"]) result.delete(`${namespace}.${key}`);
   if (state.query) result.set(`${namespace}.q`, state.query.slice(0, CATALOG_QUERY_LIMIT));
   for (const key of FILTERS) {
     for (const value of state[key]) result.append(`${namespace}.${key}`, value);
   }
   if (state.sort && (state.sort !== "relevance" || state.query.trim())) result.set(`${namespace}.sort`, state.sort);
+  if (state.videoId) result.set(`${namespace}.v`, state.videoId);
   return result;
 }
 

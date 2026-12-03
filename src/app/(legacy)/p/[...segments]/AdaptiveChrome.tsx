@@ -22,7 +22,11 @@ import { useEffect, useRef } from "react";
  * (fewer children) then declaring it fits (of course it does — everything
  * moved into the drawer).
  */
-export function AdaptiveChrome({ children, compact = false }: { children: React.ReactNode; compact?: boolean }) {
+export function AdaptiveChrome({ children, compact = false, trackStickyOffset = false }: {
+  children: React.ReactNode;
+  compact?: boolean;
+  trackStickyOffset?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +54,15 @@ export function AdaptiveChrome({ children, compact = false }: { children: React.
 
     check();
 
+    const header = trackStickyOffset ? el.closest("header") : null;
+    const shell = header?.parentElement;
+    const measureHeight = () => {
+      if (header && shell) shell.style.setProperty("--hosted-header-height", `${header.offsetHeight}px`);
+    };
+    measureHeight();
+    const headerObserver = header ? new ResizeObserver(measureHeight) : null;
+    if (header) headerObserver?.observe(header);
+
     const ro = new ResizeObserver(check);
     ro.observe(el);
 
@@ -61,8 +74,10 @@ export function AdaptiveChrome({ children, compact = false }: { children: React.
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      headerObserver?.disconnect();
+      shell?.style.removeProperty("--hosted-header-height");
     };
-  }, []);
+  }, [trackStickyOffset]);
 
   return (
     <div

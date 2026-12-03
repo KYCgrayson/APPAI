@@ -1,9 +1,16 @@
 import { Converter } from "opencc-js/t2cn";
 import { z } from "zod";
+import { isPublisherLink } from "./publisher-link.ts";
 
 const localizedText = z.record(z.string(), z.string());
 const count = z.number().int().nonnegative();
 const category = z.object({ code: z.string(), count, labels: localizedText });
+const guide = z.object({
+  href: z.string().refine(isPublisherLink, "Expected an HTTPS URL or same-site /path"),
+  title: z.string().trim().min(1),
+  t: count.optional(),
+  anchor: z.string().regex(/^[^#\s\p{Cc}]+$/u, "Expected a fragment without its leading #").optional(),
+});
 const video = z.object({
   id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
   url: z.url({ protocol: /^https$/, hostname: /^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/ }),
@@ -21,6 +28,7 @@ const video = z.object({
   summary: localizedText,
   search: z.string(),
   terms: localizedText.optional(),
+  guides: z.array(guide).optional(),
 });
 
 const catalog = z.object({
@@ -37,6 +45,12 @@ const catalog = z.object({
 
 export type StaticVideoCatalog = z.infer<typeof catalog>;
 export type StaticVideo = z.infer<typeof video>;
+
+export function videoGuideHref({ href, anchor }: StaticVideoGuide): string {
+  return anchor ? `${href.split("#", 1)[0]}#${anchor}` : href;
+}
+
+type StaticVideoGuide = z.infer<typeof guide>;
 
 export function parseStaticVideoCatalog(value: unknown): StaticVideoCatalog | null {
   const result = catalog.safeParse(value);

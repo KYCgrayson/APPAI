@@ -62,3 +62,21 @@ test("catalog URL state round-trips repeated filter keys without touching other 
   assert.deepEqual(parseCatalogState(malformed, "va", { ...options, lang: ["en"] }).lang, []);
   assert.equal(parseCatalogState(new URLSearchParams("va.sort=relevance"), "va", options).sort, null);
 });
+
+test("video deep links resolve against catalog ids and preserve filter namespaces", () => {
+  const videoId = sample.id;
+  const options = { lang: ["en", "ja"], cat: ["tips"], videos: new Set([videoId]) };
+  const params = new URLSearchParams(`va.q=paper&va.lang=en&va.v=${videoId}&va.2.v=KEEP&next=1`);
+  const cold = parseCatalogState(params, "va", options);
+  assert.equal(cold.videoId, videoId);
+  assert.equal(cold.query, "paper");
+  assert.deepEqual(cold.lang, ["en"]);
+  assert.equal(parseCatalogState(params, "va.2", options).videoId, undefined);
+  const closed = serializeCatalogState(params, "va", { ...cold, videoId: undefined });
+  assert.equal(closed.has("va.v"), false);
+  assert.equal(closed.get("va.2.v"), "KEEP");
+  assert.equal(closed.get("next"), "1");
+  const reopened = serializeCatalogState(closed, "va", cold);
+  assert.deepEqual(parseCatalogState(reopened, "va", options), cold);
+  assert.equal(parseCatalogState(closed, "va", options).videoId, undefined);
+});

@@ -7,6 +7,7 @@ const examples: Record<string, string> = {
   ...Object.fromEntries(PRESET_DEFS.map(p => [p.exampleFile, "application/json"])),
   "placeholder-logo.png": "image/png",
   "publish-person-site.mjs": "text/javascript",
+  "video-catalog.example.json": "application/json",
   "person-site.example.json": "application/json",
   "guess-duel.example.json": "application/json",
   "placeholder.svg": "image/svg+xml",

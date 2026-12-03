@@ -193,3 +193,31 @@ test("match evidence stays valid when normalization shifts offsets", () => {
   const search = createStaticVideoSearch({ ...catalog, videos: [item] });
   assert.deepEqual(search("moon", "en")[0].matches, [{ field: "title", terms: ["moon"] }]);
 });
+
+test("guide metadata validates same-site and HTTPS destinations, timestamps and anchors", async () => {
+  const { videoGuideHref } = await import("../src/lib/video-ask-static.ts");
+  const guides = [
+    { href: "/guide?t=1#old", title: "Guide", t: 0, anchor: "scene-1" },
+    { href: "https://guides.example/guide", title: "Guide" },
+  ];
+  const parseWith = (value: unknown) => parseStaticVideoCatalog({ ...raw, videos: [{ ...raw.videos[0], guides: value }] });
+  assert.deepEqual(parseWith(guides)?.videos[0].guides, guides);
+  assert.equal(videoGuideHref(guides[0]), "/guide?t=1#scene-1");
+  assert.equal(videoGuideHref(guides[1]), guides[1].href);
+  for (const invalid of [
+    { href: "javascript:alert(1)" }, { href: "//offsite.example" }, { href: "/\\offsite.example" },
+    { href: "http://guide.example" }, { href: "https://user:pass@guide.example" },
+    { href: "/" + String.fromCharCode(9) + "/offsite.example" },
+    { title: "  " }, { t: -1 }, { t: 0.5 }, { anchor: "#scene" }, { anchor: "bad fragment" },
+  ]) assert.equal(parseWith([{ ...guides[0], ...invalid }]), null, JSON.stringify(invalid));
+  assert.equal(parseWith({ href: "/guide", title: "Guide" }), null);
+  assert.ok(parseWith(undefined));
+});
+
+test("catalog mode accepts static sources and requires one through the page validator", () => {
+  const page = (data: unknown) => ({ title: "Video Catalog", slug: "video-catalog", content: { sections: [{ type: "video-ask", data }] } });
+  assert.equal(createPageSchema.safeParse(page({ mode: "catalog", source: { type: "static", url: "/data/catalog.json" } })).success, true);
+  const result = createPageSchema.safeParse(page({ mode: "catalog", connector: "video-subtitle" }));
+  assert.equal(result.success, false);
+  if (!result.success) assert.ok(result.error.issues.some(issue => issue.path.join(".") === "content.sections.0.data.source"));
+});

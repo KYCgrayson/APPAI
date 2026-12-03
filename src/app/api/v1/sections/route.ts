@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   SECTION_DEFS,
   COMMON_SECTION_FIELDS,
+  PAGE_CONTENT_FIELDS,
   type SectionFieldDef,
 } from "@/lib/template-registry";
 
@@ -124,12 +125,13 @@ export async function GET(request: NextRequest) {
         ...dataSchema,
       };
     }
-    return NextResponse.json({ ...recovery, icons: ICON_NAMES, logoGuidance: LOGO_GUIDANCE, $schema: "https://json-schema.org/draft/2020-12/schema", sections: schemas });
+    return NextResponse.json({ ...recovery, icons: ICON_NAMES, logoGuidance: LOGO_GUIDANCE, $schema: "https://json-schema.org/draft/2020-12/schema", pageContentFields: Object.fromEntries(PAGE_CONTENT_FIELDS.map(field => [field.name, fieldToJsonSchema(field)])), sections: schemas });
   }
 
   return NextResponse.json({
     icons: ICON_NAMES, logoGuidance: LOGO_GUIDANCE,
     ...recovery,
+    pageContentFields: PAGE_CONTENT_FIELDS,
     sections: enriched,
     total: enriched.length,
   });

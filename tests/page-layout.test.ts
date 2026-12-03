@@ -1,0 +1,139 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+import { createElement } from "react";
+import { ICON_NAMES } from "../src/components/ui/icon-data.ts";
+import { resolveHostedSidebar, sidebarChildLinks, usesDefaultSidebarLinks } from "../src/lib/page-layout.ts";
+import { checkPagePreview } from "../src/lib/page-preview.ts";
+import { fixtureDb, registerDirectoryFixtures, registerHostedHeaders, registerHostedRenderLoader } from "./helpers/hosted-render-loader.mjs";
+import { renderHtml } from "./helpers/render-html.mjs";
+import { page } from "./fixtures/pr5-pages.ts";
+
+const hooks = [registerHostedRenderLoader(), registerDirectoryFixtures(), registerHostedHeaders()];
+test.after(() => hooks.reverse().forEach(hook => hook.deregister()));
+const { PageRenderer } = await import("../src/templates/shared/PageRenderer.tsx");
+const { AboutSection } = await import("../src/templates/sections/AboutSection.tsx");
+const { NextRequest } = await import("next/server");
+const { GET: sectionRegistry } = await import("../src/app/api/v1/sections/route.ts");
+const { GET: servedExample } = await import("../src/app/spec/examples/[name]/route.ts");
+const { default: HostedPage } = await import("../src/app/(legacy)/p/[...segments]/page.tsx");
+const examplesDir = new URL("../docs/examples/", import.meta.url);
+const readJson = (url: URL) => JSON.parse(readFileSync(url, "utf8"));
+const example = readJson(new URL("video-catalog.example.json", examplesDir));
+
+test("catalog/sidebar example passes preview with zero warnings and renders direct video links", async () => {
+  const result = checkPagePreview(example, ICON_NAMES);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings, []);
+
+  const html = await renderHtml(createElement(PageRenderer, { page: example, catalogQuery: "va.v=YE7VzlLtp-4" }));
+  assert.match(html, /hosted-sidebar-rail/);
+  assert.match(html, /data-video-ask="catalog"/);
+  assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=YE7VzlLtp-4"/);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.doesNotMatch(html, /aria-label="Language"/);
+});
+
+test("public discovery exposes the catalog mode, layout fields and example", async () => {
+  const registry = await sectionRegistry(new NextRequest("https://appai.info/api/v1/sections?format=jsonschema&type=video-ask"));
+  const schema = await registry.json();
+  assert.deepEqual(schema.sections["video-ask"].properties.mode.enum, ["floating", "inline", "catalog"]);
+  assert.deepEqual(schema.pageContentFields.layout.enum, ["stack", "sidebar"]);
+  assert.equal(schema.pageContentFields.sidebar.properties.text.maxLength, 600);
+  const response = await servedExample(new Request("https://appai.info/spec/examples/video-catalog.example.json"), {
+    params: Promise.resolve({ name: "video-catalog.example.json" }),
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), example);
+});
+
+test("invalid sidebar fields warn in preview without blocking the page", () => {
+  const result = checkPagePreview({ ...example, content: { ...example.content, layout: "columns", sidebar: {
+    position: "top", title: 3, text: "x".repeat(601), links: [{ label: "", href: "//offsite.example", description: true }],
+  } } });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.warnings.map(warning => warning.path), [
+    "content.layout", "content.sidebar.position", "content.sidebar.title", "content.sidebar.text",
+    "content.sidebar.links.0.label", "content.sidebar.links.0.href", "content.sidebar.links.0.description",
+  ]);
+});
+
+test("explicit sidebar links win, including an empty list, and invalid links cannot render", () => {
+  const children = [
+    { title: "Assembly", slug: "assembly", locale: "ja", isDefault: true },
+    { title: "Safety", slug: "safety-tips", locale: "ja", isDefault: false },
+  ];
+  const defaults = sidebarChildLinks(children, "workshop", "ja");
+  assert.deepEqual(defaults, [
+    { label: "Assembly", href: "/p/workshop/ja/assembly" },
+    { label: "Safety", href: "/p/workshop/ja/safety-tips" },
+  ]);
+  assert.equal(sidebarChildLinks(children, "workshop", null)[0].href, "/p/workshop/assembly");
+  assert.equal(usesDefaultSidebarLinks({ layout: "stack" }), false);
+  assert.equal(usesDefaultSidebarLinks({ layout: "sidebar" }), true);
+  assert.equal(usesDefaultSidebarLinks({ layout: "sidebar", sidebar: { links: [] } }), false);
+  assert.deepEqual(resolveHostedSidebar({ layout: "sidebar" }, defaults)?.links, defaults);
+  assert.deepEqual(resolveHostedSidebar({ layout: "sidebar", sidebar: { title: "Topics", links: [] } }, defaults)?.links, []);
+  const sidebar = resolveHostedSidebar({ layout: "sidebar", sidebar: { position: "right", links: [
+    { label: "Read", href: "/p/workshop#read" }, { label: "Unsafe", href: "javascript:alert(1)" },
+  ] } }, defaults);
+  assert.equal(sidebar?.position, "right");
+  assert.deepEqual(sidebar?.links, [{ label: "Read", href: "/p/workshop#read" }]);
+});
+
+test("hosted route defaults to visible localized child pages in nav order", async () => {
+  const content = { layout: "sidebar", sidebar: { title: "Topics" } };
+  fixtureDb.rows = [
+    page("workshop", { locale: "en", content }),
+    page("workshop", { id: "jp-root", isDefault: false, locale: "ja", content }),
+    page("repair-notes", { parentSlug: "workshop", title: "Repair notes", navOrder: 2, content }),
+    page("assembly-notes", { parentSlug: "workshop", title: "Assembly notes", navOrder: 1 }),
+    page("assembly-notes", { parentSlug: "workshop", id: "jp-assembly", title: "組み立て", isDefault: false, locale: "ja", navOrder: 1 }),
+    page("hidden-notes", { parentSlug: "workshop", hideFromNav: true }),
+    page("draft-notes", { parentSlug: "workshop", isPublished: false }),
+  ];
+  try {
+    const html = await renderHtml(await HostedPage({ params: Promise.resolve({ segments: ["workshop", "ja"] }) }));
+    const rail = html.match(/<aside[^>]*class="hosted-sidebar-rail[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+    const hrefs = [...rail.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(hrefs, ["/p/workshop/ja/assembly-notes", "/p/workshop/repair-notes"]);
+    for (const href of hrefs) {
+      assert.ok(await HostedPage({ params: Promise.resolve({ segments: href.split("/").slice(2) }) }));
+    }
+    assert.match(rail, /組み立て/);
+    assert.match(rail, /Repair notes/);
+    const child = await renderHtml(await HostedPage({ params: Promise.resolve({ segments: ["workshop", "repair-notes"] }) }));
+    assert.doesNotMatch(child, /href="\/p\/workshop\/assembly-notes"/);
+  } finally {
+    fixtureDb.rows = [];
+  }
+});
+
+test("existing examples retain byte-identical stack HTML with or without an explicit layout", async () => {
+  const hashes: Record<string, string> = readJson(new URL("./fixtures/hosted-stack-examples-a9423a9.json", import.meta.url));
+  assert.deepEqual(Object.keys(hashes), readdirSync(examplesDir).filter(file => file.endsWith(".example.json") && file !== "video-catalog.example.json"));
+  for (const [filename, hash] of Object.entries(hashes)) {
+    const published = readJson(new URL(filename, examplesDir));
+    const plain = await renderHtml(createElement(PageRenderer, { page: published }));
+    assert.equal(createHash("sha256").update(plain).digest("hex"), hash, filename);
+    const explicit = { ...published, content: { ...published.content, layout: "stack" } };
+    assert.equal(await renderHtml(createElement(PageRenderer, { page: explicit })), plain, filename);
+  }
+});
+
+test("about Markdown renders GFM tables and inline timestamp links and escapes raw HTML", async () => {
+  const html = await renderHtml(createElement(AboutSection, { themeColor: "#000000", data: {
+    text: [
+      "| Source | Scene |", "| --- | --- |",
+      "| [YouTube](https://www.youtube.com/watch?v=YE7VzlLtp-4&t=12s) | [This page](?t=12) |",
+      "", "<script>alert(1)</script>", "", "[Unsafe](javascript:alert%281%29)",
+    ].join("\n"),
+  } }));
+  assert.match(html, /<table>[\s\S]*?<th>Source<\/th>[\s\S]*?<td>/);
+  assert.match(html, /href="https:\/\/www\.youtube\.com\/watch\?v=YE7VzlLtp-4&amp;t=12s"/);
+  assert.match(html, /href="\?t=12"/);
+  assert.match(html, /&lt;script&gt;/);
+  assert.doesNotMatch(html, /<script|href="javascript:/);
+});

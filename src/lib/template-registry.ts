@@ -61,6 +61,20 @@ export const COMMON_SECTION_FIELDS: SectionFieldDef[] = [
   },
 ];
 
+export const PAGE_CONTENT_FIELDS: SectionFieldDef[] = [
+  { name: "layout", type: "string", required: false, enum: ["stack", "sidebar"], description: "Page layout. Stack is the default. Sidebar adds a desktop rail and mobile Guides sheet." },
+  { name: "sidebar", type: "object", required: false, description: "Sidebar content for layout: sidebar. Omit links to list the page’s visible children in navigation order.", fields: [
+    { name: "position", type: "string", required: false, enum: ["left", "right"], description: "Desktop rail side. Defaults to left." },
+    { name: "title", type: "string", required: false, description: "Rail and mobile button title. Defaults to localized Guides." },
+    { name: "text", type: "markdown", required: false, maxLength: 600, description: "Optional Markdown above the sidebar links." },
+    { name: "links", type: "array", required: false, description: "Explicit links. An empty array hides the automatic child links.", items: [
+      { name: "label", type: "string", required: true, description: "Link label." },
+      { name: "href", type: "url", required: true, description: "HTTPS URL or same-site /path." },
+      { name: "description", type: "string", required: false, description: "Optional link description." },
+    ] },
+  ] },
+];
+
 /** @deprecated Use COMMON_SECTION_FIELDS instead. Kept for backward compatibility. */
 export const COMMON_SECTION_FIELD: SectionFieldDef = COMMON_SECTION_FIELDS[0];
 
@@ -798,7 +812,7 @@ export const SECTION_DEFS: SectionDef[] = [
       { name: "heading", type: "string", required: false, minLength: 1, maxLength: 120, description: "Panel / section heading." },
       { name: "subheading", type: "string", required: false, minLength: 1, maxLength: 200, description: "Optional section subheading (inline mode)." },
       { name: "intro", type: "string", required: false, minLength: 1, maxLength: 500, description: "Short text shown above the search box." },
-      { name: "mode", type: "string", required: false, enum: ["floating", "inline"], description: "'floating' (default): Ask launcher bottom-right, slide-out panel, collapsible. 'inline': panel rendered open at the section's position (put it first for top of page)." },
+      { name: "mode", type: "string", required: false, enum: ["floating", "inline", "catalog"], description: "'floating' (default): Ask launcher. 'inline': open panel in the section. 'catalog': wide responsive grid with sticky search and filters, requires source.type: static." },
       { name: "source", type: "object", required: false, description: "Static catalog source with type: static and a same-origin path or HTTPS URL. See /spec/tools#video-ask for catalog fields and filters.", fields: [
         { name: "type", type: "string", enum: ["static"], required: true, description: "Static catalog source." },
         { name: "url", type: "url", required: true, description: "URL of a video-ask-static/1 catalog." },
