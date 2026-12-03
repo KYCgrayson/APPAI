@@ -120,6 +120,30 @@ export function supavisorTenantSuffix(url: URL) {
   return dot > 0 ? username.slice(dot) : "";
 }
 
+/** Normalize the administrator URL used by the one-shot Supabase migration. */
+export function supabaseMigrationTargetUrl(value: string) {
+  const message = "Target must be a Supabase session-pooler PostgreSQL URL (*.pooler.supabase.com:5432) with a role.projectref username.";
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(message);
+  }
+  if ((url.protocol !== "postgres:" && url.protocol !== "postgresql:") ||
+      !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.pooler\.supabase\.com$/i.test(url.hostname) ||
+      url.port !== "5432" || !/^[a-z0-9_]+\.[a-z0-9]+$/i.test(url.username)) {
+    throw new Error(message);
+  }
+  url.hostname = url.hostname.toLowerCase();
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase() === "pgbouncer") url.searchParams.delete(key);
+    if (["host", "hostaddr", "port", "user", "password", "dbname", "service"].includes(key.toLowerCase())) {
+      throw new Error("Target URL must specify connection credentials and endpoint in the URL authority.");
+    }
+  }
+  return url.toString();
+}
+
 export function databaseMigrationExecutorRoleGrantSql(names: AppDatabaseNames) {
   return `GRANT ${quotedIdentifier(names.migrationRole)} TO CURRENT_USER;`;
 }
@@ -246,7 +270,7 @@ export type RetargetedDatabaseProvision = {
  * Database move (#92-F): rewrite a deployment's encrypted migration/runtime
  * URLs so they reach `targetAdminUrl`'s cluster (host, port, database, pooler
  * tenant suffix) while keeping the same role, password and schema. The result
- * is what fresh provisioning against the target would have stored. Metadata
+ * uses the Supabase session pooler with transaction-pooler settings removed. Metadata
  * is treated as hostile: each decrypted URL must name the role and schema the
  * metadata claims.
  */
@@ -254,6 +278,7 @@ export function retargetDatabaseProvision(value: unknown, targetAdminUrl: string
   encryptSecret: (value: string) => string;
   decryptSecret: (value: string) => string;
 }): RetargetedDatabaseProvision {
+  const target = supabaseMigrationTargetUrl(targetAdminUrl);
   const metadata = parseMetadata(value);
   if (!metadata) throw new Error("Unrecognized managed database metadata.");
   const credentials: RetargetedDatabaseProvision["credentials"] = [];
@@ -267,7 +292,7 @@ export function retargetDatabaseProvision(value: unknown, targetAdminUrl: string
     if (url.searchParams.get("schema") !== metadata.schema) throw new Error("Stored database URL does not match its schema.");
     const password = decodeURIComponent(url.password);
     credentials.push({ role, password });
-    const next = databaseUrlForRole(targetAdminUrl, role, password, metadata.schema);
+    const next = databaseUrlForRole(target, role, password, metadata.schema);
     if (next === current) return ciphertext;
     changed = true;
     return crypto.encryptSecret(next);

@@ -1,26 +1,30 @@
--- Close Supabase's auto-generated Data API (PostgREST) over AppAI's tables (#92-F).
--- Supabase exposes the `public` schema to the `anon` and `authenticated` roles with a
--- key that ships to browsers. AppAI never uses that API: it reaches Postgres only
--- through Prisma as the table owner, which RLS does not restrict. So: enable RLS with
--- no policies (deny all through the API) and drop the API roles' grants. This covers
--- tables that exist now; re-run it after every `prisma db push`. Turning the Data API
--- off in the Supabase dashboard is the primary protection. Safe to run more than once.
+-- Run before and after the public restore. AppAI connects through Prisma as the
+-- table owner, so its queries bypass RLS. No Data API role needs AppAI privileges.
+BEGIN;
 DO $$
-DECLARE t record;
+DECLARE
+  role_name name;
+  object_kind text;
+  t record;
 BEGIN
+  FOR role_name IN SELECT rolname FROM pg_roles
+    WHERE rolname IN ('anon', 'authenticated', 'service_role')
+  LOOP
+    EXECUTE format('REVOKE ALL ON SCHEMA public FROM %I', role_name);
+    FOREACH object_kind IN ARRAY ARRAY['TABLES', 'SEQUENCES', 'FUNCTIONS', 'TYPES'] LOOP
+      -- Schema-local defaults are additive. Clear global defaults as well.
+      EXECUTE format('ALTER DEFAULT PRIVILEGES REVOKE ALL ON %s FROM %I', object_kind, role_name);
+      EXECUTE format('ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON %s FROM %I', object_kind, role_name);
+    END LOOP;
+    FOREACH object_kind IN ARRAY ARRAY['TABLES', 'SEQUENCES', 'FUNCTIONS'] LOOP
+      EXECUTE format('REVOKE ALL ON ALL %s IN SCHEMA public FROM %I', object_kind, role_name);
+    END LOOP;
+  END LOOP;
+
+  -- A grant to PUBLIC also reaches each Data API role.
+  REVOKE ALL ON SCHEMA public FROM PUBLIC;
   FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tablename);
   END LOOP;
 END $$;
-
-DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-    REVOKE ALL ON ALL TABLES    IN SCHEMA public FROM anon, authenticated;
-    REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
-    REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM anon, authenticated;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES    FROM anon, authenticated;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated;
-  END IF;
-END $$;
+COMMIT;
