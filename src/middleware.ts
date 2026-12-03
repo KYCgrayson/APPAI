@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { localeCookie, routing } from "@/i18n/routing";
+import { GTA6_GUIDE_ROOT } from "@/lib/gta6-guide-routes";
 import { isStaticGamePath } from "@/lib/games-catalog";
 import { gamePlayServerRedirect } from "@/lib/game-play-compat";
 import { corsHeaders, roomRateBucket, leaderboardRateBucket, roomOriginAllowed } from "@/lib/rooms-cors";
@@ -197,7 +198,7 @@ export function middleware(request: NextRequest) {
 
   // Own-game play/runtime, static builds and covers are locale-free.
   // Hub/detail pages (including the page-only collection) use next-intl.
-  if (isStaticGamePath(pathname)) {
+  if (isStaticGamePath(pathname) || pathname === GTA6_GUIDE_ROOT || pathname.startsWith(`${GTA6_GUIDE_ROOT}/`)) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
