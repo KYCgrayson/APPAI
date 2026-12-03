@@ -1,0 +1,13 @@
+2026-12-01T00:00:01.000Z  info  GET /p/demo-tool 200
+2026-12-01T00:00:01.010Z  info  [db-query] {"route":"/p/[...segments]","auth":"shared","model":"HostedPage","op":"findFirst","ms":12,"ok":true}
+2026-12-01T00:00:01.020Z  info  [db-query] {"route":"/p/[...segments]","auth":"shared","model":"HostedPage","op":"findFirst","ms":30,"ok":true}
+2026-12-01T00:00:02.000Z  info  [db-query] {"route":"/api/p/track/view","auth":"anon","model":"PageView","op":"create","ms":5,"ok":true}
+2026-12-01T00:00:02.100Z  info  [db-query] {"route":"/api/p/track/view","auth":"anon","model":"PageView","op":"create","ms":7,"ok":true}
+2026-12-01T00:00:02.200Z  info  [db-query] {"route":"/api/p/track/view","auth":"anon","model":"PageView","op":"create","ms":9,"ok":true}
+2026-12-01T00:00:02.300Z  info  [db-query] {"route":"/api/p/track/view","auth":"anon","model":"PageView","op":"create","ms":100,"ok":false}
+{"id":"drain-1","source":"lambda","message":"[db-query] {\"route\":\"/api/auth/[...nextauth]\",\"auth\":\"session\",\"model\":\"User\",\"op\":\"findUnique\",\"ms\":4,\"ok\":true}","timestamp":1764547203000}
+{"id":"drain-2","source":"lambda","message":"[db-query] {\"route\":\"/api/auth/[...nextauth]\",\"auth\":\"session\",\"model\":\"User\",\"op\":\"findUnique\",\"ms\":6,\"ok\":true}","timestamp":1764547204000}
+{"id":"drain-3","source":"lambda","message":"GET /login 200","timestamp":1764547205000}
+2026-12-01T00:00:06.000Z  info  [db-query] {"route":"/api/v1/pages","auth":"bearer","model":"HostedPage","op":"update","ms":20,"ok":true}
+2026-12-01T00:00:07.000Z  info  [db-query] {"route":"/(site)/[locale]/page","model":"App","op":"findMany","ms":15,"ok":true}
+2026-12-01T00:00:08.000Z  info  [db-query] {truncated

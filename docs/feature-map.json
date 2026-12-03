@@ -40,6 +40,9 @@
         "scripts/qa-seed-personal-site.cjs",
         "tests/account-directory-contract.test.ts",
         "tests/public-db-free.test.ts",
+        "tests/db-query-report.test.ts",
+        "tests/fixtures/db-query-sample.log",
+        "scripts/db-query-report.mjs",
         "tests/directory-*.test.ts",
         "tests/helpers/public-directory-cache.mjs",
         "tests/helpers/public-directory-production.cjs",
@@ -48,7 +51,7 @@
         "tests/helpers/render-html.mjs",
         "src/lib/hosted-page-visibility.ts"
       ],
-      "docs": ["DESIGN.md", "docs/apps/platform-directory-personal-site-*.md", "docs/apps/public-directory-cache-qa.md"]
+      "docs": ["DESIGN.md", "docs/apps/platform-directory-personal-site-*.md", "docs/apps/public-directory-cache-qa.md", "docs/apps/public-db-query-measurement.md", "docs/apps/public-firewall-rules.md"]
     },
     {
       "id": "page-publishing",
