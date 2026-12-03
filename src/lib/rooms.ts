@@ -262,7 +262,7 @@ async function loadSeat(rawCode: string, request: Request, deps: RoomDeps, now: 
   return { room, seat };
 }
 
-function isMissingTable(error: unknown) {
+function tableIsMissing(error: unknown) {
   if (typeof error !== "object" || error === null || !("code" in error)) return false;
   if (error.code === "P2021") return true;
   // Raw queries report a missing table as P2010 carrying the Postgres code 42P01.
@@ -282,7 +282,7 @@ async function respond(request: Request, deps: RoomDeps, run: () => Promise<{ st
       const extra: Record<string, string> = error.retryAfter ? { "Retry-After": String(error.retryAfter) } : {};
       return Response.json({ error: error.code, message: error.message, ...error.extra }, { status: error.status, headers: { ...headers, ...extra } });
     }
-    if (isMissingTable(error)) {
+    if (tableIsMissing(error)) {
       return Response.json({ error: "unavailable", message: "Rooms are not available yet" }, { status: 503, headers });
     }
     const name = typeof error === "object" && error !== null ? ("code" in error ? String(error.code) : (error as Error).name) : typeof error;

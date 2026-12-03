@@ -8,7 +8,7 @@ import { hostedBreadcrumbs } from "@/lib/hosted-breadcrumbs";
 import { hostedNavigationCopy } from "@/lib/hosted-navigation-copy";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { resolvePage, resolveChildPage } from "@/lib/hosted-page-resolver";
-import { hostedPageUrl, hostedAlternates, hasExternalCanonical } from "@/lib/hosted-page-urls";
+import { hostedPagePath, hostedPageUrl, hostedAlternates, hasExternalCanonical } from "@/lib/hosted-page-urls";
 import { hostedLegalCopy } from "@/lib/hosted-legal-copy";
 import { PLATFORM_ORIGIN } from "@/lib/platform-identity";
 import { buildJsonLd, hostedOgImage, projectCardsCanonical, resolveHostedDescription } from "@/lib/hosted-page-seo";
@@ -26,6 +26,8 @@ import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
 import { LoginGate } from "@/templates/shared/LoginGate";
 import { IframeToolFrame } from "@/templates/sections/IframeToolFrame";
+import { usesDefaultSidebarLinks, sidebarChildLinks } from "@/lib/page-layout";
+import { loadSiblings } from "@/lib/site-nav";
 import { getPlatformLocale } from "@/lib/platform-locale";
 import type { Metadata } from "next";
 
@@ -391,6 +393,15 @@ export default async function HostedPage({ params, searchParams }: Props) {
   }
 
   const jsonLd = buildJsonLd(page, pageUrl, baseUrl, breadcrumb, pagination);
+  const sidebarLinks = usesDefaultSidebarLinks(page.content)
+    ? sidebarChildLinks(await loadSiblings(slug, rootPage.organizationId, explicitLocale || page.locale), slug, explicitLocale)
+    : undefined;
+  if (sidebarLinks && childSlug) {
+    const sidebarRoot = roots.find(root => root.locale === (explicitLocale || page.locale)) ?? rootPage;
+    const rootHref = hostedPagePath(sidebarRoot, roots);
+    if (rootHref) sidebarLinks.unshift({ href: rootHref, label: sidebarRoot.title });
+  }
+  const catalogQuery = Object.keys(query).length ? serializeSearchParams(query).toString() : undefined;
 
   return (
     <>
@@ -402,7 +413,7 @@ export default async function HostedPage({ params, searchParams }: Props) {
       {page.customCss && <style>{page.customCss}</style>}
       <PageRenderer page={{ ...page, content: childSlug ? inheritHeadingColor(page.content, rootPage.content) : page.content, videoPageUrl }}
         cardPagination={pagination ? { ...pagination, path: buildPagePath(slug, explicitLocale || page.locale, childSlug, !explicitLocale) } : undefined}
-        cardSeekQuery={cardSeekQuery}
+        cardSeekQuery={cardSeekQuery} sidebarLinks={sidebarLinks} catalogQuery={catalogQuery}
         isLoggedIn={isLoggedIn} isAdmin={isAdmin} userId={userId} />
     </>
   );

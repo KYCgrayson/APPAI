@@ -25,7 +25,7 @@ import { videoFieldPath } from "./video-data.ts";
  */
 export const VIDEO_ASK_ALLOW_DIRECT_BACKENDS = false;
 
-export const VIDEO_ASK_MODES = ["floating", "inline"] as const;
+export const VIDEO_ASK_MODES = ["floating", "inline", "catalog"] as const;
 export type VideoAskMode = (typeof VIDEO_ASK_MODES)[number];
 
 const MAX_URL = 2048;
@@ -63,6 +63,9 @@ export const videoAskSectionSchemaFor = (allowDirect: boolean) => z.object({
   placeholder: z.string().min(1).max(120).optional(),
   disclaimer: z.string().min(1).max(500).optional(),
 }).superRefine((data, ctx) => {
+  if (data.mode === "catalog" && !data.source) {
+    ctx.addIssue({ code: "custom", path: ["source"], message: "catalog mode requires a static source" });
+  }
   if (data.source && (data.connector || data.backendUrl)) {
     ctx.addIssue({ code: "custom", path: ["source"], message: "set source, connector, or backendUrl individually" });
   }

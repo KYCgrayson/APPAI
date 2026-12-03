@@ -1,0 +1,58 @@
+{
+  "slug": "open-film-catalog",
+  "template": "PORTFOLIO",
+  "locale": "en",
+  "title": "Open Film Catalog",
+  "tagline": "Browse independent animated shorts and their screening notes.",
+  "themeColor": "#0369A1",
+  "themeColorSecondary": "#0F766E",
+  "fontFamily": "Manrope",
+  "darkMode": false,
+  "isPublished": false,
+  "privacyPolicy": "Sample draft. Replace this text with the owner's policy before publishing.",
+  "content": {
+    "logo": "https://example.com/open-film/logo.png",
+    "layout": "sidebar",
+    "sidebar": {
+      "title": "Screening guides",
+      "text": "Read the notes, then compare approaches to pacing, lighting and character design.",
+      "links": [
+        {
+          "label": "Screening notes",
+          "href": "/p/open-film-catalog#screening-notes",
+          "description": "One scene to discuss after each screening."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "type": "hero",
+        "order": 0,
+        "data": {
+          "headline": "Open Film Catalog",
+          "subheadline": "Browse three animated shorts and their screening notes.",
+          "variant": "minimal",
+          "heroHeight": "small"
+        }
+      },
+      {
+        "type": "video-ask",
+        "order": 1,
+        "data": {
+          "mode": "catalog",
+          "source": { "type": "static", "url": "/data/video-ask/open-film-example.json" },
+          "placeholder": "Search films and screening notes"
+        }
+      },
+      {
+        "type": "about",
+        "order": 2,
+        "data": {
+          "id": "screening-notes",
+          "heading": "Screening notes",
+          "text": "| Film | Discussion prompt |\n| --- | --- |\n| Big Buck Bunny | How does the [opening](https://www.youtube.com/watch?v=YE7VzlLtp-4&t=0s) establish the tone? |"
+        }
+      }
+    ]
+  }
+}

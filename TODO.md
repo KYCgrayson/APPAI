@@ -1,3 +1,18 @@
+## Video catalog v2 (ops #169)
+
+- [x] M0: Add a multilingual top-three gold set with owner cases, cross-language cases and negative queries, and record the main baseline.
+- [x] M1: Add optional v1 search metadata, weighted search evidence, catalog filters/sorting, shareable state and the public spec.
+- [x] M2: Add video details, tap-to-load playback, shareable selections and guide citations.
+- [x] M3: Add the opt-in sidebar and wide catalog grid, a public example and preview validation.
+- [x] Address the first browser review with a server-rendered Guides trigger, opaque sticky surfaces and detail panels, compact desktop filter popovers, and a compact mobile guide rail. Register the no-database preview and add render coverage.
+- [x] Address independent-review findings D1–D5 for Japanese queries, localized guide titles, mobile controls, child-page sidebar defaults and lazy Han folding.
+- [ ] Verify the redesigned layout and panels in a browser at 375×667 and 1440×900.
+- [ ] Acceptance 3: Test a 500-video synthetic catalog and verify a shell of ≤200 KB gzip and <100 ms per keystroke. Support splitting catalog files above roughly 100 videos.
+- [ ] Rebuild the guide articles as hosted child pages.
+- [ ] Add the `video-ask` section options `filters` and `defaultSort`.
+- [ ] M4: Automate daily catalog updates.
+- [ ] Add a semantic search backend.
+
 ## Platform design rules (ops #22, 2026-11-18; documentation only)
 
 - [x] Add root DESIGN.md with source-backed tokens/components, three benchmark principles, 14 known deviations and an 18-item review checklist; hook CLAUDE.md, hosted style guidance and both feature maps; regenerate AGENT_INSTRUCTIONS.md. No UI/CSS/component changes.

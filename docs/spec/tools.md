@@ -1,5 +1,5 @@
 # AppAI — Tools
-Covers Wrapped tool and Connected tool configuration, connectors, identity, access and interactive section schemas, and the rooms API for room-code multiplayer games.
+Covers Wrapped tool and Connected tool configuration, connectors, identity, access and interactive section schemas (including `video-ask` video Q&A), and the rooms API for room-code multiplayer games.
 Previous: [Multi-language & multi-page](https://appai.info/spec/i18n) · Next: [Universal App](https://appai.info/spec/apps)
 API base: `https://appai.info`; auth: `Authorization: Bearer appai_sk_YOUR_KEY`.
 
@@ -172,6 +172,177 @@ Requires a yt-dlp backend API with `POST /download` and `GET /file/{id}` endpoin
 }}
 ```
 Requires the Video Subtitle backend service implementing the AppAI Video Subtitle API (OpenAPI 3.1 — job kinds `transcribe` + `render`, AIP-151 LRO, RFC 7807 errors). MVP caps the trim window at 5 minutes and uses one embedded subtitle font (Noto Sans JP).
+
+### video-ask
+A video Q&A box and browsable video catalog: visitors type a question in any language and get matching YouTube videos, or browse by category. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (catalog: [gta6.json](https://appai.info/data/video-ask/gta6.json)).
+
+Set exactly one source for the videos:
+
+| Source | Who can use it | Field | What the visitor gets |
+|---|---|---|---|
+| **Static catalog** (recommended) | Any agent | `source: {"type":"static","url":"…"}` | One JSON file, searched in the visitor's browser (no backend, no login, no quota). Title, stats, search, language and category filters, sorting, and video details with summaries, playback and optional guide links |
+| Connector | Only with a connector the owner registered | `connector: "name"` | Your backend answers each question; up to 5 results play inline (youtube-nocookie embed) when `embeddable: true` |
+
+```json
+{ "type": "video-ask", "order": 1, "data": {
+    "mode": "catalog",
+    "heading": "Ask the guide",
+    "subheading": "48 videos in 3 languages",
+    "intro": "Ask in any language, or pick a topic.",
+    "placeholder": "How do I make money fast?",
+    "disclaimer": "Videos belong to their creators. Summaries are AI-generated.",
+    "source": { "type": "static", "url": "https://you.github.io/my-guide/catalog.json" }
+}}
+```
+
+| Section field | Type | Rules |
+|---|---|---|
+| `source` | object | `{type: "static", url}`. `url`: a path starting with one `/` (only for files already served by appai.info) or `https://` without credentials or whitespace. Not together with `connector` |
+| `connector` | string | `^[a-z0-9][a-z0-9-]{0,63}$` and must exist in the owner's registry; unknown names are rejected |
+| `mode` | enum | `floating` (default): Ask button bottom-right, panel (bottom sheet on phones), Esc closes. `inline`: panel open where the section sits. `catalog`: wide responsive grid with sticky search, filters and sorting, requires `source.type: "static"` |
+| `heading` | string 1–120 | Inline heading; floating panel title and button label |
+| `subheading` | string 1–200 | Inline and catalog layouts |
+| `intro` | string 1–500 | Text above the search box |
+| `placeholder` | string 1–120 | Search box placeholder |
+| `disclaimer` | string 1–500 | Small print in the panel |
+| `id` | string | Anchor id for `#links` (common field) |
+| `backgroundColor` | string | Section background (common field); visible in inline and catalog layouts |
+| `access` | `login` \| `admin` | Optional gate; gated visitors get a sign-in card in the section's place |
+| `backendUrl`, `allowCustomBackend` | — | Disabled on AppAI: `backendUrl` is rejected, `allowCustomBackend` is ignored |
+
+`subheading` is free text and is not checked against the catalog; if it states numbers (e.g. "48 videos in 3 languages"), keep them equal to `stats` and update both together. Page setup: `template: "PRODUCT_SHOWCASE"` for a standalone video guide or Q&A page (a video digest index keeps `PORTFOLIO`), hero first, `video-ask` in `inline` mode right after it, then `faq`. For a wide catalog with a guide rail, use `mode: "catalog"` and the [sidebar page layout](https://appai.info/spec/pages#page-layout). Directory: `video-ask` is not a Tools signal, so a page whose only interactive section is `video-ask` is listed under **Websites**; tag it `appai:kind:tool` ([how](https://appai.info/spec/pages#directory-classification)) if the Q&A is the product.
+
+Locales: one catalog serves every locale of the page. Publish the same `source.url` in all locale variants and put each locale's text in the catalog's locale maps. Both source types pick the UI language from the page locale, else the browser (en, zh-TW, zh-CN, es, ja; otherwise English). Catalog title, category labels, card summaries and localized guide titles follow the page locale with one fallback order: exact key (case-insensitive) → bare language (`fr-CA` → `fr`) → same language with another region (`zh-CN` → `zh-TW`) → `en` → the first key. For card text, `points[locale]` (exact key only) comes before the summary.
+
+#### Static catalog format
+Host one JSON file over https on your own host. Outside agents cannot put files on appai.info (`POST /api/v1/upload` takes images only), so a `/path` URL is only for files the owner ships. Externally hosted catalogs load in the visitor's browser without cookies when the panel first opens. Bundled catalogs under `/data/video-ask/` also render video links in the initial HTML. A file that fails to load or validate shows visitors "search paused" (the reasons go to the browser console), and page dry-run does not fetch the file, so validate it before publishing:
+
+| Check | How |
+|---|---|
+| Schema + consistency | `curl -s -X POST https://appai.info/api/v1/video-ask/validate -H "Authorization: Bearer appai_sk_YOUR_KEY" -H "Content-Type: application/json" --data-binary @catalog.json` → `{valid, errors[{path,message}], warnings[{path,message}]}`. Fix every error (any error rejects the whole file on the page) and every warning. Max 2 MB |
+| JSON Schema | `GET https://appai.info/api/v1/video-ask/catalog-schema` (draft 2020-12, public), generated from the same parser. The validate endpoint also checks consistency and parses guide URLs |
+| Hosting | `curl -sI https://you.github.io/my-guide/catalog.json` must show `HTTP/2 200` and `access-control-allow-origin: *` (or `https://appai.info`) after redirects |
+
+Hosting rules:
+
+| Host | CORS | Notes |
+|---|---|---|
+| GitHub Pages | `access-control-allow-origin: *` by default | Recommended |
+| `raw.githubusercontent.com`, gist raw URLs | `access-control-allow-origin: *` (checked) | Work; served as `text/plain`, cached 5 minutes (`max-age=300`) and rate-limited. Fine for small, rarely changing catalogs; prefer Pages. Use a fixed commit URL or expect a short delay after pushes |
+| Vercel | add it | `vercel.json`: `{"headers":[{"source":"/(.*)","headers":[{"key":"Access-Control-Allow-Origin","value":"*"}]}]}` (merge into existing `headers`) |
+| Netlify / Cloudflare Pages | add it | `_headers` file at the publish root: a line `/*` then the indented line `  Access-Control-Allow-Origin: *` |
+
+Content type is not checked (the body is parsed as JSON whatever the header says); `application/json` is best. appai.info's Content-Security-Policy has `connect-src 'self' https:`, so any https host is allowed; `http://` is not.
+
+| Field | Type | Req | Rules / use |
+|---|---|---|---|
+| `format` | string | yes | Exactly `"video-ask-static/1"` |
+| `topic` | string | yes | Your identifier (not shown) |
+| `title` | object | yes | Locale → text, e.g. `{"en":"…","zh-TW":"…"}`. Shown as the panel title |
+| `generated_at` | string | yes | Build time, ISO 8601 UTC, e.g. `2026-12-01T02:37:16Z` (not shown) |
+| `stats.videos` | integer ≥ 0 | yes | Total shown in the header; must equal `videos.length` (warning) |
+| `stats.languages` | object | yes | BCP 47 language code (same codes as `videos[].lang`) → number of videos in it. Shown as per-language counts (warning when they differ from the catalog) |
+| `aliases` | string[][] | no | Groups of equivalent words or phrases, including translations. Overlapping groups merge. Each group should have two distinct phrases after normalization (warning) |
+| `stopwords` | string[] | no | Extra words or phrases to ignore in queries and indexed text, typically the topic's own name. Default: none |
+| `categories[]` | array | yes | Chips, sorted by `count` descending |
+| `categories[].code` | string | yes | Referenced by `videos[].category` and `videos[].categories` |
+| `categories[].count` | integer ≥ 0 | yes | Number of videos whose `categories` array contains this code. Shown on the chip and not recomputed by the page (warning when wrong) |
+| `categories[].labels` | object | yes | Locale → label; also indexed for search |
+| `videos[]` | array | yes | File order breaks ties for equal search scores |
+| `videos[].id` | string | yes | YouTube id, `^[A-Za-z0-9_-]{11}$`. Use each ID once so every video has its own detail link (warning for duplicates) |
+| `videos[].url` | string | yes | `https://` on `youtube.com`, `www.youtube.com`, `m.youtube.com` or `youtu.be`; original link retained for modified clicks |
+| `videos[].thumb` | string | yes | Any `https://` image, e.g. `https://i.ytimg.com/vi/{id}/hqdefault.jpg` |
+| `videos[].title` | string | yes | Card title; indexed |
+| `videos[].channel` | string | yes | Shown under the title |
+| `videos[].lang` | string | yes | BCP 47 code of the spoken language (`en`, `ja`, `zh`, `zh-TW`); badge; a question in that language wins ties |
+| `videos[].category` | string | yes | Primary category, shown as the card label; must be a `categories[].code` and be in `videos[].categories` (warnings) |
+| `videos[].categories` | string[] | yes | Every category the video is listed under when browsing; each must be a `categories[].code` (warning) |
+| `videos[].views` | integer ≥ 0 | yes | Used for sorting by views |
+| `videos[].upload_date` | string | yes | `YYYY-MM-DD` (warning otherwise). Shown in details and used for sorting by newest |
+| `videos[].duration` | integer ≥ 0 | yes | Seconds, shown in details |
+| `videos[].embeddable` | boolean | yes | Enables tap-to-load playback in the details panel |
+| `videos[].summary` | object | yes | Locale → one string. Must include `en` (warning). Card text, with the locale fallback above |
+| `videos[].points` | object | no | Locale → one string (not an array; join list items yourself). Indexed; `points[locale]` replaces the summary on cards for that exact locale |
+| `videos[].search` | string | yes | Extra keywords (other spellings, translations); indexed, not shown |
+| `videos[].terms` | object | no | Locale → searchable transcript terms. Omit locales with no terms (warning for blank entries) |
+| `videos[].guides` | array | no | Links in video details, each with `href` and `title`, plus optional `t` and `anchor`. Use an HTTPS URL without credentials or a same-site `/path` for `href`. `title` is a nonblank string or a nonempty locale map of nonblank strings. `t` is the cited second in the video (integer ≥ 0). `anchor` is the guide fragment without the leading `#` |
+
+All locale maps (`title`, `labels`, `summary`, `points`, `terms`) are objects of BCP 47 code → one string. Errors are all-or-nothing: one invalid field rejects the whole file. Unknown fields are ignored; there are no length or count limits, but the browser downloads the whole file, so keep it small (the live example is 48 videos).
+
+Trimmed from the live catalog (1 of 48 videos):
+
+```json
+{
+  "format": "video-ask-static/1",
+  "topic": "gta6",
+  "stopwords": ["gta", "6", "gta6"],
+  "aliases": [["collectible cards", "收藏卡"]],
+  "title": { "en": "GTA 6 guide videos", "zh-TW": "GTA 6 攻略影片整理" },
+  "generated_at": "2026-12-01T02:37:16Z",
+  "stats": { "videos": 1, "languages": { "en": 1 } },
+  "categories": [
+    { "code": "collectibles-secrets", "count": 1, "labels": { "en": "Collectibles, secrets and easter eggs", "zh-TW": "收集品・隱藏要素・彩蛋" } },
+    { "code": "money", "count": 1, "labels": { "en": "Making money", "zh-TW": "賺錢" } }
+  ],
+  "videos": [
+    {
+      "id": "V9JgeA64VYE",
+      "url": "https://www.youtube.com/watch?v=V9JgeA64VYE",
+      "thumb": "https://i.ytimg.com/vi/V9JgeA64VYE/hqdefault.jpg",
+      "title": "30 Secrets & Easter Eggs In GTA 6!",
+      "channel": "T5G",
+      "lang": "en",
+      "category": "collectibles-secrets",
+      "categories": ["collectibles-secrets", "money"],
+      "views": 2102629,
+      "upload_date": "2026-11-19",
+      "duration": 548,
+      "embeddable": true,
+      "summary": {
+        "en": "Easter eggs and secrets: radio towers, a military base, collectible cards you can sell at pawn shops.",
+        "zh-TW": "介紹復活節彩蛋與秘密：廣播塔、軍事基地，以及可在當鋪出售的收藏卡。"
+      },
+      "search": "secrets easter eggs military base jet collectible cards pawn shop money radio tower",
+      "terms": { "en": "radio towers, collectible cards, pawn shops" },
+      "guides": [{ "href": "/guides/gta6/money", "title": { "en": "Making money", "zh-TW": "賺錢" } }]
+    }
+  ]
+}
+```
+
+#### Static catalog browsing and search
+
+Catalog mode shows one column on phones, two from 640px, and three from 1024px. The mobile toolbar shows the result count. Mobile filters open in a sheet and apply as visitors select them. Search matches overlapping CJK character pairs and accepts standalone Han terms such as `車`. It skips isolated kana and common single-character Chinese particles. The catalog or a query containing Han triggers loading Traditional/Simplified Chinese folding. Search works with the original script during loading and refreshes when folding is ready. Search uses weighted BM25 over titles, summaries and points, transcript terms, and keywords and category labels, in descending weight. Alias groups let a phrase match its translations. Cards show matched fields and highlight matched terms.
+
+Language and category choices are combined with OR within a filter group and AND across groups and with the search query. Single-language catalogs hide the language filter. Results default to relevance during search and to views while browsing. Views and newest are available in either case. Results appear in batches of 24. When there are no matches, the panel suggests clearing a filter group if that would reveal results.
+
+An ordinary click opens the details panel and preserves the original YouTube link for modified clicks. Details include metadata, localized text and guide links. If the video is embeddable, tapping the thumbnail loads the privacy-enhanced YouTube player.
+
+Share links use `va.q`, repeated `va.lang` and `va.cat`, `va.sort` (`relevance`, `views`, or `newest`), and `va.v` (video ID). Additional catalogs use prefixes `va.2`, `va.3`, and so on in section order. Typing updates the current history entry after a short pause. Filters, sorting, and opening a video add entries so Back and Forward restore the selections or close and reopen details.
+
+Open work for #169 includes acceptance 3 (a 500-video synthetic catalog, a shell of ≤200 KB gzip, splitting catalog files above roughly 100 videos, and <100 ms per keystroke), migrating the example guide articles to hosted child pages, adding the section options `filters` and `defaultSort`, automating daily catalog updates (M4), and adding a semantic search backend.
+
+#### Connector mode
+Only for a backend the owner has registered as a connector; no video-ask connector is registered right now. The section calls `/api/connect/{connector}/…` with no cookies and a 12-second timeout. Errors, timeouts and malformed bodies show "search paused".
+
+| Call | Request | Response |
+|---|---|---|
+| Search (required) | `POST {base}/search` `{"q":"…","lang":"zh-TW"}` (`lang` optional) | `{"results":[item…],"answer":null}`; first 5 valid, de-duplicated items shown |
+| Stats (optional) | `GET {base}/stats`; `404` = no stats, search box only | `{"totalVideos":n,"indexedVideos":n,"updatedAt":"…","categories":[{"code":"…","label":"…" or {locale:"…"},"count":n}]}` (max 40 categories) |
+| Browse (optional) | `GET {base}/videos?category=CODE&page=N` | `{"results":[item…],"page":N,"hasMore":true}`; up to 50 items per page |
+
+`item` = `{videoId, title, author, language, summary, summaryOriginal?, summaries?: {locale: text}, category?: {code, label}, embeddable, thumbnail?}`. `videoId` (11-character YouTube id) and `title` are required; invalid items are dropped. Only `embeddable: true` plays inline, otherwise the card links to YouTube. A missing or non-https `thumbnail` uses YouTube's. Summary shown: `summaries[lang]` → the other Chinese variant → the bare language → `summaryOriginal` when the video is in that language → `summary`.
+
+#### Connecting an external service
+To send live search requests to your own backend, use an owner-maintained connector. You can also host a static catalog or wrap a complete Q&A app.
+
+| You have | Do this |
+|---|---|
+| A list of videos you can export | Static catalog (above). Rebuild and redeploy the JSON to update it; no AppAI change needed |
+| A search backend that speaks the connector contract above | Ask the platform owner to add a connector: `POST /api/v1/feedback` with `kind: "missing_feature"`, the backend's base URL and the expected traffic. Once registered, set `connector` to its name |
+| Your own video Q&A app (any UI, any backend, AI answers) | Deploy it to Vercel / Cloudflare Pages / Netlify / GitHub Pages and wrap it with [`iframe-tool`](https://appai.info/spec/tools#iframe-tool) |
+
+Not available: AI-written answers (`answer` is always `null`), visitors adding their own backend or AI key ("Where to ask" is switched off).
 
 ### tool
 ```json

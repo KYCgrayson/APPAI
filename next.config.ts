@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { GAMES, OWN_GAME_SLUGS } from "./src/lib/games-catalog";
-import { GTA6_GUIDE_ROOT, GTA6_GUIDE_SLUGS } from "./src/lib/gta6-guide-routes";
+import { STATIC_GUIDE_ROOT, STATIC_GUIDE_SLUGS } from "./config/static-guides";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const ownGameSlugPattern = OWN_GAME_SLUGS.map((slug) =>
@@ -111,13 +111,14 @@ const nextConfig: NextConfig = {
     "/spec/[topic]": ["./docs/spec/**", "./AGENT_INSTRUCTIONS.md"],
     "/llms-full.txt": ["./docs/spec/**", "./AGENT_INSTRUCTIONS.md"],
     "/spec/examples/*": ["./docs/examples/**"],
+    "/p/**": ["./public/data/video-ask/*.json"],
     "/games/*/runtime": ["./public/games/**/index.html"],
   },
   // Keep Next's default slash redirect except at the GTA 6 index.
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [{
-      source: `/:path((?!${GTA6_GUIDE_ROOT.slice(1)}/$).+)/`,
+      source: `/:path((?!${STATIC_GUIDE_ROOT.slice(1)}/$).+)/`,
       destination: "/:path",
       permanent: true,
     }];
@@ -127,13 +128,13 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        ...[GTA6_GUIDE_ROOT, `${GTA6_GUIDE_ROOT}/`].map(source => ({
+        ...[STATIC_GUIDE_ROOT, `${STATIC_GUIDE_ROOT}/`].map(source => ({
           source,
-          destination: `${GTA6_GUIDE_ROOT}/index.html`,
+          destination: `${STATIC_GUIDE_ROOT}/index.html`,
         })),
         {
-          source: `${GTA6_GUIDE_ROOT}/:slug(${GTA6_GUIDE_SLUGS.join("|")})`,
-          destination: `${GTA6_GUIDE_ROOT}/:slug.html`,
+          source: `${STATIC_GUIDE_ROOT}/:slug(${STATIC_GUIDE_SLUGS.join("|")})`,
+          destination: `${STATIC_GUIDE_ROOT}/:slug.html`,
         },
         {
           source: `/games/:slug(${ownGameSlugPattern})/play`,

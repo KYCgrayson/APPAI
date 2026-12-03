@@ -1,0 +1,63 @@
+{
+  "format": "video-ask-static/1",
+  "topic": "open-films",
+  "title": { "en": "Short films" },
+  "generated_at": "2026-12-03T00:00:00Z",
+  "stats": { "videos": 3, "languages": { "en": 3 } },
+  "categories": [
+    { "code": "comedy", "count": 1, "labels": { "en": "Comedy" } },
+    { "code": "fantasy", "count": 1, "labels": { "en": "Fantasy" } },
+    { "code": "science-fiction", "count": 1, "labels": { "en": "Science fiction" } }
+  ],
+  "videos": [
+    {
+      "id": "YE7VzlLtp-4",
+      "url": "https://www.youtube.com/watch?v=YE7VzlLtp-4",
+      "thumb": "https://i.ytimg.com/vi/YE7VzlLtp-4/hqdefault.jpg",
+      "title": "Big Buck Bunny",
+      "channel": "Blender",
+      "lang": "en",
+      "category": "comedy",
+      "categories": ["comedy"],
+      "views": 0,
+      "upload_date": "2008-05-30",
+      "duration": 596,
+      "embeddable": true,
+      "summary": { "en": "A gentle rabbit turns the tables on a trio of forest bullies. Look for visual jokes and anticipation in the character animation." },
+      "search": "forest rabbit slapstick animation",
+      "guides": [{ "href": "/p/open-film-catalog", "title": "Screening notes", "t": 0, "anchor": "screening-notes" }]
+    },
+    {
+      "id": "eRsGyueVLvQ",
+      "url": "https://www.youtube.com/watch?v=eRsGyueVLvQ",
+      "thumb": "https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg",
+      "title": "Sintel",
+      "channel": "Blender",
+      "lang": "en",
+      "category": "fantasy",
+      "categories": ["fantasy"],
+      "views": 0,
+      "upload_date": "2010-09-30",
+      "duration": 888,
+      "embeddable": true,
+      "summary": { "en": "A traveler searches for a lost dragon. Watch how the journey uses landscape and light to mark changes in mood." },
+      "search": "dragon quest landscape"
+    },
+    {
+      "id": "R6MlUcmOul8",
+      "url": "https://www.youtube.com/watch?v=R6MlUcmOul8",
+      "thumb": "https://i.ytimg.com/vi/R6MlUcmOul8/hqdefault.jpg",
+      "title": "Tears of Steel",
+      "channel": "Blender",
+      "lang": "en",
+      "category": "science-fiction",
+      "categories": ["science-fiction"],
+      "views": 0,
+      "upload_date": "2012-09-26",
+      "duration": 734,
+      "embeddable": true,
+      "summary": { "en": "A team revisits a moment from the past in a city threatened by robots. Compare the live-action performances with the digital environments." },
+      "search": "robots science fiction compositing visual effects"
+    }
+  ]
+}

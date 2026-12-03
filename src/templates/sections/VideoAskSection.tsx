@@ -25,6 +25,9 @@ import {
 } from "@/lib/video-ask";
 import { fill, videoAskStrings, type VideoAskStrings } from "./video-ask-strings";
 
+import "@/templates/shared/hosted-layout.css";
+import { CATALOG_PAGE_SIZE } from "@/lib/video-ask-catalog-state";
+import type { StaticVideoCatalog } from "@/lib/video-ask-static";
 import { StaticVideoAskPanel } from "./StaticVideoAskPanel";
 
 interface Props {
@@ -33,6 +36,9 @@ interface Props {
   darkMode?: boolean;
   locale?: string;
   typographyActive?: boolean;
+  catalogNamespace?: string;
+  initialCatalog?: StaticVideoCatalog;
+  initialQuery?: string;
 }
 
 type StatsState = { status: "loading" } | { status: "ok"; data: VideoAskStats } | { status: "absent" } | { status: "error" };
@@ -64,7 +70,7 @@ function writeStorage(key: string, value: string, session = false) {
   }
 }
 
-export function VideoAskSection({ data, themeColor, darkMode = false, locale = "en", typographyActive = false }: Props) {
+export function VideoAskSection({ data, themeColor, darkMode = false, locale = "en", typographyActive = false, catalogNamespace = "va", initialCatalog, initialQuery }: Props) {
   // UI language: page locale if supported, else the browser's (client only, so
   // the first render matches the server), else en as a switchable fallback.
   const browserLangs = useSyncExternalStore(noopSubscribe, () => browserLanguages().join(","), () => "");
@@ -73,15 +79,17 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
   const [answerOverride, setAnswerOverride] = useState<VideoAskUiLang | null>(null);
   const ui = picked.fallback && answerOverride ? { lang: answerOverride, fallback: true } : picked;
   const t = videoAskStrings(ui.lang);
-  const mode: VideoAskMode = data.mode === "inline" ? "inline" : "floating";
-  const [open, setOpen] = useState(mode === "inline");
+  const mode: VideoAskMode = data.mode === "catalog" && data.source?.type === "static" ? "catalog"
+    : data.mode === "inline" ? "inline" : "floating";
+  const [open, setOpen] = useState(() => mode !== "floating"
+    || data.source?.type === "static" && new URLSearchParams(initialQuery).has(`${catalogNamespace}.v`));
   const panelId = useId();
   const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (mode !== "floating" || !open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setOpen(false);
         launcherRef.current?.focus();
       }
@@ -92,8 +100,9 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
 
   const panel = data.source?.type === "static" ? (
     <StaticVideoAskPanel
-      key={data.source.url}
+      key={`${catalogNamespace}:${data.source.url}`}
       url={data.source.url}
+      namespace={catalogNamespace}
       data={data}
       t={t}
       uiLang={picked.lang}
@@ -103,6 +112,8 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
       typographyActive={typographyActive}
       active={open}
       floating={mode === "floating"}
+      initialCatalog={initialCatalog}
+      initialQuery={initialQuery}
     />
   ) : (
     <AskPanel
@@ -118,6 +129,18 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
       onClose={mode === "floating" ? () => { setOpen(false); launcherRef.current?.focus(); } : undefined}
     />
   );
+
+  if (mode === "catalog") {
+    return (
+      <section className={`hosted-video-catalog px-4 py-8 sm:px-6 ${darkMode ? "text-gray-100" : "text-gray-900"}`} data-video-ask="catalog">
+        <div className="mx-auto w-full space-y-3">
+          {data.heading && <h2 data-typography-role={typographyActive ? "heading" : undefined} className="text-2xl font-bold sm:text-3xl">{data.heading}</h2>}
+          {data.subheading && <p data-typography-role={typographyActive ? "body" : undefined}>{data.subheading}</p>}
+          {panel}
+        </div>
+      </section>
+    );
+  }
 
   if (mode === "inline") {
     return (
@@ -139,6 +162,18 @@ export function VideoAskSection({ data, themeColor, darkMode = false, locale = "
 
   return (
     <div data-video-ask="floating">
+      {initialCatalog && !open && (
+        <noscript>
+          <details className="mx-4 space-y-2 py-3">
+            <summary className="min-h-11 cursor-pointer py-2 font-semibold">{t.catalog.openCatalog}</summary>
+            <ul className="space-y-1">
+              {initialCatalog.videos.slice(0, CATALOG_PAGE_SIZE).map(item => (
+                <li key={item.id}><a href={item.url} className="inline-flex min-h-11 items-center py-2 underline">{item.title}</a></li>
+              ))}
+            </ul>
+          </details>
+        </noscript>
+      )}
       <button
         ref={launcherRef}
         type="button"
