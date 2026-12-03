@@ -45,6 +45,18 @@ otherwise one "equals"/"starts with" condition per variant.
 | 6 | Directory / sitemap scraping | Path starts with `/sitemaps/`, `/apps`, `/tools`, `/websites`, `/directory-filtered` (with optional `LOCALE`) | **Rate limit**: 120 requests / 60 s per IP → 429 | Same reasoning; these are cached but each new filter URL is a cache fill |
 | 7 | Site-wide ceiling (optional) | Any path **not** starting with `/api/v1/` or `/_next/` | **Rate limit**: 600 requests / 60 s per IP → 429 | Catch-all for aggressive scrapers that rotate paths, including crawlers that ignore robots.txt `Disallow` for `/api/`, `/dashboard/`, `/admin/` |
 
+**Rule 5 stays in Log mode until the 24 h data is in.** User-triggered AI fetchers
+(`ChatGPT-User`, `Perplexity-User`, `Claude-User`, `Meta-ExternalFetcher`) fetch `/p/`
+pages on behalf of many people, from a small set of shared egress IPs. One IP can
+therefore pass 120/min legitimately when a page is being discussed, and robots.ts
+invites these fetchers. Before enforcing rule 5, filter its Log entries by those user
+agents and note their peak per-IP rate. If they exceed the threshold, either
+raise rule 5 above their peak with margin (for example 2× the observed peak), or add an
+exception (*user agent contains* `ChatGPT-User` / `Perplexity-User` / … **and** verified bot,
+where the dashboard offers it) so the limit keeps applying to everyone else.
+A user-agent-only exception can be spoofed. Pair it with the verified-bot condition
+or keep a separate, higher limit for those user agents instead of none.
+
 Not recommended:
 - **Blocking AI crawlers by name** — contradicts robots.ts. If one misbehaves, first
   confirm in the firewall log that it ignores robots `Disallow` (requests to `/api/`,
@@ -59,7 +71,8 @@ Not recommended:
    vars or other project settings.
 2. Wait 24 h. In Firewall → Overview, filter each rule: the logged traffic should be
    scanners / loops, not `/p/` readers, not `api/v1` clients, not search engines.
-3. Switch rules 1–2 to Deny and 3–7 to their rate-limit action. Re-check after 24 h.
+3. Switch rules 1–2 to Deny and 3–7 to their rate-limit action. Rule 5 switches only
+   after the user-triggered fetcher check in the rule 5 note above. Re-check after 24 h.
 4. Lower a threshold only with evidence; raise it if a real user reports a 429.
 
 ## Search-engine verification (after each switch from Log to enforce)

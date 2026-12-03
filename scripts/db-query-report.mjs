@@ -10,7 +10,7 @@
 // Accepts plain text lines, `vercel logs --json` output and log-drain NDJSON:
 // it finds the `[db-query] {...}` payload anywhere in a line, including inside
 // a JSON-escaped `message` field. Lines without the marker are ignored.
-// Procedure: docs/ops-notes/92-db-query-measurement.md
+// Procedure: docs/apps/public-db-query-measurement.md
 
 import { createReadStream, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";

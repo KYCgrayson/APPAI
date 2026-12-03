@@ -73,11 +73,11 @@ by [`tests/db-query-report.test.ts`](../../tests/db-query-report.test.ts).
 
 | Row | Expected |
 |---|---|
-| `anon` on `/`, directories, `/login`, `/api/auth/*`, `/games*`, `/p/*`, sitemap, `llms.txt` | ≈ 0 (pass condition) |
+| `anon` on `/`, directories, `/login`, `/api/auth/*`, `/games*`, `/p/*`, sitemap, `llms.txt` | **Pass: ≤ 10 per route and ≤ 50 in total over 24 h.** These routes are built to make no visitor-attributed queries, so anything above a handful is a code path that still reads the database |
 | `anon` on `/api/p/track/view`, game leaderboards / rooms | Non-zero by design (one write per real visitor / player) — list separately, not a failure |
-| `shared` | Cache fills: a few per publish plus the one-day safety refresh per cached URL. A large number here means crawlers are hitting many distinct uncached URLs (e.g. random `/p/` slugs) — see the firewall note |
+| `shared` | **Pass: ≤ 6 × (published hosted pages + publish/edit calls in the window) + 100 over 24 h**, and no single route above 1,000. Rationale: most cache fills are triggered by anonymous visitors, so an uncapped `shared` count would hide public traffic that reaches the database. Local verification measured about 6 queries per `/p/` or app fill and 3 per sitemap or filtered-directory fill. Each published page should fill at most once per publish plus once for the one-day safety refresh. The +100 covers directories, sitemaps and `llms.txt`. Going over the ceiling means crawlers are hitting many distinct uncached URLs, such as random `/p/` slugs or new filter combinations. Find them with `--auth shared --by route`, then see firewall rules 5–6 |
 | `session`, `bearer` | Signed-in users and the publish API; not part of acceptance #5 |
 | `(unknown)` | Should be 0. Non-zero means a Next upgrade changed its request stores; fix `db-query-log.ts` before trusting the numbers |
 
-Report: capture window, gaps, the `--auth anon` table, and any `anon` route that is
-not in the "by design" list.
+Report: capture window, gaps, the `--auth anon` and `--auth shared` tables against
+the two ceilings above, and any `anon` route that is not in the "by design" list.
