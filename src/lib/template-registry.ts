@@ -344,6 +344,7 @@ export const SECTION_DEFS: SectionDef[] = [
       { name: "name", type: "string", required: true, description: "Display name used as the profile h1 or project title." },
       { name: "eyebrow", type: "string", required: false, description: "Short accent label above the heading." },
       { name: "tagline", type: "string", required: false, description: "Short summary below the profile name." },
+      { name: "spacing", type: "string", required: false, enum: ["default", "compact"], description: "\"compact\" shrinks the gap between this header and the next section (12px + 12px on phones, 16px + 16px from 768px: about 32px instead of about 176px on desktop). Default keeps the standard editorial spacing." },
       { name: "intro", type: "markdown", required: false, description: "Introductory Markdown paragraphs; supports HTTPS and relative /path links." },
       {
         name: "avatar", type: "object", required: false, description: "Optional profile image; initials are used when omitted.",

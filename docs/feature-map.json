@@ -105,6 +105,7 @@
       "id": "hosted-pages",
       "paths": [
         "src/app/(legacy)/p/**",
+        "src/app/(site)/[locale]/dev/page-preview/page.tsx",
         "src/templates/app-landing/**",
         "src/templates/company-profile/**",
         "src/templates/link-in-bio/**",
@@ -163,6 +164,8 @@
         "tests/hosted-content.test.ts",
         "tests/hosted-editorial-links.test.ts",
         "tests/hosted-render.test.ts",
+        "tests/profile-header-spacing.test.mjs",
+        "tests/fixtures/pages/176-*.json",
         "tests/project-cards-pagination.test.ts",
         "tests/dark-style.test.ts",
         "src/lib/heading-color.ts",

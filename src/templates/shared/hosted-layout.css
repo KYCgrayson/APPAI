@@ -3,6 +3,17 @@
   --hosted-header-height: 69px;
 }
 
+/* This unlayered rule overrides Tailwind utilities and is more specific than the editorial section class. */
+[data-after-compact-header] > :first-child {
+  padding-top: 12px;
+}
+
+@media (min-width: 768px) {
+  [data-after-compact-header] > :first-child {
+    padding-top: 16px;
+  }
+}
+
 .hosted-sidebar-bar {
   top: var(--hosted-header-height, 0px);
 }

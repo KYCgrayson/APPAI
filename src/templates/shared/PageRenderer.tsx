@@ -50,6 +50,7 @@ import { loadBundledVideoCatalog } from "@/lib/hosted-video-catalog";
 import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
 import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
+import { getSectionDef } from "@/lib/template-registry";
 
 interface PageSectionData extends Record<string, unknown> {
   access?: string;
@@ -158,6 +159,7 @@ function renderSection(
   page: PageData,
   viewer: PageViewer,
   videoPriority: boolean,
+  afterCompactHeader: true | undefined,
   cardPagination?: ProjectCardsControls,
   cardSeekQuery?: string,
   catalogNamespace?: string,
@@ -253,7 +255,7 @@ function renderSection(
       break;
     case "cta":
       // CTA already has its own background color
-      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} style={headingStyle}><CtaSection {...props} /></div>;
+      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={headingStyle}><CtaSection {...props} /></div>;
     case "links":
       content = <LinksSection {...props} />;
       break;
@@ -350,7 +352,7 @@ function renderSection(
 
   // Hero section handles its own background
   if (section.type === "hero") {
-    return <div key={index} id={sectionId} data-heading-color={headingFallback} style={headingStyle}>{content}</div>;
+    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={headingStyle}>{content}</div>;
   }
 
   const catalogBackground = section.type === "video-ask" && data.mode === "catalog" ? normalizeOpaqueHex(bg) : undefined;
@@ -363,7 +365,7 @@ function renderSection(
     } : {}),
   } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} style={sectionStyle}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle}>
       {content}
     </div>
   );
@@ -376,16 +378,17 @@ async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSectio
 
 // /p is dynamically rendered via auth(): errored RSC chunks reach the client
 // boundary. This catch only covers synchronous section setup (e.g. identity).
-function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery }: {
+function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, afterCompactHeader, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery }: {
   section: PageSection; index: number; themeColor: string; themeColorSecondary: string;
   darkMode: boolean; page: PageData; viewer: PageViewer; videoPriority: boolean;
+  afterCompactHeader?: true;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
   catalogNamespace?: string;
   catalogQuery?: string;
 }) {
   try {
-    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery);
+    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, afterCompactHeader, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery);
   } catch {
     console.error("Hosted section failed:", section.type);
     return null;
@@ -455,6 +458,7 @@ export function PageRenderer({
   };
 
   let catalogNumber = 0;
+  let compactHeaderPending = false;
   const sections = sortedSections.map((section, index) => {
     const source = section.data?.source as { type?: string } | undefined;
     const isCatalog = section.type === "video-ask" && source?.type === "static";
@@ -465,6 +469,21 @@ export function PageRenderer({
     // describing this tool, so a gap where it should be reads as broken
     // rather than closed.
     const decision = decideSectionAccess(section.data?.access, viewer);
+    const afterCompactHeader = compactHeaderPending ? true : undefined;
+    // Unknown public sections emit no wrapper. A built-in game or access gate still takes up a slot.
+    if (afterCompactHeader && decision === "render" && section.type !== "game" && !getSectionDef(section.type)) {
+      return null;
+    }
+    // A floating video-ask renders an unpadded launcher, not a block: pass the compact gap through to the next section.
+    const floatingAsk = section.type === "video-ask" && !["inline", "catalog"].includes(String(section.data?.mode ?? ""));
+    if (afterCompactHeader && decision === "render" && floatingAsk) {
+      return <SectionErrorBoundary key={index} sectionType={section.type}>
+        <Suspense fallback={null}>
+          <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
+        </Suspense>
+      </SectionErrorBoundary>;
+    }
+    compactHeaderPending = decision === "render" && section.type === "profile-header" && section.data?.spacing === "compact";
     if (decision !== "render") {
       const path = page.parentSlug
         ? `/p/${page.parentSlug}/${page.slug}`
@@ -472,7 +491,7 @@ export function PageRenderer({
       // Carry the section's anchor id so in-page CTAs (#subtitle) still
       // scroll here when the tool is replaced by the gate.
       return (
-        <div key={index} id={section.data?.id || undefined}>
+        <div key={index} id={section.data?.id || undefined} data-after-compact-header={afterCompactHeader}>
           <LoginGate
             mode={decision}
             redirectTo={path}
@@ -486,7 +505,7 @@ export function PageRenderer({
     }
     return <SectionErrorBoundary key={index} sectionType={section.type}>
       <Suspense fallback={null}>
-        <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
+        <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} afterCompactHeader={afterCompactHeader} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
       </Suspense>
     </SectionErrorBoundary>;
   });
