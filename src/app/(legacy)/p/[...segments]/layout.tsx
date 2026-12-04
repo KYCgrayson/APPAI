@@ -1,3 +1,4 @@
+import { activePageStyle, inheritPageStyle, PAGE_STYLE_PRESETS } from "@/lib/page-style";
 import { hostedHeaderLogo } from "@/lib/page-logo";
 import { loadHostedRootVariants, loadHostedChildVariants } from "@/lib/public-hosted-page";
 import { hostedPagePath, hostedSwitcherVariants, isUnavailableHostedPolicyLink } from "@/lib/hosted-page-urls";
@@ -63,6 +64,8 @@ export default async function HostedPageLayout({ params, children }: Props) {
   // Policy documents render in light mode; children own their visual mode.
   const renderedPage = childPage ?? page;
   const darkMode = !parsed.subpage && !!renderedPage.darkMode;
+  const pageStyle = parsed.subpage ? undefined : activePageStyle(childPage ? inheritPageStyle(childPage.content, page.content) : page.content);
+  const bodyBackground = pageStyle && !darkMode ? PAGE_STYLE_PRESETS[pageStyle].background : undefined;
   const themeColor = (darkMode ? renderedPage.themeColor : page.themeColor) || "#000000";
   const content = normalizeHostedContent(page.content);
   const displayedContent = childPage ? normalizeHostedContent(childPage.content) : content;
@@ -389,7 +392,7 @@ export default async function HostedPageLayout({ params, children }: Props) {
       </header>
 
       {/* Page Content */}
-      <main className="flex-1">
+      <main className="flex-1" data-hosted-page-style={pageStyle} style={bodyBackground ? { background: bodyBackground } : undefined}>
         {autoConverted && <p className="border-b bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
           {chineseScript(locale) === "zh-TW" ? "此頁由簡體中文自動轉換" : "此页由繁体中文自动转换"}
         </p>}

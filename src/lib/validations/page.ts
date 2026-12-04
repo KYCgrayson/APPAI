@@ -5,6 +5,7 @@ import { normalizeVideoContent } from "../video-data.ts";
 import { gameContentIssues, gameSlugReserved } from "../game-section.ts";
 import { videoAskContentIssues } from "../video-ask.ts";
 import { isBusinessHours } from "../business-hours.ts";
+import { PAGE_STYLE_VALUES } from "../page-style.ts";
 import { z } from "zod";
 
 export const SUPPORTED_LOCALES = [
@@ -29,7 +30,7 @@ const typographyFields = {
   textContrast: z.enum(["low", "normal", "high"]).optional(),
   typography: z.object({ caption: textStep.optional(), card: textStep.optional(), body: textStep.optional(), heading: textStep.optional(), display: textStep.optional() }).strict().optional(),
 };
-const makeContentSchema = (partial = false, existingContent?: unknown) => z.object({ ...typographyFields, headingColor: z.enum(["theme", "dark"]).optional() }).catchall(z.any()).superRefine((content, ctx) => {
+const makeContentSchema = (partial = false, existingContent?: unknown) => z.object({ ...typographyFields, headingColor: z.enum(["theme", "dark"]).optional(), pageStyle: z.enum(PAGE_STYLE_VALUES).optional() }).catchall(z.any()).superRefine((content, ctx) => {
   for (const issue of normalizeVideoContent(content, partial, existingContent).issues) ctx.addIssue({ ...issue });
   for (const issue of diagramContentIssues(content, partial)) ctx.addIssue(issue);
   for (const issue of galleryContentIssues(content)) ctx.addIssue(issue);

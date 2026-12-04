@@ -273,6 +273,7 @@ Copyable payload: ${baseUrl}/spec/examples/guess-duel.example.json.
 - Markdown-formatted long text (bold, italic, links, lists)
 - 3 icon options per section: Ionicons names, emoji, or image URLs
 - Multi-language pages with locale variants
+- Fixed page styles via content.pageStyle: default, classic, bold, magazine, issue. Omit on updates to keep the owner’s selection. See ${baseUrl}/spec/style#page-styles.
 - Section-level anchor IDs for in-page navigation
 - Preview/dry-run API to validate content before publishing
 - 11 presets with full example POST bodies and 7 named style kits: app-landing, saas-landing, profile, link-in-bio, portfolio, event, company-service, product, hiring, iframe-tool, game

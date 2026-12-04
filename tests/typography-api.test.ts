@@ -9,6 +9,7 @@ const stubs = registerTypographyApiFixtures();
 const { POST } = await import('../src/app/api/v1/pages/route.ts');
 const { PUT, PATCH } = await import('../src/app/api/v1/pages/[slug]/route.ts');
 const state: { page: Record<string, unknown> | null } = { page: null };
+const readFixtureRows = fixtureDb.hostedPage.findMany;
 const db = fixtureDb as unknown as Record<string, unknown>;
 const pageStore = {
   async findUnique() { return state.page; },
@@ -30,7 +31,7 @@ const pageStore = {
   },
   async create({ data }: { data: Record<string, unknown> }) {
     assert.ok(!('textSize' in data || 'textContrast' in data || 'typography' in data));
-    state.page = { id: 'typography-page', ...data };
+    state.page = { id: 'typography-page', updatedAt: new Date(), ...data };
     return state.page;
   },
 };
@@ -150,4 +151,90 @@ test('ignored hero media warnings reach dry-run, preview, POST, upsert, PUT and 
   }
   const merged = await PATCH(req('PATCH', { content: { headingColor: 'dark' } }), context);
   assert.ok((await merged.json()).warnings.some((w: { message: string }) => /minimal.*ignores/.test(w.message)));
+});
+
+test('pageStyle validates in preview and survives omitted and explicit public updates', async () => {
+  const { POST: preview } = await import('../src/app/api/v1/pages/preview/route.ts');
+  const { PATCH: patchSection } = await import('../src/app/api/v1/pages/[slug]/sections/[order]/route.ts');
+  const base = { slug: 'typography-example', title: 'Example' };
+  const about = [{ type: 'about', order: 0, data: { text: 'Original copy' } }];
+  for (const pageStyle of ['default', 'classic', 'bold', 'magazine', 'issue']) {
+    state.page = null;
+    const payload = { ...base, content: { pageStyle, sections: about } };
+    assert.equal((await POST(req('POST', payload))).status, 201);
+    for (const write of [preview, POST]) {
+      const result = await (await write(req('POST', payload, '?dryRun=true&upsert=true'))).json();
+      assert.equal(result.valid, true);
+      assert.equal(result.sanitizedContent.pageStyle, pageStyle);
+      assert.equal(result.warnings.some((warning: { path: string }) => warning.path === 'content.pageStyle'), false);
+    }
+    for (const [write, method, query] of [[POST, 'POST', '?upsert=true'], [PUT, 'PUT', ''], [PATCH, 'PATCH', '']] as const) {
+      const incoming = write === POST ? base : { title: 'Updated example' };
+      const changed = await write(req(method, { ...incoming, content: { sections: about } }, query), context);
+      assert.equal(changed.status, 200);
+      assert.equal((await changed.json()).content.pageStyle, pageStyle);
+      const omitted = await write(req(method, incoming, query), context);
+      assert.equal(omitted.status, 200);
+      assert.equal((await omitted.json()).content.pageStyle, pageStyle);
+      const override = pageStyle === 'default' ? 'bold' : 'default';
+      const updated = await write(req(method, { ...incoming, content: { pageStyle: override } }, query), context);
+      assert.equal(updated.status, 200);
+      assert.equal((await updated.json()).content.pageStyle, override);
+      const restored = await write(req(method, { ...incoming, content: payload.content }, query), context);
+      assert.equal(restored.status, 200);
+    }
+    const patch = await patchSection(req('PATCH', { data: { text: 'Edited copy' } }), { params: Promise.resolve({ slug: base.slug, order: '0' }) });
+    assert.equal(patch.status, 200);
+    assert.equal(((await pageStore.findUnique())?.content as { pageStyle: string }).pageStyle, pageStyle);
+  }
+  for (const pageStyle of ['mixed', '', null, 1, {}]) {
+    const payload = { ...base, content: { pageStyle } };
+    for (const [write, method] of [[POST, 'POST'], [PUT, 'PUT'], [PATCH, 'PATCH']] as const) {
+      const response = await write(req(method, write === POST ? payload : { content: payload.content }, '?upsert=true'), context);
+      assert.equal(response.status, 400);
+      assert.deepEqual((await response.json()).details[0].path, ['content', 'pageStyle']);
+    }
+    const result = await (await preview(req('POST', payload))).json();
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((error: { path: string }) => error.path === 'content.pageStyle'));
+  }
+});
+
+test('new root locales inherit the default or oldest styled locale in POST, upsert and preview', async t => {
+  const { POST: preview } = await import('../src/app/api/v1/pages/preview/route.ts');
+  const base = { slug: 'typography-example', title: 'Example', locale: 'ja' };
+  const root = { slug: base.slug, parentSlug: null, organizationId: 'fixture-org', removalState: null };
+  const oldest = { ...root, id: 'old', locale: 'fr', createdAt: new Date(1), isDefault: false, content: { pageStyle: 'classic', logo: '/old.png' } };
+  const preferred = { ...root, id: 'preferred', locale: 'en', createdAt: new Date(2), isDefault: true, content: { pageStyle: 'bold', logo: '/default.png' } };
+  const newer = { ...root, id: 'newer', locale: 'de', createdAt: new Date(3), isDefault: false, content: { pageStyle: 'magazine' } };
+  fixtureDb.rows = [newer, oldest, preferred];
+  t.after(() => { fixtureDb.rows = []; state.page = null; });
+
+  t.mock.method(pageStore, 'findMany', readFixtureRows);
+  t.mock.method(pageStore, 'findFirst', async (query: Parameters<typeof readFixtureRows>[0]) => (await readFixtureRows(query))[0] ?? null);
+  t.mock.method(pageStore, 'findUnique', async ({ where }: { where: { slug_locale: { slug: string; locale: string } } }) =>
+    (await readFixtureRows({ where: where.slug_locale }))[0] ?? null);
+
+  for (const [write, query, status] of [[POST, '', 201], [POST, '?upsert=true', 201], [POST, '?dryRun=true', 200], [preview, '', 200]] as const) {
+    const response = await write(req('POST', base, query));
+    assert.equal(response.status, status, await response.clone().text());
+    const result = await response.json();
+    const content = result.content ?? result.sanitizedContent;
+    assert.equal(content.pageStyle, 'bold');
+    assert.equal(content.logo, undefined, 'only pageStyle is inherited');
+  }
+
+  const overridden = await POST(req('POST', { ...base, content: { pageStyle: 'default' } }, '?upsert=true'));
+  assert.equal(overridden.status, 201);
+  assert.equal((await overridden.json()).content.pageStyle, 'default');
+
+  fixtureDb.rows = [newer, { ...preferred, content: {} }, oldest];
+  const fallback = await POST(req('POST', base));
+  assert.equal(fallback.status, 201);
+  assert.equal((await fallback.json()).content.pageStyle, 'classic');
+
+  fixtureDb.rows = [preferred, { ...oldest, slug: 'archive', parentSlug: base.slug }];
+  const child = await POST(req('POST', { ...base, slug: 'archive', parentSlug: base.slug }, '?upsert=true'));
+  assert.equal(child.status, 201);
+  assert.equal((await child.json()).content.pageStyle, undefined, 'children resolve root style at render time');
 });
