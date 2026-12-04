@@ -1,3 +1,7 @@
+## Compact profile header spacing (ops #176)
+
+- [x] Add opt-in compact spacing, document the field in the public section spec, and provide three developer preview fixtures.
+
 ## Video catalog v2 (ops #169)
 
 - [x] M0: Add a multilingual top-three gold set with owner cases, cross-language cases and negative queries, and record the main baseline.

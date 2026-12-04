@@ -34,6 +34,8 @@ JSON schemas for page sections below; the eight interactive section schemas are 
 ```
 Required: `name`; avatar requires `url`, `alt`; links require `label`, `url`; nav requires `label`, `href` (`#anchor`). Links: HTTPS or `/path`; no mailto/tel, bare `#`, or unsafe schemes; invalid links omitted.
 
+Optional `spacing` accepts `"default"` or `"compact"`. Compact sets this header's bottom padding and the next section's top padding to 12px each on mobile and 16px each from 768px. Omitted or unrecognized values keep standard editorial spacing.
+
 ### project-cards
 
 Use for a card wall or summary wall: a responsive grid of items, each with a name and optional short description, image/icon and links.

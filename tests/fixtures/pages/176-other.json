@@ -1,0 +1,27 @@
+{
+  "sections": [
+    {
+      "type": "profile-header",
+      "order": 0,
+      "data": {
+        "eyebrow": "GraysonViews",
+        "name": "Video notes and weekly roundups",
+        "tagline": "Highlights from recent videos",
+        "intro": "Browse short summaries, chapter notes, and weekly collections."
+      }
+    },
+    {
+      "type": "project-cards",
+      "order": 1,
+      "data": {
+        "layout": "feed",
+        "items": [
+          { "name": "Weekly 2026-12-02", "description": "Three highlights from a week of video notes.", "meta": ["Dec 2, 2026", "Weekly roundup"] },
+          { "name": "Building small tools", "description": "How to turn a repeated task into a useful first version.", "meta": ["Dec 1, 2026", "Video notes"] },
+          { "name": "Finding answers in long videos", "description": "What clear chapter labels do for viewers with a specific question.", "meta": ["Nov 30, 2026", "Video notes"] },
+          { "name": "Writing better demo notes", "description": "A few details that make an example easier to revisit later.", "meta": ["Nov 28, 2026", "Video notes"] }
+        ]
+      }
+    }
+  ]
+}
