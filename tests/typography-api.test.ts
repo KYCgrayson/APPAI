@@ -9,6 +9,7 @@ const stubs = registerTypographyApiFixtures();
 const { POST } = await import('../src/app/api/v1/pages/route.ts');
 const { PUT, PATCH } = await import('../src/app/api/v1/pages/[slug]/route.ts');
 const state: { page: Record<string, unknown> | null } = { page: null };
+const readFixtureRows = fixtureDb.hostedPage.findMany;
 const db = fixtureDb as unknown as Record<string, unknown>;
 const pageStore = {
   async findUnique() { return state.page; },
@@ -197,4 +198,43 @@ test('pageStyle validates in preview and survives omitted and explicit public up
     assert.equal(result.valid, false);
     assert.ok(result.errors.some((error: { path: string }) => error.path === 'content.pageStyle'));
   }
+});
+
+test('new root locales inherit the default or oldest styled locale in POST, upsert and preview', async t => {
+  const { POST: preview } = await import('../src/app/api/v1/pages/preview/route.ts');
+  const base = { slug: 'typography-example', title: 'Example', locale: 'ja' };
+  const root = { slug: base.slug, parentSlug: null, organizationId: 'fixture-org', removalState: null };
+  const oldest = { ...root, id: 'old', locale: 'fr', createdAt: new Date(1), isDefault: false, content: { pageStyle: 'classic', logo: '/old.png' } };
+  const preferred = { ...root, id: 'preferred', locale: 'en', createdAt: new Date(2), isDefault: true, content: { pageStyle: 'bold', logo: '/default.png' } };
+  const newer = { ...root, id: 'newer', locale: 'de', createdAt: new Date(3), isDefault: false, content: { pageStyle: 'magazine' } };
+  fixtureDb.rows = [newer, oldest, preferred];
+  t.after(() => { fixtureDb.rows = []; state.page = null; });
+
+  t.mock.method(pageStore, 'findMany', readFixtureRows);
+  t.mock.method(pageStore, 'findFirst', async (query: Parameters<typeof readFixtureRows>[0]) => (await readFixtureRows(query))[0] ?? null);
+  t.mock.method(pageStore, 'findUnique', async ({ where }: { where: { slug_locale: { slug: string; locale: string } } }) =>
+    (await readFixtureRows({ where: where.slug_locale }))[0] ?? null);
+
+  for (const [write, query, status] of [[POST, '', 201], [POST, '?upsert=true', 201], [POST, '?dryRun=true', 200], [preview, '', 200]] as const) {
+    const response = await write(req('POST', base, query));
+    assert.equal(response.status, status, await response.clone().text());
+    const result = await response.json();
+    const content = result.content ?? result.sanitizedContent;
+    assert.equal(content.pageStyle, 'bold');
+    assert.equal(content.logo, undefined, 'only pageStyle is inherited');
+  }
+
+  const overridden = await POST(req('POST', { ...base, content: { pageStyle: 'default' } }, '?upsert=true'));
+  assert.equal(overridden.status, 201);
+  assert.equal((await overridden.json()).content.pageStyle, 'default');
+
+  fixtureDb.rows = [newer, { ...preferred, content: {} }, oldest];
+  const fallback = await POST(req('POST', base));
+  assert.equal(fallback.status, 201);
+  assert.equal((await fallback.json()).content.pageStyle, 'classic');
+
+  fixtureDb.rows = [preferred, { ...oldest, slug: 'archive', parentSlug: base.slug }];
+  const child = await POST(req('POST', { ...base, slug: 'archive', parentSlug: base.slug }, '?upsert=true'));
+  assert.equal(child.status, 201);
+  assert.equal((await child.json()).content.pageStyle, undefined, 'children resolve root style at render time');
 });

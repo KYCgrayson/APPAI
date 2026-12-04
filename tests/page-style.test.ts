@@ -165,12 +165,17 @@ test('Style control exposes five named choices, the active style and child help'
 });
 
 test('dashboard saves only authorized root variants under a shared lock before revalidating', async () => {
-  const rows = [
+  const rows: { id: string; organizationId: string; parentSlug: string | null; slug: string; locale: string;
+    content: unknown; removalSource: string | null; removalState: string | null }[] = [
     { id: 'root-en', organizationId: 'owner', parentSlug: null, slug: 'notes', locale: 'en', content: { logo: '/notes.png', pageStyle: 'default' }, removalSource: null as string | null },
     { id: 'root-zh', organizationId: 'owner', parentSlug: null, slug: 'notes', locale: 'zh-TW', content: { sections: newsletter.sections }, removalSource: null },
     { id: 'child', organizationId: 'owner', parentSlug: 'notes', slug: 'archive', locale: 'en', content: { pageStyle: 'bold' }, removalSource: null },
     { id: 'other', organizationId: 'other', parentSlug: null, slug: 'other-site', locale: 'en', content: {}, removalSource: null },
-  ];
+  ].map(row => ({ ...row, removalState: null }));
+  rows.push(
+    { ...rows[0], id: 'root-de', locale: 'de', removalState: 'DELETED', removalSource: 'OWNER', content: { pageStyle: 'classic' } },
+    { ...rows[0], id: 'root-fr', locale: 'fr', removalState: 'UNPUBLISHED', removalSource: 'ADMIN', content: ['legacy'] },
+  );
   let actor = { organizationId: 'other', role: 'USER' };
   const db = fixtureDb as unknown as Record<string, unknown>;
   db.user = { async findUnique() { return actor; } };
@@ -208,16 +213,42 @@ test('dashboard saves only authorized root variants under a shared lock before r
   assert.deepEqual(events, ['hp-tree:owner:notes']);
   events.length = 0;
   rows[1].removalSource = null;
+  const removed = await saveStyle(request('root-de'));
+  assert.equal(removed.status, 409);
+  assert.equal((await removed.json()).code, 'invalid_transition');
+  const adminUnpublished = await saveStyle(request('root-fr'));
+  assert.equal(adminUnpublished.status, 403);
+  assert.equal((await adminUnpublished.json()).code, 'admin_locked');
+  actor = { organizationId: 'other', role: 'ADMIN' };
+  assert.equal((await saveStyle(request('root-fr'))).status, 409);
+  assert.deepEqual(events.splice(0), Array(3).fill('hp-tree:owner:notes'));
+  actor = { organizationId: 'owner', role: 'USER' };
+
+  const validContent = rows[1].content;
+  for (const content of [null, 'legacy', ['legacy']]) {
+    rows[1].content = content;
+    const invalid = await saveStyle(request());
+    assert.equal(invalid.status, 409);
+    assert.equal((await invalid.json()).code, 'invalid_content');
+    assert.deepEqual(rows[0].content, { logo: '/notes.png', pageStyle: 'default' });
+    assert.equal(rows[1].content, content);
+    assert.deepEqual(events.splice(0), ['hp-tree:owner:notes']);
+  }
+  rows[1].content = validContent;
+
   const response = await saveStyle(request('root-zh', 'issue'));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { pageStyle: 'issue', cacheRefreshed: true });
   assert.deepEqual(rows.map(row => row.content), [
     { logo: '/notes.png', pageStyle: 'issue' }, { sections: newsletter.sections, pageStyle: 'issue' }, { pageStyle: 'bold' }, {},
+    { pageStyle: 'classic' }, ['legacy'],
   ]);
   assert.deepEqual(events.slice(0, 4), ['hp-tree:owner:notes', 'root-en', 'root-zh', 'commit']);
   assert.ok(events.slice(4).includes('hosted-page'));
   assert.ok(events.slice(4).includes('/(legacy)/p/[...segments]'));
   actor = { organizationId: 'other', role: 'ADMIN' };
   assert.equal((await saveStyle(request('root-en', 'default'))).status, 200);
-  assert.ok(rows.slice(0, 2).every(row => row.content.pageStyle === 'default'));
+  assert.deepEqual(rows.slice(0, 2).map(row => row.content), [
+    { logo: '/notes.png', pageStyle: 'default' }, { sections: newsletter.sections, pageStyle: 'default' },
+  ]);
 });

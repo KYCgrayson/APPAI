@@ -250,7 +250,7 @@ curl -X POST https://appai.info/api/v1/pages \
 | `textContrast` | No | Top level or `content.textContrast`; `low`, `normal` (default), `high`. |
 | `typography` | No | Top level or `content.typography`; optional role overrides `{caption, card, body, heading, display}`, each using textSize steps. Top-level settings win and persist under content; `{}` clears overrides. |
 | `content.headingColor` | No | `"theme"` (default, unchanged rendering) or `"dark"` (neutral section headings: near-black on light pages, light on darkMode pages). Children inherit the root value unless explicitly set; `"theme"` opts out. Invalid values fail validation at `content.headingColor`. |
-| `content.pageStyle` | No | Fixed [heading and background preset](https://appai.info/spec/style#page-styles): `default`, `classic`, `bold`, `magazine`, or `issue`. Children inherit unless they set a value. Omit on updates to keep the owner’s dashboard selection. |
+| `content.pageStyle` | No | Fixed [heading and background preset](https://appai.info/spec/style#page-styles): `default`, `classic`, `bold`, `magazine`, or `issue`. New root locales and child pages inherit unless they set a value. Omit on updates to keep the owner’s dashboard selection. |
 | `headerLogo` | No | Logo URL for light headers; dark headers prefer root `content.logo` / hero `data.logo`, falling back to `headerLogo` when neither exists |
 | `content` | Yes | `{ "sections": [{ "type": "...", "order": N, "data": {...} }] }` |
 | `privacyPolicy` | No | Markdown text |

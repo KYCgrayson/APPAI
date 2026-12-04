@@ -1,3 +1,5 @@
+import type { PageStore } from "./page-management.ts";
+
 export const PAGE_STYLE_VALUES = ["default", "classic", "bold", "magazine", "issue"] as const;
 export type PageStyle = typeof PAGE_STYLE_VALUES[number];
 export type PageStylePreset = Exclude<PageStyle, "default">;
@@ -42,6 +44,18 @@ export function inheritPageStyle<T>(content: T, fallbackContent: unknown): T | R
   const incoming = contentRecord(content);
   const fallback = readPageStyle(contentRecord(fallbackContent).pageStyle);
   return incoming.pageStyle === undefined && fallback !== undefined ? { ...incoming, pageStyle: fallback } : content;
+}
+
+export async function rootLocalePageStyle(db: Pick<PageStore, "hostedPage">, organizationId: string, slug: string) {
+  const siblings = await db.hostedPage.findMany({
+    where: { organizationId, slug, parentSlug: null, removalState: null },
+    orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }, { id: "asc" }],
+    select: { content: true },
+  });
+  for (const sibling of siblings) {
+    const pageStyle = readPageStyle(contentRecord(sibling.content).pageStyle);
+    if (pageStyle !== undefined) return pageStyle;
+  }
 }
 
 /** Standalone issue numbers only. Keep ordinary categories and dates intact. */

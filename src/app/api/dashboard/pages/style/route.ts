@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -35,16 +35,26 @@ export async function POST(request: NextRequest) {
       await lockPageTrees(tx, [treeKey(target)]);
       const rows = await tx.hostedPage.findMany({
         where: target,
-        select: { id: true, content: true, removalSource: true },
+        select: { id: true, content: true, removalSource: true, removalState: true },
       });
-      if (!rows.some(row => row.id === id)) throw new PageManagementError(404, "not_found", "Page not found");
-      if (!admin && rows.some(row => row.removalSource === "ADMIN")) {
+      const current = rows.find(row => row.id === id);
+      if (!current) throw new PageManagementError(404, "not_found", "Page not found");
+      const activeRows = rows.filter(row => row.removalState === null);
+      if (!admin && (current.removalSource === "ADMIN" || activeRows.some(row => row.removalSource === "ADMIN"))) {
         throw new PageManagementError(403, "admin_locked", "Page is locked by an administrator");
       }
-      for (const row of rows) {
-        const content = (isRecord(row.content) ? row.content : {}) as Prisma.InputJsonObject;
+      if (current.removalState !== null) {
+        throw new PageManagementError(409, "invalid_transition", "Restore the page before changing its style");
+      }
+      const styles = activeRows.map(row => {
+        if (!isRecord(row.content)) {
+          throw new PageManagementError(409, "invalid_content", "Page content must be an object");
+        }
+        return { id: row.id, content: row.content as Prisma.InputJsonObject };
+      });
+      for (const { id, content } of styles) {
         if (content.pageStyle !== pageStyle) {
-          await tx.hostedPage.update({ where: { id: row.id }, data: { content: { ...content, pageStyle } } });
+          await tx.hostedPage.update({ where: { id }, data: { content: { ...content, pageStyle } } });
         }
       }
       return target.slug;

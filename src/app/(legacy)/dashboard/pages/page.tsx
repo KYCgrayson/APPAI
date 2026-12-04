@@ -48,6 +48,7 @@ export default async function PagesListPage({ searchParams }: { searchParams: Pr
           <h2 className="border-b bg-gray-50 px-6 py-4 font-semibold">{group.title} <span className="font-normal text-gray-500">{group.slug}{group.continued ? " · continued" : ""}</span></h2>
           <div className="divide-y">{[...group.pages].sort((a, b) => Number(!!a.parentSlug) - Number(!!b.parentSlug)).map(page => {
             const variant = page.variants[0];
+            const styleVariant = page.variants.find(row => row.isDefault) ?? variant;
             const presentations = page.variants.map(row => ({ row, ...pagePresentation(row, result.roots) }));
             const status = logicalPageStatus(page.variants, result.roots);
             return <article key={page.id} className={`p-6 ${page.parentSlug ? "sm:pl-10" : ""}`}>
@@ -62,8 +63,9 @@ export default async function PagesListPage({ searchParams }: { searchParams: Pr
               {page.variants.some(row => row.removalSource === "ADMIN") && <p className="text-sm">Locked by an administrator. Only an administrator can restore this page.</p>}
               {page.variants.some(row => row.lastAgentBlockedAt) && <p className="text-sm">Agent tried to republish · last {page.variants.flatMap(row => row.lastAgentBlockedAt ? [row.lastAgentBlockedAt.toISOString()] : []).sort().at(-1)}</p>}
               <div className="mt-3"><PageActionButtons id={page.id} locked={!isAdmin && page.variants.some(row => row.removalSource === "ADMIN")} /></div>
-              {!page.parentSlug && variant && <PageStylePicker id={page.id} initialStyle={readPageStyle(variant.pageStyle) ?? "default"}
-                locked={!isAdmin && page.variants.some(row => row.removalSource === "ADMIN")} />}
+              {!page.parentSlug && styleVariant && !styleVariant.removalState && <PageStylePicker id={styleVariant.id}
+                initialStyle={readPageStyle(styleVariant.pageStyle) ?? "default"}
+                locked={!isAdmin && page.variants.some(row => !row.removalState && row.removalSource === "ADMIN")} />}
               <ul className="mt-3 flex flex-wrap gap-3" aria-label="Locales">
                 {presentations.map(item => <li key={item.row.id} className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs">
                   <span>{item.row.locale}{item.row.isDefault ? " · default" : ""} · {item.status}</span>
