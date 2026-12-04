@@ -1,3 +1,5 @@
+import { PageStylePicker } from "./PageStylePicker";
+import { readPageStyle } from "@/lib/page-style";
 import { PageActions, PageActionButtons } from "./actions";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -60,6 +62,8 @@ export default async function PagesListPage({ searchParams }: { searchParams: Pr
               {page.variants.some(row => row.removalSource === "ADMIN") && <p className="text-sm">Locked by an administrator. Only an administrator can restore this page.</p>}
               {page.variants.some(row => row.lastAgentBlockedAt) && <p className="text-sm">Agent tried to republish · last {page.variants.flatMap(row => row.lastAgentBlockedAt ? [row.lastAgentBlockedAt.toISOString()] : []).sort().at(-1)}</p>}
               <div className="mt-3"><PageActionButtons id={page.id} locked={!isAdmin && page.variants.some(row => row.removalSource === "ADMIN")} /></div>
+              {!page.parentSlug && variant && <PageStylePicker id={page.id} initialStyle={readPageStyle(variant.pageStyle) ?? "default"}
+                locked={!isAdmin && page.variants.some(row => row.removalSource === "ADMIN")} />}
               <ul className="mt-3 flex flex-wrap gap-3" aria-label="Locales">
                 {presentations.map(item => <li key={item.row.id} className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs">
                   <span>{item.row.locale}{item.row.isDefault ? " · default" : ""} · {item.status}</span>

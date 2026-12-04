@@ -1,3 +1,4 @@
+import { inheritPageStyle } from "./page-style.ts";
 import { resolveHostedDescription } from "./hosted-page-seo.ts";
 import { diagramContentIssues } from "./diagram.ts";
 import { galleryContentIssues } from "./gallery.ts";
@@ -21,7 +22,7 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   for (const field of ["themeColor", "fontFamily"]) {
     if (!context.exists && !(field === "themeColor" && parsed.data.parentSlug) && rawBody[field] === undefined) warnings.push({ path: field, message: `The page will use defaults for ${field}; pick a style kit at ${context.origin || "https://appai.info"}/spec/style.` });
   }
-  const sanitizedContent = sanitizePageContent(storeTypography(parsed.data).content, undefined, warnings, context.existingContent) as Record<string, unknown>;
+  const sanitizedContent = sanitizePageContent(inheritPageStyle(storeTypography(parsed.data).content, context.existingContent), undefined, warnings, context.existingContent) as Record<string, unknown>;
 
   if (!resolveHostedDescription({ ...parsed.data, content: sanitizedContent })) {
     warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });

@@ -30,7 +30,7 @@ const pageStore = {
   },
   async create({ data }: { data: Record<string, unknown> }) {
     assert.ok(!('textSize' in data || 'textContrast' in data || 'typography' in data));
-    state.page = { id: 'typography-page', ...data };
+    state.page = { id: 'typography-page', updatedAt: new Date(), ...data };
     return state.page;
   },
 };
@@ -150,4 +150,51 @@ test('ignored hero media warnings reach dry-run, preview, POST, upsert, PUT and 
   }
   const merged = await PATCH(req('PATCH', { content: { headingColor: 'dark' } }), context);
   assert.ok((await merged.json()).warnings.some((w: { message: string }) => /minimal.*ignores/.test(w.message)));
+});
+
+test('pageStyle validates in preview and survives omitted and explicit public updates', async () => {
+  const { POST: preview } = await import('../src/app/api/v1/pages/preview/route.ts');
+  const { PATCH: patchSection } = await import('../src/app/api/v1/pages/[slug]/sections/[order]/route.ts');
+  const base = { slug: 'typography-example', title: 'Example' };
+  const about = [{ type: 'about', order: 0, data: { text: 'Original copy' } }];
+  for (const pageStyle of ['default', 'classic', 'bold', 'magazine', 'issue']) {
+    state.page = null;
+    const payload = { ...base, content: { pageStyle, sections: about } };
+    assert.equal((await POST(req('POST', payload))).status, 201);
+    for (const write of [preview, POST]) {
+      const result = await (await write(req('POST', payload, '?dryRun=true&upsert=true'))).json();
+      assert.equal(result.valid, true);
+      assert.equal(result.sanitizedContent.pageStyle, pageStyle);
+      assert.equal(result.warnings.some((warning: { path: string }) => warning.path === 'content.pageStyle'), false);
+    }
+    for (const [write, method, query] of [[POST, 'POST', '?upsert=true'], [PUT, 'PUT', ''], [PATCH, 'PATCH', '']] as const) {
+      const incoming = write === POST ? base : { title: 'Updated example' };
+      const changed = await write(req(method, { ...incoming, content: { sections: about } }, query), context);
+      assert.equal(changed.status, 200);
+      assert.equal((await changed.json()).content.pageStyle, pageStyle);
+      const omitted = await write(req(method, incoming, query), context);
+      assert.equal(omitted.status, 200);
+      assert.equal((await omitted.json()).content.pageStyle, pageStyle);
+      const override = pageStyle === 'default' ? 'bold' : 'default';
+      const updated = await write(req(method, { ...incoming, content: { pageStyle: override } }, query), context);
+      assert.equal(updated.status, 200);
+      assert.equal((await updated.json()).content.pageStyle, override);
+      const restored = await write(req(method, { ...incoming, content: payload.content }, query), context);
+      assert.equal(restored.status, 200);
+    }
+    const patch = await patchSection(req('PATCH', { data: { text: 'Edited copy' } }), { params: Promise.resolve({ slug: base.slug, order: '0' }) });
+    assert.equal(patch.status, 200);
+    assert.equal(((await pageStore.findUnique())?.content as { pageStyle: string }).pageStyle, pageStyle);
+  }
+  for (const pageStyle of ['mixed', '', null, 1, {}]) {
+    const payload = { ...base, content: { pageStyle } };
+    for (const [write, method] of [[POST, 'POST'], [PUT, 'PUT'], [PATCH, 'PATCH']] as const) {
+      const response = await write(req(method, write === POST ? payload : { content: payload.content }, '?upsert=true'), context);
+      assert.equal(response.status, 400);
+      assert.deepEqual((await response.json()).details[0].path, ['content', 'pageStyle']);
+    }
+    const result = await (await preview(req('POST', payload))).json();
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((error: { path: string }) => error.path === 'content.pageStyle'));
+  }
 });

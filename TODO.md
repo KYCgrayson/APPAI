@@ -1,3 +1,8 @@
+## Hosted page style picker (#192)
+
+- [x] Add fixed page styles, child inheritance, API preservation, and instant dashboard saves across root locales.
+- [x] Publish the page-style contract and add the development-only newsletter fixture for visual review.
+
 ## Compact profile header spacing (ops #176)
 
 - [x] Add opt-in compact spacing, document the field in the public section spec, and provide three developer preview fixtures.
