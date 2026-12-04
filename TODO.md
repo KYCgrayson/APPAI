@@ -11,11 +11,25 @@
 - [x] Address the first browser review with a server-rendered Guides trigger, opaque sticky surfaces and detail panels, compact desktop filter popovers, and a compact mobile guide rail. Register the no-database preview and add render coverage.
 - [x] Address independent-review findings D1–D5 for Japanese queries, localized guide titles, mobile controls, child-page sidebar defaults and lazy Han folding.
 - [ ] Verify the redesigned layout and panels in a browser at 375×667 and 1440×900.
-- [ ] Acceptance 3: Test a 500-video synthetic catalog and verify a shell of ≤200 KB gzip and <100 ms per keystroke. Support splitting catalog files above roughly 100 videos.
+- [x] Acceptance 3 (Node): Enforce a ≤200 KB gzip payload and <100 ms per-keystroke search budget with a deterministic 500-video catalog.
+- [ ] Acceptance 3 (browser QA): Render the 500-video fixture through the hosted-page renderer and measure a cold load with 4G throttling. Target <2.5 s to first cards and <100 ms from keystroke to visible results.
+- [x] Acceptance 6 (local): Verify no GTA-specific text in `src/`. SSR-test 500-video multilingual and single-language catalogs, including automatic language-filter hiding.
+- [ ] M5: Have a fresh agent publish a catalog on a different topic using only the public spec, including daily updates, and run the acceptance table.
+- [ ] Support splitting catalog files above roughly 100 videos as planned.
 - [ ] Rebuild the guide articles as hosted child pages.
 - [ ] Add the `video-ask` section options `filters` and `defaultSort`.
 - [ ] M4: Automate daily catalog updates.
 - [ ] Add a semantic search backend.
+
+### #169 implementation notes
+
+On Node 22.17.1 (arm64), the 500-video multilingual fixture is 970,862 bytes raw and 60,068 bytes gzipped. The 500-video English-only fixture is 468,950 bytes raw and 28,962 bytes gzipped. Both sizes are unchanged from baseline. Synthetic summaries share sentence patterns, so compression will vary with publisher content.
+
+The Node benchmark ran 700 queries over typed prefixes in English, Japanese, Traditional and Simplified Chinese, and Spanish. Search p95 was 0.47 ms before and 0.66 ms after, with observed maxima of 1.28 ms and 1.61 ms. The slowest prefix median was 0.62 ms before and 0.77 ms after. Index creation was measured separately at 129.80 ms before and 141.53 ms after with Han folding enabled. The search implementation is unchanged.
+
+For first cards, assume an effective 4G download rate of 1.6 Mbit/s (200,000 bytes/s). Transferring 60,068 gzip bytes takes about 300 ms. Adding the measured 3.16 ms median for JSON parsing and schema validation gives a **0.30 s catalog-only estimate**. Browser QA still needs to measure the full path, including request latency, page assets, indexing, rendering and thumbnails.
+
+The before/after SSR comparison matched the complete markup for the bundled GTA 6 catalog in default English and with a filtered Traditional Chinese search. The ongoing SSR test reads the current catalog and checks card links and order, so scheduled data refreshes can change its content.
 
 ## Platform design rules (ops #22, 2026-11-18; documentation only)
 
