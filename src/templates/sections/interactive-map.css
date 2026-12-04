@@ -1,0 +1,76 @@
+/* interactive-map: pins and Leaflet chrome tuned for hosted pages. */
+/* Leaflet panes use z-index 400–1000; keep them below page chrome and sheets. */
+.appai-map .appai-map-frame {
+  isolation: isolate;
+  z-index: 0;
+}
+.appai-map .leaflet-container {
+  background: transparent;
+  font: inherit;
+  outline-offset: -3px;
+}
+.appai-map .appai-map-pin {
+  background: none;
+  border: 0;
+}
+.appai-map .appai-map-pin-dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--pin);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 120ms ease;
+}
+.appai-map .appai-map-pin:hover .appai-map-pin-dot,
+.appai-map .appai-map-pin:focus-visible .appai-map-pin-dot {
+  transform: scale(1.2);
+}
+.appai-map .appai-map-pin:focus-visible {
+  outline: none;
+}
+.appai-map .appai-map-pin:focus-visible .appai-map-pin-dot {
+  outline: 3px solid #111827;
+  outline-offset: 2px;
+}
+.appai-map .appai-map-pin.is-selected .appai-map-pin-dot {
+  transform: scale(1.35);
+  border-color: #111827;
+}
+.appai-map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 22px;
+}
+.appai-map .leaflet-control-attribution {
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .appai-map .appai-map-pin-dot { transition: none; }
+}
+.appai-map .appai-map-cluster {
+  background: none;
+  border: 0;
+}
+.appai-map .appai-map-cluster span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #111827;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .appai-map .appai-map-pin-dot { width: 26px; height: 26px; font-size: 12px; margin: 2px; }
+}

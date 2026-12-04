@@ -1,0 +1,1031 @@
+{
+ "format": "interactive-map-static/1",
+ "topic": "gta6",
+ "title": {
+  "en": "GTA 6 map: missions and places",
+  "zh-TW": "GTA 6 地圖：任務與地點",
+  "zh-CN": "GTA 6 地图：任务与地点",
+  "ja": "GTA 6 マップ：ミッションとスポット",
+  "es": "Mapa de GTA 6: misiones y lugares"
+ },
+ "attribution": {
+  "text": "Map © Rockstar Games · unofficial fan guide",
+  "href": "https://www.rockstargames.com/VI"
+ },
+ "videoCatalog": "/data/video-ask/gta6.json",
+ "image": {
+  "tiles": "/data/maps/gta6/tiles/{z}/{x}/{y}.webp",
+  "width": 2617,
+  "height": 3653,
+  "tileSize": 256,
+  "maxZoom": 4,
+  "preview": "/data/maps/gta6/tiles/preview.webp",
+  "background": "#36aebd"
+ },
+ "categories": [
+  {
+   "code": "main-story",
+   "labels": {
+    "en": "Story missions",
+    "zh-TW": "主線任務",
+    "zh-CN": "主线任务",
+    "ja": "メインストーリー",
+    "es": "Historia principal"
+   },
+   "color": "#e11d48",
+   "icon": "★"
+  },
+  {
+   "code": "side-missions",
+   "labels": {
+    "en": "Side missions",
+    "zh-TW": "支線任務",
+    "zh-CN": "支线任务",
+    "ja": "サイドミッション",
+    "es": "Misiones secundarias"
+   },
+   "color": "#d97706",
+   "icon": "!"
+  },
+  {
+   "code": "heists",
+   "labels": {
+    "en": "Heists & robberies",
+    "zh-TW": "搶案與劫案",
+    "zh-CN": "抢案与劫案",
+    "ja": "強盗・ハイスト",
+    "es": "Atracos y golpes"
+   },
+   "color": "#7c3aed",
+   "icon": "$"
+  },
+  {
+   "code": "places",
+   "labels": {
+    "en": "Notable places",
+    "zh-TW": "重要地點",
+    "zh-CN": "重要地点",
+    "ja": "注目スポット",
+    "es": "Lugares destacados"
+   },
+   "color": "#2563eb",
+   "icon": "●"
+  },
+  {
+   "code": "collectibles-secrets",
+   "labels": {
+    "en": "Secrets & collectibles",
+    "zh-TW": "秘密與收集",
+    "zh-CN": "秘密与收集",
+    "ja": "隠し要素・収集",
+    "es": "Secretos y coleccionables"
+   },
+   "color": "#16a34a",
+   "icon": "?"
+  },
+  {
+   "code": "shops-services",
+   "labels": {
+    "en": "Shops & services",
+    "zh-TW": "商店與服務",
+    "zh-CN": "商店与服务",
+    "ja": "ショップ・サービス",
+    "es": "Tiendas y servicios"
+   },
+   "color": "#4b5563",
+   "icon": "🛒"
+  }
+ ],
+ "pins": [
+  {
+   "id": "gone-fishing",
+   "category": "main-story",
+   "x": 52.3,
+   "y": 74.5,
+   "name": {
+    "en": "Gone Fishing",
+    "zh-TW": "Gone Fishing",
+    "zh-CN": "Gone Fishing",
+    "ja": "Gone Fishing",
+    "es": "Gone Fishing"
+   },
+   "area": "Pelican Valley",
+   "subtitle": {
+    "en": "Chapter 1",
+    "zh-TW": "第 1 章",
+    "zh-CN": "第 1 章",
+    "ja": "第1章",
+    "es": "Capítulo 1"
+   },
+   "order": 100,
+   "description": {
+    "en": "Jason and Cal go out on a boat to help Donnie after a smuggling run falls apart. The job ends with a sneaky rescue in Kingfisher territory.",
+    "zh-TW": "Jason 與 Cal 出海接應 Donnie，因為一趟走私行動出了差錯。任務最後要潛入 Kingfishers 的地盤把人救出來。",
+    "zh-CN": "Jason 和 Cal 出海接应 Donnie，因为一趟走私行动出了差错。任务最后要潜入 Kingfishers 的地盘把人救出来。",
+    "ja": "走私が失敗したドニーを助けるため、ジェイソンとカルが船で出る。最後はキングフィッシャーズの縄張りに忍び込んで救出する。",
+    "es": "Jason y Cal salen en barco para ayudar a Donnie tras un contrabando fallido. La misión termina con un rescate sigiloso en territorio de los Kingfishers."
+   },
+   "query": "gta 6 chapter 1 early missions"
+  },
+  {
+   "id": "unwanted-attention",
+   "category": "main-story",
+   "x": 59.8,
+   "y": 69.34,
+   "name": {
+    "en": "Unwanted Attention",
+    "zh-TW": "Unwanted Attention",
+    "zh-CN": "Unwanted Attention",
+    "ja": "Unwanted Attention",
+    "es": "Unwanted Attention"
+   },
+   "area": "Hamlet",
+   "subtitle": {
+    "en": "Chapter 1",
+    "zh-TW": "第 1 章",
+    "zh-CN": "第 1 章",
+    "ja": "第1章",
+    "es": "Capítulo 1"
+   },
+   "order": 101,
+   "description": {
+    "en": "Jason recovers a payment hidden in a stolen car at the Hamlet impound, then drops it off at Brian's storage unit. A Pay 'n' Spray is part of the run.",
+    "zh-TW": "Jason 到 Hamlet 的扣押場，取回藏在贓車裡的款項，再送到 Brian 的倉庫。途中還會用到 Pay 'n' Spray 修車廠。",
+    "zh-CN": "Jason 到 Hamlet 的扣押场，取回藏在赃车里的款项，再送到 Brian 的仓库。途中还会用到 Pay 'n' Spray 修车厂。",
+    "ja": "ジェイソンはハムレットの押収場で盗難車に隠された代金を回収し、ブライアンの倉庫へ届ける。ペイ・アンド・スプレーも使う。",
+    "es": "Jason recupera un pago escondido en un coche robado en el depósito de Hamlet y lo lleva al trastero de Brian. También pasa por un Pay 'n' Spray."
+   },
+   "videos": [
+    "tRZu-sjvyHA"
+   ],
+   "query": "hamlet impound chapter 1"
+  },
+  {
+   "id": "don-gone",
+   "category": "main-story",
+   "x": 57.2,
+   "y": 84.96,
+   "name": {
+    "en": "Don Gone",
+    "zh-TW": "Don Gone",
+    "zh-CN": "Don Gone",
+    "ja": "Don Gone",
+    "es": "Don Gone"
+   },
+   "area": "Key Lento",
+   "subtitle": {
+    "en": "Chapter 1",
+    "zh-TW": "第 1 章",
+    "zh-CN": "第 1 章",
+    "ja": "第1章",
+    "es": "Capítulo 1"
+   },
+   "order": 102,
+   "description": {
+    "en": "After Donnie's death, Jason has to make Donnie's trailer look as if its owner simply skipped town.",
+    "zh-TW": "Donnie 死後，Jason 得把他的拖車佈置成屋主只是自己離開小鎮的樣子。",
+    "zh-CN": "Donnie 死后，Jason 得把他的拖车布置成屋主只是自己离开小镇的样子。",
+    "ja": "ドニーの死後、ジェイソンは彼のトレーラーを「本人が町を出ていった」ように偽装する。",
+    "es": "Tras la muerte de Donnie, Jason debe hacer que su caravana parezca abandonada por alguien que se fue del pueblo."
+   },
+   "query": "key lento chapter 1"
+  },
+  {
+   "id": "clear-skies",
+   "category": "main-story",
+   "x": 31.6,
+   "y": 87.25,
+   "name": {
+    "en": "Clear Skies",
+    "zh-TW": "Clear Skies",
+    "zh-CN": "Clear Skies",
+    "ja": "Clear Skies",
+    "es": "Clear Skies"
+   },
+   "area": "Southwind",
+   "subtitle": {
+    "en": "Chapter 1",
+    "zh-TW": "第 1 章",
+    "zh-CN": "第 1 章",
+    "ja": "第1章",
+    "es": "Capítulo 1"
+   },
+   "order": 103,
+   "description": {
+    "en": "A plane delivery runs smoothly until Donnie makes an unscheduled sale to a biker gang. The meeting does not go the way he planned.",
+    "zh-TW": "一趟飛機運送原本很順利，直到 Donnie 擅自把貨賣給飛車黨，場面就失控了。",
+    "zh-CN": "一趟飞机运送原本很顺利，直到 Donnie 擅自把货卖给飞车党，场面就失控了。",
+    "ja": "飛行機での配達は順調だったが、ドニーが無断でバイカーギャングに売りさばこうとして、取引が悪い方向へ転ぶ。",
+    "es": "Una entrega en avión sale bien hasta que Donnie hace una venta no autorizada a una banda de moteros y todo se tuerce."
+   },
+   "query": "cal hampton donnie plane"
+  },
+  {
+   "id": "tourist-trap",
+   "category": "main-story",
+   "x": 44.7,
+   "y": 67.12,
+   "name": {
+    "en": "Tourist Trap",
+    "zh-TW": "Tourist Trap",
+    "zh-CN": "Tourist Trap",
+    "ja": "Tourist Trap",
+    "es": "Tourist Trap"
+   },
+   "area": "Grassrivers",
+   "subtitle": {
+    "en": "Chapter 1",
+    "zh-TW": "第 1 章",
+    "zh-CN": "第 1 章",
+    "ja": "第1章",
+    "es": "Capítulo 1"
+   },
+   "order": 104,
+   "description": {
+    "en": "Jason and Lucia try to grab a bag at the Grassrivers Visitor Center, but the heist goes wrong. It is the turning point of Chapter 1.",
+    "zh-TW": "Jason 和 Lucia 想在 Grassrivers 遊客中心拿到一只袋子，行動卻出了狀況，這是第一章的轉折點。",
+    "zh-CN": "Jason 和 Lucia 想在 Grassrivers 游客中心拿到一只袋子，行动却出了状况，这是第一章的转折点。",
+    "ja": "ジェイソンとルシアはグラスリバーズのビジターセンターでバッグを奪おうとするが、計画は崩れる。第1章の転換点となる。",
+    "es": "Jason y Lucia intentan hacerse con una bolsa en el centro de visitantes de Grassrivers, pero el golpe sale mal. Es el punto de giro del Capítulo 1."
+   },
+   "videos": [
+    "2ticpUwVxmg"
+   ],
+   "query": "chapter 1 side missions before tourist trap"
+  },
+  {
+   "id": "whats-in-the-bag",
+   "category": "main-story",
+   "x": 29.8,
+   "y": 35.82,
+   "name": {
+    "en": "What's in the Bag?",
+    "zh-TW": "What's in the Bag?",
+    "zh-CN": "What's in the Bag?",
+    "ja": "What's in the Bag?",
+    "es": "What's in the Bag?"
+   },
+   "area": "Port Gellhorn",
+   "subtitle": {
+    "en": "Chapter 2",
+    "zh-TW": "第 2 章",
+    "zh-CN": "第 2 章",
+    "ja": "第2章",
+    "es": "Capítulo 2"
+   },
+   "order": 205,
+   "description": {
+    "en": "After fleeing west, the pair holes up in a motel in Port Gellhorn and finally opens the bag they took. Inside they find an old statue and a hard drive.",
+    "zh-TW": "兩人往西逃到 Port Gellhorn 的汽車旅館，終於打開搶來的袋子，裡面是一座古老雕像和一顆硬碟。",
+    "zh-CN": "两人往西逃到 Port Gellhorn 的汽车旅馆，终于打开抢来的袋子，里面是一座古老雕像和一块硬盘。",
+    "ja": "西へ逃げた二人はポートゲルホーンのモーテルに身を潜め、奪ったバッグを開ける。中には古い像とハードドライブが入っていた。",
+    "es": "Tras huir al oeste, la pareja se refugia en un motel de Port Gellhorn y abre por fin la bolsa: una estatua antigua y un disco duro."
+   },
+   "videos": [
+    "rzbNsTljYZI"
+   ],
+   "query": "chapter 2 motel port gellhorn"
+  },
+  {
+   "id": "afternoon-delight",
+   "category": "main-story",
+   "x": 31.8,
+   "y": 36.89,
+   "name": {
+    "en": "Afternoon Delight",
+    "zh-TW": "Afternoon Delight",
+    "zh-CN": "Afternoon Delight",
+    "ja": "Afternoon Delight",
+    "es": "Afternoon Delight"
+   },
+   "area": "Port Gellhorn",
+   "subtitle": {
+    "en": "Chapter 2",
+    "zh-TW": "第 2 章",
+    "zh-CN": "第 2 章",
+    "ja": "第2章",
+    "es": "Capítulo 2"
+   },
+   "order": 206,
+   "description": {
+    "en": "With help from Vicki, Jason and Lucia rob the Delights cabaret on ladies' night.",
+    "zh-TW": "在 Vicki 的幫忙下，Jason 與 Lucia 趁女士之夜搶劫 Delights 脫衣舞俱樂部。",
+    "zh-CN": "在 Vicki 的帮助下，Jason 和 Lucia 趁女士之夜抢劫 Delights 脱衣舞俱乐部。",
+    "ja": "ヴィッキの協力で、ジェイソンとルシアはレディースナイトの夜にキャバレー「Delights」を襲う。",
+    "es": "Con la ayuda de Vicki, Jason y Lucia asaltan el cabaret Delights durante la noche de damas."
+   },
+   "videos": [
+    "baCa1XytGPM"
+   ],
+   "query": "chapter 2 robbery tips"
+  },
+  {
+   "id": "welcome-to-vice-city",
+   "category": "main-story",
+   "x": 71.3,
+   "y": 49.57,
+   "name": {
+    "en": "Welcome to Vice City",
+    "zh-TW": "Welcome to Vice City",
+    "zh-CN": "Welcome to Vice City",
+    "ja": "Welcome to Vice City",
+    "es": "Welcome to Vice City"
+   },
+   "area": "Crosstown",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 307,
+   "description": {
+    "en": "The duo reaches Vice City and meets Dre'Quan and Boobie Ike at Jack of Hearts in Crosstown. They then settle into Dre'Quan's apartment.",
+    "zh-TW": "兩人抵達 Vice City，在 Crosstown 的 Jack of Hearts 見到 Dre'Quan 與 Boobie Ike，之後住進 Dre'Quan 的公寓。",
+    "zh-CN": "两人抵达 Vice City，在 Crosstown 的 Jack of Hearts 见到 Dre'Quan 和 Boobie Ike，之后住进 Dre'Quan 的公寓。",
+    "ja": "二人はバイスシティに着き、クロスタウンの「Jack of Hearts」でドゥクワンとブービー・アイクに会い、ドゥクワンのアパートに身を寄せる。",
+    "es": "La pareja llega a Vice City y conoce a Dre'Quan y Boobie Ike en Jack of Hearts, en Crosstown. Luego se instalan en el apartamento de Dre'Quan."
+   },
+   "query": "chapter 3 vice city start"
+  },
+  {
+   "id": "boobie-time",
+   "category": "main-story",
+   "x": 67.2,
+   "y": 53.51,
+   "name": {
+    "en": "Boobie Time",
+    "zh-TW": "Boobie Time",
+    "zh-CN": "Boobie Time",
+    "ja": "Boobie Time",
+    "es": "Boobie Time"
+   },
+   "area": "Little Cuba",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 308,
+   "description": {
+    "en": "Jason drives Boobie around on his collection rounds through Little Cuba and meets Yasmani.",
+    "zh-TW": "Jason 開車載著 Boobie 到 Little Cuba 一帶收錢，並認識了 Yasmani。",
+    "zh-CN": "Jason 开车载着 Boobie 到 Little Cuba 一带收钱，并认识了 Yasmani。",
+    "ja": "ジェイソンはブービーを乗せてリトル・キューバの集金に回り、ヤスマニと出会う。",
+    "es": "Jason lleva a Boobie en coche por sus cobros en Little Cuba y conoce a Yasmani."
+   },
+   "query": "yasmani jobs little cuba"
+  },
+  {
+   "id": "dubious-provenance",
+   "category": "main-story",
+   "x": 27.3,
+   "y": 52.94,
+   "name": {
+    "en": "Dubious Provenance",
+    "zh-TW": "Dubious Provenance",
+    "zh-CN": "Dubious Provenance",
+    "ja": "Dubious Provenance",
+    "es": "Dubious Provenance"
+   },
+   "area": "Capri",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 309,
+   "description": {
+    "en": "Lucia takes the statue to an antique store in Capri. The appraiser offers his watch as collateral while he assesses it.",
+    "zh-TW": "Lucia 帶著雕像到 Capri 的古董店，鑑定師拿出自己的手錶當抵押品。",
+    "zh-CN": "Lucia 带着雕像到 Capri 的古董店，鉴定师拿出自己的手表当抵押品。",
+    "ja": "ルシアは像をカプリの骨董店に持ち込む。鑑定士は担保として自分の腕時計を差し出す。",
+    "es": "Lucia lleva la estatua a una tienda de antigüedades en Capri, donde el tasador deja su reloj como garantía."
+   },
+   "query": "capri antique statue"
+  },
+  {
+   "id": "car-service",
+   "category": "main-story",
+   "x": 59.2,
+   "y": 49.93,
+   "name": {
+    "en": "Car Service",
+    "zh-TW": "Car Service",
+    "zh-CN": "Car Service",
+    "ja": "Car Service",
+    "es": "Car Service"
+   },
+   "area": "Balsero",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 310,
+   "description": {
+    "en": "Lucia steals a car for Raul in Salton, then delivers it to Randy Kozlov in Balsero.",
+    "zh-TW": "Lucia 在 Salton 幫 Raul 偷車，再把車送到 Balsero 交給 Randy Kozlov。",
+    "zh-CN": "Lucia 在 Salton 帮 Raul 偷车，再把车送到 Balsero 交给 Randy Kozlov。",
+    "ja": "ルシアはソルトンでラウルのために車を盗み、バルセロでランディ・コズロフに届ける。",
+    "es": "Lucia roba un coche para Raul en Salton y lo entrega a Randy Kozlov en Balsero."
+   },
+   "videos": [
+    "FeZgt7pZ7NI"
+   ],
+   "query": "randy kozlov wish list cars"
+  },
+  {
+   "id": "credit-check",
+   "category": "main-story",
+   "x": 74,
+   "y": 44.63,
+   "name": {
+    "en": "Credit Check",
+    "zh-TW": "Credit Check",
+    "zh-CN": "Credit Check",
+    "ja": "Credit Check",
+    "es": "Credit Check"
+   },
+   "area": "Stockyard",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 311,
+   "description": {
+    "en": "Working from a base in Stockyard, the crew robs a string of small banks as practice for a much bigger job.",
+    "zh-TW": "以 Stockyard 的據點為基地，團隊連續搶劫幾間小銀行，為更大的案子練手。",
+    "zh-CN": "以 Stockyard 的据点为基地，团队连续抢劫几间小银行，为更大的案子练手。",
+    "ja": "ストックヤードの拠点を拠点に、一行は大きな仕事の予行演習として小さな銀行を次々に襲う。",
+    "es": "Desde una base en Stockyard, el equipo asalta varios bancos pequeños como práctica para un golpe mucho mayor."
+   },
+   "videos": [
+    "1YEHOKYVTho"
+   ],
+   "query": "bank robbery tips"
+  },
+  {
+   "id": "bricked-up",
+   "category": "main-story",
+   "x": 66.3,
+   "y": 49.64,
+   "name": {
+    "en": "Bricked Up",
+    "zh-TW": "Bricked Up",
+    "zh-CN": "Bricked Up",
+    "ja": "Bricked Up",
+    "es": "Bricked Up"
+   },
+   "area": "Rockridge",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 312,
+   "description": {
+    "en": "Jason and Lucia pick up cocaine from San4San in Rockridge and get caught up in a police raid led by Méndez.",
+    "zh-TW": "Jason 與 Lucia 到 Rockridge 向 San4San 取貨（古柯鹼），結果撞上 Méndez 帶隊的警方突襲。",
+    "zh-CN": "Jason 和 Lucia 到 Rockridge 向 San4San 取货（可卡因），结果撞上 Méndez 带队的警方突袭。",
+    "ja": "ジェイソンとルシアはロックリッジでサンフォーサンからコカインを受け取り、メンデス率いる警察の摘発に巻き込まれる。",
+    "es": "Jason y Lucia recogen cocaína de San4San en Rockridge y quedan atrapados en una redada policial dirigida por Méndez."
+   },
+   "query": "chapter 3 vice city missions"
+  },
+  {
+   "id": "clonin-keys",
+   "category": "main-story",
+   "x": 87.8,
+   "y": 51.72,
+   "name": {
+    "en": "Clonin' Keys, Makin' Gs",
+    "zh-TW": "Clonin' Keys, Makin' Gs",
+    "zh-CN": "Clonin' Keys, Makin' Gs",
+    "ja": "Clonin' Keys, Makin' Gs",
+    "es": "Clonin' Keys, Makin' Gs"
+   },
+   "area": "Ocean Beach",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 313,
+   "description": {
+    "en": "Using Randy's key cloner, Jason and Lucia steal a high-end car from an apartment building in Ocean Beach.",
+    "zh-TW": "Jason 與 Lucia 用 Randy 的鑰匙複製器，從 Ocean Beach 的公寓大樓偷走一輛高級車。",
+    "zh-CN": "Jason 和 Lucia 用 Randy 的钥匙复制器，从 Ocean Beach 的公寓大楼偷走一辆高级车。",
+    "ja": "ジェイソンとルシアはランディのキークローナーを使い、オーシャンビーチのアパートから高級車を盗み出す。",
+    "es": "Con el clonador de llaves de Randy, Jason y Lucia roban un coche de lujo de un edificio de apartamentos en Ocean Beach."
+   },
+   "videos": [
+    "HHKmYPKnn5Y"
+   ],
+   "query": "steal high end cars"
+  },
+  {
+   "id": "the-missing-link",
+   "category": "main-story",
+   "x": 42.6,
+   "y": 70.99,
+   "name": {
+    "en": "The Missing Link",
+    "zh-TW": "The Missing Link",
+    "zh-CN": "The Missing Link",
+    "ja": "The Missing Link",
+    "es": "The Missing Link"
+   },
+   "area": "Watson Bay",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 314,
+   "description": {
+    "en": "The pair captures Monty, a cartel enforcer, around Watson Bay and then interrogates him back in Vice City.",
+    "zh-TW": "兩人在 Watson Bay 一帶抓住卡特爾打手 Monty，再帶回 Vice City 審問。",
+    "zh-CN": "两人在 Watson Bay 一带抓住卡特尔打手 Monty，再带回 Vice City 审问。",
+    "ja": "二人はワトソン・ベイ周辺でカルテルの執行役モンティを捕らえ、バイスシティで尋問する。",
+    "es": "La pareja captura a Monty, un sicario del cártel, cerca de Watson Bay y lo interroga después en Vice City."
+   },
+   "query": "cartel enforcer monty"
+  },
+  {
+   "id": "y-hotel-ocean-beach",
+   "category": "main-story",
+   "x": 89.2,
+   "y": 53.15,
+   "name": {
+    "en": "Ocean Beach (Y Hotel)",
+    "zh-TW": "Ocean Beach (Y Hotel)",
+    "zh-CN": "Ocean Beach (Y Hotel)",
+    "ja": "Ocean Beach (Y Hotel)",
+    "es": "Ocean Beach (Y Hotel)"
+   },
+   "area": "Ocean Beach",
+   "subtitle": {
+    "en": "Chapter 4",
+    "zh-TW": "第 4 章",
+    "zh-CN": "第 4 章",
+    "ja": "第4章",
+    "es": "Capítulo 4"
+   },
+   "order": 415,
+   "description": {
+    "en": "Chapter 4 begins as the duo moves into a suite at the Y Hotel. Valentina sets up a meeting with the lawyer Abraham Gonzalez.",
+    "zh-TW": "第四章一開始，兩人搬進 Y Hotel 的套房，Valentina 安排他們與律師 Abraham Gonzalez 見面。",
+    "zh-CN": "第四章一开始，两人搬进 Y Hotel 的套房，Valentina 安排他们与律师 Abraham Gonzalez 见面。",
+    "ja": "第4章はYホテルのスイートへの引っ越しから始まる。ヴァレンティナが弁護士エイブラハム・ゴンザレスとの面会を手配する。",
+    "es": "El Capítulo 4 empieza con la mudanza a una suite del Y Hotel. Valentina organiza una reunión con el abogado Abraham Gonzalez."
+   },
+   "query": "chapter 4 start vice city"
+  },
+  {
+   "id": "vcia-takedown",
+   "category": "main-story",
+   "x": 57,
+   "y": 57.38,
+   "name": {
+    "en": "VCIA Takedown",
+    "zh-TW": "VCIA Takedown",
+    "zh-CN": "VCIA Takedown",
+    "ja": "VCIA Takedown",
+    "es": "VCIA Takedown"
+   },
+   "area": "VCIA",
+   "subtitle": {
+    "en": "Chapter 4",
+    "zh-TW": "第 4 章",
+    "zh-CN": "第 4 章",
+    "ja": "第4章",
+    "es": "Capítulo 4"
+   },
+   "order": 416,
+   "description": {
+    "en": "The crew's airport heist at Vice City International Airport turns into a double-cross, ending with a jet crashing into Vice City Bay.",
+    "zh-TW": "團隊在 Vice City 國際機場的搶案演變成背叛，最後一架噴射機墜入 Vice City Bay。",
+    "zh-CN": "团队在 Vice City 国际机场的抢案演变成背叛，最后一架喷气机坠入 Vice City Bay。",
+    "ja": "バイスシティ国際空港でのハイストは裏切りに発展し、ジェット機がバイスシティ湾に墜落して幕を閉じる。",
+    "es": "El atraco en el Aeropuerto Internacional de Vice City acaba en traición y con un jet estrellándose en Vice City Bay."
+   },
+   "videos": [
+    "zp1-8v1HtO8"
+   ],
+   "query": "vcia takedown heist planning"
+  },
+  {
+   "id": "bird-in-the-hand",
+   "category": "main-story",
+   "x": 25.4,
+   "y": 89.04,
+   "name": {
+    "en": "Bird in the Hand",
+    "zh-TW": "Bird in the Hand",
+    "zh-CN": "Bird in the Hand",
+    "ja": "Bird in the Hand",
+    "es": "Bird in the Hand"
+   },
+   "area": "Mile Zero Air Station",
+   "subtitle": {
+    "en": "Chapter 5",
+    "zh-TW": "第 5 章",
+    "zh-CN": "第 5 章",
+    "ja": "第5章",
+    "es": "Capítulo 5"
+   },
+   "order": 517,
+   "description": {
+    "en": "In Chapter 5 the pair steals back Giorgio's seized cocaine. The route takes them from his penthouse through the coast guard HQ and Mile Zero Air Station.",
+    "zh-TW": "第五章中，兩人要奪回被扣押的 Giorgio 的古柯鹼，路線從他的頂樓公寓經海岸防衛隊總部，到 Mile Zero Air Station。",
+    "zh-CN": "第五章中，两人要夺回被扣押的 Giorgio 的可卡因，路线从他的顶层公寓经海岸警卫队总部，到 Mile Zero Air Station。",
+    "ja": "第5章で、二人はジョルジョの押収されたコカインを取り返す。彼のペントハウスから沿岸警備隊本部、マイル・ゼロ航空基地へと向かう。",
+    "es": "En el Capítulo 5 roban de vuelta la cocaína incautada de Giorgio, pasando por su ático, la sede de la guardia costera y Mile Zero Air Station."
+   },
+   "videos": [
+    "cni5Y0VtxBQ"
+   ],
+   "query": "mile zero air station military base"
+  },
+  {
+   "id": "sinfrontera-scope-out",
+   "category": "heists",
+   "x": 68.4,
+   "y": 60.89,
+   "name": {
+    "en": "Sinfrontera National Bank (Scope Out)",
+    "zh-TW": "Sinfrontera National Bank (Scope Out)",
+    "zh-CN": "Sinfrontera National Bank (Scope Out)",
+    "ja": "Sinfrontera National Bank (Scope Out)",
+    "es": "Sinfrontera National Bank (Scope Out)"
+   },
+   "area": "Tequesta",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 318,
+   "description": {
+    "en": "Jason and Lucia scout the bank, check its security features and meet security expert Nicole Park. It is the groundwork for the big Cartel Heist.",
+    "zh-TW": "Jason 與 Lucia 勘查這間銀行、檢查保全設施，並認識保全專家 Nicole Park，為之後的大案做準備。",
+    "zh-CN": "Jason 和 Lucia 勘查这间银行、检查安保设施，并认识安保专家 Nicole Park，为之后的大案做准备。",
+    "ja": "ジェイソンとルシアは銀行を下見して警備を確認し、セキュリティ専門家ニコール・パークと会う。大仕事への下準備となる。",
+    "es": "Jason y Lucia inspeccionan el banco, revisan su seguridad y conocen a la experta Nicole Park. Es la preparación del gran golpe."
+   },
+   "videos": [
+    "nzqHry-jks8"
+   ],
+   "query": "bank heist prep"
+  },
+  {
+   "id": "cartel-heist",
+   "category": "heists",
+   "x": 67.6,
+   "y": 59.89,
+   "name": {
+    "en": "The Cartel Heist",
+    "zh-TW": "The Cartel Heist",
+    "zh-CN": "The Cartel Heist",
+    "ja": "The Cartel Heist",
+    "es": "The Cartel Heist"
+   },
+   "area": "Tequesta",
+   "subtitle": {
+    "en": "Chapter 3",
+    "zh-TW": "第 3 章",
+    "zh-CN": "第 3 章",
+    "ja": "第3章",
+    "es": "Capítulo 3"
+   },
+   "order": 319,
+   "description": {
+    "en": "Raul's crew robs Sinfrontera National Bank, and the vault is cracked through a cable-routing minigame. Afterwards the team gets an advance and a hotel suite.",
+    "zh-TW": "Raul 的團隊搶劫 Sinfrontera National Bank，金庫要靠接線小遊戲才能打開。得手後，團隊拿到預付款和一間飯店套房。",
+    "zh-CN": "Raul 的团队抢劫 Sinfrontera National Bank，金库要靠接线小游戏才能打开。得手后，团队拿到预付款和一间酒店套房。",
+    "ja": "ラウルのチームがシンフロンテラ・ナショナル銀行を襲う。金庫はケーブルをつなぐミニゲームで開ける。成功後は前金とホテルのスイートが与えられる。",
+    "es": "El equipo de Raul asalta el Sinfrontera National Bank y la bóveda se abre con un minijuego de cables. Después reciben un adelanto y una suite."
+   },
+   "videos": [
+    "nzqHry-jks8",
+    "fLnDS-tjbSs"
+   ],
+   "query": "cartel heist vault"
+  },
+  {
+   "id": "hit-avery-pawn",
+   "category": "heists",
+   "x": 29,
+   "y": 34.24,
+   "name": {
+    "en": "Avery Pawn",
+    "zh-TW": "Avery Pawn",
+    "zh-CN": "Avery Pawn",
+    "ja": "Avery Pawn",
+    "es": "Avery Pawn"
+   },
+   "area": "Port Gellhorn",
+   "subtitle": {
+    "en": "Chapter 2",
+    "zh-TW": "第 2 章",
+    "zh-CN": "第 2 章",
+    "ja": "第2章",
+    "es": "Capítulo 2"
+   },
+   "order": 220,
+   "description": {
+    "en": "An optional Chapter 2 robbery job set at a pawn shop in Port Gellhorn.",
+    "zh-TW": "第二章的選擇性搶案，目標是 Port Gellhorn 的一間當鋪。",
+    "zh-CN": "第二章的可选抢案，目标是 Port Gellhorn 的一间当铺。",
+    "ja": "第2章のオプション強盗。ポートゲルホーンの質店が舞台。",
+    "es": "Un atraco opcional del Capítulo 2 en una casa de empeños de Port Gellhorn."
+   },
+   "videos": [
+    "tRZu-sjvyHA"
+   ],
+   "query": "robbery tips stealth outfit"
+  },
+  {
+   "id": "thrillbilly-mud-club",
+   "category": "side-missions",
+   "x": 44,
+   "y": 33.52,
+   "name": {
+    "en": "Thrillbilly Mud Club",
+    "zh-TW": "Thrillbilly Mud Club",
+    "zh-CN": "Thrillbilly Mud Club",
+    "ja": "Thrillbilly Mud Club",
+    "es": "Thrillbilly Mud Club"
+   },
+   "area": "Frogswater",
+   "subtitle": {
+    "en": "Chapter 2",
+    "zh-TW": "第 2 章",
+    "zh-CN": "第 2 章",
+    "ja": "第2章",
+    "es": "Capítulo 2"
+   },
+   "order": 221,
+   "description": {
+    "en": "A mud-racing venue in Kelly County where the optional 'Thrillbillies' stranger missions send you. Guides list several dirt and oval-track races there.",
+    "zh-TW": "位於 Kelly County 的泥地競速場，是選擇性任務「Thrillbillies」的舞台，攻略中列有數場泥地與橢圓賽道賽事。",
+    "zh-CN": "位于 Kelly County 的泥地竞速场，是可选任务「Thrillbillies」的舞台，攻略中列有数场泥地与椭圆赛道赛事。",
+    "ja": "ケリー郡にあるマッドレースの会場で、サブミッション「Thrillbillies」の舞台。ダートとオーバルのレースが複数用意されている。",
+    "es": "Un circuito de carreras en barro en el condado de Kelly, escenario de la misión opcional «Thrillbillies», con varias carreras de tierra y óvalo."
+   },
+   "videos": [
+    "1YEHOKYVTho"
+   ],
+   "query": "thrillbilly encampment racing"
+  },
+  {
+   "id": "hamlet",
+   "category": "places",
+   "x": 56.5,
+   "y": 69.84,
+   "name": {
+    "en": "Hamlet",
+    "zh-TW": "Hamlet",
+    "zh-CN": "Hamlet",
+    "ja": "Hamlet",
+    "es": "Hamlet"
+   },
+   "area": "Hamlet",
+   "description": {
+    "en": "A small town in Mariana County that serves as an early-game hub, including an impound lot and an Ammu-Nation. Many guide videos use it as a base for money-farming routes.",
+    "zh-TW": "Mariana County 的小鎮，也是遊戲前期的活動據點，有扣押場和 Ammu-Nation。許多攻略影片把它當作賺錢路線的起點。",
+    "zh-CN": "Mariana County 的小镇，也是游戏前期的活动据点，有扣押场和 Ammu-Nation。许多攻略视频把它当作赚钱路线的起点。",
+    "ja": "マリアナ郡の小さな町で、序盤の拠点。押収場やアムネーションがある。多くの攻略動画が金策ルートの起点にしている。",
+    "es": "Un pueblo del condado de Mariana que sirve de centro al inicio, con depósito de vehículos y un Ammu-Nation. Muchas guías lo usan como base para ganar dinero."
+   },
+   "videos": [
+    "6806FNkNmxY",
+    "wnm6wB1ZZu8",
+    "mGLLQLgL_1A",
+    "W7scQrB0lW8"
+   ],
+   "query": "hamlet money"
+  },
+  {
+   "id": "whistler-motorsport",
+   "category": "collectibles-secrets",
+   "x": 28.5,
+   "y": 43.19,
+   "name": {
+    "en": "Gellhorn Raceway (Whistler Motorsport)",
+    "zh-TW": "Gellhorn Raceway (Whistler Motorsport)",
+    "zh-CN": "Gellhorn Raceway (Whistler Motorsport)",
+    "ja": "Gellhorn Raceway (Whistler Motorsport)",
+    "es": "Gellhorn Raceway (Whistler Motorsport)"
+   },
+   "area": "Kelly County",
+   "description": {
+    "en": "A racetrack and Whistler Motorsport shop in Kelly County, south of Port Gellhorn. Guides point to a hidden spot beside it with custom muscle and street-racing cars.",
+    "zh-TW": "位於 Kelly County、Port Gellhorn 南邊的賽車場與 Whistler Motorsport 車行。攻略指出旁邊有個隱藏地點，停著改裝肌肉車與街頭賽車。",
+    "zh-CN": "位于 Kelly County、Port Gellhorn 南边的赛车场与 Whistler Motorsport 车行。攻略指出旁边有个隐藏地点，停着改装肌肉车与街头赛车。",
+    "ja": "ケリー郡、ポートゲルホーンの南にあるサーキットとウィスラー・モータースポーツ。隣の隠しスポットにカスタム済みのマッスルカーやレーシングカーがあると攻略で紹介されている。",
+    "es": "Un circuito y el taller Whistler Motorsport en el condado de Kelly, al sur de Port Gellhorn. Las guías señalan un lugar oculto junto a él con coches musculosos y de carreras modificados."
+   },
+   "videos": [
+    "18PWqFgCQ4U",
+    "JQ4N2fXEIvE"
+   ],
+   "query": "custom street racing cars secret"
+  },
+  {
+   "id": "rialto-islands",
+   "category": "places",
+   "x": 77.7,
+   "y": 46.42,
+   "name": {
+    "en": "Rialto Islands",
+    "zh-TW": "Rialto Islands",
+    "zh-CN": "Rialto Islands",
+    "ja": "Rialto Islands",
+    "es": "Rialto Islands"
+   },
+   "area": "Rialto Islands",
+   "description": {
+    "en": "A wealthy island group where guides say high-end cars can be stolen and sold. Players often travel here with the Ride Me app.",
+    "zh-TW": "一處富裕的島群，攻略指出可以在這裡偷高級車去賣，玩家常用 Ride Me 叫車前往。",
+    "zh-CN": "一处富裕的岛群，攻略指出可以在这里偷高级车去卖，玩家常用 Ride Me 叫车前往。",
+    "ja": "富裕層の島々で、攻略では高級車を盗んで売る場所として紹介される。Ride Meアプリで移動するプレイヤーが多い。",
+    "es": "Un grupo de islas adineradas donde, según las guías, se pueden robar y vender coches de lujo. Muchos jugadores viajan con la app Ride Me."
+   },
+   "videos": [
+    "HHKmYPKnn5Y"
+   ],
+   "query": "rialto islands cars"
+  },
+  {
+   "id": "vespucci-island",
+   "category": "collectibles-secrets",
+   "x": 79.3,
+   "y": 48.64,
+   "name": {
+    "en": "Vespucci Island garage",
+    "zh-TW": "Vespucci Island garage",
+    "zh-CN": "Vespucci Island garage",
+    "ja": "Vespucci Island garage",
+    "es": "Vespucci Island garage"
+   },
+   "area": "Rialto Islands",
+   "description": {
+    "en": "A house garage on Vespucci Island hides a Mitsubishi Eclipse that references Paul Walker's car from the Fast & Furious films. Open the door carefully.",
+    "zh-TW": "Vespucci Island 的一間住宅車庫裡藏著一輛 Mitsubishi Eclipse，致敬《玩命關頭》保羅·沃克的座駕，開門時要小心。",
+    "zh-CN": "Vespucci Island 的一间住宅车库里藏着一辆 Mitsubishi Eclipse，致敬《速度与激情》保罗·沃克的座驾，开门时要小心。",
+    "ja": "ヴェスプッチ島の民家のガレージに、ワイルド・スピードのポール・ウォーカーの愛車を思わせる三菱エクリプスが隠されている。ドアは慎重に開けよう。",
+    "es": "En el garaje de una casa de Vespucci Island hay un Mitsubishi Eclipse que alude al coche de Paul Walker en Fast & Furious. Abre la puerta con cuidado."
+   },
+   "videos": [
+    "g6pNfpij-JE",
+    "_ij9mpMHB2A"
+   ],
+   "query": "free rare cars locations"
+  },
+  {
+   "id": "starfish-island",
+   "category": "places",
+   "x": 80.8,
+   "y": 51.43,
+   "name": {
+    "en": "Starfish Island",
+    "zh-TW": "Starfish Island",
+    "zh-CN": "Starfish Island",
+    "ja": "Starfish Island",
+    "es": "Starfish Island"
+   },
+   "area": "Starfish Island",
+   "description": {
+    "en": "One of the areas where guides show spawn points for cars on Randy's Wish List, alongside Ocean Beach, Capri and Bellville.",
+    "zh-TW": "Randy 願望清單的車輛生成點之一，攻略也列出 Ocean Beach、Capri 與 Bellville 等地點。",
+    "zh-CN": "Randy 愿望清单的车辆生成点之一，攻略也列出 Ocean Beach、Capri 与 Bellville 等地点。",
+    "ja": "ランディのウィッシュリストの車が出現するエリアの一つ。攻略ではオーシャンビーチ、カプリ、ベルビルも挙げられている。",
+    "es": "Una de las zonas donde las guías sitúan coches de la lista de deseos de Randy, junto a Ocean Beach, Capri y Bellville."
+   },
+   "videos": [
+    "FeZgt7pZ7NI"
+   ],
+   "query": "randy wish list cars"
+  },
+  {
+   "id": "vice-city-downtown",
+   "category": "places",
+   "x": 68,
+   "y": 52.08,
+   "name": {
+    "en": "Vice City",
+    "zh-TW": "Vice City",
+    "zh-CN": "Vice City",
+    "ja": "Vice City",
+    "es": "Vice City"
+   },
+   "area": "Vice City",
+   "description": {
+    "en": "The game's central city and one of Leonida's six regions. Our map guide video covers its gang hideouts and money-making spots.",
+    "zh-TW": "遊戲的核心城市，也是 Leonida 六大區域之一。地圖導覽影片介紹了這裡的幫派據點與賺錢地點。",
+    "zh-CN": "游戏的核心城市，也是 Leonida 六大区域之一。地图导览视频介绍了这里的帮派据点与赚钱地点。",
+    "ja": "ゲームの中心都市で、レオニダの6つの地域の一つ。マップ解説動画ではギャングの拠点や金策スポットが紹介されている。",
+    "es": "La ciudad central del juego y una de las seis regiones de Leonida. Nuestro vídeo de mapa repasa sus guaridas de bandas y formas de ganar dinero."
+   },
+   "videos": [
+    "tSCXQF-g4Fs"
+   ],
+   "query": "vice city map guide"
+  },
+  {
+   "id": "vcia-airport-planes",
+   "category": "places",
+   "x": 54.5,
+   "y": 56.59,
+   "name": {
+    "en": "Vice City International Airport",
+    "zh-TW": "Vice City International Airport",
+    "zh-CN": "Vice City International Airport",
+    "ja": "Vice City International Airport",
+    "es": "Vice City International Airport"
+   },
+   "area": "VCIA",
+   "description": {
+    "en": "The large airport west of downtown. A guide video explains using free planes here to fly across Leonida and uncover the map quickly.",
+    "zh-TW": "位於市區西邊的大型機場。有攻略影片教你利用這裡的免費飛機飛遍 Leonida，快速解開地圖迷霧。",
+    "zh-CN": "位于市区西边的大型机场。有攻略视频教你利用这里的免费飞机飞遍 Leonida，快速解开地图迷雾。",
+    "ja": "ダウンタウンの西にある大規模空港。無料の飛行機で一気にマップを開放する方法を解説した動画がある。",
+    "es": "El gran aeropuerto al oeste del centro. Un vídeo explica cómo usar aviones gratuitos para revelar el mapa rápidamente."
+   },
+   "videos": [
+    "cni5Y0VtxBQ"
+   ],
+   "query": "airport free planes reveal map"
+  },
+  {
+   "id": "ambrosia",
+   "category": "places",
+   "x": 55.8,
+   "y": 34.89,
+   "name": {
+    "en": "Ambrosia",
+    "zh-TW": "Ambrosia",
+    "zh-CN": "Ambrosia",
+    "ja": "Ambrosia",
+    "es": "Ambrosia"
+   },
+   "area": "Ambrosia",
+   "description": {
+    "en": "One of Leonida's six regions, the area around Ambrosia in the north of the state.",
+    "zh-TW": "Leonida 六大區域之一，位於州北部的 Ambrosia 一帶。",
+    "zh-CN": "Leonida 六大区域之一，位于州北部的 Ambrosia 一带。",
+    "ja": "レオニダの6つの地域の一つで、州北部のアンブロージア一帯。",
+    "es": "Una de las seis regiones de Leonida: la zona de Ambrosia, en el norte del estado."
+   },
+   "videos": [
+    "tSCXQF-g4Fs"
+   ],
+   "query": "map regions guide"
+  },
+  {
+   "id": "gellhorn-outfitters",
+   "category": "shops-services",
+   "x": 31,
+   "y": 36.17,
+   "name": {
+    "en": "Gellhorn Outfitters (Ammu-Nation)",
+    "zh-TW": "Gellhorn Outfitters (Ammu-Nation)",
+    "zh-CN": "Gellhorn Outfitters (Ammu-Nation)",
+    "ja": "Gellhorn Outfitters (Ammu-Nation)",
+    "es": "Gellhorn Outfitters (Ammu-Nation)"
+   },
+   "area": "Port Gellhorn",
+   "description": {
+    "en": "An Ammu-Nation in Port Gellhorn. Buying guns at Ammu-Nation keeps them permanently, and the Manage Weapons menu there stores your gear.",
+    "zh-TW": "Port Gellhorn 的 Ammu-Nation。在 Ammu-Nation 買的槍會永久保留，也可以在這裡的武器管理選單整理裝備。",
+    "zh-CN": "Port Gellhorn 的 Ammu-Nation。在 Ammu-Nation 买的枪会永久保留，也可以在这里的武器管理菜单整理装备。",
+    "ja": "ポートゲルホーンのアムネーション。ここで買った武器は失われず、武器管理メニューで装備を整理できる。",
+    "es": "Un Ammu-Nation en Port Gellhorn. Las armas compradas allí se conservan para siempre y el menú Gestionar armas sirve para organizar tu equipo."
+   },
+   "videos": [
+    "Dlc5mFokEWY"
+   ],
+   "query": "ammu-nation weapons keep"
+  }
+ ]
+}

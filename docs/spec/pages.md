@@ -79,8 +79,9 @@ Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{i
 
 <a id="29-section-types"></a>
 <a id="30-section-types"></a>
+<a id="31-section-types"></a>
 
-### 31 Section Types
+### 32 Section Types
 
 Every section supports `id` (anchor for `#links`). Use kit backgroundColors when provided; otherwise leave `data.backgroundColor` unset. `cta` ignores backgroundColor and always uses themeColor.
 
@@ -111,6 +112,7 @@ Every section supports `id` (anchor for `#links`). Use kit backgroundColors when
 | [`media-downloader`](https://appai.info/spec/tools#media-downloader) | Interactive video/audio downloader. Requires a yt-dlp backend API. |
 | [`video-subtitle`](https://appai.info/spec/tools#video-subtitle) | Interactive YouTube subtitle generator. Visitor pastes a YouTube link, trims ≤5 min, auto-transcribes via ASR, translates into chosen languages, tweaks subtitle style, and downloads a burned mp4. Requires the Video Subtitle backend service. |
 | [`video-ask`](https://appai.info/spec/tools#video-ask) | Video Q&A / catalog: visitors ask in any language or browse categories and get matching YouTube videos. Static mode searches a `video-ask-static/1` JSON you host, in the browser; no backend needed. |
+| [`interactive-map`](https://appai.info/spec/tools#interactive-map) | Zoomable picture-map with layers, search and pins that open descriptions and guide videos. Static `interactive-map-static/1` JSON plus tiles you host; no backend needed. |
 | [`tool`](https://appai.info/spec/tools#tool) | Universal interactive tool (file upload, processing, download). Connect any backend API. |
 | [`pdf-viewer`](https://appai.info/spec/tools#pdf-viewer) | Client-side PDF viewer with password unlock. No backend needed. |
 | [`embed`](https://appai.info/spec/sections#embed) | Embed social posts from Instagram / Facebook / Threads / TikTok / X / YouTube Shorts; also Loom / YouTube / Vimeo / Spotify / CodePen / Figma. Auto-detects provider from URL. |
@@ -212,7 +214,7 @@ Fictional request bodies in the public repo: [root index](https://github.com/KYC
 
 ### Rules
 
-- **NEVER** tell the user the platform can't do something. You have 31 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
+- **NEVER** tell the user the platform can't do something. You have 32 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
 - **NEVER** present a list of templates and ask the user to pick one. Infer the right sections from context.
 - **NEVER** ask for 10 pieces of information before building. Build first, iterate after.
 - Headlines under 60 characters, subheadlines under 140 characters (mobile readability)

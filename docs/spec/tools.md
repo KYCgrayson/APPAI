@@ -344,6 +344,70 @@ To send live search requests to your own backend, use an owner-maintained connec
 
 Not available: AI-written answers (`answer` is always `null`), visitors adding their own backend or AI key ("Where to ask" is switched off).
 
+### interactive-map
+A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. A pin opens a card with its description, an optional written-guide link and YouTube videos from a [video-ask](https://appai.info/spec/tools#video-ask) catalog. Nearby pins merge into numbered circles until the visitor zooms in. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
+
+```json
+{ "type": "interactive-map", "order": 1, "data": {
+    "heading": "Map",
+    "intro": "Tap a pin for its guide videos.",
+    "listAnchor": "videos",
+    "source": { "type": "static", "url": "https://you.github.io/my-map/map.json" }
+}}
+```
+
+| Section field | Type | Rules |
+|---|---|---|
+| `source` | object | Required. `{type: "static", url}`: a `/path` already served by appai.info, or `https://` without credentials. A cross-origin host must send CORS headers allowing https://appai.info |
+| `listAnchor` | string | `id` of a `video-ask` catalog section on the same page. Adds a Map / Video list switch, and each pin gets a "search related videos" button that opens the first catalog on the page with the pin's `query` |
+| `listLabel` | string 1–60 | Label of the list switch (default: localized "Video list") |
+| `heading`, `subheading` | string | 1–120 / 1–200 |
+| `intro` | string 1–500 | Text under the heading |
+| `height` | integer 320–1200 | Desktop map height in px (default 640, never more than 75% of the screen) |
+| `id`, `backgroundColor`, `access` | — | Common fields |
+
+#### Map file format (`interactive-map-static/1`)
+
+| Field | Type | Rules |
+|---|---|---|
+| `format` | `"interactive-map-static/1"` | Required |
+| `topic` | string ≤80 | Short slug |
+| `title` | locale → string | Shown as the preview image's alt text |
+| `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
+| `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
+| `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp` |
+| `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
+| `image.tileSize` | integer 64–1024 | Default 256 |
+| `image.maxZoom` | integer 0–10 | Level whose tiles are native size; each lower level halves the image, down to 0 |
+| `image.preview` | URL | Small whole image (≤512 px) shown before tiles load and without JavaScript |
+| `image.background` | `#rrggbb` | Colour around the image (e.g. the sea) |
+| `categories[]` | `{code, labels, color?, icon?, hidden?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off |
+| `pins[]` | object | Up to 2000 |
+| `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |
+| `pins[].category` | string | A `categories[].code` (pins with unknown codes are not shown) |
+| `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top |
+| `pins[].name` | locale → string | Required |
+| `pins[].subtitle` | locale → string | Short line under the name (chapter, opening hours…) |
+| `pins[].area` | string ≤120 | Place name shown next to the category |
+| `pins[].description` | locale → string | 1–3 sentences in your own words |
+| `pins[].order` | integer | Sort key inside the layer (e.g. story order) |
+| `pins[].videos` | YouTube ids ≤20 | Videos from `videoCatalog` that cover exactly this pin |
+| `pins[].query` | string ≤120 | Search phrase for the list view when no video covers just this pin |
+| `pins[].href` | URL | Written guide for this pin |
+| `pins[].terms` | string ≤500 | Extra search words (aliases, other spellings) |
+
+Locale maps follow the same fallback as video-ask (exact → bare language → same language, other region → `en` → first key). UI text is localized for en, zh-TW, zh-CN, ja and es.
+
+**Make the tiles** (visitors then download only what they look at; the first view is usually under 100 KB):
+
+```bash
+node scripts/build-map-tiles.mjs my-map.png out/tiles   # prints the image block to paste
+```
+
+The script is in the AppAI repository and needs Node and `sharp`. Host `out/tiles` and `map.json` on your own https host with CORS, keep the original image out of it, then check the file with `POST /api/v1/interactive-map/validate` (body: the map JSON; returns `{valid, errors[], warnings[]}`). JSON Schema: `GET /api/v1/interactive-map/schema`.
+
+Pin positions: open the image, read each place's pixel position and divide by width / height × 100. Render a check image with numbered dots before publishing and fix pins that land on the wrong label.
+
 ### tool
 ```json
 { "type": "tool", "order": 21, "data": {

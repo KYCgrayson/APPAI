@@ -12,6 +12,7 @@ const fixtures = new Map(Object.entries({ weekly, index: indexPage, other }));
  * visual checks of layouts (e.g. content.layout "sidebar" + video-ask catalog).
  *   /dev/page-preview            → catalog demo with sidebar, static GTA catalog
  *   /dev/page-preview?layout=stack&dark=1
+ *   /dev/page-preview?map=1     → interactive map above the catalog
  *   /dev/page-preview?fixture=weekly (also index or other)
  * 404s in production builds.
  */
@@ -63,7 +64,8 @@ export default async function PagePreview({ params, searchParams }: Props) {
       },
       sections: [
         { type: "hero", order: 0, data: { headline: "Video guide catalog", subheadline: "Unofficial fan index. Videos belong to their creators.", variant: "minimal", heroHeight: "small" } },
-        { type: "video-ask", order: 1, data: { mode: "catalog", source: { type: "static", url: "/data/video-ask/gta6.json" } } },
+        ...(one("map") === "1" ? [{ type: "interactive-map", order: 1, data: { heading: "Map", listAnchor: "videos", source: { type: "static", url: "/data/maps/gta6/map.json" } } }] : []),
+        { type: "video-ask", order: 2, data: { id: "videos", mode: "catalog", source: { type: "static", url: "/data/video-ask/gta6.json" } } },
       ],
     },
   };

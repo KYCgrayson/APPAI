@@ -46,7 +46,11 @@
         "tests/helpers/render-html.mjs",
         "src/lib/hosted-page-visibility.ts"
       ],
-      "docs": ["DESIGN.md", "docs/apps/platform-directory-personal-site-*.md", "docs/apps/public-directory-cache-qa.md"]
+      "docs": [
+        "DESIGN.md",
+        "docs/apps/platform-directory-personal-site-*.md",
+        "docs/apps/public-directory-cache-qa.md"
+      ]
     },
     {
       "id": "page-publishing",
@@ -99,7 +103,9 @@
         "prisma/hosted-page-removal-down.sql",
         "scripts/check-hosted-page-removal-schema.mjs"
       ],
-      "docs": ["docs/spec/sections.md"]
+      "docs": [
+        "docs/spec/sections.md"
+      ]
     },
     {
       "id": "hosted-pages",
@@ -183,7 +189,11 @@
         "tests/helpers/hosted-*.mjs",
         "tests/helpers/typography-api-loader.mjs"
       ],
-      "docs": ["PRD_SIMPLE_ORDER_SECTION.md", "docs/apps/hosted-page-cache-qa.md", "docs/apps/hosted-small-bugs-qa.md"]
+      "docs": [
+        "PRD_SIMPLE_ORDER_SECTION.md",
+        "docs/apps/hosted-page-cache-qa.md",
+        "docs/apps/hosted-small-bugs-qa.md"
+      ]
     },
     {
       "id": "auth",
@@ -261,7 +271,9 @@
         "tests/platform-seo.test.ts",
         "tests/sitemap*.test.ts"
       ],
-      "docs": ["docs/apps/seo-recheck-67*.md"]
+      "docs": [
+        "docs/apps/seo-recheck-67*.md"
+      ]
     },
     {
       "id": "game-platform",
@@ -287,20 +299,31 @@
         "tests/helpers/game-api-fixtures.mjs",
         "tests/helpers/leaderboard-memory.ts"
       ],
-      "docs": ["docs/games/own-game-routing.md"]
+      "docs": [
+        "docs/games/own-game-routing.md"
+      ]
     },
     {
       "id": "guess-duel",
-      "paths": ["games/guess-duel/**"]
+      "paths": [
+        "games/guess-duel/**"
+      ]
     },
     {
       "id": "puzzles",
-      "paths": ["games/puzzle/**", "docs/games/solvers.py"],
-      "docs": ["docs/games/puzzle-plan.md"]
+      "paths": [
+        "games/puzzle/**",
+        "docs/games/solvers.py"
+      ],
+      "docs": [
+        "docs/games/puzzle-plan.md"
+      ]
     },
     {
       "id": "werewolf",
-      "paths": ["games/werewolf/**"]
+      "paths": [
+        "games/werewolf/**"
+      ]
     },
     {
       "id": "tools",
@@ -338,7 +361,16 @@
         "src/app/(site)/[locale]/dev/video-ask/**",
         "src/app/(site)/[locale]/dev/page-preview/page.tsx",
         "tests/video-ask*.test.ts",
-        "tests/fixtures/video-ask-*.json"
+        "tests/fixtures/video-ask-*.json",
+        "src/lib/interactive-map.ts",
+        "src/lib/hosted-map.ts",
+        "src/templates/sections/InteractiveMapSection.tsx",
+        "src/templates/sections/interactive-map-strings.ts",
+        "src/templates/sections/interactive-map.css",
+        "src/app/api/v1/interactive-map/**",
+        "public/data/maps/**",
+        "scripts/build-map-tiles.mjs",
+        "tests/interactive-map*.test.ts"
       ]
     },
     {
@@ -364,7 +396,9 @@
         "tests/helpers/video-player-fixture.mjs",
         "scripts/stress-video-first-click.cjs"
       ],
-      "docs": ["docs/spec/sections.md"]
+      "docs": [
+        "docs/spec/sections.md"
+      ]
     },
     {
       "id": "video-subtitle",
@@ -379,7 +413,9 @@
         "prisma/subtitle-usage-migration.sql",
         "tests/video-subtitle-*.test.ts"
       ],
-      "docs": ["docs/video-subtitle/**"]
+      "docs": [
+        "docs/video-subtitle/**"
+      ]
     },
     {
       "id": "universal-apps",
@@ -409,7 +445,10 @@
         "tests/private-assets.test.ts",
         "tests/update-validation.test.ts"
       ],
-      "docs": ["docs/apps/universal-app-runtime-qa.md", "docs/apps/simpleshop.md"]
+      "docs": [
+        "docs/apps/universal-app-runtime-qa.md",
+        "docs/apps/simpleshop.md"
+      ]
     },
     {
       "id": "managed-hosting",
@@ -427,8 +466,15 @@
     },
     {
       "id": "mcp-server",
-      "paths": ["mcp-server/src/**", "mcp-server/package.json"],
-      "docs": ["mcp-server/README.md", "mcp-server/CHANGELOG.md", "mcp-server/LICENSE"]
+      "paths": [
+        "mcp-server/src/**",
+        "mcp-server/package.json"
+      ],
+      "docs": [
+        "mcp-server/README.md",
+        "mcp-server/CHANGELOG.md",
+        "mcp-server/LICENSE"
+      ]
     },
     {
       "id": "publishing-guides",
@@ -445,11 +491,20 @@
         "tests/video-digest-example.test.ts",
         "tests/publish-person-site.test.ts"
       ],
-      "docs": ["docs/spec/**", "docs/examples/*.example.json", "README*.md"]
+      "docs": [
+        "docs/spec/**",
+        "docs/examples/*.example.json",
+        "README*.md"
+      ]
     },
     {
       "id": "admin",
-      "paths": ["src/app/(legacy)/admin/**", "src/app/api/admin/**", "src/components/admin/**", "src/lib/admin.ts"]
+      "paths": [
+        "src/app/(legacy)/admin/**",
+        "src/app/api/admin/**",
+        "src/components/admin/**",
+        "src/lib/admin.ts"
+      ]
     },
     {
       "id": "feedback",

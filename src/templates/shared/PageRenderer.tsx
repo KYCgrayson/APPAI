@@ -47,6 +47,8 @@ import { LoginGate } from "./LoginGate";
 import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
 import { loadBundledVideoCatalog } from "@/lib/hosted-video-catalog";
+import { loadBundledMap } from "@/lib/hosted-map";
+import { InteractiveMapSection } from "@/templates/sections/InteractiveMapSection";
 import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
 import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
@@ -278,6 +280,9 @@ function renderSection(
         : <VideoAskSection {...askProps} />;
       break;
     }
+    case "interactive-map":
+      content = <BundledInteractiveMap data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
+      break;
     case "tool":
       content = <ToolSection {...props} />;
       break;
@@ -369,6 +374,11 @@ function renderSection(
       {content}
     </div>
   );
+}
+
+async function BundledInteractiveMap(props: React.ComponentProps<typeof InteractiveMapSection>) {
+  const initial = await loadBundledMap(props.data?.source?.url);
+  return <InteractiveMapSection {...props} initial={initial} />;
 }
 
 async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSection>) {
