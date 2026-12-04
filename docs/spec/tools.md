@@ -375,7 +375,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `title` | locale → string | Shown as the preview image's alt text |
 | `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
 | `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
-| `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp` |
+| `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp?v=1`. Tiles are cached for a day: bump `?v=` whenever you regenerate them |
 | `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
 | `image.tileSize` | integer 64–1024 | Default 256 |
 | `image.maxZoom` | integer 0–10 | Level whose tiles are native size; each lower level halves the image, down to 0 |

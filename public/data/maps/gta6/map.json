@@ -14,12 +14,12 @@
  },
  "videoCatalog": "/data/video-ask/gta6.json",
  "image": {
-  "tiles": "/data/maps/gta6/tiles/{z}/{x}/{y}.webp",
+  "tiles": "/data/maps/gta6/tiles/{z}/{x}/{y}.webp?v=2",
   "width": 2617,
   "height": 3653,
   "tileSize": 256,
   "maxZoom": 4,
-  "preview": "/data/maps/gta6/tiles/preview.webp",
+  "preview": "/data/maps/gta6/tiles/preview.webp?v=2",
   "background": "#36aebd"
  },
  "categories": [
@@ -155,9 +155,6 @@
     "ja": "ジェイソンはハムレットの押収場で盗難車に隠された代金を回収し、ブライアンの倉庫へ届ける。ペイ・アンド・スプレーも使う。",
     "es": "Jason recupera un pago escondido en un coche robado en el depósito de Hamlet y lo lleva al trastero de Brian. También pasa por un Pay 'n' Spray."
    },
-   "videos": [
-    "tRZu-sjvyHA"
-   ],
    "query": "hamlet impound chapter 1"
   },
   {
@@ -281,9 +278,6 @@
     "ja": "西へ逃げた二人はポートゲルホーンのモーテルに身を潜め、奪ったバッグを開ける。中には古い像とハードドライブが入っていた。",
     "es": "Tras huir al oeste, la pareja se refugia en un motel de Port Gellhorn y abre por fin la bolsa: una estatua antigua y un disco duro."
    },
-   "videos": [
-    "rzbNsTljYZI"
-   ],
    "query": "chapter 2 motel port gellhorn"
   },
   {
@@ -314,9 +308,6 @@
     "ja": "ヴィッキの協力で、ジェイソンとルシアはレディースナイトの夜にキャバレー「Delights」を襲う。",
     "es": "Con la ayuda de Vicki, Jason y Lucia asaltan el cabaret Delights durante la noche de damas."
    },
-   "videos": [
-    "baCa1XytGPM"
-   ],
    "query": "chapter 2 robbery tips"
   },
   {
@@ -470,9 +461,6 @@
     "ja": "ストックヤードの拠点を拠点に、一行は大きな仕事の予行演習として小さな銀行を次々に襲う。",
     "es": "Desde una base en Stockyard, el equipo asalta varios bancos pequeños como práctica para un golpe mucho mayor."
    },
-   "videos": [
-    "1YEHOKYVTho"
-   ],
    "query": "bank robbery tips"
   },
   {
@@ -533,9 +521,6 @@
     "ja": "ジェイソンとルシアはランディのキークローナーを使い、オーシャンビーチのアパートから高級車を盗み出す。",
     "es": "Con el clonador de llaves de Randy, Jason y Lucia roban un coche de lujo de un edificio de apartamentos en Ocean Beach."
    },
-   "videos": [
-    "HHKmYPKnn5Y"
-   ],
    "query": "steal high end cars"
   },
   {
@@ -659,9 +644,6 @@
     "ja": "第5章で、二人はジョルジョの押収されたコカインを取り返す。彼のペントハウスから沿岸警備隊本部、マイル・ゼロ航空基地へと向かう。",
     "es": "En el Capítulo 5 roban de vuelta la cocaína incautada de Giorgio, pasando por su ático, la sede de la guardia costera y Mile Zero Air Station."
    },
-   "videos": [
-    "cni5Y0VtxBQ"
-   ],
    "query": "mile zero air station military base"
   },
   {
@@ -692,9 +674,6 @@
     "ja": "ジェイソンとルシアは銀行を下見して警備を確認し、セキュリティ専門家ニコール・パークと会う。大仕事への下準備となる。",
     "es": "Jason y Lucia inspeccionan el banco, revisan su seguridad y conocen a la experta Nicole Park. Es la preparación del gran golpe."
    },
-   "videos": [
-    "nzqHry-jks8"
-   ],
    "query": "bank heist prep"
   },
   {
@@ -759,9 +738,6 @@
     "ja": "第2章のオプション強盗。ポートゲルホーンの質店が舞台。",
     "es": "Un atraco opcional del Capítulo 2 en una casa de empeños de Port Gellhorn."
    },
-   "videos": [
-    "tRZu-sjvyHA"
-   ],
    "query": "robbery tips stealth outfit"
   },
   {
@@ -792,9 +768,6 @@
     "ja": "ケリー郡にあるマッドレースの会場で、サブミッション「Thrillbillies」の舞台。ダートとオーバルのレースが複数用意されている。",
     "es": "Un circuito de carreras en barro en el condado de Kelly, escenario de la misión opcional «Thrillbillies», con varias carreras de tierra y óvalo."
    },
-   "videos": [
-    "1YEHOKYVTho"
-   ],
    "query": "thrillbilly encampment racing"
   },
   {
@@ -871,9 +844,6 @@
     "ja": "富裕層の島々で、攻略では高級車を盗んで売る場所として紹介される。Ride Meアプリで移動するプレイヤーが多い。",
     "es": "Un grupo de islas adineradas donde, según las guías, se pueden robar y vender coches de lujo. Muchos jugadores viajan con la app Ride Me."
    },
-   "videos": [
-    "HHKmYPKnn5Y"
-   ],
    "query": "rialto islands cars"
   },
   {
@@ -947,9 +917,6 @@
     "ja": "ゲームの中心都市で、レオニダの6つの地域の一つ。マップ解説動画ではギャングの拠点や金策スポットが紹介されている。",
     "es": "La ciudad central del juego y una de las seis regiones de Leonida. Nuestro vídeo de mapa repasa sus guaridas de bandas y formas de ganar dinero."
    },
-   "videos": [
-    "tSCXQF-g4Fs"
-   ],
    "query": "vice city map guide"
   },
   {
@@ -997,9 +964,6 @@
     "ja": "レオニダの6つの地域の一つで、州北部のアンブロージア一帯。",
     "es": "Una de las seis regiones de Leonida: la zona de Ambrosia, en el norte del estado."
    },
-   "videos": [
-    "tSCXQF-g4Fs"
-   ],
    "query": "map regions guide"
   },
   {

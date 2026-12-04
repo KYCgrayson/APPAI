@@ -42,9 +42,16 @@ for (let z = 0; z <= maxZoom; z++) {
     for (let y = 0; y * tile < h; y++) {
       const tw = Math.min(tile, w - x * tile);
       const th = Math.min(tile, h - y * tile);
-      const info = await sharp(level.data, { raw: level.info })
+      // Leaflet draws every tile at tileSize: pad edge tiles (transparent,
+      // anchored top-left) instead of letting the browser stretch them.
+      const piece = await sharp(level.data, { raw: level.info })
         .extract({ left: x * tile, top: y * tile, width: tw, height: th })
-        .webp({ quality, effort: 5 })
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      const info = await sharp(piece.data, { raw: piece.info })
+        .extend({ right: tile - tw, bottom: tile - th, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+        .webp({ quality, effort: 5, alphaQuality: 60 })
         .toFile(join(outDir, String(z), String(x), `${y}.webp`));
       files++;
       bytes += info.size;

@@ -141,7 +141,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (!map || sharedPinChecked.current) return;
     sharedPinChecked.current = true;
     const id = new URLSearchParams(window.location.search).get(PIN_PARAM);
-    if (id && map.pins.some(item => item.id === id)) setSelected(id);
+    if (id && map.pins.some(item => item.id === id)) {
+      leafletSelected.current = true;
+      setSelected(id);
+    }
   }, [map]);
 
   // Leaflet lives outside React: create it once per map file.
@@ -284,8 +287,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         </nav>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <div className={`appai-map-frame relative order-1 overflow-hidden rounded-2xl border lg:order-2 ${panel}`}
+      {/* Phones: search and layers above the map, pin list below. Desktop: both in the left column. */}
+      <div className="appai-map-grid grid gap-4">
+        <div className={`appai-map-frame relative overflow-hidden rounded-2xl border ${panel}`}
           style={{ height: `min(${height}px, 75dvh)`, minHeight: 320, backgroundColor: map?.image.background }}>
           {map?.image.preview && mapStatus !== "ready" && (
             // eslint-disable-next-line @next/next/no-img-element -- Publisher-hosted preview, shown before tiles load.
@@ -300,8 +304,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
           )}
         </div>
 
-        <aside className={`order-2 flex min-h-0 flex-col gap-4 rounded-2xl border p-4 lg:order-1 ${panel}`}
-          style={{ maxHeight: `max(${height}px, 20rem)` }}>
+        <div className={`appai-map-controls flex flex-col gap-3 rounded-2xl border p-4 ${panel}`}>
           <div>
             <label htmlFor={searchId} className="mb-1 block text-sm font-semibold">{t.search}</label>
             <input id={searchId} type="search" value={query} onChange={event => setQuery(event.target.value)}
@@ -309,16 +312,16 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
               className={`min-h-11 w-full rounded-lg border px-3 ${darkMode ? "border-gray-600 bg-gray-800" : "border-gray-300 bg-white"}`} />
           </div>
           {map && (
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="mb-2 flex w-full items-center justify-between text-sm font-semibold">
                 <span>{t.layers}</span>
               </legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible">
                 {map.categories.filter(item => counts.get(item.code)).map(item => {
                   const on = !hidden.has(item.code);
                   return (
                     <button key={item.code} type="button" aria-pressed={on} onClick={() => toggle(item.code)}
-                      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm focus-visible:outline-2 ${on ? "" : "opacity-55"} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm focus-visible:outline-2 ${on ? "" : "opacity-55"} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>
                       <span aria-hidden="true" className="grid size-5 place-items-center rounded-full text-[11px]" style={{ backgroundColor: on ? categoryColor(map.categories, item.code) : "transparent", border: `2px solid ${categoryColor(map.categories, item.code)}` }}>{on ? item.icon : ""}</span>
                       <span>{mapText(item.labels, locale)}</span>
                       <span className={`tabular-nums ${muted}`}>{counts.get(item.code)}</span>
@@ -332,13 +335,15 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
               </div>
             </fieldset>
           )}
+        </div>
+        <div className={`appai-map-list flex min-h-0 flex-col rounded-2xl border p-4 ${panel}`}>
           {map && (
-            <div className="min-h-0 flex-1">
+            <>
               <p role="status" className={`mb-1 text-sm ${muted}`}>{fill(t.pinCount, { shown: visible.length, total: index.length })}</p>
               {visible.length === 0 ? (
                 <p className="text-sm">{t.noMatches}</p>
               ) : (
-                <ul className="max-h-[28rem] overflow-y-auto divide-y divide-gray-500/20 lg:max-h-none">
+                <ul className="max-h-[28rem] min-h-0 flex-1 overflow-y-auto divide-y divide-gray-500/20 lg:max-h-none">
                   {visible.map(item => (
                     <li key={item.id}>
                       <button type="button" onClick={event => select(item.id, { fly: true, from: event.currentTarget })}
@@ -356,9 +361,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                   ))}
                 </ul>
               )}
-            </div>
+            </>
           )}
-        </aside>
+          {state.status === "loading" && <p className={`text-sm ${muted}`}>{t.loading}</p>}
+        </div>
       </div>
 
       {map && selectedPin && (
@@ -381,6 +387,15 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
   const cited = (pin.videos ?? []).map(id => videos[id]).filter((item): item is MapVideo => !!item);
   const query = pin.query || mapText(pin.name, locale);
   const [copied, setCopied] = useState(false);
+  // The sheet renders only in the browser: read the target catalog's URL namespace from the page.
+  const listHref = useMemo(() => {
+    if (!listAnchor || !query || typeof document === "undefined") return undefined;
+    const namespace = document.getElementById(listAnchor)?.dataset.catalogNamespace ?? "va";
+    const params = new URLSearchParams(window.location.search);
+    for (const key of [PIN_PARAM, `${namespace}.q`, `${namespace}.v`]) params.delete(key);
+    params.set(`${namespace}.q`, query);
+    return `${window.location.pathname}?${params.toString()}#${listAnchor}`;
+  }, [listAnchor, query]);
   return (
     <div className="space-y-4 break-words">
       <p className={`flex flex-wrap items-center gap-2 text-sm ${muted}`}>
@@ -399,8 +414,8 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
         <ul className="space-y-4">
           {cited.map(item => <PinVideo key={item.id} item={item} t={t} muted={muted} />)}
         </ul>
-        {listAnchor && query && (
-          <a href={`?va.q=${encodeURIComponent(query)}#${listAnchor}`}
+        {listHref && (
+          <a href={listHref}
             className={`inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${darkMode ? "bg-gray-100 text-gray-950 hover:bg-white" : "bg-gray-950 text-white hover:bg-gray-800"}`}>
             {fill(t.moreVideos, { query })}
           </a>

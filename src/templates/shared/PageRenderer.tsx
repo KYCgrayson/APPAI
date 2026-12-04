@@ -370,7 +370,8 @@ function renderSection(
     } : {}),
   } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle}
+      data-catalog-namespace={section.type === "video-ask" && (data.source as { type?: unknown } | undefined)?.type === "static" ? catalogNamespace ?? "va" : undefined}>
       {content}
     </div>
   );
