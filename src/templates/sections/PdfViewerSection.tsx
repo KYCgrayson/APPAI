@@ -72,12 +72,12 @@ export function PdfViewerSection({ data, themeColor, typographyActive = false }:
 
     try {
       const pdfjsLib = await loadPdfjs();
-      const loadingTask = pdfjsLib.getDocument({
+      const pdfTask = pdfjsLib.getDocument({
         data: new Uint8Array(fileData),
         password: pwd || undefined,
       });
 
-      const doc = await loadingTask.promise;
+      const doc = await pdfTask.promise;
       setPdfDoc(doc);
       setTotalPages(doc.numPages);
       setCurrentPage(1);

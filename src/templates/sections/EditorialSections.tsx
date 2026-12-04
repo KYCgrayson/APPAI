@@ -52,8 +52,8 @@ function readableAccent(color: string, dark: boolean) {
   }
   return `rgb(${rgb.join(",")})`;
 }
-function Shell({ data, themeColor, darkMode = false, children }: Props<Base> & { children: ReactNode }) {
-  return <section className={styles.section} data-dark={darkMode} style={{
+function Shell({ data, themeColor, darkMode = false, compactSpacing, children }: Props<Base> & { compactSpacing?: boolean; children: ReactNode }) {
+  return <section className={compactSpacing ? `${styles.section} ${styles.compactSpacing}` : styles.section} data-dark={darkMode} style={{
     "--accent": readableAccent(themeColor, darkMode),
     backgroundColor: data.backgroundColor || (darkMode ? "#182322" : "#f6f5f0"),
   } as CSSProperties}><div className={styles.inner}>{children}</div></section>;
@@ -74,7 +74,7 @@ function Links({ items, inline = false }: { items?: Link[]; inline?: boolean }) 
   ))}</div>;
 }
 export function ProfileHeaderSection(props: (Props<Base & {
-  name: string; tagline?: string; avatar?: Image; links?: Link[]; nav?: { label: string; href: string }[];
+  name: string; tagline?: string; spacing?: "default" | "compact"; avatar?: Image; links?: Link[]; nav?: { label: string; href: string }[];
 }>) & { typographyActive?: boolean }) {
   const raw = record(props.data);
   const data = { ...base(raw), name: text(raw.name), tagline: text(raw.tagline), avatar: image(raw.avatar), links: links(raw.links) };
@@ -82,7 +82,7 @@ export function ProfileHeaderSection(props: (Props<Base & {
     const item = record(value);
     return { label: text(item.label), href: text(item.href) };
   }).filter((item) => item.label && /^#[a-zA-Z][\w-]*$/.test(item.href)) : [];
-  return <Shell {...props} data={data}>
+  return <Shell {...props} data={data} compactSpacing={raw.spacing === "compact"}>
     {!!nav?.length && <nav className={styles.nav}>{nav.map((item, i) => <a data-typography-role={props.typographyActive ? "body" : undefined} key={i} href={item.href}>{item.label}</a>)}</nav>}
     <div className={styles.header}>
       <div><Heading typographyActive={props.typographyActive} data={{ eyebrow: data.eyebrow }} /><div className={styles.identity}>

@@ -109,6 +109,8 @@ Start at https://appai.info/spec — the short overview.
 | Connected tool | A tool that needs a backend, login or quota — wrapped as above and connected to an owner-maintained connector. | https://appai.info/spec/tools |
 | Universal App | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | https://appai.info/spec/apps |
 
+Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Validate the catalog with POST ${baseUrl}/api/v1/video-ask/validate before publishing. Read ${baseUrl}/spec/tools#video-ask.
+
 Do not turn a database application into a landing-page section.
 
 ## Agent authorization
@@ -127,7 +129,7 @@ Hosted Pages are always published in four locales: English (en), Traditional Chi
 
 1. READ ${baseUrl}/spec, then follow ${baseUrl}/spec/api for agent authorization.
 2. MUST READ ${baseUrl}/spec/style before publishing for logo rules; choose kits at ${baseUrl}/spec/theme, then pick text size at ${baseUrl}/spec/typography. Copy themeColor, themeColorSecondary, fontFamily (Chinese variants: Noto Sans TC/SC) and darkMode together; use the kit's suggested backgroundColors for section data.backgroundColor when provided; otherwise leave it unset. Exception: cta ignores backgroundColor and always uses themeColor. Use the kit fontFamily for en and es, Noto Sans TC for zh-TW and Noto Sans SC for zh-CN; for other CJK languages chosen by the user, choose the matching font (e.g. Noto Sans JP for Japanese). Keep themeColor, themeColorSecondary, darkMode and backgroundColors the same across variants. 'no logo' means you make one. If the user has no logo, create a simple square 512×512 PNG following the Logo rules, upload it with POST /api/v1/upload, then publish. Agents MUST supply a logo. Non-blocking platform warnings are a fallback, not permission to skip it.
-3. Build a first draft using ${baseUrl}/spec/pages and ${baseUrl}/spec/sections.
+3. Build a first draft using ${baseUrl}/spec/pages and ${baseUrl}/spec/sections. See ${baseUrl}/spec/pages#page-layout for content.layout and content.sidebar. For a searchable video grid with per-video guides, use video-ask mode "catalog" with a static source and see ${baseUrl}/spec/tools#video-ask.
 4. Dry-run using ${baseUrl}/spec/api#dry-run, then POST ${baseUrl}/api/v1/pages with the same content JSON and {"isPublished":true} to go live at ${baseUrl}/p/{slug} (append /{locale} for non-default locales). POST defaults to isPublished: false, which saves a draft. Publish a saved draft with PATCH /api/v1/pages/{slug}?locale=xx and {"isPublished":true}.
 
 Pick the kit by the user's stated mood first (e.g. 'fresh and calm' → forest), then by business type. If no kit description matches, pick by light/dark and warm/cool.
@@ -264,7 +266,7 @@ Copyable payload: ${baseUrl}/spec/examples/guess-duel.example.json.
 
 ## What you can build
 
-- 31 section types: profile-header, project-cards, entries, hero, article-header (compact H1 + kicker/subtitle/cover/buttons for articles and newsletters), features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, game
+- 32 section types: profile-header, project-cards, entries, hero, article-header (compact H1 + kicker/subtitle/cover/buttons for articles and newsletters), features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, game
 - Project cards support item date (YYYY-MM-DD), publishedAt (ISO datetime), sort "date-desc", and pagination {defaultSize: 10} or {defaultSize: 20} on one section per page. Hosted URLs accept ?page=N&size=10|20. See ${baseUrl}/spec/sections#project-cards for validation, SEO, and examples.
 - Multi-page sites with automatic header navigation (root page + child pages like /p/my-app/my-app-faq, /p/my-app/my-app-contact, /p/my-app/my-app-delete-account; prefix child slugs with the root slug because (slug, locale) is globally unique; privacy/terms use privacyPolicy/termsOfService fields)
 - Contact and account-deletion forms that work on any device
@@ -283,7 +285,7 @@ ${baseUrl} (always use this, never use www.appai.info)
 
 - POST /api/v1/auth/device — Start authentication
 - POST /api/v1/auth/token — Poll for API key
-- GET /api/v1/sections — All 31 section schemas (add ?format=jsonschema for JSON Schema)
+- GET /api/v1/sections — Section schemas (add ?format=jsonschema for JSON Schema)
 - GET /api/v1/presets — Preset templates
 - POST /api/v1/pages — Create a page (?upsert=true to overwrite)
 - PATCH /api/v1/pages/:slug — Partial update with deep section merge

@@ -1,0 +1,35 @@
+{
+  "sections": [
+    {
+      "type": "profile-header",
+      "order": 0,
+      "data": {
+        "spacing": "compact",
+        "eyebrow": "GraysonViews",
+        "name": "Weekly 2026-12-02",
+        "tagline": "A weekly roundup of videos and ideas",
+        "intro": "Three things worth revisiting from this week."
+      }
+    },
+    {
+      "type": "about",
+      "order": 1,
+      "data": {
+        "heading": "This week in review",
+        "text": "This week we looked at **how people build and use small tools**. The best demos started with a problem you could explain in a sentence.\n\nWe also watched teams compare ways to make long videos easier to browse. Chapters and clear labels made it easier to pick up a conversation midway through.\n\nHere are three highlights to start with. Each stands on its own if you only have a few minutes."
+      }
+    },
+    {
+      "type": "entries",
+      "order": 2,
+      "data": {
+        "heading": "Three highlights",
+        "items": [
+          { "title": "A better starting point for small tools", "description": "Start with a repeated task and build the smallest interface that can finish it." },
+          { "title": "Chapters that help you find an answer", "description": "Write chapter titles around the questions a viewer might bring to a long talk." },
+          { "title": "What makes a demo worth revisiting", "description": "A short example helps people judge whether an idea fits their own work." }
+        ]
+      }
+    }
+  ]
+}

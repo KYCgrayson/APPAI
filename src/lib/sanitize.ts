@@ -139,8 +139,15 @@ export function sanitizeContent(
     for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
       const fieldPath = path ? `${path}.${key}` : key;
       if (key === "data" && value && typeof value === "object" && !Array.isArray(value)) {
-        const data = sanitizeContent(value, key, warnings, fieldPath) as Record<string, unknown>;
         const section = obj as Record<string, unknown>;
+        const rawData = value as Record<string, unknown>;
+        const spacing = rawData.spacing;
+        // Normalize the enum before stripping HTML so sanitization cannot turn an unknown value into an opt-in.
+        const sectionData = spacing !== undefined && spacing !== "default" && spacing !== "compact"
+          && typeof section.type === "string" && stripHtmlTags(section.type) === "profile-header"
+          ? { ...rawData, spacing: "default" }
+          : rawData;
+        const data = sanitizeContent(sectionData, key, warnings, fieldPath) as Record<string, unknown>;
         if ((section.type === "gallery" || section.type === "project-cards") && Array.isArray(data.items)) {
           const normalizeHref = (item: Record<string, unknown>) => {
             const link = editorialLink(typeof item.href === "string" ? item.href : undefined, PLATFORM_ORIGIN, "project-card");

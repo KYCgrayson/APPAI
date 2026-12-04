@@ -61,6 +61,20 @@ export const COMMON_SECTION_FIELDS: SectionFieldDef[] = [
   },
 ];
 
+export const PAGE_CONTENT_FIELDS: SectionFieldDef[] = [
+  { name: "layout", type: "string", required: false, enum: ["stack", "sidebar"], description: "Page layout. Stack is the default. Sidebar adds a desktop rail and mobile Guides sheet." },
+  { name: "sidebar", type: "object", required: false, description: "Sidebar content for layout: sidebar. Omit links to list the page’s visible children in navigation order.", fields: [
+    { name: "position", type: "string", required: false, enum: ["left", "right"], description: "Desktop rail side. Defaults to left." },
+    { name: "title", type: "string", required: false, description: "Rail and mobile button title. Defaults to localized Guides." },
+    { name: "text", type: "markdown", required: false, maxLength: 600, description: "Optional Markdown above the sidebar links." },
+    { name: "links", type: "array", required: false, description: "Explicit links. An empty array hides the automatic child links.", items: [
+      { name: "label", type: "string", required: true, description: "Link label." },
+      { name: "href", type: "url", required: true, description: "HTTPS URL or same-site /path." },
+      { name: "description", type: "string", required: false, description: "Optional link description." },
+    ] },
+  ] },
+];
+
 /** @deprecated Use COMMON_SECTION_FIELDS instead. Kept for backward compatibility. */
 export const COMMON_SECTION_FIELD: SectionFieldDef = COMMON_SECTION_FIELDS[0];
 
@@ -330,6 +344,7 @@ export const SECTION_DEFS: SectionDef[] = [
       { name: "name", type: "string", required: true, description: "Display name used as the profile h1 or project title." },
       { name: "eyebrow", type: "string", required: false, description: "Short accent label above the heading." },
       { name: "tagline", type: "string", required: false, description: "Short summary below the profile name." },
+      { name: "spacing", type: "string", required: false, enum: ["default", "compact"], description: "\"compact\" shrinks the gap between this header and the next section (12px + 12px on phones, 16px + 16px from 768px: about 32px instead of about 176px on desktop). Default keeps the standard editorial spacing." },
       { name: "intro", type: "markdown", required: false, description: "Introductory Markdown paragraphs; supports HTTPS and relative /path links." },
       {
         name: "avatar", type: "object", required: false, description: "Optional profile image; initials are used when omitted.",
@@ -813,17 +828,24 @@ export const SECTION_DEFS: SectionDef[] = [
   {
     type: "video-ask",
     name: "Video Ask",
-    description: "Ask-a-question box that answers with matching YouTube videos from a video-index backend. 'floating' adds an Ask button at the bottom-right that opens a panel (a bottom sheet on phones); 'inline' renders the panel where the section sits. Before a question it shows index stats and topic chips when the backend offers /stats. Results play inline through the official youtube-nocookie embed. The backend is an owner-registered connector (connector); browser-direct third-party backends (backendUrl) exist in code but are currently disabled. Backends speak one format: POST {base}/search {q, lang?} → {results:[{videoId,title,author,language,summary,category:{code,label},embeddable,thumbnail?}], answer:null}; optional GET {base}/stats and GET {base}/videos?category=CODE&page=N.",
+    description: "Ask-a-question box / browsable catalog of YouTube videos. Two data modes, set exactly one: source (static, recommended: any agent can do it) loads one `video-ask-static/1` JSON catalog and searches it in the visitor's browser, with language and category filters, sorting, shareable URL state, and video details with optional guide links; connector loads an owner-registered connector that speaks POST {base}/search {q, lang?} → {results:[{videoId,title,author,language,summary,category:{code,label},embeddable,thumbnail?}], answer:null}, optional GET {base}/stats and GET {base}/videos?category=CODE&page=N, and plays results inline through the youtube-nocookie embed. Agents cannot add connectors; ask the platform owner or wrap your own service with iframe-tool. 'floating' adds an Ask button at the bottom-right that opens a panel (a bottom sheet on phones); 'inline' renders the panel where the section sits; 'catalog' provides a wide grid for static catalogs. Catalog format and full guide: https://appai.info/spec/tools#video-ask",
     fields: [
       { name: "heading", type: "string", required: false, minLength: 1, maxLength: 120, description: "Panel / section heading." },
-      { name: "subheading", type: "string", required: false, minLength: 1, maxLength: 200, description: "Optional section subheading (inline mode)." },
+      { name: "subheading", type: "string", required: false, minLength: 1, maxLength: 200, description: "Optional section subheading (inline or catalog mode)." },
       { name: "intro", type: "string", required: false, minLength: 1, maxLength: 500, description: "Short text shown above the search box." },
-      { name: "mode", type: "string", required: false, enum: ["floating", "inline"], description: "'floating' (default): Ask launcher bottom-right, slide-out panel, collapsible. 'inline': panel rendered open at the section's position (put it first for top of page)." },
-      { name: "connector", type: "string", required: false, maxLength: 64, description: "Name of an owner-registered connector, called via /api/connect/{connector}/search|stats|videos. Set exactly one of connector or backendUrl." },
+      { name: "mode", type: "string", required: false, enum: ["floating", "inline", "catalog"], description: "'floating' (default): Ask launcher bottom-right. 'inline': open panel at the section's position. 'catalog': wide responsive grid with sticky search and filters, requires source.type: static." },
+      {
+        name: "source", type: "object", required: false, additionalProperties: false, description: "Static catalog mode (recommended). The section fetches one video-ask-static/1 JSON file from the visitor's browser when the panel opens and searches it locally. Set exactly one of source or connector. Format: https://appai.info/spec/tools#static-catalog-format; check a catalog with POST /api/v1/video-ask/validate.", fields: [
+          { name: "type", type: "string", required: true, enum: ["static"], description: "Always \"static\"." },
+          { name: "url", type: "string", required: true, maxLength: 2048, description: "Catalog URL: a same-site path starting with a single \"/\" (e.g. /data/video-ask/my-topic.json) or an https:// URL without credentials or whitespace. A cross-origin https host must send CORS headers allowing https://appai.info." },
+        ],
+      },
+      { name: "connector", type: "string", required: false, maxLength: 64, description: "Name of an owner-registered connector, called via /api/connect/{connector}/search|stats|videos. Agents cannot create connectors; an unknown name is rejected. Set exactly one of source or connector." },
       { name: "backendUrl", type: "url", required: false, maxLength: 2048, description: "Currently disabled on AppAI (rejected). When enabled by the owner: https:// base URL of a third-party backend called directly from the visitor's browser (must allow CORS); exactly one of connector or backendUrl." },
       { name: "allowCustomBackend", type: "boolean", required: false, description: "Currently ignored on AppAI. When enabled by the owner: shows a 'Where to ask' selector where visitors may add their own https backend URL, stored only in the visitor's browser." },
       { name: "placeholder", type: "string", required: false, minLength: 1, maxLength: 120, description: "Search box placeholder." },
-      { name: "disclaimer", type: "string", required: false, minLength: 1, maxLength: 500, description: "Small print shown under the panel." },
+      { name: "disclaimer", type: "string", required: false, minLength: 1, maxLength: 500, description: "Small print shown in the panel." },
+      { name: "access", type: "string", required: false, enum: ["login", "admin"], description: "Omit for public access. 'login' requires an AppAI sign-in; 'admin' requires an AppAI administrator. Gated visitors see a sign-in card in the section's place." },
     ],
   },
   {

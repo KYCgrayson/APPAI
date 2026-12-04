@@ -34,6 +34,8 @@ JSON schemas for page sections below; the eight interactive section schemas are 
 ```
 Required: `name`; avatar requires `url`, `alt`; links require `label`, `url`; nav requires `label`, `href` (`#anchor`). Links: HTTPS or `/path`; no mailto/tel, bare `#`, or unsafe schemes; invalid links omitted.
 
+Optional `spacing` accepts `"default"` or `"compact"`. Compact sets this header's bottom padding and the next section's top padding to 12px each on mobile and 16px each from 768px. Omitted or unrecognized values keep standard editorial spacing.
+
 ### project-cards
 
 Use for a card wall or summary wall: a responsive grid of items, each with a name and optional short description, image/icon and links.
@@ -140,7 +142,7 @@ Required: each item's `title`; all top-level fields optional; links require `lab
 
 ### article-header
 
-Text-first pages (article, newsletter issue, report, post). Renders the page H1 in the same `max-w-3xl` left-aligned column as `about` body text, with 24px (mobile) / 40px (desktop) vertical padding and no viewport min-height. An `about` placed right after it shares its background and starts with a small gap, so the article reads as one block. Use it instead of `hero` (one H1 per page).
+Text-first pages (article, newsletter issue, report, post). Renders the page H1 in the same `max-w-3xl` left-aligned column as `about` body text, with 24px (mobile) / 40px (desktop) vertical padding and no viewport min-height. The next visible block gets compact top spacing. An `about` placed right after the header also shares its background, so the article reads as one block. Use it instead of `hero` (one H1 per page).
 
 | Field | Rule |
 |---|---|

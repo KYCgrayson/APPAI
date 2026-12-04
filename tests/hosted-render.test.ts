@@ -430,7 +430,7 @@ test("article-header renders one compact H1 in the about column and the followin
   assert.ok(html.includes(">Subscribe</a>") && html.includes(">Archive</a>") && !html.includes(">Third</a>"));
   assert.match(html, /<img src="https:\/\/example.com\/c.jpg" alt="Cover" width="1600" height="900"/);
   // The body continues on the page background with a tight top gap.
-  assert.match(html, /<div><section class="pt-2 md:pt-4 pb-12 md:pb-20 px-4 sm:px-6"><div class="max-w-3xl mx-auto">/);
+  assert.match(html, /<div data-after-compact-header="true" data-article-body="true"><section class="pt-2 md:pt-4 pb-12 md:pb-20 px-4 sm:px-6"><div class="max-w-3xl mx-auto">/);
 });
 
 test("article-header drops unsafe links and non-HTTPS covers", async () => {

@@ -43,11 +43,17 @@ import { normalizeHostedContent, orderedHostedSections } from "@/lib/hosted-cont
 import { usesEditorialScreenshots } from "@/lib/screenshot-layout";
 import { normalizeVideoData } from "@/lib/video-data";
 import { parseVideoUrl } from "@/lib/video-url";
-import { proseThemeVariables } from "@/lib/prose-theme";
+import { normalizeOpaqueHex, proseThemeVariables, readableTextColor } from "@/lib/prose-theme";
 import { LoginGate } from "./LoginGate";
 import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
+import { loadBundledVideoCatalog } from "@/lib/hosted-video-catalog";
+import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
+import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
+import { getSectionDef } from "@/lib/template-registry";
+
+type CompactHeader = "article-header" | "profile-header";
 
 interface PageSectionData extends Record<string, unknown> {
   access?: string;
@@ -156,9 +162,11 @@ function renderSection(
   page: PageData,
   viewer: PageViewer,
   videoPriority: boolean,
+  afterCompactHeader: CompactHeader | undefined,
   cardPagination?: ProjectCardsControls,
   cardSeekQuery?: string,
-  previousType?: string,
+  catalogNamespace?: string,
+  catalogQuery?: string,
 ) {
   const renderVersion = asPageContent(page.content).renderVersion;
   const modern = typeof renderVersion === "number" && renderVersion >= 2;
@@ -172,9 +180,10 @@ function renderSection(
   const darkBg = darkMode ? "#111827" : undefined;
   const darkBgAlt = darkMode ? "#1f2937" : "#f9fafb";
   const editorial = ["profile-header", "project-cards", "entries"].includes(section.type);
-  // An article header and the body right after it read as one article: both
-  // sit on the page background instead of starting an alternating band.
-  const articleFlow = section.type === "article-header" || previousType === "article-header";
+  const followsArticleHeader = afterCompactHeader === "article-header";
+  const compactGap = afterCompactHeader ? true : undefined;
+  // Keep the article header and its next content block on the page background.
+  const articleFlow = section.type === "article-header" || followsArticleHeader;
   const bg = section.data?.backgroundColor || (editorial ? undefined : articleFlow ? darkBg : index % 2 === 1 ? darkBgAlt : darkBg);
 
   const sectionId = section.data?.id || section.id || (
@@ -256,12 +265,12 @@ function renderSection(
       break;
     case "cta":
       // CTA already has its own background color
-      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} style={headingStyle}><CtaSection {...props} /></div>;
+      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={compactGap} style={headingStyle}><CtaSection {...props} /></div>;
     case "links":
       content = <LinksSection {...props} />;
       break;
     case "about":
-      content = <AboutSection {...props} followsArticleHeader={previousType === "article-header"} />;
+      content = <AboutSection {...props} followsArticleHeader={followsArticleHeader} />;
       break;
     case "action":
       content = <ActionSection {...props} />;
@@ -272,9 +281,13 @@ function renderSection(
     case "video-subtitle":
       content = <VideoSubtitleSection typographyActive={props.typographyActive} data={data as never} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} isAdmin={viewer.isAdmin} />;
       break;
-    case "video-ask":
-      content = <VideoAskSection typographyActive={props.typographyActive} data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
+    case "video-ask": {
+      const askProps = { catalogNamespace, typographyActive: props.typographyActive, data: data as never, themeColor, darkMode, locale: page.locale ?? "en" };
+      content = (data.source as { type?: unknown } | undefined)?.type === "static"
+        ? <BundledVideoAsk {...askProps} initialQuery={catalogQuery} />
+        : <VideoAskSection {...askProps} />;
       break;
+    }
     case "tool":
       content = <ToolSection {...props} />;
       break;
@@ -349,36 +362,47 @@ function renderSection(
 
   // Hero section handles its own background
   if (section.type === "hero") {
-    return <div key={index} id={sectionId} data-heading-color={headingFallback} style={headingStyle}>{content}</div>;
+    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} style={headingStyle}>{content}</div>;
   }
 
+  const catalogBackground = section.type === "video-ask" && data.mode === "catalog" ? normalizeOpaqueHex(bg) : undefined;
+  const sectionStyle = headingStyle || bg ? {
+    ...headingStyle,
+    backgroundColor: bg,
+    ...(catalogBackground ? {
+      "--hosted-catalog-background": catalogBackground,
+      "--hosted-catalog-foreground": readableTextColor(catalogBackground),
+    } : {}),
+  } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} style={headingStyle ? { ...headingStyle, ...(bg ? { backgroundColor: bg } : {}) } : bg ? { backgroundColor: bg } : undefined}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} data-article-body={section.type === "about" && followsArticleHeader ? true : undefined} style={sectionStyle}>
       {content}
     </div>
   );
 }
 
+async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSection>) {
+  const initialCatalog = await loadBundledVideoCatalog(props.data.source?.url);
+  return <VideoAskSection {...props} initialCatalog={initialCatalog} />;
+}
+
 // /p is dynamically rendered via auth(): errored RSC chunks reach the client
 // boundary. This catch only covers synchronous section setup (e.g. identity).
-function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, previousType }: {
+function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, afterCompactHeader, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery }: {
   section: PageSection; index: number; themeColor: string; themeColorSecondary: string;
   darkMode: boolean; page: PageData; viewer: PageViewer; videoPriority: boolean;
+  afterCompactHeader?: CompactHeader;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
-  previousType?: string;
+  catalogNamespace?: string;
+  catalogQuery?: string;
 }) {
   try {
-    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, cardPagination, cardSeekQuery, previousType);
+    return renderSection(section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, afterCompactHeader, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery);
   } catch {
     console.error("Hosted section failed:", section.type);
     return null;
   }
-}
-
-/** The section's type only when it actually renders; a gated section shows a login card instead. */
-function renderedType(section: PageSection | undefined, viewer: PageViewer) {
-  return section && decideSectionAccess(section.data?.access, viewer) === "render" ? section.type : undefined;
 }
 
 // Re-export NavItem from the canonical location so existing imports keep working.
@@ -391,6 +415,8 @@ export function PageRenderer({
   userId = null,
   cardPagination,
   cardSeekQuery,
+  catalogQuery,
+  sidebarLinks,
 }: {
   page: PageData;
   isLoggedIn?: boolean;
@@ -398,6 +424,8 @@ export function PageRenderer({
   userId?: string | null;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
+  catalogQuery?: string;
+  sidebarLinks?: SidebarLink[];
 }) {
   const viewer: PageViewer = { isLoggedIn, isAdmin, userId };
   const themeColor = page.themeColor || "#000000";
@@ -439,44 +467,69 @@ export function PageRenderer({
     ...(darkMode ? { backgroundColor: "#111827", color: "#f9fafb" } : {}),
   };
 
+  let catalogNumber = 0;
+  let compactHeaderPending: CompactHeader | undefined;
+  const sections = sortedSections.map((section, index) => {
+    const { type } = section;
+    const source = section.data?.source as { type?: string } | undefined;
+    const isCatalog = type === "video-ask" && source?.type === "static";
+    const catalogNamespace = isCatalog && ++catalogNumber > 1 ? `va.${catalogNumber}` : undefined;
+    // Gating primitive: a section may declare data.access="login" or
+    // "admin". Either way the section keeps its place on the page and a
+    // card explains the wall — the hero and FAQ around it are already
+    // describing this tool, so a gap where it should be reads as broken
+    // rather than closed.
+    const decision = decideSectionAccess(section.data?.access, viewer);
+    const afterCompactHeader = compactHeaderPending;
+    // Unknown public sections emit no wrapper. A built-in game or access gate still takes up a slot.
+    if (afterCompactHeader && decision === "render" && type !== "game" && !getSectionDef(type)) {
+      return null;
+    }
+    // A floating video-ask renders an unpadded launcher, not a block: pass the compact gap through to the next section.
+    const floatingAsk = type === "video-ask" && !["inline", "catalog"].includes(String(section.data?.mode ?? ""));
+    if (afterCompactHeader && decision === "render" && floatingAsk) {
+      return <SectionErrorBoundary key={index} sectionType={type}>
+        <Suspense fallback={null}>
+          <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
+        </Suspense>
+      </SectionErrorBoundary>;
+    }
+    const startsCompactGap = type === "article-header"
+      || (type === "profile-header" && section.data?.spacing === "compact");
+    compactHeaderPending = decision === "render" && startsCompactGap ? type : undefined;
+    if (decision !== "render") {
+      const path = page.parentSlug
+        ? `/p/${page.parentSlug}/${page.slug}`
+        : `/p/${page.slug}`;
+      // Carry the section's anchor id so in-page CTAs (#subtitle) still
+      // scroll here when the tool is replaced by the gate.
+      return (
+        <div key={index} id={section.data?.id || undefined} data-after-compact-header={afterCompactHeader ? true : undefined}>
+          <LoginGate
+            mode={decision}
+            redirectTo={path}
+            heading={section.data?.heading || page.title}
+            description={section.data?.description || page.tagline || undefined}
+            themeColor={themeColor}
+            locale={page.locale ?? "en"}
+          />
+        </div>
+      );
+    }
+    return <SectionErrorBoundary key={index} sectionType={type}>
+      <Suspense fallback={null}>
+        <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} afterCompactHeader={afterCompactHeader} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
+      </Suspense>
+    </SectionErrorBoundary>;
+  });
+  const sidebar = resolveHostedSidebar(pageContent, sidebarLinks);
   return (
     <div style={wrapperStyle} data-heading-color={pageContent.headingColor === "dark" ? "dark" : undefined} data-dark={darkMode} data-typography={activeTypography ? "active" : undefined}>
       {pageContent.headingColor === "dark" && <style>{neutralHeadingCss}</style>}
       {activeTypography && <style>{typographyCss(settings)}</style>}
       {fontUrl && <link rel="stylesheet" href={fontUrl} />}
       {page.template === "GAME" && <header className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 break-words"><h1 className="text-3xl sm:text-5xl font-bold mb-4" data-typography-role={activeTypography ? "display" : undefined}>{page.title}</h1>{page.tagline && <p className="text-lg">{page.tagline}</p>}</header>}
-      {sortedSections.map((section, index) => {
-        // Gating primitive: a section may declare data.access="login" or
-        // "admin". Either way the section keeps its place on the page and a
-        // card explains the wall — the hero and FAQ around it are already
-        // describing this tool, so a gap where it should be reads as broken
-        // rather than closed.
-        const decision = decideSectionAccess(section.data?.access, viewer);
-        if (decision !== "render") {
-          const path = page.parentSlug
-            ? `/p/${page.parentSlug}/${page.slug}`
-            : `/p/${page.slug}`;
-          // Carry the section's anchor id so in-page CTAs (#subtitle) still
-          // scroll here when the tool is replaced by the gate.
-          return (
-            <div key={index} id={section.data?.id || undefined}>
-              <LoginGate
-                mode={decision}
-                redirectTo={path}
-                heading={section.data?.heading || page.title}
-                description={section.data?.description || page.tagline || undefined}
-                themeColor={themeColor}
-                locale={page.locale ?? "en"}
-              />
-            </div>
-          );
-        }
-        return <SectionErrorBoundary key={index} sectionType={section.type}>
-          <Suspense fallback={null}>
-            <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} previousType={renderedType(sortedSections[index - 1], viewer)} />
-          </Suspense>
-        </SectionErrorBoundary>;
-      })}
+      {sidebar ? <HostedSidebar sidebar={sidebar} locale={page.locale || "en"} darkMode={darkMode}>{sections}</HostedSidebar> : sections}
     </div>
   );
 }

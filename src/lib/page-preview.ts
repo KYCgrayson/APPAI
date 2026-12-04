@@ -9,14 +9,15 @@ import { buildPagePath } from "./parse-page-segments.ts";
 import { createPageSchemaFor } from "./validations/page.ts";
 import { sanitizePageContent, type SanitizeWarning } from "./sanitize.ts";
 import { sectionFieldWarnings, pageHeadingWarnings } from "./section-field-warnings.ts";
+import { pageLayoutWarnings } from "./page-layout.ts";
 import { pageLogoWarnings } from "./page-logo.ts";
 import { articleHeaderWarnings } from "./article-header.ts";
 import { SECTION_DEFS, type SectionFieldDef } from "./template-registry.ts";
 
 export function checkPagePreview(body: unknown, iconNames: readonly string[] = [], context: { origin?: string; isDefault?: boolean; exists?: boolean; existingContent?: unknown } = {}) {
   const parsed = createPageSchemaFor(context.existingContent).safeParse(body);
-  if (!parsed.success) return { valid: false as const, errors: parsed.error.issues.map(e => ({ path: e.path.map(String).join("."), message: e.message })), warnings: [...gamePageWarnings((body || {}) as Record<string, unknown>), ...pageHeadingWarnings((body as { content?: unknown } | null)?.content, (body as { template?: string } | null)?.template)], sanitizedContent: null, typography: undefined, typographyMobile: undefined, gamesListing: undefined, next: "Fix errors and dry-run again." };
-  const warnings: SanitizeWarning[] = [];
+  if (!parsed.success) return { valid: false as const, errors: parsed.error.issues.map(e => ({ path: e.path.map(String).join("."), message: e.message })), warnings: [...pageLayoutWarnings((body as { content?: unknown } | null)?.content), ...gamePageWarnings((body || {}) as Record<string, unknown>), ...pageHeadingWarnings((body as { content?: unknown } | null)?.content, (body as { template?: string } | null)?.template)], sanitizedContent: null, typography: undefined, typographyMobile: undefined, gamesListing: undefined, next: "Fix errors and dry-run again." };
+  const warnings: SanitizeWarning[] = pageLayoutWarnings(parsed.data.content);
   const rawBody = body as Record<string, unknown>;
   for (const field of ["themeColor", "fontFamily"]) {
     if (!context.exists && !(field === "themeColor" && parsed.data.parentSlug) && rawBody[field] === undefined) warnings.push({ path: field, message: `The page will use defaults for ${field}; pick a style kit at ${context.origin || "https://appai.info"}/spec/style.` });

@@ -15,8 +15,23 @@ test("a login-gated article-header does not tighten or recolor the about after i
   const sections = [{ type: "article-header", data: { title: "Members issue", access: "login" } }, { type: "about", data: { text: "Body" } }];
   const gated = await render(sections);
   assert.ok(!gated.includes("data-article-header"));
-  assert.ok(!gated.includes("pt-2 md:pt-4"));
+  assert.doesNotMatch(gated, /pt-2 md:pt-4|data-after-compact-header/);
   assert.ok(gated.includes('<div style="background-color:#f9fafb"><section class="py-12 md:py-20 px-4 sm:px-6">'));
   const open = await render(sections, true);
-  assert.ok(open.includes("data-article-header") && open.includes('<div><section class="pt-2 md:pt-4 pb-12 md:pb-20 px-4 sm:px-6">'));
+  assert.ok(open.includes("data-article-header") && open.includes('<div data-after-compact-header="true" data-article-body="true"><section class="pt-2 md:pt-4 pb-12 md:pb-20 px-4 sm:px-6">'));
+});
+
+test("a rendered article-header receives and passes on compact spacing", async () => {
+  const profile = { type: "profile-header", data: { name: "Profile", spacing: "compact" } };
+  const article = { type: "article-header", data: { id: "article", title: "Issue" } };
+  const unknown = { type: "unknown", data: { id: "unknown" } };
+  const body = { type: "about", data: { id: "body", text: "Body" } };
+  const html = await render([profile, article, unknown, body]);
+  assert.match(html, /id="article" data-after-compact-header="true"[^>]*><section[^>]*data-article-header/);
+  assert.match(html, /id="body" data-after-compact-header="true" data-article-body="true"><section class="pt-2/);
+  assert.doesNotMatch(html, /id="unknown"/);
+
+  const gated = await render([profile, { ...article, data: { ...article.data, access: "login" } }, unknown, body]);
+  assert.match(gated, /id="article" data-after-compact-header="true"/);
+  assert.doesNotMatch(gated, /data-article-header|id="body" data-after-compact-header/);
 });

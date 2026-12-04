@@ -139,6 +139,8 @@ test("section schemas outside diagram and project-cards retain every byte and ke
     delete current.sections["video-ask"];
     // #141 adds the article-header section, covered by section-field-warnings/hosted-render tests.
     delete current.sections["article-header"];
+    // #169 publishes page-level fields separately from the section schemas.
+    delete current.pageContentFields;
     assert.equal(JSON.stringify(current), JSON.stringify(previous));
   } finally { baseline.deregister(); }
 });
