@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function ProjectReveal({ children }: { children: ReactNode }) {
+export function ProjectReveal({ children, preset }: { children: ReactNode; preset?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
@@ -23,5 +23,5 @@ export function ProjectReveal({ children }: { children: ReactNode }) {
     for (const card of root.current.children) observer.observe(card);
     return () => observer.disconnect();
   }, []);
-  return <div ref={root} className="grid border-t border-[var(--rule)] md:grid-cols-2">{children}</div>;
+  return <div data-page-style-grid={preset} ref={root} className="grid border-t border-[var(--rule)] md:grid-cols-2">{children}</div>;
 }

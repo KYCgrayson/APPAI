@@ -28,7 +28,7 @@ function readCursor(value: string): Cursor | null {
 
 export interface PageSummary {
   id: string; organizationId: string; slug: string; parentSlug: string | null;
-  title: string; template: string; locale: string; isDefault: boolean;
+  title: string; template: string; locale: string; isDefault: boolean; pageStyle?: string | null;
   removalState?: string | null; removalSource?: string | null; removedAt?: Date | null;
   removedById?: string | null; removedByName?: string | null; lastAgentBlockedAt?: Date | null;
   isPublished: boolean; createdAt: Date; hasPrivacy: boolean; hasTerms: boolean;
@@ -107,6 +107,7 @@ export async function loadDashboardPages(store: Pick<PrismaClient, "$queryRaw">,
     SELECT "id", "organizationId", "parentSlug", "slug", "title", "template", "locale", "isDefault", "isPublished", "createdAt", "removalState", "removalSource", "removedAt", "removedById",
       (SELECT "name" FROM "User" WHERE "User"."id"="HostedPage"."removedById") AS "removedByName",
       (SELECT MAX("createdAt") FROM "HostedPageEvent" e WHERE e."pageId"="HostedPage"."id" AND e."action"='agent_blocked') AS "lastAgentBlockedAt",
+      CASE WHEN "parentSlug" IS NULL THEN "content"->>'pageStyle' END AS "pageStyle",
       ("privacyPolicy" IS NOT NULL AND "privacyPolicy" <> '') AS "hasPrivacy",
       ("termsOfService" IS NOT NULL AND "termsOfService" <> '') AS "hasTerms"
     FROM "HostedPage" WHERE "organizationId" = ${organizationId} AND (

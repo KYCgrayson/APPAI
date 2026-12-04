@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { readPageStyle } from "@/lib/page-style";
+import newsletter from "../../../../../../tests/fixtures/pages/192-newsletter.json";
 import { PageRenderer } from "@/templates/shared/PageRenderer";
 import weekly from "../../../../../../tests/fixtures/pages/176-weekly.json";
 import indexPage from "../../../../../../tests/fixtures/pages/176-index.json";
@@ -14,6 +16,7 @@ const fixtures = new Map(Object.entries({ weekly, index: indexPage, other }));
  *   /dev/page-preview?layout=stack&dark=1
  *   /dev/page-preview?map=1     → interactive map above the catalog
  *   /dev/page-preview?fixture=weekly (also index or other)
+ *   /dev/page-preview?fixture=192&style=classic (any of the five page styles; add dark=1)
  * 404s in production builds.
  */
 export const dynamic = "force-dynamic";
@@ -30,6 +33,16 @@ export default async function PagePreview({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const query = await searchParams;
   const one = (key: string) => (Array.isArray(query[key]) ? query[key]?.[0] : query[key]) as string | undefined;
+  if (one("fixture") === "192") {
+    return <PageRenderer page={{
+      slug: "dev-preview",
+      template: "PERSON",
+      title: "Field Notes",
+      locale,
+      darkMode: one("dark") === "1",
+      content: { ...newsletter, pageStyle: readPageStyle(one("style")) ?? "default" },
+    }} />;
+  }
   const fixture = fixtures.get(one("fixture") ?? "");
   if (fixture) {
     return <PageRenderer page={{

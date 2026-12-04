@@ -1,3 +1,4 @@
+import { inheritPageStyle, rootLocalePageStyle } from "@/lib/page-style";
 import { diagramContentIssues } from "@/lib/diagram";
 import { galleryContentIssues } from "@/lib/gallery";
 import { projectCardsContentIssues } from "@/lib/project-cards";
@@ -124,7 +125,7 @@ async function postPage(request: NextRequest, db: PageStore, authResult: PageApi
       }
 
       const upsertWarnings: SanitizeWarning[] = [];
-      data.content = sanitizePageContent(data.content, undefined, upsertWarnings, existing.content) as Record<string, unknown>;
+      data.content = sanitizePageContent(inheritPageStyle(data.content, existing.content), undefined, upsertWarnings, existing.content) as Record<string, unknown>;
       const gameIssues = [...diagramContentIssues(data.content), ...galleryContentIssues(data.content), ...projectCardsContentIssues(data.content), ...gameContentIssues(data.content), ...normalizeVideoContent(data.content, false, existing.content).issues];
       if (gameIssues.length) throw new z.ZodError(gameIssues);
 
@@ -201,6 +202,10 @@ async function postPage(request: NextRequest, db: PageStore, authResult: PageApi
 
     // Sanitize content before saving: strip HTML tags and validate URLs
     const contentWarnings: SanitizeWarning[] = [];
+    if (!parentSlug && data.content.pageStyle === undefined) {
+      const pageStyle = await rootLocalePageStyle(db, authResult.organizationId, data.slug);
+      if (pageStyle !== undefined) data.content.pageStyle = pageStyle;
+    }
     data.content = sanitizePageContent(data.content, undefined, contentWarnings) as Record<string, unknown>;
 
     const gameIssues = [...diagramContentIssues(data.content), ...galleryContentIssues(data.content), ...projectCardsContentIssues(data.content), ...gameContentIssues(data.content), ...normalizeVideoContent(data.content).issues];

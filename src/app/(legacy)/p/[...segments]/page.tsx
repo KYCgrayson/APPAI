@@ -1,4 +1,5 @@
 import { extractLogoFromContent, hostedHeaderLogo, isLogoUrl } from "@/lib/page-logo";
+import { inheritPageStyle } from "@/lib/page-style";
 import { inheritHeadingColor } from "@/lib/heading-color";
 import { loadHostedRoot, loadHostedRootVariants, loadHostedChildVariants } from "@/lib/public-hosted-page";
 import { normalizeHostedContent } from "@/lib/hosted-content";
@@ -411,7 +412,7 @@ export default async function HostedPage({ params, searchParams }: Props) {
       />
       {visibleBreadcrumb}
       {page.customCss && <style>{page.customCss}</style>}
-      <PageRenderer page={{ ...page, content: childSlug ? inheritHeadingColor(page.content, rootPage.content) : page.content, videoPageUrl }}
+      <PageRenderer page={{ ...page, content: childSlug ? inheritPageStyle(inheritHeadingColor(page.content, rootPage.content), rootPage.content) : page.content, videoPageUrl }}
         cardPagination={pagination ? { ...pagination, path: buildPagePath(slug, explicitLocale || page.locale, childSlug, !explicitLocale) } : undefined}
         cardSeekQuery={cardSeekQuery} sidebarLinks={sidebarLinks} catalogQuery={catalogQuery}
         isLoggedIn={isLoggedIn} isAdmin={isAdmin} userId={userId} />

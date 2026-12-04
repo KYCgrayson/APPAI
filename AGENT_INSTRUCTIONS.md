@@ -268,6 +268,18 @@ Set `content.headingColor` to `"dark"` for neutral headings; omit it or use `"th
 
 This affects rendered H1–H6 headings, including Markdown, while links, buttons and accents retain their theme colours. Normal light/dark surfaces use near-black/light text respectively. Explicit `#rgb`/`#rrggbb` backgrounds and theme-filled CTA/download sections select neutral black/white for AA contrast; centered hero media keeps white headings over its dark overlay. Unparsed explicit colours (such as names, `rgb(...)` or alpha hex) retain that section’s theme heading behaviour instead of forcing neutral headings. Custom CSS and externally embedded documents are outside this setting.
 
+### Page styles
+
+| `content.pageStyle` | Look | When to use |
+|---|---|---|
+| `default` | Current theme and heading sizes | Keep the existing design or opt out of inheritance |
+| `classic` | Deep-green serif headings and dotted paper | Personal sites and portfolios |
+| `bold` | Heavy navy headings, blue bars and diagonal lines | Product and project showcases |
+| `magazine` | Centred serif titles, ruled grid paper and square outlined cards | Editorial collections |
+| `issue` | Rust headings, warm gradient, wave divider and issue pills | Newsletters and recurring editions |
+
+Dashboard **Style** saves across the root page’s languages that are not removed. A new language version of a styled root page starts with the same style unless its API request sets `content.pageStyle`. The default language’s saved style takes precedence, followed by the oldest language version with a saved style. A child can set its own value, including `default`. Omit the field on public API updates to keep the owner’s dashboard selection. Presets set the profile or hero title and project-card title sizes, keep explicit section backgrounds, and keep buttons and downloads on `themeColor`. Dark pages keep the preset type and card shapes on the existing dark surfaces with contrast-safe headings. They skip the pattern and wave. On a dark page, explicit section colours outside opaque hex use a dark backing behind headings to keep them readable. The issue pill recognizes standalone issue numbers such as `第3期`, `Issue 3`, or `#3` in card metadata or labels.
+
 ### Logo
 
 Pages without a logo show a generated letter tile and are listed after pages with a logo (within each homepage section; featured stays first).
@@ -651,6 +663,7 @@ curl -X POST https://appai.info/api/v1/pages \
 | `textContrast` | No | Top level or `content.textContrast`; `low`, `normal` (default), `high`. |
 | `typography` | No | Top level or `content.typography`; optional role overrides `{caption, card, body, heading, display}`, each using textSize steps. Top-level settings win and persist under content; `{}` clears overrides. |
 | `content.headingColor` | No | `"theme"` (default, unchanged rendering) or `"dark"` (neutral section headings: near-black on light pages, light on darkMode pages). Children inherit the root value unless explicitly set; `"theme"` opts out. Invalid values fail validation at `content.headingColor`. |
+| `content.pageStyle` | No | Fixed [heading and background preset](https://appai.info/spec/style#page-styles): `default`, `classic`, `bold`, `magazine`, or `issue`. New root locales and child pages inherit unless they set a value. Omit on updates to keep the owner’s dashboard selection. |
 | `headerLogo` | No | Logo URL for light headers; dark headers prefer root `content.logo` / hero `data.logo`, falling back to `headerLogo` when neither exists |
 | `content` | Yes | `{ "sections": [{ "type": "...", "order": N, "data": {...} }] }` |
 | `privacyPolicy` | No | Markdown text |
