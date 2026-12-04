@@ -269,7 +269,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
   const panel = darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white";
   const selectedPin = selected ? map?.pins.find(item => item.id === selected) : undefined;
-  const height = data.height ?? 640;
+  const height = data.height ?? 720;
 
   return (
     <section className="appai-map mx-auto max-w-7xl px-4 py-12 sm:px-6" data-dark={darkMode} style={{ "--map-accent": themeColor } as React.CSSProperties}>
@@ -288,9 +288,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       )}
 
       {/* Phones: search and layers above the map, pin list below. Desktop: both in the left column. */}
-      <div className="appai-map-grid grid gap-4">
+      <div className="appai-map-grid grid gap-4" style={{ "--map-height": `max(min(${height}px, 75dvh), 320px)` } as React.CSSProperties}>
         <div className={`appai-map-frame relative overflow-hidden rounded-2xl border ${panel}`}
-          style={{ height: `min(${height}px, 75dvh)`, minHeight: 320, backgroundColor: map?.image.background }}>
+          style={{ backgroundColor: map?.image.background }}>
           {map?.image.preview && mapStatus !== "ready" && (
             // eslint-disable-next-line @next/next/no-img-element -- Publisher-hosted preview, shown before tiles load.
             <img src={map.image.preview} alt={mapText(map.title, locale)} className="absolute inset-0 h-full w-full object-contain" />
@@ -321,7 +321,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                   const on = !hidden.has(item.code);
                   return (
                     <button key={item.code} type="button" aria-pressed={on} onClick={() => toggle(item.code)}
-                      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm focus-visible:outline-2 ${on ? "" : "opacity-55"} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm lg:min-h-9 lg:px-2.5 focus-visible:outline-2 ${on ? "" : "opacity-55"} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>
                       <span aria-hidden="true" className="grid size-5 place-items-center rounded-full text-[11px]" style={{ backgroundColor: on ? categoryColor(map.categories, item.code) : "transparent", border: `2px solid ${categoryColor(map.categories, item.code)}` }}>{on ? item.icon : ""}</span>
                       <span>{mapText(item.labels, locale)}</span>
                       <span className={`tabular-nums ${muted}`}>{counts.get(item.code)}</span>
@@ -329,9 +329,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                   );
                 })}
               </div>
-              <div className="mt-2 flex gap-3 text-sm">
-                <button type="button" className="min-h-11 underline underline-offset-2" onClick={() => setHidden(new Set())}>{t.showAll}</button>
-                <button type="button" className="min-h-11 underline underline-offset-2" onClick={() => setHidden(new Set(map.categories.map(item => item.code)))}>{t.hideAll}</button>
+              <div className="mt-1 flex gap-3 text-sm">
+                <button type="button" className="min-h-11 underline underline-offset-2 lg:min-h-8" onClick={() => setHidden(new Set())}>{t.showAll}</button>
+                <button type="button" className="min-h-11 underline underline-offset-2 lg:min-h-8" onClick={() => setHidden(new Set(map.categories.map(item => item.code)))}>{t.hideAll}</button>
               </div>
             </fieldset>
           )}

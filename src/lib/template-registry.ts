@@ -846,7 +846,7 @@ export const SECTION_DEFS: SectionDef[] = [
       },
       { name: "listAnchor", type: "string", required: false, maxLength: 64, description: "id of a video-ask catalog section on the same page. Adds a Map / Video list switch and a 'search related videos' link on each pin (searches the first catalog on the page)." },
       { name: "listLabel", type: "string", required: false, minLength: 1, maxLength: 60, description: "Label for the list switch. Default: localized 'Video list'." },
-      { name: "height", type: "number", required: false, description: "Map height in px on desktop, 320–1200 (default 640; capped at 75% of the screen height)." },
+      { name: "height", type: "number", required: false, description: "Map height in px on desktop, 320–1200 (default 720; capped at 75% of the screen height)." },
       { name: "id", type: "string", required: false, maxLength: 64, description: "Anchor id for links to this section." },
       { name: "access", type: "string", required: false, enum: ["login", "admin"], description: "Omit for public access." },
     ],

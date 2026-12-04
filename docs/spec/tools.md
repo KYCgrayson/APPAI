@@ -363,7 +363,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `listLabel` | string 1–60 | Label of the list switch (default: localized "Video list") |
 | `heading`, `subheading` | string | 1–120 / 1–200 |
 | `intro` | string 1–500 | Text under the heading |
-| `height` | integer 320–1200 | Desktop map height in px (default 640, never more than 75% of the screen) |
+| `height` | integer 320–1200 | Desktop map height in px (default 720, never more than 75% of the screen); the layer and pin-list column matches it and the list scrolls inside |
 | `id`, `backgroundColor`, `access` | — | Common fields |
 
 #### Map file format (`interactive-map-static/1`)

@@ -4,14 +4,17 @@
 }
 .appai-map .appai-map-grid > * { min-width: 0; }
 .appai-map .appai-map-controls { grid-area: controls; }
-.appai-map .appai-map-frame { grid-area: map; }
+.appai-map .appai-map-frame { grid-area: map; height: var(--map-height); }
 .appai-map .appai-map-list { grid-area: list; }
 @media (min-width: 1024px) {
   .appai-map .appai-map-grid {
     grid-template-columns: 20rem minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "controls map" "list map";
+    /* The left column is exactly as tall as the map; the pin list scrolls inside it. */
+    height: var(--map-height);
   }
+  .appai-map .appai-map-frame { height: auto; }
 }
 /* Leaflet panes use z-index 400–1000; keep them below page chrome and sheets. */
 .appai-map .appai-map-frame {
