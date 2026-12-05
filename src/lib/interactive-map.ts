@@ -1,0 +1,204 @@
+import { z } from "zod";
+import { isPublisherLink } from "./publisher-link.ts";
+import { pickLocalized, type CatalogIssue } from "./video-ask-static.ts";
+
+/**
+ * interactive-map: one big image cut into a tile pyramid, with pins a visitor
+ * can filter, search and open. Any agent publishes a map by hosting tiles and
+ * one `interactive-map-static/1` JSON file; pins may cite videos from a
+ * `video-ask-static/1` catalog. Spec: docs/spec/tools.md#interactive-map.
+ */
+export const INTERACTIVE_MAP_FORMAT = "interactive-map-static/1";
+export const MAX_MAP_PINS = 2000;
+export const MAX_MAP_CATEGORIES = 60;
+
+const link = z.string().max(2048).refine(isPublisherLink, "must be a same-site /path or an https:// URL without credentials");
+const localizedText = z.record(
+  z.string(),
+  z.string({ error: "must be one string per locale" }),
+  { error: "must be an object of locale → string, e.g. {\"en\": \"…\"}" },
+);
+const localizedName = localizedText.refine(map => Object.values(map).some(text => text.trim()), "needs at least one nonblank locale");
+const youtubeId = z.string().regex(/^[A-Za-z0-9_-]{11}$/, "must be an 11-character YouTube video id");
+
+const image = z.object({
+  tiles: link.refine(value => ["{z}", "{x}", "{y}"].every(token => value.includes(token)), "must contain {z}, {x} and {y}")
+    .describe("Tile URL template, e.g. /data/maps/my-map/tiles/{z}/{x}/{y}.webp. Tile {x},{y} at zoom z covers pixels [x·tileSize, (x+1)·tileSize) of the image scaled by 2^(z − maxZoom); y grows downward."),
+  width: z.number().int().min(1).max(65536).describe("Native image width in pixels (at maxZoom)."),
+  height: z.number().int().min(1).max(65536).describe("Native image height in pixels (at maxZoom)."),
+  tileSize: z.number().int().min(64).max(1024).default(256),
+  maxZoom: z.number().int().min(0).max(10).describe("Zoom level whose tiles are the native size; lower levels halve each step down to 0."),
+  preview: link.optional().describe("Small whole-map image (≤512px) shown before tiles load and without JavaScript."),
+  background: z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be #rrggbb").optional().describe("Colour around the image, e.g. the sea."),
+});
+
+const category = z.object({
+  code: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/, "must be a lowercase code (a-z, 0-9, -)"),
+  labels: localizedName,
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be #rrggbb").optional(),
+  icon: z.string().max(8).optional().describe("One emoji or short symbol drawn inside the pin."),
+  hidden: z.boolean().optional().describe("Start with this layer switched off."),
+});
+
+const percent = z.number().min(0).max(100);
+const pin = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
+  category: z.string(),
+  x: percent.describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image."),
+  y: percent.describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image."),
+  name: localizedName,
+  area: z.string().max(120).optional(),
+  subtitle: localizedText.optional().describe("Short line under the name, e.g. a chapter or opening hours."),
+  description: localizedText.optional(),
+  order: z.number().int().min(0).max(100000).optional().describe("Sort key inside its category, e.g. story order."),
+  videos: z.array(youtubeId).max(20).optional().describe("Videos from the section's video catalog that cover exactly this pin."),
+  query: z.string().max(120).optional().describe("Search phrase for related videos in the list view, used when listAnchor is set."),
+  href: link.optional().describe("Optional written guide for this pin."),
+  terms: z.string().max(500).optional().describe("Extra search words (aliases, other spellings)."),
+});
+
+export const interactiveMapSchema = z.object({
+  format: z.literal(INTERACTIVE_MAP_FORMAT),
+  topic: z.string().max(80),
+  title: localizedText,
+  attribution: z.object({ text: z.string().min(1).max(200), href: link.optional() }).optional()
+    .describe("Credit for the map image, shown on the map, e.g. \"Map © Rockstar Games\"."),
+  videoCatalog: link.optional().describe("URL of a video-ask-static/1 catalog; pins cite its videos by id."),
+  image,
+  categories: z.array(category).min(1).max(MAX_MAP_CATEGORIES),
+  pins: z.array(pin).max(MAX_MAP_PINS),
+});
+export type InteractiveMap = z.infer<typeof interactiveMapSchema>;
+export type MapPin = InteractiveMap["pins"][number];
+export type MapCategory = InteractiveMap["categories"][number];
+
+export function parseInteractiveMap(value: unknown): InteractiveMap | null {
+  const result = interactiveMapSchema.safeParse(value);
+  return result.success ? result.data : null;
+}
+
+function issuePath(path: readonly PropertyKey[]): string {
+  return path.reduce<string>((out, key) => typeof key === "number" ? `${out}[${key}]` : out ? `${out}.${String(key)}` : String(key), "") || "(root)";
+}
+
+/** Schema errors (the page shows nothing) plus warnings the page tolerates. */
+export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<string>): { valid: boolean; errors: CatalogIssue[]; warnings: CatalogIssue[] } {
+  const result = interactiveMapSchema.safeParse(value);
+  if (!result.success) {
+    return { valid: false, errors: result.error.issues.slice(0, 50).map(issue => ({ path: issuePath(issue.path), message: issue.message })), warnings: [] };
+  }
+  const data = result.data;
+  const warnings: CatalogIssue[] = [];
+  const codes = new Set<string>();
+  data.categories.forEach((item, i) => {
+    if (codes.has(item.code)) warnings.push({ path: `categories[${i}].code`, message: `duplicate code "${item.code}"` });
+    codes.add(item.code);
+    if (!item.labels.en) warnings.push({ path: `categories[${i}].labels`, message: "add an \"en\" label; it is the fallback for other locales" });
+  });
+  const ids = new Set<string>();
+  data.pins.forEach((item, i) => {
+    const at = `pins[${i}]`;
+    if (ids.has(item.id)) warnings.push({ path: `${at}.id`, message: `duplicate id "${item.id}"; its share link is ambiguous` });
+    ids.add(item.id);
+    if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]; the pin is not shown` });
+    if (!item.name.en) warnings.push({ path: `${at}.name`, message: "add an \"en\" name; it is the fallback for other locales" });
+    if (!item.description || !Object.values(item.description).some(text => text.trim())) {
+      warnings.push({ path: `${at}.description`, message: "add a short description; visitors see an empty card" });
+    }
+    if (item.videos?.length && !data.videoCatalog) warnings.push({ path: `${at}.videos`, message: "set videoCatalog so these ids can be shown" });
+    if (videoIds) for (const id of item.videos ?? []) {
+      if (!videoIds.has(id)) warnings.push({ path: `${at}.videos`, message: `"${id}" is not in the video catalog` });
+    }
+  });
+  if (!data.title.en) warnings.push({ path: "title", message: "add an \"en\" title" });
+  return { valid: true, errors: [], warnings };
+}
+
+/** JSON Schema (draft 2020-12) generated from the parser. */
+export function interactiveMapJsonSchema() {
+  return {
+    ...z.toJSONSchema(interactiveMapSchema, { io: "input", unrepresentable: "any" }),
+    $id: "https://appai.info/api/v1/interactive-map/schema",
+    title: INTERACTIVE_MAP_FORMAT,
+    description: "AppAI interactive-map static file. Spec: https://appai.info/spec/tools#interactive-map. Checks: POST https://appai.info/api/v1/interactive-map/validate",
+  };
+}
+
+// ── Section data ────────────────────────────────────────────────────────────
+
+const anchor = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/, "must be a section id (letters, digits, - or _)");
+export const interactiveMapSectionSchema = z.object({
+  heading: z.string().min(1).max(120).optional(),
+  subheading: z.string().min(1).max(200).optional(),
+  intro: z.string().min(1).max(500).optional(),
+  source: z.object({ type: z.literal("static"), url: link }),
+  listAnchor: anchor.optional(),
+  listLabel: z.string().min(1).max(60).optional(),
+  height: z.number().int().min(320).max(1200).optional(),
+  id: anchor.optional(),
+  access: z.enum(["login", "admin"]).optional(),
+  backgroundColor: z.string().optional(),
+  headingColor: z.string().optional(),
+}).passthrough();
+export type InteractiveMapSectionData = z.infer<typeof interactiveMapSectionSchema>;
+
+export function interactiveMapContentIssues(content: unknown) {
+  const issues: { code: "custom"; path: (string | number)[]; message: string }[] = [];
+  const sections = (content as { sections?: unknown[] } | null)?.sections;
+  if (!Array.isArray(sections)) return issues;
+  sections.forEach((value, index) => {
+    const section = value as { type?: string; data?: unknown } | null;
+    if (section?.type !== "interactive-map") return;
+    const parsed = interactiveMapSectionSchema.safeParse(section.data ?? {});
+    if (!parsed.success) for (const issue of parsed.error.issues) {
+      const path = ["sections", index, "data", ...issue.path] as (string | number)[];
+      issues.push({ code: "custom", path, message: `interactive-map ${issuePath(issue.path.length ? issue.path : ["data"])}: ${issue.message}` });
+    }
+  });
+  return issues;
+}
+
+// ── Search and display helpers (shared by server list and client) ──────────
+
+export function mapText(map: Record<string, string> | undefined, locale: string): string {
+  return pickLocalized(map, locale) ?? "";
+}
+
+export function normalizeMapQuery(text: string): string {
+  return text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]+/gu, " ").trim();
+}
+
+/** Every locale's name/description, area, terms and category labels, folded once per pin. */
+export function pinSearchText(item: MapPin, categoryOf: (code: string) => MapCategory | undefined): string {
+  const category = categoryOf(item.category);
+  return normalizeMapQuery([
+    ...Object.values(item.name),
+    ...Object.values(item.description ?? {}),
+    ...Object.values(category?.labels ?? {}),
+    item.area ?? "",
+    item.terms ?? "",
+  ].join(" "));
+}
+
+/** All query words (space-separated) must appear; CJK queries match as one substring too. */
+export function pinMatches(searchText: string, query: string): boolean {
+  const q = normalizeMapQuery(query);
+  if (!q) return true;
+  if (searchText.includes(q)) return true;
+  return q.split(" ").every(word => searchText.includes(word));
+}
+
+export function sortedPins(pins: readonly MapPin[], categories: readonly MapCategory[], locale: string): MapPin[] {
+  const rank = new Map(categories.map((item, i) => [item.code, i]));
+  return [...pins].sort((a, b) =>
+    (rank.get(a.category) ?? 1e9) - (rank.get(b.category) ?? 1e9)
+    || (a.order ?? 1e9) - (b.order ?? 1e9)
+    || mapText(a.name, locale).localeCompare(mapText(b.name, locale), locale));
+}
+
+export const DEFAULT_PIN_COLORS = ["#e11d48", "#2563eb", "#16a34a", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#4b5563"];
+
+export function categoryColor(categories: readonly MapCategory[], code: string): string {
+  const index = categories.findIndex(item => item.code === code);
+  return categories[index]?.color ?? DEFAULT_PIN_COLORS[Math.max(0, index) % DEFAULT_PIN_COLORS.length];
+}

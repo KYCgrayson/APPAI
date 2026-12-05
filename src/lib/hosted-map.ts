@@ -1,0 +1,43 @@
+import { constants } from "node:fs";
+import { open } from "node:fs/promises";
+import { join } from "node:path";
+import { parseInteractiveMap, type InteractiveMap } from "./interactive-map.ts";
+import { loadBundledVideoCatalog } from "./hosted-video-catalog.ts";
+import type { StaticVideo } from "./video-ask-static.ts";
+
+export type MapVideo = Pick<StaticVideo, "id" | "title" | "channel" | "thumb" | "url" | "embeddable" | "duration" | "lang">;
+
+export function compactMapVideo(item: StaticVideo): MapVideo {
+  const { id, title, channel, thumb, url, embeddable, duration, lang } = item;
+  return { id, title, channel, thumb, url, embeddable, duration, lang };
+}
+
+/** Only the videos some pin cites, so the page does not ship the whole catalog. */
+export function citedVideos(map: InteractiveMap, videos: readonly StaticVideo[]): Record<string, MapVideo> {
+  const wanted = new Set(map.pins.flatMap(item => item.videos ?? []));
+  return Object.fromEntries(videos.filter(item => wanted.has(item.id)).map(item => [item.id, compactMapVideo(item)]));
+}
+
+/**
+ * Server-render maps bundled under public/data/maps/<slug>/map.json (pin list
+ * and links work without JS). Other publisher URLs load in the browser.
+ */
+export async function loadBundledMap(url: unknown): Promise<{ map: InteractiveMap; videos: Record<string, MapVideo> } | undefined> {
+  if (typeof url !== "string" || !/^\/data\/maps\/[a-z0-9][a-z0-9_-]*\/map\.json$/i.test(url)) return;
+  try {
+    const file = await open(join(process.cwd(), "public", url), constants.O_RDONLY | constants.O_NOFOLLOW);
+    let map: InteractiveMap | null;
+    try {
+      const stat = await file.stat();
+      if (!stat.isFile() || stat.size > 2 * 1024 * 1024) return;
+      map = parseInteractiveMap(JSON.parse(await file.readFile("utf8")));
+    } finally {
+      await file.close();
+    }
+    if (!map) return;
+    const catalog = map.videoCatalog ? await loadBundledVideoCatalog(map.videoCatalog) : undefined;
+    return { map, videos: catalog ? citedVideos(map, catalog.videos) : {} };
+  } catch {
+    return undefined;
+  }
+}

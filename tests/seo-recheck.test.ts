@@ -219,7 +219,10 @@ test("F6/F7: precise raw HTML noindex headers, crawlable auth noindex shells and
     ...rewrites,
     beforeFiles: rewrites.beforeFiles.filter(rule => !rule.source.startsWith("/guides/gta6")),
   }, await oldConfig.rewrites());
-  assert.deepEqual(rules.filter(rule => !raw.includes(rule)), await oldConfig.headers());
+  // #193 adds a day-long cache for interactive-map tiles; every other rule is unchanged.
+  const mapCache = rules.filter(rule => rule.source === "/data/maps/:path*");
+  assert.deepEqual(mapCache.map(rule => rule.headers), [[{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }]]);
+  assert.deepEqual(rules.filter(rule => !raw.includes(rule) && !mapCache.includes(rule)), (await oldConfig.headers()).filter((rule: { source: string }) => rule.source !== "/data/maps/:path*"));
   const { metadata: logout } = await import("../src/app/(legacy)/[locale]/logout/page.tsx");
   const { metadata: device } = await import("../src/app/(legacy)/[locale]/auth/device/layout.tsx");
   assert.deepEqual(logout.robots, { index: false, follow: true });

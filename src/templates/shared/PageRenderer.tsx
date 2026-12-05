@@ -49,6 +49,8 @@ import { LoginGate } from "./LoginGate";
 import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
 import { loadBundledVideoCatalog } from "@/lib/hosted-video-catalog";
+import { loadBundledMap } from "@/lib/hosted-map";
+import { InteractiveMapSection } from "@/templates/sections/InteractiveMapSection";
 import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
 import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
@@ -302,6 +304,9 @@ function renderSection(
         : <VideoAskSection {...askProps} />;
       break;
     }
+    case "interactive-map":
+      content = <BundledInteractiveMap data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
+      break;
     case "tool":
       content = <ToolSection {...props} />;
       break;
@@ -389,10 +394,16 @@ function renderSection(
     } : {}),
   } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} data-article-body={section.type === "about" && followsArticleHeader ? true : undefined} style={sectionStyle} {...presetAttributes}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} data-article-body={section.type === "about" && followsArticleHeader ? true : undefined} style={sectionStyle} {...presetAttributes}
+      data-catalog-namespace={section.type === "video-ask" && (data.source as { type?: unknown } | undefined)?.type === "static" ? catalogNamespace ?? "va" : undefined}>
       {content}
     </div>
   );
+}
+
+async function BundledInteractiveMap(props: React.ComponentProps<typeof InteractiveMapSection>) {
+  const initial = await loadBundledMap(props.data?.source?.url);
+  return <InteractiveMapSection {...props} initial={initial} />;
 }
 
 async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSection>) {

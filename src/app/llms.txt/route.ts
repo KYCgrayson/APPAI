@@ -110,6 +110,7 @@ Start at https://appai.info/spec — the short overview.
 | Universal App | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | https://appai.info/spec/apps |
 
 Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Validate the catalog with POST ${baseUrl}/api/v1/video-ask/validate before publishing. Read ${baseUrl}/spec/tools#video-ask.
+Interactive map (game map, campus, venue): an interactive-map section with source {type: "static", url} pointing at an interactive-map-static/1 JSON plus WebP tiles you host. Validate with POST ${baseUrl}/api/v1/interactive-map/validate. Read ${baseUrl}/spec/tools#interactive-map.
 
 Do not turn a database application into a landing-page section.
 
@@ -266,7 +267,7 @@ Copyable payload: ${baseUrl}/spec/examples/guess-duel.example.json.
 
 ## What you can build
 
-- 32 section types: profile-header, project-cards, entries, hero, article-header (compact H1 + kicker/subtitle/cover/buttons for articles and newsletters), features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, game
+- 33 section types: profile-header, project-cards, entries, hero, article-header (compact H1 + kicker/subtitle/cover/buttons for articles and newsletters), features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, interactive-map, game
 - Project cards support item date (YYYY-MM-DD), publishedAt (ISO datetime), sort "date-desc", and pagination {defaultSize: 10} or {defaultSize: 20} on one section per page. Hosted URLs accept ?page=N&size=10|20. See ${baseUrl}/spec/sections#project-cards for validation, SEO, and examples.
 - Multi-page sites with automatic header navigation (root page + child pages like /p/my-app/my-app-faq, /p/my-app/my-app-contact, /p/my-app/my-app-delete-account; prefix child slugs with the root slug because (slug, locale) is globally unique; privacy/terms use privacyPolicy/termsOfService fields)
 - Contact and account-deletion forms that work on any device
