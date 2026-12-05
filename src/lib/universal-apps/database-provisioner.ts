@@ -100,9 +100,47 @@ export function databaseNamesForDeployment(appIdInput: string, deploymentId: str
 export function databaseUrlForRole(adminDatabaseUrl: string, role: string, password: string, schema: string) {
   const url = new URL(adminDatabaseUrl);
   if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") throw new Error("Database administrator URL must use PostgreSQL.");
-  url.username = role;
+  url.username = role + supavisorTenantSuffix(url);
   url.password = password;
   url.searchParams.set("schema", schema);
+  return url.toString();
+}
+
+/**
+ * Supabase's Supavisor pooler routes by username: it expects `role.projectref`
+ * instead of a bare role. When the administrator URL goes through the pooler
+ * (`postgres.abcd@aws-0-<region>.pooler.supabase.com`), carry the same
+ * `.projectref` suffix onto per-app roles so their URLs reach the same project.
+ * Direct connections and other hosts (Neon, local Postgres) are unchanged.
+ */
+export function supavisorTenantSuffix(url: URL) {
+  if (!url.hostname.endsWith(".pooler.supabase.com")) return "";
+  const username = decodeURIComponent(url.username);
+  const dot = username.indexOf(".");
+  return dot > 0 ? username.slice(dot) : "";
+}
+
+/** Normalize the administrator URL used by the one-shot Supabase migration. */
+export function supabaseMigrationTargetUrl(value: string) {
+  const message = "Target must be a Supabase session-pooler PostgreSQL URL (*.pooler.supabase.com:5432) with a role.projectref username.";
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(message);
+  }
+  if ((url.protocol !== "postgres:" && url.protocol !== "postgresql:") ||
+      !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.pooler\.supabase\.com$/i.test(url.hostname) ||
+      url.port !== "5432" || !/^[a-z0-9_]+\.[a-z0-9]+$/i.test(url.username)) {
+    throw new Error(message);
+  }
+  url.hostname = url.hostname.toLowerCase();
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase() === "pgbouncer") url.searchParams.delete(key);
+    if (["host", "hostaddr", "port", "user", "password", "dbname", "service"].includes(key.toLowerCase())) {
+      throw new Error("Target URL must specify connection credentials and endpoint in the URL authority.");
+    }
+  }
   return url.toString();
 }
 
@@ -218,6 +256,55 @@ function parseMetadata(value: unknown): ProvisionMetadata | null {
     typeof candidate.migrationUrlCiphertext === "string" && typeof candidate.runtimeUrlCiphertext === "string" &&
     typeof candidate.runtimeCredentialVersion === "number" && typeof candidate.provisionedAt === "string"
     ? candidate as ProvisionMetadata : null;
+}
+
+export type RetargetedDatabaseProvision = {
+  appId: string;
+  databaseProvision: ProvisionMetadata;
+  changed: boolean;
+  /** Role passwords recovered from the stored URLs, to set on the target cluster. */
+  credentials: { role: string; password: string }[];
+};
+
+/**
+ * Database move (#92-F): rewrite a deployment's encrypted migration/runtime
+ * URLs so they reach `targetAdminUrl`'s cluster (host, port, database, pooler
+ * tenant suffix) while keeping the same role, password and schema. The result
+ * uses the Supabase session pooler with transaction-pooler settings removed. Metadata
+ * is treated as hostile: each decrypted URL must name the role and schema the
+ * metadata claims.
+ */
+export function retargetDatabaseProvision(value: unknown, targetAdminUrl: string, crypto: {
+  encryptSecret: (value: string) => string;
+  decryptSecret: (value: string) => string;
+}): RetargetedDatabaseProvision {
+  const target = supabaseMigrationTargetUrl(targetAdminUrl);
+  const metadata = parseMetadata(value);
+  if (!metadata) throw new Error("Unrecognized managed database metadata.");
+  const credentials: RetargetedDatabaseProvision["credentials"] = [];
+  let changed = false;
+  const retarget = (ciphertext: string, role: string) => {
+    quotedIdentifier(role);
+    const current = crypto.decryptSecret(ciphertext);
+    const url = new URL(current);
+    const username = decodeURIComponent(url.username);
+    if (username !== role && !username.startsWith(`${role}.`)) throw new Error("Stored database URL does not match its role.");
+    if (url.searchParams.get("schema") !== metadata.schema) throw new Error("Stored database URL does not match its schema.");
+    const password = decodeURIComponent(url.password);
+    credentials.push({ role, password });
+    const next = databaseUrlForRole(target, role, password, metadata.schema);
+    if (next === current) return ciphertext;
+    changed = true;
+    return crypto.encryptSecret(next);
+  };
+  const migrationUrlCiphertext = retarget(metadata.migrationUrlCiphertext, metadata.migrationRole);
+  const runtimeUrlCiphertext = retarget(metadata.runtimeUrlCiphertext, metadata.runtimeRole);
+  return {
+    appId: metadata.appId,
+    databaseProvision: { ...metadata, migrationUrlCiphertext, runtimeUrlCiphertext },
+    changed,
+    credentials,
+  };
 }
 
 /**

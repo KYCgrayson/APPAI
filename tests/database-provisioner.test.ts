@@ -10,6 +10,8 @@ import {
   retireManagedDatabaseAccess,
   databaseUrlForRole,
   provisionAppDatabase,
+  retargetDatabaseProvision,
+  supabaseMigrationTargetUrl,
   withAppMigrationDatabaseCreateWindow,
 } from "../src/lib/universal-apps/database-provisioner.ts";
 
@@ -210,4 +212,76 @@ test("a second deployment shares schema but creates effective independent creden
   assert.match(second.runtimeUrl, /second-secret/);
   assert.match(commands.join("\n"), /first-secret/);
   assert.match(commands.join("\n"), /second-secret/);
+});
+
+test("per-app URLs keep the Supabase pooler tenant suffix and leave other hosts alone", () => {
+  const pooled = new URL(databaseUrlForRole(
+    "postgresql://postgres.abcdref:admin@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require",
+    "app_inventory_r", "pw", "app_inventory",
+  ));
+  assert.equal(pooled.username, "app_inventory_r.abcdref");
+  assert.equal(pooled.hostname, "aws-0-ap-northeast-1.pooler.supabase.com");
+  assert.equal(pooled.searchParams.get("schema"), "app_inventory");
+  assert.equal(new URL(databaseUrlForRole("postgresql://postgres:admin@db.abcdref.supabase.co:5432/postgres", "role", "pw", "s")).username, "role");
+  assert.equal(new URL(databaseUrlForRole("postgresql://neondb_owner:pw@ep-x.neon.tech/neondb", "role", "pw", "s")).username, "role");
+});
+
+test("database move re-points stored URLs at the target and keeps role, password and schema", async () => {
+  const saved = new Map<string, Record<string, unknown>>();
+  const encryptSecret = (value: string) => `enc:${Buffer.from(value).toString("base64")}`;
+  const decryptSecret = (value: string) => Buffer.from(value.slice(4), "base64").toString();
+  let n = 0;
+  await provisionAppDatabase({
+    appId: "inventory", deploymentId: "dep1",
+    adminDatabaseUrl: "postgresql://neondb_owner:pw@ep-x.neon.tech/neondb?sslmode=require",
+  }, {
+    executor: { execute: async () => undefined },
+    store: { get: async () => null, save: async (id, value) => { saved.set(id, value); } },
+    encryptSecret, decryptSecret, randomPassword: () => `p'w/${(n += 1)}`,
+  });
+  const target = "postgresql://postgres.abcdref:admin@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require&pgbouncer=true&pgbouncer=false";
+  const crypto = { encryptSecret, decryptSecret };
+  const moved = retargetDatabaseProvision(saved.get("dep1"), target, crypto);
+  const names = databaseNamesForDeployment("inventory", "dep1");
+  assert.equal(moved.changed, true);
+  assert.equal(moved.appId, "inventory");
+  const runtime = new URL(decryptSecret(moved.databaseProvision.runtimeUrlCiphertext));
+  assert.equal(runtime.hostname, "aws-0-ap-northeast-1.pooler.supabase.com");
+  assert.equal(runtime.pathname, "/postgres");
+  assert.equal(runtime.port, "5432");
+  assert.equal(runtime.searchParams.get("sslmode"), "require");
+  assert.equal(runtime.searchParams.has("pgbouncer"), false);
+  const migration = new URL(decryptSecret(moved.databaseProvision.migrationUrlCiphertext));
+  assert.equal(migration.searchParams.has("pgbouncer"), false);
+  assert.equal(runtime.username, `${names.runtimeRole}.abcdref`);
+  assert.equal(runtime.searchParams.get("schema"), names.schema);
+  assert.deepEqual(moved.credentials, [
+    { role: names.migrationRole, password: "p'w/1" },
+    { role: names.runtimeRole, password: "p'w/2" },
+  ]);
+  assert.equal(decodeURIComponent(runtime.password), "p'w/2");
+  // A second run against the same target leaves the ciphertext alone.
+  const again = retargetDatabaseProvision(moved.databaseProvision, target, crypto);
+  assert.equal(again.changed, false);
+  assert.equal(again.databaseProvision.runtimeUrlCiphertext, moved.databaseProvision.runtimeUrlCiphertext);
+  // Metadata whose URL names another role, or an unknown version, is refused.
+  assert.throws(() => retargetDatabaseProvision({ ...moved.databaseProvision, runtimeRole: names.migrationRole }, target, crypto), /does not match its role/);
+  assert.throws(() => retargetDatabaseProvision({ version: 1 }, target, crypto), /Unrecognized/);
+});
+
+test("database move rejects direct and transaction poolers before reading deployments", () => {
+  for (const target of [
+    "postgresql://postgres.ref:pw@aws-0.pooler.supabase.com:6543/postgres",
+    "postgresql://postgres:pw@db.ref.supabase.co:5432/postgres",
+    "postgresql://postgres.ref:pw@pooler.supabase.com:5432/postgres",
+    "postgresql://postgres.ref:pw@aws-0.pooler.supabase.com.example:5432/postgres",
+    "postgresql://postgres.ref:pw@aws-0.pooler.supabase.com/postgres",
+    "postgresql://postgres:pw@aws-0.pooler.supabase.com:5432/postgres",
+  ]) {
+    assert.throws(() => supabaseMigrationTargetUrl(target), /session-pooler/);
+  }
+  assert.throws(
+    () => supabaseMigrationTargetUrl("postgresql://postgres.ref:pw@aws-0.pooler.supabase.com:5432/postgres?host=localhost"),
+    /URL authority/,
+  );
 });
