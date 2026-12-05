@@ -20,7 +20,8 @@ test("P3: inclusive UTC 30-day boundary, all locales, old root heading, organisa
     assert.ok(pages.every(page => page.variants.length === 3 && page.variants[0].isDefault));
     assert.equal(result.nextCursor, null);
     assert.ok(store.queries[1].includes('AS "hasPrivacy"'));
-    assert.ok(!store.queries[1].includes('"content"'));
+    assert.match(store.queries[1], /"content"->>'pageStyle' END AS "pageStyle"/);
+    assert.ok(!store.queries[1].replace(/"content"->>'pageStyle'/, "").includes('"content"'));
     assert.equal((await load(store, { created: "7d" })).groups[0].pages.length, 4);
     assert.equal((await load(store, { created: "90d" })).groups[0].pages.length, 46);
     assert.equal((await load(store, { created: "all" })).groups[0].pages.length, 61);

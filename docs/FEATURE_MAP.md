@@ -51,6 +51,8 @@ Watch out: root slugs belong to an Organization across locales; child pages do n
 
 ### hosted-pages — Hosted routes, templates and submissions
 
+Page styles (#192): [page-style.ts](../src/lib/page-style.ts) shares the fixed presets, CSS, and inheritance. The hosted layout paints the full body area and [PageRenderer](../src/templates/shared/PageRenderer.tsx) scopes title, card and wave styling to explicit presets. [Dashboard Style](../src/app/(legacy)/dashboard/pages/PageStylePicker.tsx) saves every root locale via the [session endpoint](../src/app/api/dashboard/pages/style/route.ts) under the page-tree write lock. Public writes preserve omitted values. [Dev preview](../src/app/(site)/[locale]/dev/page-preview/page.tsx) accepts `?fixture=192&style=classic` (any preset, optionally `&dark=1`). [Render and dashboard coverage](../tests/page-style.test.ts) and [public API coverage](../tests/typography-api.test.ts) cover compatibility, writes and validation.
+
 Profile header spacing (#176): [EditorialSections.tsx](../src/templates/sections/EditorialSections.tsx) and [PageRenderer.tsx](../src/templates/shared/PageRenderer.tsx) apply opt-in compact padding under `profile-header` and above the following section. [Render tests](../tests/profile-header-spacing.test.mjs) cover wrapper placement and default markup. The [dev preview](../src/app/(site)/[locale]/dev/page-preview/page.tsx) accepts `?fixture=weekly`, `index`, or `other`.
 
 Resolves `/p/` root, child, policy and fullscreen tool pages, with navigation, branding, section rendering, typography and store badges. Forms and simple orders validate submissions against their stored page section.

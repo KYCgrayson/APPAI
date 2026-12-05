@@ -1,3 +1,4 @@
+import { inheritPageStyle, type PageStyle } from "./page-style.ts";
 import { resolveHostedDescription } from "./hosted-page-seo.ts";
 import { diagramContentIssues } from "./diagram.ts";
 import { galleryContentIssues } from "./gallery.ts";
@@ -14,7 +15,7 @@ import { pageLogoWarnings } from "./page-logo.ts";
 import { articleHeaderWarnings } from "./article-header.ts";
 import { SECTION_DEFS, type SectionFieldDef } from "./template-registry.ts";
 
-export function checkPagePreview(body: unknown, iconNames: readonly string[] = [], context: { origin?: string; isDefault?: boolean; exists?: boolean; existingContent?: unknown } = {}) {
+export function checkPagePreview(body: unknown, iconNames: readonly string[] = [], context: { origin?: string; isDefault?: boolean; exists?: boolean; existingContent?: unknown; localePageStyle?: PageStyle } = {}) {
   const parsed = createPageSchemaFor(context.existingContent).safeParse(body);
   if (!parsed.success) return { valid: false as const, errors: parsed.error.issues.map(e => ({ path: e.path.map(String).join("."), message: e.message })), warnings: [...pageLayoutWarnings((body as { content?: unknown } | null)?.content), ...gamePageWarnings((body || {}) as Record<string, unknown>), ...pageHeadingWarnings((body as { content?: unknown } | null)?.content, (body as { template?: string } | null)?.template)], sanitizedContent: null, typography: undefined, typographyMobile: undefined, gamesListing: undefined, next: "Fix errors and dry-run again." };
   const warnings: SanitizeWarning[] = pageLayoutWarnings(parsed.data.content);
@@ -22,7 +23,8 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   for (const field of ["themeColor", "fontFamily"]) {
     if (!context.exists && !(field === "themeColor" && parsed.data.parentSlug) && rawBody[field] === undefined) warnings.push({ path: field, message: `The page will use defaults for ${field}; pick a style kit at ${context.origin || "https://appai.info"}/spec/style.` });
   }
-  const sanitizedContent = sanitizePageContent(storeTypography(parsed.data).content, undefined, warnings, context.existingContent) as Record<string, unknown>;
+  const styleSource = context.localePageStyle === undefined ? context.existingContent : { pageStyle: context.localePageStyle };
+  const sanitizedContent = sanitizePageContent(inheritPageStyle(storeTypography(parsed.data).content, styleSource), undefined, warnings, context.existingContent) as Record<string, unknown>;
 
   if (!resolveHostedDescription({ ...parsed.data, content: sanitizedContent })) {
     warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / article-header subtitle / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });

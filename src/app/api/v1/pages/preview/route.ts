@@ -5,6 +5,7 @@ import { validateApiKey } from "@/lib/api-auth";
 import { createPageSchemaFor, pageIdentitySchema } from "@/lib/validations/page";
 import { checkPagePreview, pagePreviewNext } from "@/lib/page-preview";
 import { pageParentConflict } from "@/lib/page-parent-conflict";
+import { rootLocalePageStyle } from "@/lib/page-style";
 import { ICON_NAMES } from "@/components/ui/Icon";
 
 /**
@@ -51,10 +52,13 @@ export async function POST(request: NextRequest) {
   }
   const existingContent = existing?.organizationId === authResult.organizationId ? existing.content : undefined;
   const context = { origin: request.nextUrl.origin, exists: !!existing, existingContent };
-  const result = checkPagePreview(body, ICON_NAMES, context);
   const parsed = createPageSchemaFor(existingContent).safeParse(body);
-  if (!parsed.success) return NextResponse.json(result);
+  if (!parsed.success) return NextResponse.json(checkPagePreview(body, ICON_NAMES, context));
   const data = parsed.data;
+  const localePageStyle = !existing && !data.parentSlug && data.content.pageStyle === undefined
+    ? await rootLocalePageStyle(db, authResult.organizationId, data.slug)
+    : undefined;
+  const result = checkPagePreview(body, ICON_NAMES, { ...context, localePageStyle });
   const { warnings, sanitizedContent: sanitized } = result;
   const pageDefault = await db.hostedPage.findFirst({
     where: { slug: data.slug, organizationId: authResult.organizationId, parentSlug: data.parentSlug ?? null, isDefault: true },

@@ -1,3 +1,4 @@
+import { PAGE_STYLE_VALUES } from "./page-style.ts";
 import { diagramJsonSchema, DIAGRAM_KINDS } from "./diagram.ts";
 import { PROJECT_CARD_HREF_PATTERN, EDITORIAL_IMAGE_PATTERN } from "./hosted-editorial-links.ts";
 import { GALLERY_ASPECTS, GALLERY_BADGE_PATTERN } from "./gallery.ts";
@@ -62,6 +63,7 @@ export const COMMON_SECTION_FIELDS: SectionFieldDef[] = [
 ];
 
 export const PAGE_CONTENT_FIELDS: SectionFieldDef[] = [
+  { name: "pageStyle", type: "string", required: false, enum: PAGE_STYLE_VALUES, description: "Fixed heading and background preset. Children inherit unless explicitly set. Omit on update to keep the owner’s saved style." },
   { name: "layout", type: "string", required: false, enum: ["stack", "sidebar"], description: "Page layout. Stack is the default. Sidebar adds a desktop rail and mobile Guides sheet." },
   { name: "sidebar", type: "object", required: false, description: "Sidebar content for layout: sidebar. Omit links to list the page’s visible children in navigation order.", fields: [
     { name: "position", type: "string", required: false, enum: ["left", "right"], description: "Desktop rail side. Defaults to left." },

@@ -22,8 +22,10 @@ test("P1: consistent F0 data preserves publisher HTML for 12 URLs, sitemap shard
   // #146 adds six locale-free GTA guide sitemap entries. Preserve the archived publisher HTML hashes.
   // #147 adds video-ask to llms.txt with a catalog publishing and validation pointer.
   // #169 links to the sidebar and catalog contracts from llms.txt.
+  // #192 documents page styles in llms.txt.
+  // #141 documents article-header in llms.txt.
   assert.deepEqual(await captureF0({ publisherOnly: true }), { ...expected, html: publisher.html,
-    llms: "866a7558bdb6915f81a1371fbb45b99c472f7c0b34e3f49b02565af650821d9b",
+    llms: "1e911a5e6bf6b05deb420a1c9282992f58850f88454d1e6747f128c9f0607a69",
     sitemapShards: ["456b13d49fef3e30ec9e6e639904149f3bce7d7a64a6d2263e571c8d70b85513"] });
 });
 
