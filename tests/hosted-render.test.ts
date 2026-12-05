@@ -407,6 +407,8 @@ test("H1 preview warnings agree with rendered sections including legacy and mark
   for (const content of [{}, { sections: [{ type: "features", data: { items: [] } }] },
     { sections: [{ type: "hero", data: {} }, { type: "profile-header", data: { name: "Jordan" } }] },
     { sections: [{ type: "profile-header", data: { name: "  " } }, { type: "about", data: { text: "# Not an H1" } }] },
+    { sections: [{ type: "article-header", data: { title: "Issue 12" } }, { type: "about", data: { text: "Body" } }] },
+    { sections: [{ type: "article-header", data: { title: " " } }] },
   ]) {
     const html = (await stream(createElement(PageRenderer, { page: { slug: "fixture", title: "Fixture", template: "APP_LANDING", content } }))).html;
     const count = (html.match(/<h1[\s>]/g) || []).length;
@@ -414,4 +416,48 @@ test("H1 preview warnings agree with rendered sections including legacy and mark
     assert.equal(warnings.length, count === 1 ? 0 : 1);
     if (warnings.length) assert.ok(warnings[0].message.includes(`renders ${count} H1`));
   }
+});
+
+test("article-header renders one compact H1 in the about column and the following about joins it", async () => {
+  const content = { sections: [
+    { type: "article-header", data: { kicker: "Issue #12", title: "Folding in the rain", subtitle: "Standfirst", links: [{ label: "Subscribe", url: "https://example.com/s" }, { label: "Archive", url: "/p/archive" }, { label: "Third", url: "https://example.com/3" }], cover: { url: "https://example.com/c.jpg", alt: "Cover", width: 1600, height: 900 } } },
+    { type: "about", data: { text: "Body text" } },
+  ] };
+  const html = (await stream(createElement(PageRenderer, { page: { slug: "fixture", title: "Fixture", template: "PORTFOLIO", content } }))).html;
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(html, /<section class="px-4 sm:px-6 py-6 md:py-10" data-article-header=""><header class="max-w-3xl mx-auto">/);
+  assert.ok(!/min-h-/.test(html.split("Body text")[0]));
+  assert.ok(html.includes(">Subscribe</a>") && html.includes(">Archive</a>") && !html.includes(">Third</a>"));
+  assert.match(html, /<img src="https:\/\/example.com\/c.jpg" alt="Cover" width="1600" height="900"/);
+  // The body continues on the page background with a tight top gap.
+  assert.match(html, /<div data-after-compact-header="true" data-article-body="true"><section class="pt-2 md:pt-4 pb-12 md:pb-20 px-4 sm:px-6"><div class="max-w-3xl mx-auto">/);
+});
+
+test("article-header drops unsafe links and non-HTTPS covers", async () => {
+  const { ArticleHeaderSection } = await import("../src/templates/sections/ArticleHeaderSection.tsx");
+  const html = (await stream(createElement(ArticleHeaderSection, { themeColor: "#0077bb", data: { title: "T", links: [{ label: "Bad", url: "javascript:alert(1)" }], cover: { url: "http://example.com/c.jpg", alt: "" } } }))).html;
+  assert.ok(!html.includes(">Bad</a>") && !html.includes("<img"));
+});
+
+// The gated-header case lives in article-header-gate.test.ts (LoginGate needs translation fixtures).
+test("article-header buttons share a 2px border", async () => {
+  const header = { type: "article-header", data: { title: "T", links: [{ label: "Solid", url: "https://example.com/a" }, { label: "Outline", url: "/p/b" }] } };
+  const render = async (sections: unknown[]) => (await stream(createElement(PageRenderer, { page: { slug: "fixture", title: "Fixture", template: "PORTFOLIO", content: { sections } } }))).html;
+  const open = await render([header, { type: "about", data: { text: "Body" } }]);
+  assert.match(open, /class="[^"]*border-2 border-transparent text-white"[^>]*>Solid</);
+  assert.match(open, /class="[^"]*border-2"[^>]*>Outline</);
+});
+
+test("hero minimal renders ctaSecondary and does not stack py-32 on heroHeight", async () => {
+  const { HeroSection } = await import("../src/templates/app-landing/sections/HeroSection.tsx");
+  const render = async (data: Record<string, unknown>) => (await stream(createElement(HeroSection, { themeColor: "#0077bb", data: { headline: "H", variant: "minimal", ...data } }))).html;
+  const both = await render({ ctaText: "Primary", ctaUrl: "https://example.com/a", ctaSecondaryText: "Secondary", ctaSecondaryUrl: "https://example.com/b" });
+  assert.ok(both.includes(">Primary</a>") && both.includes(">Secondary</a>") && both.includes('href="https://example.com/b"'));
+  // Buttons wrap with a gap on narrow screens; the solid one matches the outline's 2px border.
+  assert.match(both, /<div class="flex flex-wrap justify-center gap-3"><a [^>]*border-2 border-transparent[^>]*>Primary<\/a><a [^>]*border-2"[^>]*>Secondary<\/a><\/div>/);
+  const single = await render({ ctaText: "Primary", ctaUrl: "https://example.com/a" });
+  assert.ok(!single.includes("border-transparent") && single.includes('<div class="flex flex-wrap justify-center gap-3"><a'));
+  const sized = await render({ heroHeight: "small" });
+  assert.ok(sized.includes("min-h-[35vh]") && !sized.includes("py-32") && sized.includes("py-16"));
+  assert.ok((await render({})).includes("py-20 md:py-32"));
 });

@@ -162,11 +162,13 @@ test("hosted route lists visible localized child pages in nav order and links ba
 
 test("existing examples retain byte-identical stack HTML with or without an explicit layout", async () => {
   const hashes: Record<string, string> = readJson(new URL("./fixtures/hosted-stack-examples-a9423a9.json", import.meta.url));
-  assert.deepEqual(Object.keys(hashes), readdirSync(examplesDir).filter(file => file.endsWith(".example.json") && file !== "video-catalog.example.json"));
-  for (const [filename, hash] of Object.entries(hashes)) {
+  const examples = readdirSync(examplesDir).filter(file => file.endsWith(".example.json") && file !== "video-catalog.example.json");
+  // The newsletter postdates the historical HTML snapshot but still uses stack layout.
+  assert.deepEqual([...Object.keys(hashes), "newsletter.example.json"].sort(), examples);
+  for (const filename of examples) {
     const published = readJson(new URL(filename, examplesDir));
     const plain = await renderHtml(createElement(PageRenderer, { page: published }));
-    assert.equal(createHash("sha256").update(plain).digest("hex"), hash, filename);
+    if (hashes[filename]) assert.equal(createHash("sha256").update(plain).digest("hex"), hashes[filename], filename);
     const explicit = { ...published, content: { ...published.content, layout: "stack" } };
     assert.equal(await renderHtml(createElement(PageRenderer, { page: explicit })), plain, filename);
   }

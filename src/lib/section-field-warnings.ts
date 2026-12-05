@@ -6,12 +6,13 @@ export function pageHeadingWarnings(content: unknown, template?: string) {
   const { sections } = normalizeHostedContent(content);
   const count = (template === "GAME" ? 1 : 0) + (sections.length === 0 ? (template === "GAME" ? 0 : 1) : sections.filter(section => {
     if (section.data.access === "login" || section.data.access === "admin") return false;
-    return section.type === "hero" || (section.type === "profile-header"
-      && typeof section.data.name === "string" && Boolean(section.data.name.trim()));
+    const named = (value: unknown) => typeof value === "string" && Boolean(value.trim());
+    return section.type === "hero" || (section.type === "profile-header" && named(section.data.name))
+      || (section.type === "article-header" && named(section.data.title));
   }).length);
   return count === 1 ? [] : [{
     path: "content.sections",
-    message: `The public page renders ${count} H1 headings; aim for exactly one. ${count === 0 ? "Add a hero or a named profile-header section." : template === "GAME" ? "GAME already supplies the title H1; use section headings instead of hero/profile-header H1s." : "Keep one hero or named profile-header and use section headings for the rest."}`,
+    message: `The public page renders ${count} H1 headings; aim for exactly one. ${count === 0 ? "Add a hero, a named profile-header or a titled article-header section." : template === "GAME" ? "GAME already supplies the title H1; use section headings instead of hero/profile-header/article-header H1s." : "Keep one hero, profile-header or article-header and use section headings for the rest."}`,
   }];
 }
 

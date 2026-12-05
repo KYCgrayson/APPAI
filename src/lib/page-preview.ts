@@ -12,6 +12,7 @@ import { sanitizePageContent, type SanitizeWarning } from "./sanitize.ts";
 import { sectionFieldWarnings, pageHeadingWarnings } from "./section-field-warnings.ts";
 import { pageLayoutWarnings } from "./page-layout.ts";
 import { pageLogoWarnings } from "./page-logo.ts";
+import { articleHeaderWarnings } from "./article-header.ts";
 import { SECTION_DEFS, type SectionFieldDef } from "./template-registry.ts";
 
 export function checkPagePreview(body: unknown, iconNames: readonly string[] = [], context: { origin?: string; isDefault?: boolean; exists?: boolean; existingContent?: unknown; localePageStyle?: PageStyle } = {}) {
@@ -26,7 +27,7 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   const sanitizedContent = sanitizePageContent(inheritPageStyle(storeTypography(parsed.data).content, styleSource), undefined, warnings, context.existingContent) as Record<string, unknown>;
 
   if (!resolveHostedDescription({ ...parsed.data, content: sanitizedContent })) {
-    warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });
+    warnings.push({ path: "metaDescription", message: "No effective SEO description. Supply metaDescription or tagline, or a public hero subheadline / article-header subtitle / profile-header or entries intro. Gated content and individual cards are not used. See /spec/pages#creating-a-page." });
   }
   const computedTypography = computeTypography(typographySettings(sanitizedContent));
   warnings.push(...computedTypography.warnings);
@@ -43,6 +44,7 @@ export function checkPagePreview(body: unknown, iconNames: readonly string[] = [
   if (Array.isArray(rawSections) && sections.length !== rawSections.length) warnings.push({ path: "content.sections", message: "Each section must be an object." });
   if (Array.isArray(sections)) {
     warnings.push(...sectionFieldWarnings(Array.isArray(rawSections) ? rawSections : []));
+    warnings.push(...articleHeaderWarnings(Array.isArray(rawSections) ? rawSections : []));
     for (const section of sections) {
       const path = `sections[${(rawSections as unknown[]).indexOf(section)}](${section.type})`;
       if (!SECTION_DEFS.some(def => def.type === section?.type)) warnings.push({ path, message: `Unknown section type "${section?.type}"; it will not render. See GET /api/v1/sections.` });

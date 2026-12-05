@@ -4,6 +4,7 @@ import { neutralHeadingCss, sectionHeadingColor } from "@/lib/heading-color";
 import { buildPagePath } from "@/lib/parse-page-segments";
 import { PLATFORM_ORIGIN } from "@/lib/platform-identity";
 import { GameSection } from "../sections/GameSection";
+import { ArticleHeaderSection } from "../sections/ArticleHeaderSection";
 import { typographyFactors, typographyCss, hasTypography, ROLES, typographySettings } from "@/lib/typography";
 import {
   ProfileHeaderSection,
@@ -54,6 +55,8 @@ import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
 import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
 import { getSectionDef } from "@/lib/template-registry";
+
+type CompactHeader = "article-header" | "profile-header";
 
 interface PageSectionData extends Record<string, unknown> {
   access?: string;
@@ -162,7 +165,7 @@ function renderSection(
   page: PageData,
   viewer: PageViewer,
   videoPriority: boolean,
-  afterCompactHeader: true | undefined,
+  afterCompactHeader: CompactHeader | undefined,
   cardPagination?: ProjectCardsControls,
   cardSeekQuery?: string,
   catalogNamespace?: string,
@@ -181,7 +184,11 @@ function renderSection(
   const darkBg = darkMode ? "#111827" : undefined;
   const darkBgAlt = darkMode ? "#1f2937" : "#f9fafb";
   const editorial = ["profile-header", "project-cards", "entries"].includes(section.type);
-  const bg = section.data?.backgroundColor || (editorial || (pageStyle && !darkMode) ? undefined : index % 2 === 1 ? darkBgAlt : darkBg);
+  const followsArticleHeader = afterCompactHeader === "article-header";
+  const compactGap = afterCompactHeader ? true : undefined;
+  // Keep the article header and its next content block on the page background.
+  const articleFlow = section.type === "article-header" || followsArticleHeader;
+  const bg = section.data?.backgroundColor || (editorial || (pageStyle && !darkMode) ? undefined : articleFlow ? darkBg : index % 2 === 1 ? darkBgAlt : darkBg);
 
   const sectionId = section.data?.id || section.id || (
     section.type === "video" && Array.isArray(section.data?.moments) && section.data.moments.length ? `video-${index}` : undefined
@@ -217,6 +224,9 @@ function renderSection(
       break;
     case "hero":
       content = <HeroSection {...props} />;
+      break;
+    case "article-header":
+      content = <ArticleHeaderSection {...props} />;
       break;
     case "video":
       // Older render versions hide headings, but authored copy still names the video for SEO.
@@ -271,12 +281,12 @@ function renderSection(
       break;
     case "cta":
       // CTA already has its own background color
-      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionHeadingStyle} {...presetAttributes}><CtaSection {...props} /></div>;
+      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={compactGap} style={sectionHeadingStyle} {...presetAttributes}><CtaSection {...props} /></div>;
     case "links":
       content = <LinksSection {...props} />;
       break;
     case "about":
-      content = <AboutSection {...props} />;
+      content = <AboutSection {...props} followsArticleHeader={followsArticleHeader} />;
       break;
     case "action":
       content = <ActionSection {...props} />;
@@ -371,7 +381,7 @@ function renderSection(
 
   // Hero section handles its own background
   if (section.type === "hero") {
-    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionHeadingStyle} {...presetAttributes}>{content}</div>;
+    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} style={sectionHeadingStyle} {...presetAttributes}>{content}</div>;
   }
 
   const catalogBackground = section.type === "video-ask" && data.mode === "catalog" ? normalizeOpaqueHex(bg) : undefined;
@@ -384,7 +394,7 @@ function renderSection(
     } : {}),
   } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle} {...presetAttributes}
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={compactGap} data-article-body={section.type === "about" && followsArticleHeader ? true : undefined} style={sectionStyle} {...presetAttributes}
       data-catalog-namespace={section.type === "video-ask" && (data.source as { type?: unknown } | undefined)?.type === "static" ? catalogNamespace ?? "va" : undefined}>
       {content}
     </div>
@@ -406,7 +416,7 @@ async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSectio
 function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode, page, viewer, videoPriority, afterCompactHeader, cardPagination, cardSeekQuery, catalogNamespace, catalogQuery }: {
   section: PageSection; index: number; themeColor: string; themeColorSecondary: string;
   darkMode: boolean; page: PageData; viewer: PageViewer; videoPriority: boolean;
-  afterCompactHeader?: true;
+  afterCompactHeader?: CompactHeader;
   cardPagination?: ProjectCardsControls;
   cardSeekQuery?: string;
   catalogNamespace?: string;
@@ -490,10 +500,11 @@ export function PageRenderer({
   };
 
   let catalogNumber = 0;
-  let compactHeaderPending = false;
+  let compactHeaderPending: CompactHeader | undefined;
   const sections = sortedSections.map((section, index) => {
+    const { type } = section;
     const source = section.data?.source as { type?: string } | undefined;
-    const isCatalog = section.type === "video-ask" && source?.type === "static";
+    const isCatalog = type === "video-ask" && source?.type === "static";
     const catalogNamespace = isCatalog && ++catalogNumber > 1 ? `va.${catalogNumber}` : undefined;
     // Gating primitive: a section may declare data.access="login" or
     // "admin". Either way the section keeps its place on the page and a
@@ -501,21 +512,23 @@ export function PageRenderer({
     // describing this tool, so a gap where it should be reads as broken
     // rather than closed.
     const decision = decideSectionAccess(section.data?.access, viewer);
-    const afterCompactHeader = compactHeaderPending ? true : undefined;
+    const afterCompactHeader = compactHeaderPending;
     // Unknown public sections emit no wrapper. A built-in game or access gate still takes up a slot.
-    if (afterCompactHeader && decision === "render" && section.type !== "game" && !getSectionDef(section.type)) {
+    if (afterCompactHeader && decision === "render" && type !== "game" && !getSectionDef(type)) {
       return null;
     }
     // A floating video-ask renders an unpadded launcher, not a block: pass the compact gap through to the next section.
-    const floatingAsk = section.type === "video-ask" && !["inline", "catalog"].includes(String(section.data?.mode ?? ""));
+    const floatingAsk = type === "video-ask" && !["inline", "catalog"].includes(String(section.data?.mode ?? ""));
     if (afterCompactHeader && decision === "render" && floatingAsk) {
-      return <SectionErrorBoundary key={index} sectionType={section.type}>
+      return <SectionErrorBoundary key={index} sectionType={type}>
         <Suspense fallback={null}>
           <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
         </Suspense>
       </SectionErrorBoundary>;
     }
-    compactHeaderPending = decision === "render" && section.type === "profile-header" && section.data?.spacing === "compact";
+    const startsCompactGap = type === "article-header"
+      || (type === "profile-header" && section.data?.spacing === "compact");
+    compactHeaderPending = decision === "render" && startsCompactGap ? type : undefined;
     if (decision !== "render") {
       const path = page.parentSlug
         ? `/p/${page.parentSlug}/${page.slug}`
@@ -523,7 +536,7 @@ export function PageRenderer({
       // Carry the section's anchor id so in-page CTAs (#subtitle) still
       // scroll here when the tool is replaced by the gate.
       return (
-        <div key={index} id={section.data?.id || undefined} data-after-compact-header={afterCompactHeader}>
+        <div key={index} id={section.data?.id || undefined} data-after-compact-header={afterCompactHeader ? true : undefined}>
           <LoginGate
             mode={decision}
             redirectTo={path}
@@ -535,7 +548,7 @@ export function PageRenderer({
         </div>
       );
     }
-    return <SectionErrorBoundary key={index} sectionType={section.type}>
+    return <SectionErrorBoundary key={index} sectionType={type}>
       <Suspense fallback={null}>
         <SafeSection section={section} index={index} themeColor={themeColor} themeColorSecondary={themeColorSecondary} darkMode={darkMode} page={page} viewer={viewer} videoPriority={index === firstFacade} afterCompactHeader={afterCompactHeader} cardPagination={index === paginatedIndex ? cardPagination : undefined} cardSeekQuery={cardSeekQuery} catalogNamespace={catalogNamespace} catalogQuery={catalogQuery} />
       </Suspense>

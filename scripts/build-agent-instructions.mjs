@@ -13,7 +13,7 @@ export function buildAgentInstructions() {
   }));
   // Only headings from the pre-split spec belong in the legacy map.
   const legacyHeadings = new Set(JSON.parse(readFileSync(new URL('../docs/spec/legacy-headings.json', import.meta.url), 'utf8')));
-  const headingAliases = { "32 Section Types": "29 Section Types" };
+  const headingAliases = { "33 Section Types": "29 Section Types" };
   // Later occurrences replace compatibility stubs (Icons / Section Reference).
   const mapping = new Map();
   for (const { name, text } of docs) {

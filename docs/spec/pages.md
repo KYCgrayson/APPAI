@@ -80,8 +80,9 @@ Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{i
 <a id="29-section-types"></a>
 <a id="30-section-types"></a>
 <a id="31-section-types"></a>
+<a id="32-section-types"></a>
 
-### 32 Section Types
+### 33 Section Types
 
 Every section supports `id` (anchor for `#links`). Use kit backgroundColors when provided; otherwise leave `data.backgroundColor` unset. `cta` ignores backgroundColor and always uses themeColor.
 
@@ -91,6 +92,7 @@ Every section supports `id` (anchor for `#links`). Use kit backgroundColors when
 | [`project-cards`](https://appai.info/spec/sections#project-cards) | `heading`, `eyebrow`, `items: [{name, category, description, icon: {url, alt}, monogram, screenshot: {url, alt, kind: phone/web, width, height}, links: [{label, url}]}]`. |
 | [`entries`](https://appai.info/spec/sections#entries) | `heading`, `eyebrow`, Markdown `intro`, `items: [{title, description}]`, `links: [{label, url}]`; reuse for focus, experience or contact. |
 | [`hero`](https://appai.info/spec/sections#hero) | [Hero variants and height](https://appai.info/spec/theme#hero-variants). |
+| [`article-header`](https://appai.info/spec/sections#article-header) | Compact article/newsletter/report title: H1 `title`, `kicker` (date/issue), `subtitle`, 1–2 `links`, `cover: {url, alt}`. Same column as `about` body; no blank hero space. |
 | [`stats`](https://appai.info/spec/sections#stats) | Key numbers (e.g. "10K+ Users", "99.9% Uptime"). 2-column grid on mobile, 4-column on desktop. |
 | [`features`](https://appai.info/spec/sections#features) | Feature cards with icons in a responsive grid. 3-6 items recommended. |
 | [`pricing`](https://appai.info/spec/sections#pricing) | Pricing comparison cards. 3 tiers recommended. Supports `highlighted` flag. |
@@ -150,6 +152,7 @@ Every page automatically gets: sticky header (with logo, title, language switche
 | **Personal website / portfolio of a person** | template `PERSON` only for the person’s own root page, never project pages; `profile-header` + `project-cards` + `entries`. |
 | **Video channel / video digest site** | Hosted Page: root index with `project-cards` feed + one child page per video (`video` + Markdown `about`); see the [Video digest site recipe](https://appai.info/spec/pages#video-digest-site-recipe). |
 | **Local shop / small business (bakery, cafe, salon, studio)** | Preset `company-service`, template `COMPANY_PROFILE`: hero → features (products/services) → about (how to order) → about (pickup details, if supplied) → optional video/embed → contact (address, structured hours and socials) → optional cta. Optional video/embed goes after about sections and before contact. No pricing/testimonials required; use only supplied facts. |
+| **Article / newsletter issue / report / blog post** | `article-header` (kicker = date or issue no., optional subscribe button and cover) + `about` (Markdown body, no `heading`). No hero. [Example](https://github.com/KYCgrayson/APPAI/blob/main/docs/examples/newsletter.example.json). |
 | **Landing page for an app/product** | Hero + features + pricing + testimonials + faq + cta. Standard SaaS template. |
 | **Host a vibe-coded tool** | Hero (short tagline) + `iframe-tool` (the tool itself) + 1-2 supporting sections (about / faq). The tool is the page. |
 
@@ -214,7 +217,7 @@ Fictional request bodies in the public repo: [root index](https://github.com/KYC
 
 ### Rules
 
-- **NEVER** tell the user the platform can't do something. You have 32 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
+- **NEVER** tell the user the platform can't do something. You have 33 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
 - **NEVER** present a list of templates and ask the user to pick one. Infer the right sections from context.
 - **NEVER** ask for 10 pieces of information before building. Build first, iterate after.
 - Headlines under 60 characters, subheadlines under 140 characters (mobile readability)

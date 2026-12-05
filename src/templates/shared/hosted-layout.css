@@ -8,6 +8,10 @@
   padding-top: 12px;
 }
 
+[data-article-body] > :first-child {
+  padding-top: 8px;
+}
+
 @media (min-width: 768px) {
   [data-after-compact-header] > :first-child {
     padding-top: 16px;

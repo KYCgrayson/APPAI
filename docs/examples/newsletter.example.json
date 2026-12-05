@@ -1,0 +1,39 @@
+{
+  "slug": "paper-lantern-weekly-12",
+  "template": "PORTFOLIO",
+  "locale": "en",
+  "title": "Paper Lantern Weekly #12: Folding in the rain",
+  "tagline": "What a week of wet-weather testing taught us about paper lanterns.",
+  "themeColor": "#0369A1",
+  "themeColorSecondary": "#0F766E",
+  "fontFamily": "Manrope",
+  "darkMode": false,
+  "isPublished": false,
+  "privacyPolicy": "Fictional sample only. Replace with an owner-confirmed policy describing hosted-page visits, the cover image host and the external newsletter signup before publishing.",
+  "content": {
+    "logo": "https://example.com/paper-lantern/logo.png",
+    "sections": [
+      {
+        "type": "article-header",
+        "order": 0,
+        "data": {
+          "kicker": "Issue #12 · 2026-12-01",
+          "title": "Folding in the rain",
+          "subtitle": "What a week of wet-weather testing taught us about paper lanterns.",
+          "links": [
+            { "label": "Subscribe", "url": "https://example.com/paper-lantern/subscribe" },
+            { "label": "Past issues", "url": "/p/paper-lantern-weekly" }
+          ],
+          "cover": { "url": "https://example.com/paper-lantern/issue-12-cover.jpg", "alt": "Paper lanterns drying under a covered porch", "width": 1600, "height": 900 }
+        }
+      },
+      {
+        "type": "about",
+        "order": 1,
+        "data": {
+          "text": "This fictional issue follows three lantern designs through a rainy week.\n\n## What held up\n\nWaxed washi kept its shape for four days. Plain printer paper sagged within hours.\n\n## Next week\n\nWe test glue that survives humidity. Replace this sample text and the example.com URLs with your own."
+        }
+      }
+    ]
+  }
+}

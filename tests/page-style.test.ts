@@ -33,6 +33,9 @@ const sections = [
 const rootParams = { params: Promise.resolve({ segments: ['notes'] }) };
 const childParams = { params: Promise.resolve({ segments: ['notes', 'archive'] }) };
 const render = (row: ReturnType<typeof page>) => renderHtml(createElement(PageRenderer, { page: row }));
+// #141 wraps minimal-hero buttons in one flex row; the pre-192 baseline (ed48d92) predates it.
+const MINIMAL_CTA_ROW = /<div class="flex flex-wrap justify-center gap-3">(<a [^>]*>Read more<\/a>)<\/div>/g;
+const without141 = (html: string) => html.replace(MINIMAL_CTA_ROW, '$1');
 
 test('absent and explicit default match pre-192 HTML for the renderer and hosted root/child shell', async () => {
   for (const darkMode of [false, true]) for (const renderVersion of [1, 2]) {
@@ -42,12 +45,12 @@ test('absent and explicit default match pre-192 HTML for the renderer and hosted
       for (const pageStyle of [undefined, 'default']) {
         const root = { ...row, content: { ...content, pageStyle } };
         const child = page('archive', { ...root, slug: 'archive', id: 'archive', parentSlug: 'notes' });
-        assert.equal(await render(root), baselineHtml);
+        assert.equal(without141(await render(root)), baselineHtml);
         fixtureDb.rows = [root, child];
         for (const params of [rootParams, childParams]) {
           const before = await renderHtml(await BeforeLayout({ ...params, children: await BeforeHostedPage(params) }));
           const after = await renderHtml(await Layout({ ...params, children: await HostedPage(params) }));
-          assert.equal(after, before);
+          assert.equal(without141(after), before);
         }
       }
     }

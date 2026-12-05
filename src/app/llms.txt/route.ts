@@ -267,7 +267,7 @@ Copyable payload: ${baseUrl}/spec/examples/guess-duel.example.json.
 
 ## What you can build
 
-- 32 section types: profile-header, project-cards, entries, hero, features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, interactive-map, game
+- 33 section types: profile-header, project-cards, entries, hero, article-header (compact H1 + kicker/subtitle/cover/buttons for articles and newsletters), features, pricing, faq, download, testimonials, gallery, team, video, screenshots, stats, contact, cta, links, about, schedule, sponsors, action, form, media-downloader, video-subtitle, video-ask, tool, pdf-viewer, embed (TikTok/Loom/X/YouTube/Vimeo/Spotify/CodePen/Figma), simple-order, iframe-tool, interactive-map, game
 - Project cards support item date (YYYY-MM-DD), publishedAt (ISO datetime), sort "date-desc", and pagination {defaultSize: 10} or {defaultSize: 20} on one section per page. Hosted URLs accept ?page=N&size=10|20. See ${baseUrl}/spec/sections#project-cards for validation, SEO, and examples.
 - Multi-page sites with automatic header navigation (root page + child pages like /p/my-app/my-app-faq, /p/my-app/my-app-contact, /p/my-app/my-app-delete-account; prefix child slugs with the root slug because (slug, locale) is globally unique; privacy/terms use privacyPolicy/termsOfService fields)
 - Contact and account-deletion forms that work on any device
@@ -287,7 +287,7 @@ ${baseUrl} (always use this, never use www.appai.info)
 
 - POST /api/v1/auth/device — Start authentication
 - POST /api/v1/auth/token — Poll for API key
-- GET /api/v1/sections — All 32 section schemas (add ?format=jsonschema for JSON Schema)
+- GET /api/v1/sections — Section schemas (add ?format=jsonschema for JSON Schema)
 - GET /api/v1/presets — Preset templates
 - POST /api/v1/pages — Create a page (?upsert=true to overwrite)
 - PATCH /api/v1/pages/:slug — Partial update with deep section merge

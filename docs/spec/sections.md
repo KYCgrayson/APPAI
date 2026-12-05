@@ -140,6 +140,23 @@ The example URLs and episode are fictional. Replace image URLs with real HTTPS i
 ```
 Required: each item's `title`; all top-level fields optional; links require `label`, `url` and follow profile-header rules. No automatic heading text.
 
+### article-header
+
+Text-first pages (article, newsletter issue, report, post). Renders the page H1 in the same `max-w-3xl` left-aligned column as `about` body text, with 24px (mobile) / 40px (desktop) vertical padding and no viewport min-height. The next visible block gets compact top spacing. An `about` placed right after the header also shares its background, so the article reads as one block. Use it instead of `hero` (one H1 per page).
+
+| Field | Rule |
+|---|---|
+| `title` | Required, H1. Blank renders no H1 and dry-run warns. |
+| `kicker` | Small label above the title: date, issue number, category. Max 80 characters (longer warns). |
+| `subtitle` | Plain-text standfirst; SEO description fallback after `metaDescription`/`tagline`. |
+| `links` | Up to 2 `{label, url}`; first filled (themeColor), second outlined. `url`: HTTPS or same-site `/path` only. Extra items and other URLs are omitted and warn in preview. |
+| `cover` | `{url, alt, width?, height?}` below the title, full column width. HTTPS or same-site `/path` only; `http://` and other URLs do not render and warn in preview. Give width/height to avoid layout shift. |
+
+```json
+{"type":"article-header","order":0,"data":{"kicker":"Issue #12 · 2026-12-01","title":"Folding in the rain","subtitle":"What a week of wet-weather testing taught us.","links":[{"label":"Subscribe","url":"https://example.com/subscribe"}],"cover":{"url":"https://example.com/cover.jpg","alt":"Lanterns drying on a porch","width":1600,"height":900}}}
+```
+Full page: [newsletter.example.json](https://github.com/KYCgrayson/APPAI/blob/main/docs/examples/newsletter.example.json) (`article-header` + `about`, passes dry-run with no warnings).
+
 ### hero
 
 | Variant / media | Rendering rule |
@@ -147,7 +164,7 @@ Required: each item's `title`; all top-level fields optional; links require `lab
 | `centered` (default) + `backgroundImage` | Full-bleed background, including HTTPS YouTube thumbnails |
 | `centered` + `backgroundVideo` | Video takes precedence over `backgroundImage`; remove the video to show the image |
 | `split` + `backgroundImage` | Right-side image; `backgroundVideo` is ignored |
-| `minimal` | Text/logo/CTA only; both background media fields are ignored |
+| `minimal` | Text/logo/CTA + secondary CTA only; both background media fields are ignored. With `heroHeight`, the height replaces the default large padding |
 
 For `minimal` and `split`, text contrast follows `backgroundColor`/`darkMode`, never the ignored or side media. CSS background URLs safely encode parentheses, whitespace and quotes.
 
