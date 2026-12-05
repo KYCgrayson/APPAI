@@ -80,6 +80,7 @@ Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{i
 <a id="29-section-types"></a>
 <a id="30-section-types"></a>
 <a id="31-section-types"></a>
+<a id="32-section-types"></a>
 
 ### 33 Section Types
 
