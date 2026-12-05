@@ -23,8 +23,9 @@ test("P1: consistent F0 data preserves publisher HTML for 12 URLs, sitemap shard
   // #147 adds video-ask to llms.txt with a catalog publishing and validation pointer.
   // #169 links to the sidebar and catalog contracts from llms.txt.
   // #192 documents page styles in llms.txt.
+  // #193 adds the interactive-map section to llms.txt (pointer, section list, schema count).
   assert.deepEqual(await captureF0({ publisherOnly: true }), { ...expected, html: publisher.html,
-    llms: "c44afb0101c342afc7111aa6eb1865c28fdc13475fc6b3d6d873d5563c6fd89d",
+    llms: "62439122838d3ccebac1c21b7524969a4f66cb144a0cd97bd9615371c923f8ba",
     sitemapShards: ["456b13d49fef3e30ec9e6e639904149f3bce7d7a64a6d2263e571c8d70b85513"] });
 });
 

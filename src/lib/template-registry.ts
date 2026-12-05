@@ -831,6 +831,27 @@ export const SECTION_DEFS: SectionDef[] = [
     ],
   },
   {
+    type: "interactive-map",
+    name: "Interactive Map",
+    description: "Zoomable, draggable map built from your own image, with clickable pins grouped into layers (toggle buttons), a search box and a pin list. A pin opens a card with its description, an optional written-guide link and YouTube videos cited from a video-ask-static/1 catalog, plus a link that searches the page's video list. Works for game maps, campus maps, floor plans, venues or any picture with places on it. Data: one interactive-map-static/1 JSON file plus a WebP tile pyramid (cut with scripts/build-map-tiles.mjs, so visitors download only the tiles they view). Check a file with POST /api/v1/interactive-map/validate. Full guide: https://appai.info/spec/tools#interactive-map",
+    fields: [
+      { name: "heading", type: "string", required: false, minLength: 1, maxLength: 120, description: "Section heading." },
+      { name: "subheading", type: "string", required: false, minLength: 1, maxLength: 200, description: "Small line above the heading." },
+      { name: "intro", type: "string", required: false, minLength: 1, maxLength: 500, description: "Short text below the heading." },
+      {
+        name: "source", type: "object", required: true, additionalProperties: false, description: "The map file, loaded in the visitor's browser (maps bundled under /data/maps/<slug>/map.json also render their pin list on the server).", fields: [
+          { name: "type", type: "string", required: true, enum: ["static"], description: "Always \"static\"." },
+          { name: "url", type: "string", required: true, maxLength: 2048, description: "interactive-map-static/1 JSON URL: a same-site /path or an https:// URL without credentials. A cross-origin host must send CORS headers allowing https://appai.info." },
+        ],
+      },
+      { name: "listAnchor", type: "string", required: false, maxLength: 64, description: "id of a video-ask catalog section on the same page. Adds a Map / Video list switch and a 'search related videos' link on each pin (searches the first catalog on the page)." },
+      { name: "listLabel", type: "string", required: false, minLength: 1, maxLength: 60, description: "Label for the list switch. Default: localized 'Video list'." },
+      { name: "height", type: "number", required: false, description: "Map height in px on desktop, 320–1200 (default 720; capped at 75% of the screen height)." },
+      { name: "id", type: "string", required: false, maxLength: 64, description: "Anchor id for links to this section." },
+      { name: "access", type: "string", required: false, enum: ["login", "admin"], description: "Omit for public access." },
+    ],
+  },
+  {
     type: "tool",
     name: "Tool",
     description: "Universal interactive tool section. Supports text inputs, file uploads (single/multiple with drag & drop), toggle/select options, and displays results as file downloads, image previews, or text. Connect any backend API. Use this for PDF tools, image processing, file conversion, or any custom tool.",

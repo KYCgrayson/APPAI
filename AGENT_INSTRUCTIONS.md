@@ -24,6 +24,7 @@ nothing.
 | [Wrapped tool](https://appai.info/spec/tools) | A tool already deployed elsewhere (Vercel, Cloudflare Pages, Netlify, GitHub Pages) — AppAI wraps it in a page with SEO, language and theme. | `*.vercel.app`, `*.pages.dev`, `*.netlify.app`, `*.github.io` | Hero + `iframe-tool` + 1-2 supporting sections. Their deploy keeps running where it is; AppAI adds the SEO shell, locale, theme, the `access` gate, and — with `"identity": true` — a verifiable identity for the visitor |
 | [Game](https://appai.info/spec/games) | An original browser game deployed on the developer’s own host. | Family puzzles, short rounds, touch controls | `GAME` template + `game` section; AppAI hosts the page and SEO shell, game files stay on the user’s host; optional pending application for `/games` |
 | [Video Q&A / video catalog](https://appai.info/spec/tools#video-ask) | Visitors ask a question or browse topics and get matching YouTube videos. | A list of videos with summaries, a guide or channel archive | `video-ask` section with `source: {type: "static", url}` pointing at a `video-ask-static/1` JSON you host; no backend needed |
+| [Interactive map](https://appai.info/spec/tools#interactive-map) | A zoomable picture-map with pins visitors filter, search and open; pins can cite guide videos. | A game map, campus, venue or floor plan with places on it | `interactive-map` section with `source: {type: "static", url}` pointing at an `interactive-map-static/1` JSON plus WebP tiles you host |
 | [Connected tool](https://appai.info/spec/tools) | A tool that needs a backend, login or quota — wrapped as above and connected to an owner-maintained connector. | A server, a secret, login or rate limits | Same as above, plus `apiBase: "/api/connect/{connector}"` and `"access": "login"` on the section |
 | [Universal App](https://appai.info/spec/apps) | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | Persistent data, own schema, business rules (inventory, orders, settlement), private assets, full UI + API | `appai.app.json` manifest → `POST /api/v1/apps/{appId}/releases` → review → `/app/{appId}` |
 
@@ -489,8 +490,9 @@ Force a hosted page's kind on its corresponding App record: `PUT /api/v1/apps/{i
 
 <a id="29-section-types"></a>
 <a id="30-section-types"></a>
+<a id="31-section-types"></a>
 
-### 31 Section Types
+### 32 Section Types
 
 Every section supports `id` (anchor for `#links`). Use kit backgroundColors when provided; otherwise leave `data.backgroundColor` unset. `cta` ignores backgroundColor and always uses themeColor.
 
@@ -521,6 +523,7 @@ Every section supports `id` (anchor for `#links`). Use kit backgroundColors when
 | [`media-downloader`](https://appai.info/spec/tools#media-downloader) | Interactive video/audio downloader. Requires a yt-dlp backend API. |
 | [`video-subtitle`](https://appai.info/spec/tools#video-subtitle) | Interactive YouTube subtitle generator. Visitor pastes a YouTube link, trims ≤5 min, auto-transcribes via ASR, translates into chosen languages, tweaks subtitle style, and downloads a burned mp4. Requires the Video Subtitle backend service. |
 | [`video-ask`](https://appai.info/spec/tools#video-ask) | Video Q&A / catalog: visitors ask in any language or browse categories and get matching YouTube videos. Static mode searches a `video-ask-static/1` JSON you host, in the browser; no backend needed. |
+| [`interactive-map`](https://appai.info/spec/tools#interactive-map) | Zoomable picture-map with layers, search and pins that open descriptions and guide videos. Static `interactive-map-static/1` JSON plus tiles you host; no backend needed. |
 | [`tool`](https://appai.info/spec/tools#tool) | Universal interactive tool (file upload, processing, download). Connect any backend API. |
 | [`pdf-viewer`](https://appai.info/spec/tools#pdf-viewer) | Client-side PDF viewer with password unlock. No backend needed. |
 | [`embed`](https://appai.info/spec/sections#embed) | Embed social posts from Instagram / Facebook / Threads / TikTok / X / YouTube Shorts; also Loom / YouTube / Vimeo / Spotify / CodePen / Figma. Auto-detects provider from URL. |
@@ -622,7 +625,7 @@ Fictional request bodies in the public repo: [root index](https://github.com/KYC
 
 ### Rules
 
-- **NEVER** tell the user the platform can't do something. You have 31 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
+- **NEVER** tell the user the platform can't do something. You have 32 section types, dark mode, custom fonts, multi-language, multi-page sites, forms, interactive tools — the platform is highly capable.
 - **NEVER** present a list of templates and ask the user to pick one. Infer the right sections from context.
 - **NEVER** ask for 10 pieces of information before building. Build first, iterate after.
 - Headlines under 60 characters, subheadlines under 140 characters (mobile readability)
@@ -1732,6 +1735,70 @@ To send live search requests to your own backend, use an owner-maintained connec
 
 Not available: AI-written answers (`answer` is always `null`), visitors adding their own backend or AI key ("Where to ask" is switched off).
 
+### interactive-map
+A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. A pin opens a card with its description, an optional written-guide link and YouTube videos from a [video-ask](https://appai.info/spec/tools#video-ask) catalog. Nearby pins merge into numbered circles until the visitor zooms in. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
+
+```json
+{ "type": "interactive-map", "order": 1, "data": {
+    "heading": "Map",
+    "intro": "Tap a pin for its guide videos.",
+    "listAnchor": "videos",
+    "source": { "type": "static", "url": "https://you.github.io/my-map/map.json" }
+}}
+```
+
+| Section field | Type | Rules |
+|---|---|---|
+| `source` | object | Required. `{type: "static", url}`: a `/path` already served by appai.info, or `https://` without credentials. A cross-origin host must send CORS headers allowing https://appai.info |
+| `listAnchor` | string | `id` of a `video-ask` catalog section on the same page. Adds a Map / Video list switch, and each pin gets a "search related videos" button that opens the first catalog on the page with the pin's `query` |
+| `listLabel` | string 1–60 | Label of the list switch (default: localized "Video list") |
+| `heading`, `subheading` | string | 1–120 / 1–200 |
+| `intro` | string 1–500 | Text under the heading |
+| `height` | integer 320–1200 | Desktop map height in px (default 720, never more than 75% of the screen); the layer and pin-list column matches it and the list scrolls inside |
+| `id`, `backgroundColor`, `access` | — | Common fields |
+
+#### Map file format (`interactive-map-static/1`)
+
+| Field | Type | Rules |
+|---|---|---|
+| `format` | `"interactive-map-static/1"` | Required |
+| `topic` | string ≤80 | Short slug |
+| `title` | locale → string | Shown as the preview image's alt text |
+| `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
+| `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
+| `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp?v=1`. Tiles are cached for a day: bump `?v=` whenever you regenerate them |
+| `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
+| `image.tileSize` | integer 64–1024 | Default 256 |
+| `image.maxZoom` | integer 0–10 | Level whose tiles are native size; each lower level halves the image, down to 0 |
+| `image.preview` | URL | Small whole image (≤512 px) shown before tiles load and without JavaScript |
+| `image.background` | `#rrggbb` | Colour around the image (e.g. the sea) |
+| `categories[]` | `{code, labels, color?, icon?, hidden?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off |
+| `pins[]` | object | Up to 2000 |
+| `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |
+| `pins[].category` | string | A `categories[].code` (pins with unknown codes are not shown) |
+| `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top |
+| `pins[].name` | locale → string | Required |
+| `pins[].subtitle` | locale → string | Short line under the name (chapter, opening hours…) |
+| `pins[].area` | string ≤120 | Place name shown next to the category |
+| `pins[].description` | locale → string | 1–3 sentences in your own words |
+| `pins[].order` | integer | Sort key inside the layer (e.g. story order) |
+| `pins[].videos` | YouTube ids ≤20 | Videos from `videoCatalog` that cover exactly this pin |
+| `pins[].query` | string ≤120 | Search phrase for the list view when no video covers just this pin |
+| `pins[].href` | URL | Written guide for this pin |
+| `pins[].terms` | string ≤500 | Extra search words (aliases, other spellings) |
+
+Locale maps follow the same fallback as video-ask (exact → bare language → same language, other region → `en` → first key). UI text is localized for en, zh-TW, zh-CN, ja and es.
+
+**Make the tiles** (visitors then download only what they look at; the first view is usually under 100 KB):
+
+```bash
+node scripts/build-map-tiles.mjs my-map.png out/tiles   # prints the image block to paste
+```
+
+The script is in the AppAI repository and needs Node and `sharp`. Host `out/tiles` and `map.json` on your own https host with CORS, keep the original image out of it, then check the file with `POST /api/v1/interactive-map/validate` (body: the map JSON; returns `{valid, errors[], warnings[]}`). JSON Schema: `GET /api/v1/interactive-map/schema`.
+
+Pin positions: open the image, read each place's pixel position and divide by width / height × 100. Render a check image with numbered dots before publishing and fix pins that land on the wrong label.
+
 ### tool
 ```json
 { "type": "tool", "order": 21, "data": {
@@ -2554,7 +2621,7 @@ All topics: [Overview](https://appai.info/spec) · [Authorization & API](https:/
 | What You Can Build (read this first) | https://appai.info/spec/pages#what-you-can-build-read-this-first |
 | Page-Level Configuration | https://appai.info/spec/pages#page-level-configuration |
 | Directory classification | https://appai.info/spec/pages#directory-classification |
-| 29 Section Types | https://appai.info/spec/pages#31-section-types |
+| 29 Section Types | https://appai.info/spec/pages#32-section-types |
 | Auto-Generated Features | https://appai.info/spec/pages#auto-generated-features |
 | How to Work with the User | https://appai.info/spec/pages#how-to-work-with-the-user |
 | Your default workflow | https://appai.info/spec/pages#your-default-workflow |
