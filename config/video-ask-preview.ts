@@ -19,4 +19,5 @@ export const videoAskPreview = {
     ],
   },
   source: { type: "static", url: "/data/video-ask/gta6.json" },
+  map: { type: "static", url: "/data/maps/gta6/map.json" },
 } as const;

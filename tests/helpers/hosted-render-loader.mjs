@@ -87,6 +87,24 @@ export const fixtureSitemapCache = {
 };
 globalThis[Symbol.for('appai.test.sitemap-cache')] = fixtureSitemapCache;
 
+/** Capture mutation invalidation without a Next request or persistent cache. */
+export function registerHostedCacheEvents(events) {
+  globalThis[Symbol.for('appai.test.style-cache')] = events;
+  return registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === 'next/cache' && context.parentURL?.endsWith('/revalidate-seo.ts')) return { url: 'fixture:style-cache', shortCircuit: true };
+    return next(specifier, context);
+  },
+  load(url, context, next) {
+    if (url === 'fixture:style-cache') return { format: 'module', shortCircuit: true, source: `
+      export function revalidatePath(path) { globalThis[Symbol.for("appai.test.style-cache")].push(path); }
+      export const revalidateTag = revalidatePath;
+    ` };
+    return next(url, context);
+  },
+});
+}
+
 export function registerSitemapFixtures() {
   return registerHooks({
     resolve(specifier, context, nextResolve) {

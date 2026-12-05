@@ -2,12 +2,12 @@
 import { DatabaseSync } from 'node:sqlite';
 export function dashboardStore(rows) {
   const database = new DatabaseSync(':memory:');
-  const columns = ['id', 'organizationId', 'parentSlug', 'slug', 'title', 'template', 'locale', 'isDefault', 'isPublished', 'createdAt', 'privacyPolicy', 'termsOfService', 'removalState', 'removalSource', 'removedAt', 'removedById'];
+  const columns = ['id', 'organizationId', 'parentSlug', 'slug', 'title', 'template', 'locale', 'isDefault', 'isPublished', 'createdAt', 'privacyPolicy', 'termsOfService', 'removalState', 'removalSource', 'removedAt', 'removedById', 'content'];
   database.exec(`CREATE TABLE HostedPage (${columns.map(column => '"' + column + '"').join(', ')})`);
   database.exec('CREATE TABLE User (id, name); CREATE TABLE HostedPageEvent (pageId, action, createdAt)');
   const insert = database.prepare(`INSERT INTO HostedPage VALUES (${columns.map(() => '?').join(', ')})`);
   const value = input => input instanceof Date ? input.toISOString() : typeof input === 'boolean' ? Number(input) : input ?? null;
-  for (const row of rows) insert.run(...columns.map(column => value(row[column])));
+  for (const row of rows) insert.run(...columns.map(column => value(column === 'content' ? JSON.stringify(row[column] ?? {}) : row[column])));
   return {
     /** @type {string[]} */
     queries: [],

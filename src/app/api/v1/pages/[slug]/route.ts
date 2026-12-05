@@ -1,3 +1,4 @@
+import { inheritPageStyle } from "@/lib/page-style";
 import { diagramContentIssues } from "@/lib/diagram";
 import { galleryContentIssues } from "@/lib/gallery";
 import { projectCardsContentIssues } from "@/lib/project-cards";
@@ -162,7 +163,7 @@ async function putPage(
     delete data.locale;
 
     const putWarnings: SanitizeWarning[] = [];
-    data.content = sanitizePageContent(data.content ?? page.content, undefined, putWarnings, page.content);
+    data.content = sanitizePageContent(inheritPageStyle(data.content ?? page.content, page.content), undefined, putWarnings, page.content);
 
     const effective = { ...page, ...data };
     const gameIssues = [...diagramContentIssues(effective.content), ...galleryContentIssues(effective.content), ...projectCardsContentIssues(effective.content), ...gameContentIssues(effective.content), ...normalizeVideoContent(effective.content, false, page.content).issues];

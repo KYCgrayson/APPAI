@@ -1,4 +1,5 @@
 import { DiagramSection } from "../sections/DiagramSection";
+import { activePageStyle, pageStyleCss } from "@/lib/page-style";
 import { neutralHeadingCss, sectionHeadingColor } from "@/lib/heading-color";
 import { buildPagePath } from "@/lib/parse-page-segments";
 import { PLATFORM_ORIGIN } from "@/lib/platform-identity";
@@ -47,6 +48,8 @@ import { LoginGate } from "./LoginGate";
 import { issueIframeToolSession } from "@/lib/iframe-tool-session";
 import { decideSectionAccess, sectionWantsIdentity } from "@/lib/iframe-tool-session-contract";
 import { loadBundledVideoCatalog } from "@/lib/hosted-video-catalog";
+import { loadBundledMap } from "@/lib/hosted-map";
+import { InteractiveMapSection } from "@/templates/sections/InteractiveMapSection";
 import { resolveHostedSidebar, type SidebarLink } from "@/lib/page-layout";
 import { HostedSidebar } from "./HostedSidebar";
 import { projectCardsDefaultSize, type ProjectCardsControls } from "@/lib/project-cards";
@@ -173,11 +176,12 @@ function renderSection(
     if (!["features", "contact", "links", "diagram"].includes(section.type)) delete data.subheading;
     if (["pricing", "faq", "video", "download", "testimonials", "gallery", "team", "schedule", "sponsors", "stats", "embed"].includes(section.type)) delete data.heading;
   }
+  const pageStyle = activePageStyle(page.content);
   const props = { renderVersion: modern ? 2 : 1, data: data as never, themeColor, themeColorSecondary, darkMode, isAdmin: viewer.isAdmin, typographyActive: hasTypography(typographySettings(page.content)) };
   const darkBg = darkMode ? "#111827" : undefined;
   const darkBgAlt = darkMode ? "#1f2937" : "#f9fafb";
   const editorial = ["profile-header", "project-cards", "entries"].includes(section.type);
-  const bg = section.data?.backgroundColor || (editorial ? undefined : index % 2 === 1 ? darkBgAlt : darkBg);
+  const bg = section.data?.backgroundColor || (editorial || (pageStyle && !darkMode) ? undefined : index % 2 === 1 ? darkBgAlt : darkBg);
 
   const sectionId = section.data?.id || section.id || (
     section.type === "video" && Array.isArray(section.data?.moments) && section.data.moments.length ? `video-${index}` : undefined
@@ -188,16 +192,28 @@ function renderSection(
   const headingFallback = neutralHeadings && !headingColor ? "theme" : undefined;
   const headingStyle = headingColor ? { "--page-heading-neutral": headingColor } as React.CSSProperties : undefined;
 
+  const mediaHero = section.type === "hero" && data.variant !== "minimal" && data.variant !== "split" && (data.backgroundImage || data.backgroundVideo);
+  const explicitSurface = section.type === "cta" || section.type === "download" ? themeColor : data.backgroundColor;
+  const explicitHex = normalizeOpaqueHex(explicitSurface);
+  const presetHeading = !pageStyle ? undefined : mediaHero ? "#ffffff" : explicitHex ? readableTextColor(explicitHex) : undefined;
+  const sectionHeadingStyle = presetHeading
+    ? { ...headingStyle, "--preset-heading": presetHeading } as React.CSSProperties : headingStyle;
+  const presetAttributes = pageStyle ? {
+    "data-page-style-section": section.type,
+    "data-page-style-native-heading": explicitSurface && !explicitHex && !mediaHero ? true : undefined,
+    "data-page-style-explicit-surface": explicitSurface && !mediaHero ? true : undefined,
+  } : undefined;
+
   let content;
   switch (section.type) {
     case "profile-header":
-      content = <ProfileHeaderSection {...props} />;
+      content = <ProfileHeaderSection {...props} pageStyle={pageStyle} />;
       break;
     case "project-cards":
-      content = <ProjectCardsSection {...props} pagination={cardPagination} locale={page.locale} seekQuery={cardSeekQuery} />;
+      content = <ProjectCardsSection {...props} pageStyle={pageStyle} pagination={cardPagination} locale={page.locale} seekQuery={cardSeekQuery} />;
       break;
     case "entries":
-      content = <EntriesSection {...props} />;
+      content = <EntriesSection {...props} pageStyle={pageStyle} />;
       break;
     case "hero":
       content = <HeroSection {...props} />;
@@ -218,7 +234,7 @@ function renderSection(
       content = <FeaturesSection {...props} />;
       break;
     case "screenshots":
-      content = <ScreenshotsSection {...props} editorial={usesEditorialScreenshots(asPageContent(page.content).sections || [])} />;
+      content = <ScreenshotsSection {...props} transparentSurface={pageStyle ? !darkMode : undefined} editorial={usesEditorialScreenshots(asPageContent(page.content).sections || [])} />;
       break;
     case "download":
       content = <DownloadSection {...props} />;
@@ -255,7 +271,7 @@ function renderSection(
       break;
     case "cta":
       // CTA already has its own background color
-      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={headingStyle}><CtaSection {...props} /></div>;
+      return <div key={index} id={section.data?.id || section.id || undefined} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionHeadingStyle} {...presetAttributes}><CtaSection {...props} /></div>;
     case "links":
       content = <LinksSection {...props} />;
       break;
@@ -278,6 +294,9 @@ function renderSection(
         : <VideoAskSection {...askProps} />;
       break;
     }
+    case "interactive-map":
+      content = <BundledInteractiveMap data={data as never} themeColor={themeColor} darkMode={darkMode} locale={page.locale ?? "en"} />;
+      break;
     case "tool":
       content = <ToolSection {...props} />;
       break;
@@ -352,12 +371,12 @@ function renderSection(
 
   // Hero section handles its own background
   if (section.type === "hero") {
-    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={headingStyle}>{content}</div>;
+    return <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionHeadingStyle} {...presetAttributes}>{content}</div>;
   }
 
   const catalogBackground = section.type === "video-ask" && data.mode === "catalog" ? normalizeOpaqueHex(bg) : undefined;
-  const sectionStyle = headingStyle || bg ? {
-    ...headingStyle,
+  const sectionStyle = sectionHeadingStyle || bg ? {
+    ...sectionHeadingStyle,
     backgroundColor: bg,
     ...(catalogBackground ? {
       "--hosted-catalog-background": catalogBackground,
@@ -365,10 +384,16 @@ function renderSection(
     } : {}),
   } : undefined;
   return (
-    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle}>
+    <div key={index} id={sectionId} data-heading-color={headingFallback} data-after-compact-header={afterCompactHeader} style={sectionStyle} {...presetAttributes}
+      data-catalog-namespace={section.type === "video-ask" && (data.source as { type?: unknown } | undefined)?.type === "static" ? catalogNamespace ?? "va" : undefined}>
       {content}
     </div>
   );
+}
+
+async function BundledInteractiveMap(props: React.ComponentProps<typeof InteractiveMapSection>) {
+  const initial = await loadBundledMap(props.data?.source?.url);
+  return <InteractiveMapSection {...props} initial={initial} />;
 }
 
 async function BundledVideoAsk(props: React.ComponentProps<typeof VideoAskSection>) {
@@ -398,6 +423,12 @@ function SafeSection({ section, index, themeColor, themeColorSecondary, darkMode
 // Re-export NavItem from the canonical location so existing imports keep working.
 export type { NavItem } from "@/lib/site-nav";
 
+function IssueWave() {
+  return <svg data-page-style-wave="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z" fill="#fed7aa" opacity=".6" />
+  </svg>;
+}
+
 export function PageRenderer({
   page,
   isLoggedIn = false,
@@ -423,6 +454,7 @@ export function PageRenderer({
   const darkMode = page.darkMode ?? false;
   const fontFamily = page.fontFamily || undefined;
   const pageContent = asPageContent(page.content);
+  const pageStyle = activePageStyle(pageContent);
   const sortedSections: PageSection[] = orderedHostedSections(page.content);
   const paginatedIndex = cardPagination ? sortedSections.findIndex(section =>
     section.type === "project-cards" && section.data && projectCardsDefaultSize(section.data)) : -1;
@@ -509,13 +541,21 @@ export function PageRenderer({
       </Suspense>
     </SectionErrorBoundary>;
   });
+  if (pageStyle === "issue" && !darkMode) {
+    const header = page.template === "GAME" ? -1 : sortedSections.findIndex(section =>
+      ["profile-header", "hero"].includes(section.type) && decideSectionAccess(section.data?.access, viewer) === "render");
+    if ((page.template === "GAME" || header >= 0) && sections.slice(header + 1).some(Boolean)) {
+      sections.splice(header + 1, 0, <IssueWave key="issue-wave" />);
+    }
+  }
+  const displayCss = (activeTypography ? typographyCss(settings) : "") + (pageStyle ? pageStyleCss(pageStyle) : "");
   const sidebar = resolveHostedSidebar(pageContent, sidebarLinks);
   return (
-    <div style={wrapperStyle} data-heading-color={pageContent.headingColor === "dark" ? "dark" : undefined} data-dark={darkMode} data-typography={activeTypography ? "active" : undefined}>
+    <div style={wrapperStyle} data-page-style={pageStyle} data-heading-color={pageContent.headingColor === "dark" ? "dark" : undefined} data-dark={darkMode} data-typography={activeTypography ? "active" : undefined}>
       {pageContent.headingColor === "dark" && <style>{neutralHeadingCss}</style>}
-      {activeTypography && <style>{typographyCss(settings)}</style>}
+      {displayCss && <style>{displayCss}</style>}
       {fontUrl && <link rel="stylesheet" href={fontUrl} />}
-      {page.template === "GAME" && <header className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 break-words"><h1 className="text-3xl sm:text-5xl font-bold mb-4" data-typography-role={activeTypography ? "display" : undefined}>{page.title}</h1>{page.tagline && <p className="text-lg">{page.tagline}</p>}</header>}
+      {page.template === "GAME" && <header data-page-style-game={pageStyle ? true : undefined} className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 break-words"><h1 className="text-3xl sm:text-5xl font-bold mb-4" data-typography-role={activeTypography ? "display" : undefined}>{page.title}</h1>{page.tagline && <p className="text-lg">{page.tagline}</p>}</header>}
       {sidebar ? <HostedSidebar sidebar={sidebar} locale={page.locale || "en"} darkMode={darkMode}>{sections}</HostedSidebar> : sections}
     </div>
   );

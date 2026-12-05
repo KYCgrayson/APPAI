@@ -4,8 +4,8 @@ import { sanitizeUrl } from "@/lib/sanitize";
 import { ScreenshotFrame, type ScreenshotImage } from "../../sections/ScreenshotFrame";
 import { legacyScreenshotContent } from "@/lib/screenshot-layout";
 interface Props { data: {
-    subheading?: string; heading?: string; images?: (string | ScreenshotImage)[]; backgroundColor?: string }; themeColor: string; darkMode?: boolean; editorial?: boolean }
-export function ScreenshotsSection({ data, themeColor, darkMode = false, editorial = false, typographyActive = false }: Props & { typographyActive?: boolean }) {
+    subheading?: string; heading?: string; images?: (string | ScreenshotImage)[]; backgroundColor?: string }; themeColor: string; darkMode?: boolean; editorial?: boolean; transparentSurface?: boolean }
+export function ScreenshotsSection({ data, themeColor, darkMode = false, editorial = false, transparentSurface = false, typographyActive = false }: Props & { typographyActive?: boolean }) {
   if (!editorial) {
     const { heading, images } = legacyScreenshotContent(data);
     if (!images.length) return null;
@@ -26,7 +26,7 @@ export function ScreenshotsSection({ data, themeColor, darkMode = false, editori
     return image && typeof image.url === "string" && sanitizeUrl(image.url) !== "#" ? [image] : [];
   }) : [];
   if (!images.length) return null;
-  return <section className={styles.section} data-dark={darkMode} style={{ overflowWrap: "anywhere", backgroundColor: data.backgroundColor || (darkMode ? "#182322" : "#f6f5f0") }}><div className={styles.inner}>
+  return <section className={styles.section} data-dark={darkMode} style={{ overflowWrap: "anywhere", backgroundColor: data.backgroundColor || (transparentSurface ? undefined : darkMode ? "#182322" : "#f6f5f0") }}><div className={styles.inner}>
     {data.heading && <h2 data-typography-role={typographyActive ? "heading" : undefined} className="text-3xl font-bold text-center mb-10" style={{ color: themeColor }}>{data.heading}</h2>}
     {data.subheading && <p className="text-center mb-6">{data.subheading}</p>}
     <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory">{images.map((image, i) => <div key={i} className="flex-shrink-0 snap-center max-w-[85vw] w-full sm:w-96">

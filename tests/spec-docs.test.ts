@@ -259,9 +259,9 @@ test('every topic ends with compact absolute All-topics navigation', () => {
 });
 
 test('section index links every type to its schema and dry-run ends with publication', () => {
-  const table = docs.get('pages')!.split('### 31 Section Types')[1].split('### Auto-Generated Features')[0];
+  const table = docs.get('pages')!.split('### 32 Section Types')[1].split('### Auto-Generated Features')[0];
   const rows = [...table.matchAll(/^\| \[`([\w-]+)`\]\((https:\/\/appai\.info\/spec\/(sections|tools|games)#[\w-]+)\) \|/gm)];
-  assert.equal(rows.length, 31);
+  assert.equal(rows.length, 32);
   for (const [, type, link] of rows) {
     assert.ok(link.endsWith('#' + type));
     checkLink(link, 'section index');

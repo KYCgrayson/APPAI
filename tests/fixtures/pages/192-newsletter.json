@@ -1,0 +1,28 @@
+{
+  "renderVersion": 2,
+  "logo": "/appai-logo2.png",
+  "sections": [
+    {
+      "type": "profile-header",
+      "order": 0,
+      "data": {
+        "spacing": "compact",
+        "name": "Field Notes",
+        "tagline": "每支影片的重點、從哪裡開始看，以及影片裡的圖解。",
+        "avatar": { "url": "/appai-logo2.png", "alt": "" },
+        "links": [{ "label": "訂閱電子報", "url": "https://example.com/subscribe" }]
+      }
+    },
+    {
+      "type": "project-cards",
+      "order": 1,
+      "data": {
+        "items": [
+          { "name": "Field Notes 電子報", "meta": ["第3期", "2026-11-26～2026-12-02"], "links": [{ "label": "閱讀電子報", "url": "https://example.com/issues/3" }] },
+          { "name": "Field Notes 電子報", "meta": ["第2期", "2026-11-16～2026-11-25"], "links": [{ "label": "閱讀電子報", "url": "https://example.com/issues/2" }] },
+          { "name": "Field Notes 電子報", "meta": ["第1期", "2026-10-19～2026-11-15"], "links": [{ "label": "閱讀電子報", "url": "https://example.com/issues/1" }] }
+        ]
+      }
+    }
+  ]
+}

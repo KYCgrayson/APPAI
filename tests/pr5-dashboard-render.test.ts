@@ -40,6 +40,25 @@ test("dashboard renders English URL filters, groups, locale chips, hidden/mixed 
   } finally { store.close(); test.mock.timers.reset(); pr5State.session = null; }
 });
 
+test("dashboard style picker reads the default locale even when summaries arrive in another order", async () => {
+  const rows = [
+    page("styled", { locale: "ja", content: { pageStyle: "bold" } }),
+    page("styled", { id: "styled-en", locale: "en", isDefault: false, content: { pageStyle: "classic" } }),
+    removedPage("trashed", "DELETED"),
+  ];
+  const store = dashboardStore(rows);
+  pr5State.session = { organizationId: "org-a" };
+  fixtureDb.$queryRaw = async query => {
+    const result = await store.$queryRaw(query);
+    return query.sql.includes('AS "pageStyle"') ? result.reverse() : result;
+  };
+  try {
+    const html = (await renderHtml(await Pages({ searchParams: Promise.resolve({ created: "all" }) }))).replace(/<!--.*?-->/g, "");
+    assert.equal((html.match(/<legend[^>]*>Style<\/legend>/g) ?? []).length, 1);
+    assert.match(html, /<button[^>]*aria-pressed="true"[^>]*>(?:(?!<\/button>)[\s\S])*?Bold<\/span><\/button>/);
+  } finally { store.close(); pr5State.session = null; }
+});
+
 
 test("admin selection is logical-page scoped and displays hidden locales, removal and blocked-agent details", async () => {
   const { default: AdminPages } = await import("../src/app/(legacy)/admin/pages/page.tsx");

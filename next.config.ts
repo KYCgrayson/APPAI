@@ -111,7 +111,7 @@ const nextConfig: NextConfig = {
     "/spec/[topic]": ["./docs/spec/**", "./AGENT_INSTRUCTIONS.md"],
     "/llms-full.txt": ["./docs/spec/**", "./AGENT_INSTRUCTIONS.md"],
     "/spec/examples/*": ["./docs/examples/**"],
-    "/p/**": ["./public/data/video-ask/*.json"],
+    "/p/**": ["./public/data/video-ask/*.json", "./public/data/maps/*/map.json"],
     "/games/*/runtime": ["./public/games/**/index.html"],
   },
   // Keep Next's default slash redirect except at the GTA 6 index.
@@ -149,6 +149,11 @@ const nextConfig: NextConfig = {
         source: `/games/${slug}/index.html`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       })),
+      {
+        // Map tiles are regenerated rarely; let browsers and the CDN reuse them.
+        source: "/data/maps/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
       {
         source: "/(.*)",
         headers: securityHeaders,
