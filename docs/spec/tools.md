@@ -388,7 +388,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `pins[]` | object | Up to 2000 |
 | `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |
 | `pins[].category` | string | A `categories[].code` (pins with unknown codes are not shown) |
-| `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top |
+| `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top. Leave **both** out for an entry you know about but cannot place yet: it has no marker, is listed under "No location yet" after the map's pins (its layer filter and search still apply), and opens the same card with its videos and key points |
 | `pins[].name` | locale → string | Required. Drawn on the map from `labelZoom`. Give a locale only its real localized name; when it differs from `en`, the card also shows the `en` original |
 | `pins[].subtitle` | locale → string | Short line under the name (chapter, opening hours…) |
 | `pins[].area` | string ≤120 | Place name shown next to the category |

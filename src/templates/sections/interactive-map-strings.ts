@@ -34,6 +34,9 @@ export interface InteractiveMapStrings {
   language: string;
   allLanguages: string;
   views: string;
+  unplacedGroup: string;
+  unplacedCount: string;
+  notOnMap: string;
 }
 
 const en: InteractiveMapStrings = {
@@ -72,6 +75,9 @@ const en: InteractiveMapStrings = {
   language: "Language",
   allLanguages: "All",
   views: "{count} views",
+  unplacedGroup: "No location yet",
+  unplacedCount: "{count} with no location yet",
+  notOnMap: "Not on the map yet: no source gives its location.",
 };
 
 const strings: Record<string, InteractiveMapStrings> = {
@@ -85,7 +91,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "地圖載入中…", loadError: "地圖載入失敗，下方清單仍可使用。",
     mapLabel: "互動地圖。拖曳移動，用 + 和 − 或滑鼠滾輪縮放。每個標示點也都列在清單裡。",
     zoomIn: "放大", zoomOut: "縮小", copyLink: "複製連結", copied: "已複製連結",
-    backToList: "全部標示點", keyPoints: "重點", originalName: "英文原名：{name}", startsAt: "從 {time} 開始", playFrom: "從 {time} 播放來源影片", videosFailed: "這個點的影片載入失敗，請稍後再試。", official: "官方", happensHere: "在這裡發生", language: "語言", allLanguages: "全部", views: "{count} 次觀看",
+    backToList: "全部標示點", keyPoints: "重點", originalName: "英文原名：{name}", startsAt: "從 {time} 開始", playFrom: "從 {time} 播放來源影片", videosFailed: "這個點的影片載入失敗，請稍後再試。", official: "官方", happensHere: "在這裡發生", language: "語言", allLanguages: "全部", views: "{count} 次觀看", unplacedGroup: "尚無位置", unplacedCount: "另有 {count} 個尚無位置", notOnMap: "還沒標在地圖上：目前沒有來源寫出它的位置。",
   },
   "zh-CN": {
     mapView: "地图", listView: "视频列表", search: "搜索地图", searchPlaceholder: "搜索地点或任务",
@@ -96,7 +102,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "地图加载中…", loadError: "地图加载失败，下方列表仍可使用。",
     mapLabel: "互动地图。拖动移动，用 + 和 − 或鼠标滚轮缩放。每个标记点也都列在列表里。",
     zoomIn: "放大", zoomOut: "缩小", copyLink: "复制链接", copied: "已复制链接",
-    backToList: "全部标记点", keyPoints: "重点", originalName: "英文原名：{name}", startsAt: "从 {time} 开始", playFrom: "从 {time} 播放来源视频", videosFailed: "这个点的视频加载失败，请稍后再试。", official: "官方", happensHere: "在这里发生", language: "语言", allLanguages: "全部", views: "{count} 次观看",
+    backToList: "全部标记点", keyPoints: "重点", originalName: "英文原名：{name}", startsAt: "从 {time} 开始", playFrom: "从 {time} 播放来源视频", videosFailed: "这个点的视频加载失败，请稍后再试。", official: "官方", happensHere: "在这里发生", language: "语言", allLanguages: "全部", views: "{count} 次观看", unplacedGroup: "尚无位置", unplacedCount: "另有 {count} 个尚无位置", notOnMap: "还没标在地图上：目前没有来源写出它的位置。",
   },
   ja: {
     mapView: "マップ", listView: "動画リスト", search: "マップを検索", searchPlaceholder: "場所やミッションを検索",
@@ -107,7 +113,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "マップを読み込み中…", loadError: "マップを読み込めませんでした。下のリストは使えます。",
     mapLabel: "インタラクティブマップ。ドラッグで移動、+ と − またはホイールでズーム。すべてのピンはリストにもあります。",
     zoomIn: "拡大", zoomOut: "縮小", copyLink: "リンクをコピー", copied: "コピーしました",
-    backToList: "ピン一覧", keyPoints: "ポイント", originalName: "英語名：{name}", startsAt: "{time} から", playFrom: "出典動画を {time} から再生", videosFailed: "このピンの動画を読み込めませんでした。後でもう一度お試しください。", official: "公式", happensHere: "ここで起きること", language: "言語", allLanguages: "すべて", views: "{count} 回視聴",
+    backToList: "ピン一覧", keyPoints: "ポイント", originalName: "英語名：{name}", startsAt: "{time} から", playFrom: "出典動画を {time} から再生", videosFailed: "このピンの動画を読み込めませんでした。後でもう一度お試しください。", official: "公式", happensHere: "ここで起きること", language: "言語", allLanguages: "すべて", views: "{count} 回視聴", unplacedGroup: "位置未確定", unplacedCount: "位置未確定 {count} 件", notOnMap: "まだマップにありません：場所を示す出典がありません。",
   },
   es: {
     mapView: "Mapa", listView: "Lista de vídeos", search: "Buscar en el mapa", searchPlaceholder: "Busca lugares y misiones",
@@ -118,7 +124,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "Cargando mapa…", loadError: "No se pudo cargar el mapa. La lista de abajo sigue funcionando.",
     mapLabel: "Mapa interactivo. Arrastra para moverte; usa + y − o la rueda para hacer zoom. Todos los puntos están también en la lista.",
     zoomIn: "Acercar", zoomOut: "Alejar", copyLink: "Copiar enlace", copied: "Enlace copiado",
-    backToList: "Todos los puntos", keyPoints: "Claves", originalName: "Nombre en inglés: {name}", startsAt: "desde {time}", playFrom: "Reproducir el vídeo fuente desde {time}", videosFailed: "No se pudieron cargar los vídeos de este punto. Inténtalo más tarde.", official: "Oficial", happensHere: "Pasa aquí", language: "Idioma", allLanguages: "Todos", views: "{count} visualizaciones",
+    backToList: "Todos los puntos", keyPoints: "Claves", originalName: "Nombre en inglés: {name}", startsAt: "desde {time}", playFrom: "Reproducir el vídeo fuente desde {time}", videosFailed: "No se pudieron cargar los vídeos de este punto. Inténtalo más tarde.", official: "Oficial", happensHere: "Pasa aquí", language: "Idioma", allLanguages: "Todos", views: "{count} visualizaciones", unplacedGroup: "Sin ubicación aún", unplacedCount: "{count} sin ubicación aún", notOnMap: "Aún no está en el mapa: ninguna fuente indica su ubicación.",
   },
 };
 

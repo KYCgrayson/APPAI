@@ -259,3 +259,19 @@ test("localizeMap keeps one locale plus en, and every name", async () => {
   assert.ok(JSON.stringify(small).length < JSON.stringify(map).length * 0.8);
   assert.ok(parseInteractiveMap(small), "still a valid map");
 });
+
+test("146-任務清單: entries without x/y are listed, not on the map", async () => {
+  const { isPlaced } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const unplaced = { id: "no-spot", category: "labs", name: { en: "Lab Z" }, description: { en: "Somewhere." } };
+  const map = parseInteractiveMap({ ...base, pins: [...base.pins, unplaced] })!;
+  assert.ok(map, "x and y may both be left out");
+  assert.equal(isPlaced(map.pins.find(item => item.id === "no-spot")!), false);
+  assert.equal(isPlaced(map.pins[0]), true);
+  const half = validateInteractiveMap({ ...base, pins: [{ ...unplaced, x: 10 }] });
+  assert.equal(half.valid, false);
+  assert.match(half.errors.map(item => item.message).join(" "), /both x and y/);
+  // Search and sorting treat them like any other entry.
+  assert.ok(pinSearchText(map.pins[3], () => undefined).includes("lab z"));
+  assert.ok(sortedPins(map.pins, map.categories, "en").some(item => item.id === "no-spot"));
+});
