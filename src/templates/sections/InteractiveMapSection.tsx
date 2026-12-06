@@ -1,20 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as LeafletMap, Marker, MarkerClusterGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "./interactive-map.css";
 import {
   categoryColor,
+  mapLabelZoom,
   mapText,
   parseInteractiveMap,
   pinMatches,
   pinSearchText,
+  pinVideoIds,
+  pinVideos,
   sortedPins,
   type InteractiveMap,
   type InteractiveMapSectionData,
   type MapPin,
+  type MapPinVideo,
 } from "@/lib/interactive-map";
 import type { MapVideo } from "@/lib/hosted-map";
 import { parseStaticVideoCatalog } from "@/lib/video-ask-static";
@@ -23,6 +27,18 @@ import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { fill, interactiveMapStrings, type InteractiveMapStrings } from "./interactive-map-strings";
 
 const PIN_PARAM = "im.pin";
+const DESKTOP = "(min-width: 1024px)";
+
+function subscribeDesktop(onChange: () => void) {
+  const query = window.matchMedia(DESKTOP);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+/** Desktop shows the pin beside the map; phones use a bottom drawer. */
+function useDesktop() {
+  return useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
+}
 
 interface Props {
   data: InteractiveMapSectionData;
@@ -42,8 +58,55 @@ function escapeHtml(text: string) {
 }
 
 function durationLabel(seconds: number) {
-  const minutes = Math.floor(seconds / 60);
-  return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const rest = String(Math.floor(seconds % 60)).padStart(2, "0");
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${rest}` : `${minutes}:${rest}`;
+}
+
+function watchUrl(url: string, t?: number) {
+  if (!t) return url;
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("t", `${Math.floor(t)}s`);
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Write names next to pins without letting them overlap: higher-priority pins
+ * (earlier in `order`) keep their label; a label that collides tries the left
+ * side, then hides. Runs after each zoom/move, on the markers Leaflet has in the DOM.
+ */
+function placeLabels(order: readonly string[], elements: ReadonlyMap<string, HTMLElement | undefined>, selected: string | null) {
+  const taken: DOMRect[] = [];
+  const overlaps = (box: DOMRect) => taken.some(other =>
+    box.left < other.right + 2 && box.right > other.left - 2 && box.top < other.bottom + 1 && box.bottom > other.top - 1);
+  const ids = selected ? [selected, ...order.filter(id => id !== selected)] : order;
+  const labels: [HTMLElement, HTMLElement][] = [];
+  for (const id of ids) {
+    const element = elements.get(id);
+    const label = element?.isConnected ? element.querySelector<HTMLElement>(".appai-map-pin-label") : null;
+    if (element && label) labels.push([element, label]);
+  }
+  // Dots are obstacles too, so a name never covers another pin.
+  for (const [element] of labels) taken.push(element.getBoundingClientRect());
+  for (const [, label] of labels) {
+    label.classList.remove("is-hidden", "is-left");
+    let box = label.getBoundingClientRect();
+    if (overlaps(box)) {
+      label.classList.add("is-left");
+      box = label.getBoundingClientRect();
+      if (overlaps(box)) {
+        label.classList.remove("is-left");
+        label.classList.add("is-hidden");
+        continue;
+      }
+    }
+    taken.push(box);
+  }
 }
 
 async function fetchJson(url: string) {
@@ -56,7 +119,7 @@ async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Reco
   const map = parseInteractiveMap(await fetchJson(url));
   if (!map) throw new Error("invalid map");
   let videos: Record<string, MapVideo> = {};
-  const wanted = new Set(map.pins.flatMap(item => item.videos ?? []));
+  const wanted = new Set(map.pins.flatMap(pinVideoIds));
   if (map.videoCatalog && wanted.size) {
     try {
       const catalog = parseStaticVideoCatalog(await fetchJson(map.videoCatalog));
@@ -78,7 +141,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const [selected, setSelected] = useState<string | null>(null);
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
   const containerRef = useRef<HTMLDivElement>(null);
-  const leafletRef = useRef<{ map: LeafletMap; cluster: MarkerClusterGroup; markers: Map<string, Marker>; toLatLng: (item: MapPin) => [number, number] } | null>(null);
+  const leafletRef = useRef<{ map: LeafletMap; cluster: MarkerClusterGroup; markers: Map<string, Marker>; toLatLng: (item: MapPin) => [number, number]; relabel: () => void } | null>(null);
+  const selectedRef = useRef<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const desktop = useDesktop();
   const returnRef = useRef<HTMLElement | null>(null);
   const leafletSelected = useRef(false);
   const searchId = useId();
@@ -131,7 +197,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (fly && leaflet && target) {
       const marker = leaflet.markers.get(target.id);
       if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
-      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), map!.image.maxZoom - 1), { duration: 0.6 });
+      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom)), { duration: 0.6 });
     }
   }, [map]);
 
@@ -159,21 +225,29 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       (window as unknown as { L: typeof L }).L = L;
       await import("leaflet.markercluster");
       if (disposed) return;
-      const { width, height, maxZoom, tileSize, tiles } = map.image;
+      const { width, height, maxZoom, tileSize, tiles, overzoom } = map.image;
+      const topZoom = maxZoom + overzoom;
+      const labelZoom = mapLabelZoom(map);
+      // Continuous zoom (zoomSnap 0) so wheel, trackpad and pinch glide instead of
+      // jumping in steps. Past maxZoom Leaflet scales the native tiles up.
       const leaflet = L.map(element, {
         crs: L.CRS.Simple,
         minZoom: 0,
-        maxZoom: maxZoom + 1,
-        zoomSnap: 0.25,
-        zoomDelta: 0.5,
-        wheelPxPerZoomLevel: 120,
+        maxZoom: topZoom,
+        zoomSnap: 0,
+        zoomDelta: 1,
+        wheelPxPerZoomLevel: 80,
+        wheelDebounceTime: 20,
+        bounceAtZoomLimits: false,
         zoomControl: false,
         attributionControl: false,
       });
       created = leaflet;
       const project = (x: number, y: number) => leaflet.unproject([x, y], maxZoom);
       const bounds = L.latLngBounds(project(0, height), project(width, 0));
-      L.tileLayer(tiles, { bounds, tileSize, minZoom: 0, maxZoom: maxZoom + 1, maxNativeZoom: maxZoom, noWrap: true, keepBuffer: 1, detectRetina: true }).addTo(leaflet);
+      // No detectRetina: on 2× screens it spent the native level on the first view,
+      // leaving almost no zoom. Sharpness comes from zooming in instead.
+      L.tileLayer(tiles, { bounds, tileSize, minZoom: 0, maxZoom: topZoom, maxNativeZoom: maxZoom, noWrap: true, keepBuffer: 3 }).addTo(leaflet);
       L.control.zoom({ position: "topright", zoomInTitle: t.zoomIn, zoomOutTitle: t.zoomOut }).addTo(leaflet);
       if (map.attribution) {
         const text = escapeHtml(map.attribution.text);
@@ -189,7 +263,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         maxClusterRadius: 44,
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
-        disableClusteringAtZoom: maxZoom,
+        // Names need single pins: clusters end where labels begin.
+        disableClusteringAtZoom: Math.max(0, Math.ceil(labelZoom)),
         iconCreateFunction: group => L.divIcon({
           className: "appai-map-cluster",
           html: `<span>${group.getChildCount()}</span>`,
@@ -216,9 +291,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         if (!category) continue;
         const name = mapText(item.name, locale);
         const color = categoryColor(map.categories, item.category);
+        const label = category.showNames === false ? "" : `<span class="appai-map-pin-label">${escapeHtml(name)}</span>`;
         const icon = L.divIcon({
           className: "appai-map-pin",
-          html: `<span class="appai-map-pin-dot" style="--pin:${color}">${escapeHtml(category.icon ?? "")}</span>`,
+          html: `<span class="appai-map-pin-dot" style="--pin:${color}">${escapeHtml(category.icon ?? "")}</span>${label}`,
           iconSize: [30, 30],
           iconAnchor: [15, 15],
         });
@@ -226,7 +302,21 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         marker.on("click", () => select(item.id, { from: marker.getElement() ?? null }));
         markers.set(item.id, marker);
       }
-      leafletRef.current = { map: leaflet, cluster, markers, toLatLng };
+      // Label priority: category order, then story order (same as the list).
+      const priority = sortedPins(map.pins, map.categories, locale).map(item => item.id);
+      let frame = 0;
+      const relabel = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const on = leaflet.getZoom() >= labelZoom - 0.01;
+          element.dataset.labels = on ? "on" : "off";
+          if (on) placeLabels(priority, new Map([...markers].map(([id, marker]) => [id, marker.getElement()])), selectedRef.current);
+        });
+      };
+      leaflet.on("zoomend moveend resize", relabel);
+      cluster.on("animationend", relabel);
+      leaflet.on("unload", () => cancelAnimationFrame(frame));
+      leafletRef.current = { map: leaflet, cluster, markers, toLatLng, relabel };
       setMapStatus("ready");
     })().catch(() => { if (!disposed) setMapStatus("error"); });
     return () => {
@@ -245,7 +335,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
     flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
-    if (target) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), map.image.maxZoom - 1.5));
+    if (target) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom)));
   }, [mapStatus, selected, map]);
 
   // Show only pins that pass the layer and search filters.
@@ -258,7 +348,22 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       if (!show && leaflet.cluster.hasLayer(marker)) leaflet.cluster.removeLayer(marker);
       marker.getElement()?.classList.toggle("is-selected", id === selected);
     }
+    selectedRef.current = selected;
+    leaflet.relabel();
   }, [visibleIds, selected, mapStatus]);
+
+  // Desktop: the pin panel replaces the left column, so move focus into it;
+  // Escape closes it. (The phone drawer handles both itself.)
+  const panelOpen = desktop && !!selected;
+  useEffect(() => {
+    if (!panelOpen) return;
+    panelRef.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+  }, [panelOpen, selected]);
+  const closePanel = useCallback(() => {
+    select(null);
+    const target = returnRef.current;
+    requestAnimationFrame(() => { if (target?.isConnected) target.focus({ preventScroll: true }); });
+  }, [select]);
 
   const toggle = (code: string) => setHidden(current => {
     const next = new Set(current);
@@ -288,7 +393,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       )}
 
       {/* Phones: search and layers above the map, pin list below. Desktop: both in the left column. */}
-      <div className="appai-map-grid grid gap-4" style={{ "--map-height": `max(min(${height}px, 75dvh), 320px)` } as React.CSSProperties}>
+      <div className="appai-map-grid grid gap-4" data-panel={panelOpen ? "pin" : "list"} style={{ "--map-height": `max(min(${height}px, 75dvh), 320px)` } as React.CSSProperties}>
         <div className={`appai-map-frame relative overflow-hidden rounded-2xl border ${panel}`}
           style={{ backgroundColor: map?.image.background }}>
           {map?.image.preview && mapStatus !== "ready" && (
@@ -365,12 +470,30 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
           )}
           {state.status === "loading" && <p className={`text-sm ${muted}`}>{t.loading}</p>}
         </div>
+        {map && selectedPin && desktop && (
+          <div ref={panelRef} role="region" aria-label={mapText(selectedPin.name, locale)}
+            onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); closePanel(); } }}
+            className={`appai-map-detail flex min-h-0 flex-col overflow-hidden rounded-2xl border ${panel}`}>
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-inherit px-2 py-1">
+              <button type="button" onClick={closePanel} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-gray-500/15 focus-visible:outline-2">
+                <span aria-hidden="true">←</span>{t.backToList}
+              </button>
+              <button type="button" onClick={closePanel} aria-label={t.close} className="grid size-11 place-items-center rounded-lg hover:bg-gray-500/15 focus-visible:outline-2">
+                <span aria-hidden="true" className="text-2xl leading-none">&times;</span>
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+              <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
+              <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+            </div>
+          </div>
+        )}
       </div>
 
-      {map && selectedPin && (
-        <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode} sideOnDesktop
+      {map && selectedPin && !desktop && (
+        <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
-          <PinDetail pin={selectedPin} map={map} videos={videos} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+          <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
         </HostedSheet>
       )}
     </section>
@@ -384,39 +507,84 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
   const category = map.categories.find(item => item.code === pin.category);
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
   const description = mapText(pin.description, locale);
-  const cited = (pin.videos ?? []).map(id => videos[id]).filter((item): item is MapVideo => !!item);
-  const query = pin.query || mapText(pin.name, locale);
+  const name = mapText(pin.name, locale);
+  const original = pin.name.en && pin.name.en !== name ? pin.name.en : "";
+  // The pin's own videos first, then any video a note cites but the list left out.
+  const entries = useMemo(() => {
+    const listed = pinVideos(pin);
+    const ids = new Set(listed.map(entry => entry.id));
+    for (const note of pin.notes ?? []) if (note.video && !ids.has(note.video)) {
+      ids.add(note.video);
+      listed.push({ id: note.video, t: note.t });
+    }
+    return listed.filter(entry => videos[entry.id]);
+  }, [pin, videos]);
+  const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const play = (id: string, at?: number) => {
+    setPlaying(current => ({ id, t: at, n: (current?.n ?? 0) + 1 }));
+    requestAnimationFrame(() => listRef.current?.querySelector(`[data-video="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  };
+  const query = pin.query || name;
   const [copied, setCopied] = useState(false);
-  // The sheet renders only in the browser: read the target catalog's URL namespace from the page.
+  // The panel renders only in the browser: read the target catalog's URL namespace from the page.
   const listHref = useMemo(() => {
-    if (!listAnchor || !query || typeof document === "undefined") return undefined;
+    if (entries.length || !listAnchor || !query || typeof document === "undefined") return undefined;
     const namespace = document.getElementById(listAnchor)?.dataset.catalogNamespace ?? "va";
     const params = new URLSearchParams(window.location.search);
     for (const key of [PIN_PARAM, `${namespace}.q`, `${namespace}.v`]) params.delete(key);
     params.set(`${namespace}.q`, query);
     return `${window.location.pathname}?${params.toString()}#${listAnchor}`;
-  }, [listAnchor, query]);
+  }, [entries.length, listAnchor, query]);
+  const notes = (pin.notes ?? []).filter(note => mapText(note.text, locale));
   return (
     <div className="space-y-4 break-words">
+      {original && <p className={`-mt-2 text-sm ${muted}`}>{fill(t.originalName, { name: original })}</p>}
       <p className={`flex flex-wrap items-center gap-2 text-sm ${muted}`}>
         <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium text-white" style={{ backgroundColor: categoryColor(map.categories, pin.category) }}>
           {category?.icon && <span aria-hidden="true">{category.icon}</span>}{mapText(category?.labels, locale)}
         </span>
         {[mapText(pin.subtitle, locale), pin.area].filter(Boolean).map(text => <span key={text}>{text}</span>)}
       </p>
-      {description && <p className="whitespace-pre-line leading-relaxed">{description}</p>}
+      {notes.length > 0 && (
+        <div>
+          <h4 className="mb-1.5 text-sm font-semibold">{t.keyPoints}</h4>
+          <ul className="space-y-1.5">
+            {notes.map((note, i) => (
+              <li key={i} className="flex gap-2 leading-snug">
+                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, pin.category) }} />
+                <span>
+                  {mapText(note.text, locale)}{" "}
+                  {note.video && videos[note.video] ? (
+                    <button type="button" onClick={() => play(note.video!, note.t)}
+                      aria-label={fill(t.playFrom, { time: durationLabel(note.t ?? 0) })}
+                      className={`whitespace-nowrap rounded px-1 text-sm font-medium underline underline-offset-2 hover:bg-gray-500/15 focus-visible:outline-2 ${muted}`}>
+                      ▶ {durationLabel(note.t ?? 0)}
+                    </button>
+                  ) : note.href ? (
+                    <a href={note.href} target="_blank" rel="noopener noreferrer" className={`text-sm underline underline-offset-2 ${muted}`}>↗</a>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {description && <p className={`whitespace-pre-line leading-relaxed ${notes.length ? `text-sm ${muted}` : ""}`}>{description}</p>}
       {pin.href && (
         <a href={pin.href} className="inline-flex min-h-11 items-center underline underline-offset-2 focus-visible:outline-2">{t.guide}</a>
       )}
       <div className="space-y-3 border-t border-inherit pt-4">
-        <h3 className="font-semibold">{t.videos}</h3>
-        {cited.length === 0 && <p className={`text-sm ${muted}`}>{t.noVideos}</p>}
-        <ul className="space-y-4">
-          {cited.map(item => <PinVideo key={item.id} item={item} t={t} muted={muted} />)}
+        <h4 className="font-semibold">{t.videos}{entries.length > 0 && <span className={`ml-1.5 font-normal ${muted}`}>{entries.length}</span>}</h4>
+        {entries.length === 0 && <p className={`text-sm ${muted}`}>{t.noVideos}</p>}
+        <ul ref={listRef} className="space-y-5">
+          {entries.map(entry => (
+            <PinVideo key={entry.id} entry={entry} item={videos[entry.id]} t={t} muted={muted} locale={locale}
+              request={playing?.id === entry.id ? playing : null} onPlay={() => play(entry.id, entry.t)} />
+          ))}
         </ul>
         {listHref && (
-          <a href={listHref}
-            className={`inline-flex min-h-11 items-center rounded-lg px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${darkMode ? "bg-gray-100 text-gray-950 hover:bg-white" : "bg-gray-950 text-white hover:bg-gray-800"}`}>
+          <a href={listHref} className="inline-flex min-h-11 items-center text-sm underline underline-offset-2 focus-visible:outline-2">
             {fill(t.moreVideos, { query })}
           </a>
         )}
@@ -428,16 +596,22 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
   );
 }
 
-function PinVideo({ item, t, muted }: { item: MapVideo; t: InteractiveMapStrings; muted: string }) {
-  const [playing, setPlaying] = useState(false);
+/** One player at a time: the panel owns which video plays and from which second. */
+function PinVideo({ entry, item, t, muted, locale, request, onPlay }: {
+  entry: MapPinVideo; item: MapVideo; t: InteractiveMapStrings; muted: string; locale: string;
+  request: { t?: number; n: number } | null; onPlay: () => void;
+}) {
+  const start = request;
+  const at = start ? start.t : entry.t;
+  const note = mapText(entry.note, locale);
   return (
-    <li className="space-y-2">
+    <li className="space-y-2" data-video={entry.id}>
       <div className="aspect-video overflow-hidden rounded-xl bg-gray-950">
-        {playing && item.embeddable ? (
-          <iframe src={youtubeEmbedUrl(item.id)} title={item.title} className="h-full w-full"
+        {start && item.embeddable ? (
+          <iframe key={start.n} src={youtubeEmbedUrl(item.id, at)} title={item.title} className="h-full w-full"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
         ) : (
-          <button type="button" disabled={!item.embeddable} onClick={() => setPlaying(true)} aria-label={fill(t.play, { title: item.title })}
+          <button type="button" disabled={!item.embeddable} onClick={onPlay} aria-label={fill(t.play, { title: item.title })}
             className="relative block h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
             {/* eslint-disable-next-line @next/next/no-img-element -- Catalog thumbnails come from i.ytimg.com. */}
             <img src={item.thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -448,12 +622,18 @@ function PinVideo({ item, t, muted }: { item: MapVideo; t: InteractiveMapStrings
                 </span>
               </span>
             )}
+            {entry.t ? (
+              <span className="absolute bottom-2 left-2 rounded bg-black/75 px-1.5 py-0.5 text-xs font-semibold text-white">
+                {fill(t.startsAt, { time: durationLabel(entry.t) })}
+              </span>
+            ) : null}
           </button>
         )}
       </div>
       <p className="font-medium leading-snug">{item.title}</p>
+      {note && <p className="text-sm">{note}</p>}
       <p className={`text-sm ${muted}`}>
-        {[item.channel, durationLabel(item.duration)].join(" · ")} · <a href={item.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t.watch}</a>
+        {[item.channel, durationLabel(item.duration)].join(" · ")} · <a href={watchUrl(item.url, at)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t.watch}</a>
       </p>
     </li>
   );

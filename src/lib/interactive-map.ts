@@ -28,6 +28,7 @@ const image = z.object({
   height: z.number().int().min(1).max(65536).describe("Native image height in pixels (at maxZoom)."),
   tileSize: z.number().int().min(64).max(1024).default(256),
   maxZoom: z.number().int().min(0).max(10).describe("Zoom level whose tiles are the native size; lower levels halve each step down to 0."),
+  overzoom: z.number().int().min(0).max(4).default(2).describe("Extra zoom levels past maxZoom; the native tiles are scaled up, so small print stays readable. Default 2."),
   preview: link.optional().describe("Small whole-map image (≤512px) shown before tiles load and without JavaScript."),
   background: z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be #rrggbb").optional().describe("Colour around the image, e.g. the sea."),
 });
@@ -38,9 +39,25 @@ const category = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be #rrggbb").optional(),
   icon: z.string().max(8).optional().describe("One emoji or short symbol drawn inside the pin."),
   hidden: z.boolean().optional().describe("Start with this layer switched off."),
+  showNames: z.boolean().optional().describe("Write each pin's name next to it once the map is zoomed to labelZoom. Default true."),
 });
 
 const percent = z.number().min(0).max(100);
+const seconds = z.number().int().min(0).max(86400);
+const pinVideo = z.union([
+  youtubeId,
+  z.object({
+    id: youtubeId,
+    t: seconds.optional().describe("Second where this video starts covering the pin; playback starts there."),
+    note: localizedText.optional().describe("Why this video, e.g. \"vault puzzle from 2:10\"."),
+  }),
+]);
+const pinNote = z.object({
+  text: localizedName.describe("One short line, e.g. what a heist pays or how a mission unlocks."),
+  video: youtubeId.optional().describe("Catalog video that says this; the line links to it."),
+  t: seconds.optional().describe("Second in that video where it is said."),
+  href: link.optional().describe("Written source, when the line does not come from a video."),
+});
 const pin = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
   category: z.string(),
@@ -51,7 +68,8 @@ const pin = z.object({
   subtitle: localizedText.optional().describe("Short line under the name, e.g. a chapter or opening hours."),
   description: localizedText.optional(),
   order: z.number().int().min(0).max(100000).optional().describe("Sort key inside its category, e.g. story order."),
-  videos: z.array(youtubeId).max(20).optional().describe("Videos from the section's video catalog that cover exactly this pin."),
+  videos: z.array(pinVideo).max(20).optional().describe("Videos from the section's video catalog that cover exactly this pin: an id, or {id, t} to start at second t. Best first."),
+  notes: z.array(pinNote).max(8).optional().describe("2–4 key lines shown above the videos, each traceable to a video (and second) or a link."),
   query: z.string().max(120).optional().describe("Search phrase for related videos in the list view, used when listAnchor is set."),
   href: link.optional().describe("Optional written guide for this pin."),
   terms: z.string().max(500).optional().describe("Extra search words (aliases, other spellings)."),
@@ -64,6 +82,7 @@ export const interactiveMapSchema = z.object({
   attribution: z.object({ text: z.string().min(1).max(200), href: link.optional() }).optional()
     .describe("Credit for the map image, shown on the map, e.g. \"Map © Rockstar Games\"."),
   videoCatalog: link.optional().describe("URL of a video-ask-static/1 catalog; pins cite its videos by id."),
+  labelZoom: z.number().min(0).max(14).optional().describe("Zoom from which pin names are written on the map (overlapping names are skipped). Default maxZoom − 1."),
   image,
   categories: z.array(category).min(1).max(MAX_MAP_CATEGORIES),
   pins: z.array(pin).max(MAX_MAP_PINS),
@@ -71,6 +90,23 @@ export const interactiveMapSchema = z.object({
 export type InteractiveMap = z.infer<typeof interactiveMapSchema>;
 export type MapPin = InteractiveMap["pins"][number];
 export type MapCategory = InteractiveMap["categories"][number];
+export type MapPinNote = NonNullable<MapPin["notes"]>[number];
+export interface MapPinVideo { id: string; t?: number; note?: Record<string, string> }
+
+/** A pin's videos as {id, t?, note?}, whichever form the file used. */
+export function pinVideos(item: MapPin): MapPinVideo[] {
+  return (item.videos ?? []).map(entry => typeof entry === "string" ? { id: entry } : entry);
+}
+
+/** Every catalog id a pin needs: its videos plus the videos its notes cite. */
+export function pinVideoIds(item: MapPin): string[] {
+  return [...pinVideos(item).map(entry => entry.id), ...(item.notes ?? []).flatMap(note => note.video ? [note.video] : [])];
+}
+
+/** Zoom from which names are drawn; clustering stops at or before it so each pin can carry its name. */
+export function mapLabelZoom(map: InteractiveMap): number {
+  return Math.min(map.labelZoom ?? map.image.maxZoom - 1, map.image.maxZoom + map.image.overzoom);
+}
 
 export function parseInteractiveMap(value: unknown): InteractiveMap | null {
   const result = interactiveMapSchema.safeParse(value);
@@ -105,10 +141,15 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     if (!item.description || !Object.values(item.description).some(text => text.trim())) {
       warnings.push({ path: `${at}.description`, message: "add a short description; visitors see an empty card" });
     }
-    if (item.videos?.length && !data.videoCatalog) warnings.push({ path: `${at}.videos`, message: "set videoCatalog so these ids can be shown" });
-    if (videoIds) for (const id of item.videos ?? []) {
+    const cited = pinVideoIds(item);
+    if (cited.length && !data.videoCatalog) warnings.push({ path: `${at}.videos`, message: "set videoCatalog so these ids can be shown" });
+    if (videoIds) for (const id of new Set(cited)) {
       if (!videoIds.has(id)) warnings.push({ path: `${at}.videos`, message: `"${id}" is not in the video catalog` });
     }
+    (item.notes ?? []).forEach((note, j) => {
+      if (note.t !== undefined && !note.video) warnings.push({ path: `${at}.notes[${j}].t`, message: "t needs a video" });
+      if (!note.video && !note.href) warnings.push({ path: `${at}.notes[${j}]`, message: "cite a video or href so visitors can check this line" });
+    });
   });
   if (!data.title.en) warnings.push({ path: "title", message: "add an \"en\" title" });
   return { valid: true, errors: [], warnings };
@@ -174,6 +215,7 @@ export function pinSearchText(item: MapPin, categoryOf: (code: string) => MapCat
   return normalizeMapQuery([
     ...Object.values(item.name),
     ...Object.values(item.description ?? {}),
+    ...(item.notes ?? []).flatMap(note => Object.values(note.text)),
     ...Object.values(category?.labels ?? {}),
     item.area ?? "",
     item.terms ?? "",

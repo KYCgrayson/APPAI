@@ -1756,7 +1756,7 @@ To send live search requests to your own backend, use an owner-maintained connec
 Not available: AI-written answers (`answer` is always `null`), visitors adding their own backend or AI key ("Where to ask" is switched off).
 
 ### interactive-map
-A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. A pin opens a card with its description, an optional written-guide link and YouTube videos from a [video-ask](https://appai.info/spec/tools#video-ask) catalog. Nearby pins merge into numbered circles until the visitor zooms in. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
+A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. Zoom is continuous (wheel, trackpad, pinch) and goes `image.overzoom` levels past the native image. Nearby pins merge into numbered circles until `labelZoom`; from there each pin carries its name on the map (names that would overlap are skipped, higher-`order` pins first). A pin opens beside the map on desktop (the left column) and in a bottom drawer on phones, with its key points, description, an optional written-guide link and YouTube videos from a [video-ask](https://appai.info/spec/tools#video-ask) catalog, each starting at the second that covers the pin. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
 
 ```json
 { "type": "interactive-map", "order": 1, "data": {
@@ -1770,7 +1770,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | Section field | Type | Rules |
 |---|---|---|
 | `source` | object | Required. `{type: "static", url}`: a `/path` already served by appai.info, or `https://` without credentials. A cross-origin host must send CORS headers allowing https://appai.info |
-| `listAnchor` | string | `id` of a `video-ask` catalog section on the same page. Adds a Map / Video list switch, and each pin gets a "search related videos" button that opens the first catalog on the page with the pin's `query` |
+| `listAnchor` | string | `id` of a `video-ask` catalog section on the same page. Adds a Map / Video list switch; a pin with no videos gets a "search related videos" link that opens that catalog with the pin's `query` |
 | `listLabel` | string 1–60 | Label of the list switch (default: localized "Video list") |
 | `heading`, `subheading` | string | 1–120 / 1–200 |
 | `intro` | string 1–500 | Text under the heading |
@@ -1786,24 +1786,27 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `title` | locale → string | Shown as the preview image's alt text |
 | `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
 | `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
+| `labelZoom` | number 0–14 | Zoom from which pin names are written on the map (default `image.maxZoom − 1`). Clustering stops at the same zoom. The whole image usually fits at about `maxZoom − 2` |
 | `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp?v=1`. Tiles are cached for a day: bump `?v=` whenever you regenerate them |
 | `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
 | `image.tileSize` | integer 64–1024 | Default 256 |
 | `image.maxZoom` | integer 0–10 | Level whose tiles are native size; each lower level halves the image, down to 0 |
+| `image.overzoom` | integer 0–4 | Extra zoom levels past `maxZoom` (default 2); native tiles are scaled up, so small print stays readable |
 | `image.preview` | URL | Small whole image (≤512 px) shown before tiles load and without JavaScript |
 | `image.background` | `#rrggbb` | Colour around the image (e.g. the sea) |
-| `categories[]` | `{code, labels, color?, icon?, hidden?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off |
+| `categories[]` | `{code, labels, color?, icon?, hidden?, showNames?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off; `showNames: false` keeps this layer's names off the map |
 | `pins[]` | object | Up to 2000 |
 | `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |
 | `pins[].category` | string | A `categories[].code` (pins with unknown codes are not shown) |
 | `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top |
-| `pins[].name` | locale → string | Required |
+| `pins[].name` | locale → string | Required. Drawn on the map from `labelZoom`. Give a locale only its real localized name; when it differs from `en`, the card also shows the `en` original |
 | `pins[].subtitle` | locale → string | Short line under the name (chapter, opening hours…) |
 | `pins[].area` | string ≤120 | Place name shown next to the category |
 | `pins[].description` | locale → string | 1–3 sentences in your own words |
 | `pins[].order` | integer | Sort key inside the layer (e.g. story order) |
-| `pins[].videos` | YouTube ids ≤20 | Videos from `videoCatalog` that cover exactly this pin |
-| `pins[].query` | string ≤120 | Search phrase for the list view when no video covers just this pin |
+| `pins[].videos` | ≤20 of id or `{id, t?, note?}` | Videos from `videoCatalog` that cover exactly this pin, best first. `t` = second where the video starts on this pin (playback and the YouTube link start there); `note` locale → string, one line on why. A long tips video belongs here only with the `t` of its segment on this pin |
+| `pins[].notes` | ≤8 of `{text, video?, t?, href?}` | Key points shown first (aim for 2–4): a heist's loot and payout, how a mission unlocks, where a collectible hides. `text` locale → string. Cite where it is said: `video` (catalog id) + `t` adds a ▶ m:ss button that plays it from there; or `href` for a written source. Lines without either get a warning |
+| `pins[].query` | string ≤120 | Search phrase for the list view, used only when the pin has no videos |
 | `pins[].href` | URL | Written guide for this pin |
 | `pins[].terms` | string ≤500 | Extra search words (aliases, other spellings) |
 

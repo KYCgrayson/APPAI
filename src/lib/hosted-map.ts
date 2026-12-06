@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open } from "node:fs/promises";
 import { join } from "node:path";
-import { parseInteractiveMap, type InteractiveMap } from "./interactive-map.ts";
+import { parseInteractiveMap, pinVideoIds, type InteractiveMap } from "./interactive-map.ts";
 import { loadBundledVideoCatalog } from "./hosted-video-catalog.ts";
 import type { StaticVideo } from "./video-ask-static.ts";
 
@@ -14,7 +14,7 @@ export function compactMapVideo(item: StaticVideo): MapVideo {
 
 /** Only the videos some pin cites, so the page does not ship the whole catalog. */
 export function citedVideos(map: InteractiveMap, videos: readonly StaticVideo[]): Record<string, MapVideo> {
-  const wanted = new Set(map.pins.flatMap(item => item.videos ?? []));
+  const wanted = new Set(map.pins.flatMap(pinVideoIds));
   return Object.fromEntries(videos.filter(item => wanted.has(item.id)).map(item => [item.id, compactMapVideo(item)]));
 }
 
