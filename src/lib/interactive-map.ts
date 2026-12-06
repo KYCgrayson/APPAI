@@ -76,6 +76,7 @@ const pinNote = z.object({
 const pin = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
   category: z.string(),
+  alsoIn: z.array(z.string()).max(10).optional().describe("Codes of other categories this pin also shows under, e.g. a story mission that is also a robbery. Its colour and icon stay those of category."),
   shape: pinShape.optional().describe("Draw the pin as an area too (a heist site, a district, a race route's zone): a circle around x/y or a polygon, filled in the layer colour and clickable like the pin."),
   approximate: z.boolean().optional().describe("The position is only known roughly (e.g. the town, not the building): the card says so and the area is drawn dashed."),
   x: percent.optional().describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image. Leave x and y out for an entry that is listed but not on the map yet."),
@@ -231,6 +232,16 @@ export function toggleCategory(selection: ReadonlySet<string>, code: string): Se
   return next;
 }
 
+/** Every layer a pin shows under: its category, then alsoIn. */
+export function pinLayers(item: MapPin): string[] {
+  return [item.category, ...(item.alsoIn ?? []).filter(code => code !== item.category)];
+}
+
+/** Layer filter: an empty selection shows everything; otherwise any of the pin's layers must be selected. */
+export function pinInSelection(item: MapPin, selection: ReadonlySet<string>): boolean {
+  return !selection.size || pinLayers(item).some(code => selection.has(code));
+}
+
 /** Zoom from which names are drawn; clustering stops at or before it so each pin can carry its name. */
 export function mapLabelZoom(map: InteractiveMap): number {
   return Math.min(map.labelZoom ?? map.image.maxZoom - 1, map.image.maxZoom + map.image.overzoom);
@@ -281,6 +292,7 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     if (ids.has(item.id)) warnings.push({ path: `${at}.id`, message: `duplicate id "${item.id}"; its share link is ambiguous` });
     ids.add(item.id);
     if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]; the pin is not shown` });
+    for (const code of item.alsoIn ?? []) if (!codes.has(code)) warnings.push({ path: `${at}.alsoIn`, message: `"${code}" is not a code in categories[]` });
     if (item.chapter !== undefined && !chapterCodes.has(item.chapter)) warnings.push({ path: `${at}.chapter`, message: `"${item.chapter}" is not a code in chapters[]; the pin is not listed under a chapter` });
     if (item.shape && isPlaced(item)) {
       const box = shapeExtent(item, data.image.width / data.image.height)!;
@@ -364,12 +376,12 @@ export function normalizeMapQuery(text: string): string {
 
 /** Every locale's name/description, area, terms and category labels, folded once per pin. */
 export function pinSearchText(item: MapPin, categoryOf: (code: string) => MapCategory | undefined): string {
-  const category = categoryOf(item.category);
   return normalizeMapQuery([
     ...Object.values(item.name),
     ...Object.values(item.description ?? {}),
     ...(item.notes ?? []).flatMap(note => Object.values(note.text)),
-    ...Object.values(category?.labels ?? {}),
+    // Every layer's labels, so searching a layer name finds pins that are only alsoIn it.
+    ...pinLayers(item).flatMap(code => Object.values(categoryOf(code)?.labels ?? {})),
     item.area ?? "",
     item.terms ?? "",
   ].join(" "));

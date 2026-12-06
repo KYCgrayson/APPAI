@@ -14,6 +14,8 @@ import {
   mapOwnVideos,
   mapText,
   parseInteractiveMap,
+  pinInSelection,
+  pinLayers,
   pinMatches,
   pinSearchText,
   pinVideoIds,
@@ -198,7 +200,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       .map(item => ({ pin: item, text: pinSearchText(item, categoryOf) }));
   }, [map, locale]);
 
-  const visible = useMemo(() => index.filter(({ pin, text }) => (!only.size || only.has(pin.category)) && pinMatches(text, query)).map(({ pin }) => pin),
+  const visible = useMemo(() => index.filter(({ pin, text }) => pinInSelection(pin, only) && pinMatches(text, query)).map(({ pin }) => pin),
     [index, only, query]);
   const visibleIds = useMemo(() => new Set(visible.map(item => item.id)), [visible]);
   const placedTotal = useMemo(() => index.filter(({ pin }) => isPlaced(pin)).length, [index]);
@@ -206,7 +208,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const visibleUnplaced = visible.filter(item => !isPlaced(item));
   const counts = useMemo(() => {
     const result = new Map<string, number>();
-    for (const { pin } of index) result.set(pin.category, (result.get(pin.category) ?? 0) + 1);
+    for (const { pin } of index) for (const code of pinLayers(pin)) result.set(code, (result.get(code) ?? 0) + 1);
     return result;
   }, [index]);
 
@@ -537,7 +539,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   // A related pin whose layer is filtered out would open with no marker: show all layers first.
   const openRelated = (id: string) => {
     const target = map?.pins.find(item => item.id === id);
-    if (target && only.size && !only.has(target.category)) setOnly(new Set());
+    if (target && !pinInSelection(target, only)) setOnly(new Set());
     select(id, { fly: true });
   };
 
@@ -814,6 +816,14 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
         <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium text-white" style={{ backgroundColor: categoryColor(map.categories, pin.category) }}>
           {category?.icon && <span aria-hidden="true">{category.icon}</span>}{mapText(category?.labels, locale)}
         </span>
+        {pinLayers(pin).slice(1).map(code => {
+          const also = map.categories.find(item => item.code === code);
+          return also ? (
+            <span key={code} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium" style={{ borderColor: categoryColor(map.categories, code), color: "inherit" }}>
+              {also.icon && <span aria-hidden="true">{also.icon}</span>}{mapText(also.labels, locale)}
+            </span>
+          ) : null;
+        })}
         {[mapText(pin.subtitle, locale), pin.area].filter(Boolean).map(text => <span key={text}>{text}</span>)}
       </p>
       {links.length > 0 && (
