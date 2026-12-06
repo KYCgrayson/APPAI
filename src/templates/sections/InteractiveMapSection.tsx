@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as LeafletMap, Marker, MarkerClusterGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
@@ -515,13 +515,14 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                   {[...visiblePlaced, ...visibleUnplaced].map((item, i) => {
                     const placed = isPlaced(item);
                     return (
-                      <li key={item.id}>
+                      <Fragment key={item.id}>
                         {/* Entries with no position follow the map's pins under their own heading. */}
                         {!placed && i === visiblePlaced.length && (
-                          <p className={`sticky top-0 z-[1] border-b border-gray-500/20 py-2 text-xs font-semibold uppercase tracking-wide ${muted} ${darkMode ? "bg-gray-900" : "bg-white"}`}>
-                            {t.unplacedGroup} <span className="tabular-nums">{visibleUnplaced.length}</span>
-                          </p>
+                          <li role="presentation" className={`sticky top-0 z-[1] py-2 text-xs font-semibold uppercase tracking-wide ${muted} ${darkMode ? "bg-gray-900" : "bg-white"}`}>
+                            <h4>{t.unplacedGroup} <span className="tabular-nums">{visibleUnplaced.length}</span></h4>
+                          </li>
                         )}
+                      <li>
                         <button type="button" onClick={event => select(item.id, { fly: placed, from: event.currentTarget })}
                           aria-current={item.id === selected ? "true" : undefined}
                           className="flex min-h-11 w-full items-start gap-2 py-2 text-left hover:bg-gray-500/10 focus-visible:outline-2">
@@ -535,6 +536,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                           </span>
                         </button>
                       </li>
+                      </Fragment>
                     );
                   })}
                 </ul>
