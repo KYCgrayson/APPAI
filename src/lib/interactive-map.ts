@@ -61,8 +61,8 @@ const pinNote = z.object({
 const pin = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
   category: z.string(),
-  x: percent.describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image."),
-  y: percent.describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image."),
+  x: percent.optional().describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image. Leave x and y out for an entry that is listed but not on the map yet."),
+  y: percent.optional().describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image. Set together with x, or leave both out."),
   name: localizedName,
   area: z.string().max(120).optional(),
   subtitle: localizedText.optional().describe("Short line under the name, e.g. a chapter or opening hours."),
@@ -85,7 +85,7 @@ const pin = z.object({
     label: localizedName,
     official: z.boolean().optional(),
   })).max(10).optional().describe("Source pages; official ones (the rights holder's site) are shown first."),
-});
+}).refine(item => (item.x === undefined) === (item.y === undefined), { message: "set both x and y, or leave both out (listed, not on the map)", path: ["x"] });
 
 const ownVideo = z.object({
   id: youtubeId,
@@ -120,6 +120,11 @@ export interface MapPinVideo { id: string; t?: number; note?: Record<string, str
 /** A pin's videos as {id, t?, note?}, whichever form the file used. */
 export function pinVideos(item: MapPin): MapPinVideo[] {
   return (item.videos ?? []).map(entry => typeof entry === "string" ? { id: entry } : entry);
+}
+
+/** Has a position: drawn on the map. Without x/y an entry is only listed ("no location yet"). */
+export function isPlaced(item: MapPin): item is MapPin & { x: number; y: number } {
+  return item.x !== undefined && item.y !== undefined;
 }
 
 /** Every catalog id a pin needs: its videos plus the videos its notes cite. */

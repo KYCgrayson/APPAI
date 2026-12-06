@@ -51,7 +51,8 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   // (Bricked Up: YouTube had only one walkthrough covering it on 2026-12-06).
   // 146-地圖v3: pins with videos carry 2–4 notes; a pin with no video yet may have none.
   for (const item of map.pins.filter(pin => pin.videos?.length)) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
-  for (const item of map.pins.filter(pin => ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
+  // Entries without x/y ("no location yet", 146-任務清單) carry videos only where some exist.
+  for (const item of map.pins.filter(pin => pin.x !== undefined && ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
     assert.ok((item.videos?.length ?? 0) >= 2, `${item.id} has 2+ videos`);
   }
   for (const item of map.pins) for (const locale of ["en", "zh-TW", "zh-CN", "ja", "es"]) {
@@ -258,4 +259,20 @@ test("localizeMap keeps one locale plus en, and every name", async () => {
   assert.deepEqual(pin.name, map.pins.find(item => item.id === pin.id)!.name, "names keep every locale for search");
   assert.ok(JSON.stringify(small).length < JSON.stringify(map).length * 0.8);
   assert.ok(parseInteractiveMap(small), "still a valid map");
+});
+
+test("146-任務清單: entries without x/y are listed, not on the map", async () => {
+  const { isPlaced } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const unplaced = { id: "no-spot", category: "labs", name: { en: "Lab Z" }, description: { en: "Somewhere." } };
+  const map = parseInteractiveMap({ ...base, pins: [...base.pins, unplaced] })!;
+  assert.ok(map, "x and y may both be left out");
+  assert.equal(isPlaced(map.pins.find(item => item.id === "no-spot")!), false);
+  assert.equal(isPlaced(map.pins[0]), true);
+  const half = validateInteractiveMap({ ...base, pins: [{ ...unplaced, x: 10 }] });
+  assert.equal(half.valid, false);
+  assert.match(half.errors.map(item => item.message).join(" "), /both x and y/);
+  // Search and sorting treat them like any other entry.
+  assert.ok(pinSearchText(map.pins[3], () => undefined).includes("lab z"));
+  assert.ok(sortedPins(map.pins, map.categories, "en").some(item => item.id === "no-spot"));
 });

@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as LeafletMap, Marker, MarkerClusterGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "./interactive-map.css";
 import {
   categoryColor,
+  isPlaced,
   mapLabelZoom,
   mapOwnVideos,
   mapText,
@@ -191,6 +192,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const visible = useMemo(() => index.filter(({ pin, text }) => (!only.size || only.has(pin.category)) && pinMatches(text, query)).map(({ pin }) => pin),
     [index, only, query]);
   const visibleIds = useMemo(() => new Set(visible.map(item => item.id)), [visible]);
+  const placedTotal = useMemo(() => index.filter(({ pin }) => isPlaced(pin)).length, [index]);
+  const visiblePlaced = visible.filter(isPlaced);
+  const visibleUnplaced = visible.filter(item => !isPlaced(item));
   const counts = useMemo(() => {
     const result = new Map<string, number>();
     for (const { pin } of index) result.set(pin.category, (result.get(pin.category) ?? 0) + 1);
@@ -207,7 +211,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`);
     const leaflet = leafletRef.current;
     const target = id && map?.pins.find(item => item.id === id);
-    if (fly && leaflet && target) {
+    if (fly && leaflet && target && isPlaced(target)) {
       const marker = leaflet.markers.get(target.id);
       if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
       else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom + map!.image.overzoom)), { duration: 0.6 });
@@ -317,10 +321,12 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       resize?.observe(element);
       leaflet.on("unload", () => resize?.disconnect());
       const toLatLng = (item: MapPin): [number, number] => {
-        const point = project(item.x / 100 * width, item.y / 100 * height);
+        const point = project((item.x ?? 50) / 100 * width, (item.y ?? 50) / 100 * height);
         return [point.lat, point.lng];
       };
       for (const item of map.pins) {
+        // Entries without x/y are listed only ("no location yet").
+        if (!isPlaced(item)) continue;
         const category = map.categories.find(entry => entry.code === item.category);
         if (!category) continue;
         const name = mapText(item.name, locale);
@@ -372,7 +378,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
     flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
-    if (target) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
+    if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
   }, [mapStatus, selected, map]);
 
   // Show only pins that pass the layer and search filters.
@@ -498,26 +504,41 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         <div className={`appai-map-list flex min-h-0 flex-col rounded-2xl border p-4 ${panel}`}>
           {map && (
             <>
-              <p role="status" className={`mb-1 text-sm ${muted}`}>{fill(t.pinCount, { shown: visible.length, total: index.length })}</p>
+              <p role="status" className={`mb-1 text-sm ${muted}`}>
+                {fill(t.pinCount, { shown: visiblePlaced.length, total: placedTotal })}
+                {visibleUnplaced.length > 0 && ` · ${fill(t.unplacedCount, { count: visibleUnplaced.length })}`}
+              </p>
               {visible.length === 0 ? (
                 <p className="text-sm">{t.noMatches}</p>
               ) : (
                 <ul className="max-h-[28rem] min-h-0 flex-1 overflow-y-auto divide-y divide-gray-500/20 lg:max-h-none">
-                  {visible.map(item => (
-                    <li key={item.id}>
-                      <button type="button" onClick={event => select(item.id, { fly: true, from: event.currentTarget })}
-                        aria-current={item.id === selected ? "true" : undefined}
-                        className="flex min-h-11 w-full items-start gap-2 py-2 text-left hover:bg-gray-500/10 focus-visible:outline-2">
-                        <span aria-hidden="true" className="mt-1 size-3 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, item.category) }} />
-                        <span className="min-w-0">
-                          <span className="block font-medium">{mapText(item.name, locale)}</span>
-                          <span className={`block text-xs ${muted}`}>
-                            {[mapText(item.subtitle, locale) || mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), item.area, item.videos?.length ? `▶ ${item.videos.length}` : ""].filter(Boolean).join(" · ")}
+                  {[...visiblePlaced, ...visibleUnplaced].map((item, i) => {
+                    const placed = isPlaced(item);
+                    return (
+                      <Fragment key={item.id}>
+                        {/* Entries with no position follow the map's pins under their own heading. */}
+                        {!placed && i === visiblePlaced.length && (
+                          <li className={`sticky top-0 z-[1] pt-2 pb-1.5 text-xs font-semibold uppercase tracking-wide ${muted} ${darkMode ? "bg-gray-900" : "bg-white"}`}>
+                            <h4>{t.unplacedGroup} <span className="tabular-nums">{visibleUnplaced.length}</span></h4>
+                          </li>
+                        )}
+                      <li>
+                        <button type="button" onClick={event => select(item.id, { fly: placed, from: event.currentTarget })}
+                          aria-current={item.id === selected ? "true" : undefined}
+                          className="flex min-h-11 w-full items-start gap-2 py-2 text-left hover:bg-gray-500/10 focus-visible:outline-2">
+                          <span aria-hidden="true" className={`mt-1 size-3 shrink-0 rounded-full ${placed ? "" : "border-2 bg-transparent"}`}
+                            style={placed ? { backgroundColor: categoryColor(map.categories, item.category) } : { borderColor: categoryColor(map.categories, item.category) }} />
+                          <span className="min-w-0">
+                            <span className="block font-medium">{mapText(item.name, locale)}</span>
+                            <span className={`block text-xs ${muted}`}>
+                              {[mapText(item.subtitle, locale) || mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), item.area, item.videos?.length ? `▶ ${item.videos.length}` : ""].filter(Boolean).join(" · ")}
+                            </span>
                           </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
+                        </button>
+                      </li>
+                      </Fragment>
+                    );
+                  })}
                 </ul>
               )}
             </>
@@ -611,6 +632,9 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
   return (
     <div className="space-y-4 break-words">
       {original && <p className={`-mt-2 text-sm ${muted}`}>{fill(t.originalName, { name: original })}</p>}
+      {!isPlaced(pin) && (
+        <p className={`rounded-lg border border-dashed px-3 py-2 text-sm ${muted} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>{t.notOnMap}</p>
+      )}
       <p className={`flex flex-wrap items-center gap-2 text-sm ${muted}`}>
         <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium text-white" style={{ backgroundColor: categoryColor(map.categories, pin.category) }}>
           {category?.icon && <span aria-hidden="true">{category.icon}</span>}{mapText(category?.labels, locale)}
