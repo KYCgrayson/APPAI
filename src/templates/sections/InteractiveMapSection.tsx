@@ -321,13 +321,22 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         zoomAround(leaflet.mouseEventToContainerPoint(event), Math.max(floor, from + step));
       };
       element.addEventListener("wheel", onWheel, { passive: false });
-      // Safari sends trackpad pinch as gesture events, not ctrl+wheel.
+      // Desktop Safari sends trackpad pinch as gesture events, not ctrl+wheel. Touch
+      // screens fire them too, but there Leaflet's own touch pinch zooms, so skip them.
+      const touchScreen = navigator.maxTouchPoints > 0;
       let gestureFrom = 0;
-      const onGestureStart = (event: Event) => { event.preventDefault(); gestureFrom = leaflet.getZoom(); };
-      const onGestureChange = (event: Event) => {
+      const onGestureStart = (event: Event) => {
+        if (touchScreen) return;
         event.preventDefault();
-        const gesture = event as Event & { scale: number; clientX: number; clientY: number };
-        if (gesture.scale > 0) zoomAround(leaflet.mouseEventToContainerPoint(gesture as unknown as MouseEvent), gestureFrom + Math.log2(gesture.scale));
+        gestureFrom = leaflet.getZoom();
+      };
+      const onGestureChange = (event: Event) => {
+        if (touchScreen) return;
+        event.preventDefault();
+        const gesture = event as Event & { scale: number; clientX?: number; clientY?: number };
+        const at = Number.isFinite(gesture.clientX) && Number.isFinite(gesture.clientY)
+          ? leaflet.mouseEventToContainerPoint(gesture as unknown as MouseEvent) : leaflet.getSize().divideBy(2);
+        if (gesture.scale > 0) zoomAround(at, gestureFrom + Math.log2(gesture.scale));
       };
       element.addEventListener("gesturestart", onGestureStart);
       element.addEventListener("gesturechange", onGestureChange);
@@ -731,7 +740,8 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
   // The section's language filter. Official videos always show; a pin with no
   // video in that language shows the others (and says so) rather than nothing;
   // a video a note plays stays visible.
-  const speaks = (id: string) => videoLanguage(videos[id].lang) === language;
+  // A video with no language tag cannot be filtered, so it always shows.
+  const speaks = (id: string) => [language, ""].includes(videoLanguage(videos[id].lang));
   const fallback = !!language && entries.length > 0 && !entries.some(entry => !videos[entry.id].official && speaks(entry.id));
   const shown = !language || fallback ? entries : entries.filter(entry => videos[entry.id].official || speaks(entry.id) || entry.id === playing?.id);
   const related = (pin.related ?? []).map(id => map.pins.find(item => item.id === id)).filter((item): item is MapPin => !!item);
