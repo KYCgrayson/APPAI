@@ -376,12 +376,12 @@ export function normalizeMapQuery(text: string): string {
 
 /** Every locale's name/description, area, terms and category labels, folded once per pin. */
 export function pinSearchText(item: MapPin, categoryOf: (code: string) => MapCategory | undefined): string {
-  const category = categoryOf(item.category);
   return normalizeMapQuery([
     ...Object.values(item.name),
     ...Object.values(item.description ?? {}),
     ...(item.notes ?? []).flatMap(note => Object.values(note.text)),
-    ...Object.values(category?.labels ?? {}),
+    // Every layer's labels, so searching a layer name finds pins that are only alsoIn it.
+    ...pinLayers(item).flatMap(code => Object.values(categoryOf(code)?.labels ?? {})),
     item.area ?? "",
     item.terms ?? "",
   ].join(" "));
