@@ -390,6 +390,8 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |
 | `pins[].category` | string | A `categories[].code` (pins with unknown codes are not shown) |
 | `pins[].x`, `pins[].y` | number 0–100 | Percent of image width from the left / height from the top. Leave **both** out for an entry you know about but cannot place yet: it has no marker, is listed under "No location yet" after the map's pins (its layer filter and search still apply), and opens the same card with its videos and key points |
+| `pins[].shape` | `{type:"circle", radius}` or `{type:"polygon", points}` | Optional area drawn under the marker in the layer colour (a heist site, a district, a zone): `radius` in percent of the image width around `x`/`y`; `points` 3–64 `[x, y]` corners in percent like `x`/`y`. Needs `x`/`y` (keep them inside the area). Clicking the area opens the pin; the open pin's area is outlined boldly and the map flies to show all of it; filters and search hide it with its pin |
+| `pins[].approximate` | boolean | The position is only known roughly (the town, not the building): the area is drawn dashed and the card says "Approximate location". Use it rather than leaving a pin off the map when a source names the town |
 | `pins[].name` | locale → string | Required. Drawn on the map from `labelZoom`. Give a locale only its real localized name; when it differs from `en`, the card also shows the `en` original |
 | `pins[].subtitle` | locale → string | Short line under the name (chapter, opening hours…) |
 | `pins[].area` | string ≤120 | Place name shown next to the category |

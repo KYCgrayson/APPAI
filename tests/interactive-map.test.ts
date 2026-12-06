@@ -48,11 +48,11 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   assert.ok(map.labelZoom !== undefined && map.labelZoom < map.image.maxZoom, "names show before native zoom");
   for (const item of map.pins) for (const note of item.notes ?? []) assert.ok(note.video || note.href, `${item.id} note cites a source`);
   // 146-地圖v2: every pin has 2–4 cited key points; missions, heists and side missions have 2+ videos
-  // (Bricked Up: YouTube had only one walkthrough covering it on 2026-12-06).
+  // (Bricked Up and the Mud Club robbery: only one video covered each on 2026-12-06).
   // 146-地圖v3: pins with videos carry 2–4 notes; a pin with no video yet may have none.
   for (const item of map.pins.filter(pin => pin.videos?.length)) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
   // Entries without x/y ("no location yet", 146-任務清單) carry videos only where some exist.
-  for (const item of map.pins.filter(pin => pin.x !== undefined && ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
+  for (const item of map.pins.filter(pin => pin.x !== undefined && ["main-story", "heists", "side-missions"].includes(pin.category) && !["bricked-up", "hit-thrillbilly-mud-club"].includes(pin.id))) {
     assert.ok((item.videos?.length ?? 0) >= 2, `${item.id} has 2+ videos`);
   }
   for (const item of map.pins) for (const locale of ["en", "zh-TW", "zh-CN", "ja", "es"]) {
@@ -316,4 +316,25 @@ test("146-地圖v4: the AppAI favicon is default metadata a hosted page's logo r
   assert.match(rootDocument, /icons: \{ icon: "\/appai-logo2\.png", apple: "\/appai-logo2\.png" \}/);
   const page = readFileSync(new URL("src/app/(legacy)/p/[...segments]/page.tsx", root), "utf8");
   assert.match(page, /icons: logoUrl \? \{ icon: logoUrl, apple: logoUrl \} : undefined/);
+});
+
+test("146-搶案: pins may carry a circle or polygon area", async () => {
+  const { shapeExtent, isPlaced } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const circle = { ...base.pins[0], shape: { type: "circle", radius: 5 } };
+  const polygon = { ...base.pins[1], shape: { type: "polygon", points: [[45, 45], [55, 45], [55, 55], [45, 55]] } };
+  const map = parseInteractiveMap({ ...base, pins: [circle, polygon, base.pins[2]] })!;
+  assert.ok(map, "circle and polygon parse");
+  const [c, p] = map.pins;
+  assert.ok(isPlaced(c) && isPlaced(p));
+  // Image is 1000×500: a 5 % (of width) radius is 10 % of the height.
+  assert.deepEqual(shapeExtent(c as typeof c & { x: number; y: number }, 2), { minX: 5, minY: 10, maxX: 15, maxY: 30 });
+  assert.deepEqual(shapeExtent(p as typeof p & { x: number; y: number }, 2), { minX: 45, minY: 45, maxX: 55, maxY: 55 });
+  assert.deepEqual(validateInteractiveMap(map).warnings.filter(item => item.path.endsWith(".shape")), []);
+
+  const outside = validateInteractiveMap({ ...base, pins: [{ ...polygon, x: 90, y: 90 }] });
+  assert.match(outside.warnings.map(item => item.message).join(" "), /outside its shape/);
+  const unplaced = { id: "z", category: "food", name: { en: "Z" }, description: { en: "z" }, shape: { type: "circle", radius: 3 } };
+  assert.equal(validateInteractiveMap({ ...base, pins: [unplaced] }).valid, false, "a shape needs x/y");
+  assert.equal(validateInteractiveMap({ ...base, pins: [{ ...polygon, shape: { type: "polygon", points: [[1, 1], [2, 2]] } }] }).valid, false, "≥3 corners");
 });

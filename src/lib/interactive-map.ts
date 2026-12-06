@@ -48,6 +48,16 @@ const chapter = z.object({
 });
 
 const percent = z.number().min(0).max(100);
+const pinShape = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("circle"),
+    radius: z.number().gt(0).max(50).describe("Radius in percent of the image width, around the pin's x/y."),
+  }),
+  z.object({
+    type: z.literal("polygon"),
+    points: z.array(z.tuple([percent, percent])).min(3).max(64).describe("Corners as [x, y] in percent of the image, like pin x/y."),
+  }),
+]);
 const seconds = z.number().int().min(0).max(86400);
 const pinVideo = z.union([
   youtubeId,
@@ -66,6 +76,8 @@ const pinNote = z.object({
 const pin = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
   category: z.string(),
+  shape: pinShape.optional().describe("Draw the pin as an area too (a heist site, a district, a race route's zone): a circle around x/y or a polygon, filled in the layer colour and clickable like the pin."),
+  approximate: z.boolean().optional().describe("The position is only known roughly (e.g. the town, not the building): the card says so and the area is drawn dashed."),
   x: percent.optional().describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image. Leave x and y out for an entry that is listed but not on the map yet."),
   y: percent.optional().describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image. Set together with x, or leave both out."),
   name: localizedName,
@@ -91,7 +103,8 @@ const pin = z.object({
     label: localizedName,
     official: z.boolean().optional(),
   })).max(10).optional().describe("Source pages; official ones (the rights holder's site) are shown first."),
-}).refine(item => (item.x === undefined) === (item.y === undefined), { message: "set both x and y, or leave both out (listed, not on the map)", path: ["x"] });
+}).refine(item => (item.x === undefined) === (item.y === undefined), { message: "set both x and y, or leave both out (listed, not on the map)", path: ["x"] })
+  .refine(item => !item.shape || item.x !== undefined, { message: "a shape needs the pin's x and y (its marker and name sit there)", path: ["shape"] });
 
 const ownVideo = z.object({
   id: youtubeId,
@@ -124,6 +137,21 @@ export type MapPin = InteractiveMap["pins"][number];
 export type MapCategory = InteractiveMap["categories"][number];
 export type MapChapter = NonNullable<InteractiveMap["chapters"]>[number];
 export type MapPinNote = NonNullable<MapPin["notes"]>[number];
+export type MapPinShape = NonNullable<MapPin["shape"]>;
+
+/** A shape's outline in image percent: polygon corners, or the circle's bounding box corners. */
+export function shapeExtent(item: MapPin & { x: number; y: number }, aspect: number): { minX: number; minY: number; maxX: number; maxY: number } | null {
+  const shape = item.shape;
+  if (!shape) return null;
+  if (shape.type === "polygon") {
+    const xs = shape.points.map(point => point[0]);
+    const ys = shape.points.map(point => point[1]);
+    return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) };
+  }
+  // radius is in percent of the width; in percent of the height it is radius × width / height.
+  const ry = shape.radius * aspect;
+  return { minX: item.x - shape.radius, minY: item.y - ry, maxX: item.x + shape.radius, maxY: item.y + ry };
+}
 export interface MapPinVideo { id: string; t?: number; note?: Record<string, string> }
 
 /** A pin's videos as {id, t?, note?}, whichever form the file used. */
@@ -254,6 +282,10 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     ids.add(item.id);
     if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]; the pin is not shown` });
     if (item.chapter !== undefined && !chapterCodes.has(item.chapter)) warnings.push({ path: `${at}.chapter`, message: `"${item.chapter}" is not a code in chapters[]; the pin is not listed under a chapter` });
+    if (item.shape && isPlaced(item)) {
+      const box = shapeExtent(item, data.image.width / data.image.height)!;
+      if (item.x < box.minX || item.x > box.maxX || item.y < box.minY || item.y > box.maxY) warnings.push({ path: `${at}.shape`, message: "the pin's x/y lies outside its shape; put the marker inside the area" });
+    }
     if (!item.name.en) warnings.push({ path: `${at}.name`, message: "add an \"en\" name; it is the fallback for other locales" });
     for (const id of item.related ?? []) {
       if (id === item.id) warnings.push({ path: `${at}.related`, message: "a pin cannot relate to itself" });
