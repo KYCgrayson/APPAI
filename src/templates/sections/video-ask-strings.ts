@@ -11,7 +11,7 @@ const rows = [
     placeholder: "Ask a question…", ask: "Ask", asking: "Searching…",
     catalog: {
       filtersButton: "Filters ({count})", filters: "Filters", guides: "Covered in our guides", viewCount: "{count} views", uploaded: "Upload date", duration: "Duration", openCatalog: "Open catalog",
-      language: "Language", category: "Category", sort: "Sort", relevance: "Relevance", views: "Most viewed", newest: "Newest",
+      language: "Language", allLanguages: "All languages", category: "Category", sort: "Sort", relevance: "Relevance", views: "Most viewed", newest: "Newest",
       resultCount: "{count} results", filterCount: "{count} active filters", clear: "Clear all",
       removeFilter: "Remove {filter}", removeLanguage: "Remove language filters · {count} results",
       removeCategory: "Remove category filters · {count} results",
@@ -34,7 +34,7 @@ const rows = [
     placeholder: "輸入你的問題…", ask: "提問", asking: "搜尋中…",
     catalog: {
       filtersButton: "篩選（{count}）", filters: "篩選", guides: "我們的攻略有寫到這支影片", viewCount: "{count} 次觀看", uploaded: "上傳日期", duration: "片長", openCatalog: "開啟影片目錄",
-      language: "語言", category: "分類", sort: "排序", relevance: "相關性", views: "觀看次數", newest: "最新",
+      language: "語言", allLanguages: "全部語言", category: "分類", sort: "排序", relevance: "相關性", views: "觀看次數", newest: "最新",
       resultCount: "共 {count} 筆結果", filterCount: "已套用 {count} 個篩選條件", clear: "全部清除",
       removeFilter: "移除{filter}", removeLanguage: "清除語言篩選可找到 {count} 筆",
       removeCategory: "清除分類篩選可找到 {count} 筆",
@@ -57,7 +57,7 @@ const rows = [
     placeholder: "输入你的问题…", ask: "提问", asking: "搜索中…",
     catalog: {
       filtersButton: "筛选（{count}）", filters: "筛选", guides: "我们的攻略有写到这部视频", viewCount: "{count} 次观看", uploaded: "上传日期", duration: "时长", openCatalog: "打开视频目录",
-      language: "语言", category: "分类", sort: "排序", relevance: "相关性", views: "观看次数", newest: "最新",
+      language: "语言", allLanguages: "全部语言", category: "分类", sort: "排序", relevance: "相关性", views: "观看次数", newest: "最新",
       resultCount: "共 {count} 条结果", filterCount: "已应用 {count} 个筛选条件", clear: "全部清除",
       removeFilter: "移除{filter}", removeLanguage: "清除语言筛选可找到 {count} 条",
       removeCategory: "清除分类筛选可找到 {count} 条",
@@ -80,7 +80,7 @@ const rows = [
     placeholder: "Escribe tu pregunta…", ask: "Preguntar", asking: "Buscando…",
     catalog: {
       filtersButton: "Filtros ({count})", filters: "Filtros", guides: "En nuestras guías", viewCount: "{count} visualizaciones", uploaded: "Fecha de publicación", duration: "Duración", openCatalog: "Abrir catálogo",
-      language: "Idioma", category: "Categoría", sort: "Orden", relevance: "Relevancia", views: "Más vistos", newest: "Más recientes",
+      language: "Idioma", allLanguages: "Todos los idiomas", category: "Categoría", sort: "Orden", relevance: "Relevancia", views: "Más vistos", newest: "Más recientes",
       resultCount: "{count} resultados", filterCount: "Filtros activos ({count})", clear: "Quitar todos",
       removeFilter: "Quitar {filter}", removeLanguage: "Quitar filtros de idioma · {count} resultados",
       removeCategory: "Quitar filtros de categoría · {count} resultados",
@@ -103,7 +103,7 @@ const rows = [
     placeholder: "質問を入力…", ask: "質問", asking: "検索中…",
     catalog: {
       filtersButton: "絞り込み（{count}）", filters: "絞り込み", guides: "この動画を紹介しているガイド", viewCount: "{count} 回視聴", uploaded: "公開日", duration: "再生時間", openCatalog: "動画カタログを開く",
-      language: "言語", category: "カテゴリ", sort: "並び順", relevance: "関連度", views: "再生回数", newest: "新着順",
+      language: "言語", allLanguages: "すべての言語", category: "カテゴリ", sort: "並び順", relevance: "関連度", views: "再生回数", newest: "新着順",
       resultCount: "{count} 件", filterCount: "適用中のフィルター {count} 件", clear: "すべて解除",
       removeFilter: "{filter}を解除", removeLanguage: "言語フィルターを解除すると {count} 件",
       removeCategory: "カテゴリフィルターを解除すると {count} 件",

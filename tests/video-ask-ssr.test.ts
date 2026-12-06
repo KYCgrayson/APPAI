@@ -28,16 +28,24 @@ for (const singleLanguage of [false, true]) {
       singleLanguage ? "va.lang=en" : undefined);
     assert.match(html, /data-video-ask="catalog"/);
     assert.match(html, /Backyard astronomy videos/);
-    assert.match(html, /500 results/);
+    // 146-地圖v3: a multilingual catalog starts on the page language (en here: 125 of 500).
+    assert.match(html, singleLanguage ? /500 results/ : /125 results/);
     assert.match(html, /type="search"/);
     assert.match(html, />Category<svg/);
     assert.match(html, />Show more<\/button>/i);
     assert.equal([...html.matchAll(/data-video-id="([^"]+)"/g)].length, 24);
     assert.ok(html.includes(`href="${catalog.videos[0].url}"`));
     assert.equal(/>Language<svg/.test(html), !singleLanguage);
-    assert.doesNotMatch(html, /aria-label="Remove English"/);
+    assert.equal(/aria-label="Remove English"/.test(html), !singleLanguage);
   });
 }
+
+test("SSR with va.lang=all shows every language", () => {
+  const catalog = createSyntheticVideoCatalog({ singleLanguage: false });
+  const html = renderCatalog(catalog, "/data/video-ask/backyard-astronomy.json", "en", "va.lang=all");
+  assert.match(html, /500 results/);
+  assert.doesNotMatch(html, /aria-label="Remove English"/);
+});
 
 test("the bundled live catalog keeps server-rendered cards and video links", async () => {
   const url = "/data/video-ask/gta6.json";
@@ -47,7 +55,8 @@ test("the bundled live catalog keeps server-rendered cards and video links", asy
     const html = renderCatalog(catalog, url, locale);
     const cards = [...html.matchAll(/href="([^"]+)" data-video-id="([^"]+)"/g)]
       .map(([, href, id]) => ({ href, id }));
-    assert.deepEqual(cards, [...catalog.videos].sort((a, b) => b.views - a.views)
+    const lang = locale.split("-")[0];
+    assert.deepEqual(cards, [...catalog.videos].filter(item => item.lang === lang).sort((a, b) => b.views - a.views)
       .slice(0, 24).map(({ id, url }) => ({ href: url, id })));
   }
 });

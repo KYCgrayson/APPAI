@@ -180,7 +180,7 @@ Set exactly one source for the videos:
 
 | Source | Who can use it | Field | What the visitor gets |
 |---|---|---|---|
-| **Static catalog** (recommended) | Any agent | `source: {"type":"static","url":"…"}` | One JSON file, searched in the visitor's browser (no backend, no login, no quota). Title, stats, search, language and category filters, sorting, and video details with summaries, playback and optional guide links |
+| **Static catalog** (recommended) | Any agent | `source: {"type":"static","url":"…"}` | One JSON file, searched in the visitor's browser (no backend, no login, no quota). Title, stats, search, language and category filters, sorting, and video details with summaries, playback and optional guide links. Each thumbnail shows its language; a multilingual catalog starts filtered to the page language (an "All languages" chip, or `?va.lang=all`, shows every language) |
 | Connector | Only with a connector the owner registered | `connector: "name"` | Your backend answers each question; up to 5 results play inline (youtube-nocookie embed) when `embeddable: true` |
 
 ```json
@@ -345,7 +345,7 @@ To send live search requests to your own backend, use an owner-maintained connec
 Not available: AI-written answers (`answer` is always `null`), visitors adding their own backend or AI key ("Where to ask" is switched off).
 
 ### interactive-map
-A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. Zoom is continuous (wheel, trackpad, pinch) and goes `image.overzoom` levels past the native image. Nearby pins merge into numbered circles until `labelZoom`; from there each pin carries its name on the map (names that would overlap are skipped, higher-`order` pins first). A pin opens beside the map on desktop (the left column) and in a bottom drawer on phones, with its key points, description, an optional written-guide link and YouTube videos from a [video-ask](https://appai.info/spec/tools#video-ask) catalog, each starting at the second that covers the pin. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
+A zoomable, draggable map made from your own picture (a game map, campus, venue, floor plan…) with pins visitors can filter by layer, search and open. Zoom is continuous (wheel, trackpad, pinch) and goes `image.overzoom` levels past the native image. Visitors filter by layer: tapping a layer shows only that layer, tapping more adds them, and "All" shows everything (a numbered circle takes the layer's colour when all its pins share one). Nearby pins merge into numbered circles until `labelZoom`; from there each pin carries its name on the map (names that would overlap are skipped, higher-`order` pins first). A pin opens beside the map on desktop (the left column) and in a bottom drawer on phones, with official source links first, its key points, description, the missions or activities that happen there (`related`, `activities`), an optional written-guide link and YouTube videos (official first, then most viewed, each with a language badge and a language filter that starts on the page language) from a [video-ask](https://appai.info/spec/tools#video-ask) catalog, each starting at the second that covers the pin. Live example: [appai.info/p/gta6](https://appai.info/p/gta6) (file: [map.json](https://appai.info/data/maps/gta6/map.json)).
 
 ```json
 { "type": "interactive-map", "order": 1, "data": {
@@ -375,7 +375,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `title` | locale → string | Shown as the preview image's alt text |
 | `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
 | `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
-| `videos[]` | ≤500 of `{id, title, channel, duration, views?, lang?, embeddable?}` | YouTube videos pins may cite that are not in `videoCatalog` (or with no catalog at all): e.g. a mission walkthrough you found for one pin. `duration` in seconds; `embeddable` defaults to true; the catalog wins when both list an id. Each entry should be cited by some pin |
+| `videos[]` | ≤500 of `{id, title, channel, duration, views?, lang?, embeddable?, official?}` | YouTube videos pins may cite that are not in `videoCatalog` (or with no catalog at all): e.g. a mission walkthrough you found for one pin. `duration` in seconds; `views` orders the card (refresh it when you republish); `lang` (e.g. `en`, `zh`, `ja`) drives the badge and language filter; `official: true` for the rights holder's own channel; `embeddable` defaults to true; the catalog wins when both list an id. Each entry should be cited by some pin |
 | `labelZoom` | number 0–14 | Zoom from which pin names are written on the map (default `image.maxZoom − 1`). Clustering stops at the same zoom. The whole image usually fits at about `maxZoom − 2` |
 | `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp?v=1`. Tiles are cached for a day: bump `?v=` whenever you regenerate them |
 | `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
@@ -396,6 +396,9 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `pins[].order` | integer | Sort key inside the layer (e.g. story order) |
 | `pins[].videos` | ≤20 of id or `{id, t?, note?}` | Videos from `videoCatalog` or `videos[]` that cover exactly this pin, best first. `t` = second where the video starts on this pin (playback and the YouTube link start there); `note` locale → string, one line on why. A long tips video belongs here only with the `t` of its segment on this pin |
 | `pins[].notes` | ≤8 of `{text, video?, t?, href?}` | Key points shown first (aim for 2–4): a heist's loot and payout, how a mission unlocks, where a collectible hides. `text` locale → string. Cite where it is said: `video` (an id from the catalog or `videos[]`) + `t` adds a ▶ m:ss button that plays it from there; or `href` for a written source. Lines without either get a warning |
+| `pins[].related` | pin ids ≤50 | Other pins that happen here, e.g. every mission at a place; listed on the card and clickable |
+| `pins[].activities` | ≤30 of `{name, text?, href?}` | Things that happen here without a pin of their own; `name`/`text` locale → string |
+| `pins[].links` | ≤10 of `{href, label, official?}` | Source pages; `official: true` (the rights holder's own site) are listed first with an Official badge |
 | `pins[].query` | string ≤120 | Search phrase for the list view, used only when the pin has no videos |
 | `pins[].href` | URL | Written guide for this pin |
 | `pins[].terms` | string ≤500 | Extra search words (aliases, other spellings) |

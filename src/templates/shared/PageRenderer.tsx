@@ -402,7 +402,7 @@ function renderSection(
 }
 
 async function BundledInteractiveMap(props: React.ComponentProps<typeof InteractiveMapSection>) {
-  const initial = await loadBundledMap(props.data?.source?.url);
+  const initial = await loadBundledMap(props.data?.source?.url, props.locale);
   return <InteractiveMapSection {...props} initial={initial} />;
 }
 

@@ -15,7 +15,10 @@ import {
   pinSearchText,
   pinVideoIds,
   pinVideos,
+  rankPinVideos,
   sortedPins,
+  toggleCategory,
+  videoLanguage,
   type InteractiveMap,
   type InteractiveMapSectionData,
   type MapPin,
@@ -53,6 +56,12 @@ type LoadState =
   | { status: "loading" }
   | { status: "error" }
   | { status: "ready"; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed?: boolean };
+
+function initialSelection(map: InteractiveMap | undefined): Set<string> {
+  // Layers marked hidden start off: select the others. None hidden shows all.
+  const hidden = map?.categories.filter(item => item.hidden) ?? [];
+  return hidden.length ? new Set(map!.categories.filter(item => !item.hidden).map(item => item.code)) : new Set();
+}
 
 function escapeHtml(text: string) {
   return text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
@@ -126,7 +135,7 @@ async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Reco
     try {
       const catalog = parseStaticVideoCatalog(await fetchJson(map.videoCatalog));
       videos = { ...videos, ...Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
-        [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang }])) };
+        [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang, views: item.views }])) };
     } catch {
       // Pins still work without their videos; the card says the videos did not load.
       return { map, videos, videosFailed: true };
@@ -139,8 +148,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const t = interactiveMapStrings(locale);
   const [state, setState] = useState<LoadState>(initial ? { status: "ready", ...initial } : { status: "loading" });
   const [query, setQuery] = useState("");
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(() =>
-    new Set(initial?.map.categories.filter(item => item.hidden).map(item => item.code) ?? []));
+  // Selected categories; empty shows every category.
+  const [only, setOnly] = useState<ReadonlySet<string>>(() => initialSelection(initial?.map));
   const [selected, setSelected] = useState<string | null>(null);
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -160,7 +169,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       result => {
         if (cancelled) return;
         setState({ status: "ready", ...result });
-        setHidden(new Set(result.map.categories.filter(item => item.hidden).map(item => item.code)));
+        setOnly(initialSelection(result.map));
       },
       () => { if (!cancelled) setState({ status: "error" }); },
     );
@@ -179,8 +188,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       .map(item => ({ pin: item, text: pinSearchText(item, categoryOf) }));
   }, [map, locale]);
 
-  const visible = useMemo(() => index.filter(({ pin, text }) => !hidden.has(pin.category) && pinMatches(text, query)).map(({ pin }) => pin),
-    [index, hidden, query]);
+  const visible = useMemo(() => index.filter(({ pin, text }) => (!only.size || only.has(pin.category)) && pinMatches(text, query)).map(({ pin }) => pin),
+    [index, only, query]);
   const visibleIds = useMemo(() => new Set(visible.map(item => item.id)), [visible]);
   const counts = useMemo(() => {
     const result = new Map<string, number>();
@@ -263,17 +272,38 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       leaflet.setMinZoom(Math.max(0, leaflet.getZoom() - 0.5));
       leaflet.setMaxBounds(bounds.pad(0.15));
       const markers = new Map<string, Marker>();
+      const categoryOf = new Map<Marker, string>();
       const cluster = L.markerClusterGroup({
-        maxClusterRadius: 44,
+        // Small radius: only pins that would really overlap merge, so a filter shows its pins at once.
+        maxClusterRadius: 22,
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
         // Names need single pins: clusters end where labels begin.
         disableClusteringAtZoom: Math.max(0, Math.ceil(labelZoom)),
-        iconCreateFunction: group => L.divIcon({
-          className: "appai-map-cluster",
-          html: `<span>${group.getChildCount()}</span>`,
-          iconSize: [36, 36],
-        }),
+        // A cluster of one category takes that category's colour, so a filter shows on the map at once.
+        iconCreateFunction: group => {
+          // Mixed clusters get a ring split by category share.
+          const tally = new Map<string, number>();
+          for (const child of group.getAllChildMarkers()) {
+            const code = categoryOf.get(child) ?? "";
+            tally.set(code, (tally.get(code) ?? 0) + 1);
+          }
+          const total = group.getChildCount();
+          let from = 0;
+          const stops = [...tally].map(([code, n]) => {
+            const to = from + n / total * 360;
+            const stop = `${categoryColor(map.categories, code)} ${from}deg ${to}deg`;
+            from = to;
+            return stop;
+          });
+          const fill = tally.size === 1 ? categoryColor(map.categories, [...tally.keys()][0]) : "#111827";
+          const ring = tally.size === 1 ? "linear-gradient(#fff,#fff)" : `conic-gradient(${stops.join(",")})`;
+          return L.divIcon({
+            className: "appai-map-cluster",
+            html: `<span style="background:${fill};border:3px solid transparent;background-image:linear-gradient(${fill},${fill}),${ring};background-origin:border-box;background-clip:padding-box,border-box">${total}</span>`,
+            iconSize: [36, 36],
+          });
+        },
       }).addTo(leaflet);
       // Containers can change size after first layout (fonts, sidebars, phone rotation).
       // Until the visitor moves the map, keep the whole image fitted.
@@ -305,6 +335,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         const marker = L.marker(toLatLng(item), { icon, title: name, alt: name, keyboard: true, riseOnHover: true });
         marker.on("click", () => select(item.id, { from: marker.getElement() ?? null }));
         markers.set(item.id, marker);
+        categoryOf.set(marker, item.category);
       }
       // Label priority: category order, then story order (same as the list).
       const priority = sortedPins(map.pins, map.categories, locale).map(item => item.id);
@@ -382,11 +413,13 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   }, [select]);
   useEffect(() => { closeRef.current = closePanel; }, [closePanel]);
 
-  const toggle = (code: string) => setHidden(current => {
-    const next = new Set(current);
-    if (next.has(code)) next.delete(code); else next.add(code);
-    return next;
-  });
+  const toggle = (code: string) => setOnly(current => toggleCategory(current, code));
+  // A related pin whose layer is filtered out would open with no marker: show all layers first.
+  const openRelated = (id: string) => {
+    const target = map?.pins.find(item => item.id === id);
+    if (target && only.size && !only.has(target.category)) setOnly(new Set());
+    select(id, { fly: true });
+  };
 
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
   const panel = darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white";
@@ -438,22 +471,26 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
               <legend className="mb-2 flex w-full items-center justify-between text-sm font-semibold">
                 <span>{t.layers}</span>
               </legend>
+              {/* Tap a layer to show only it; tap more to add them; "All" shows everything. */}
               <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible">
+                <button type="button" aria-pressed={!only.size} onClick={() => setOnly(new Set())}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm font-medium lg:min-h-9 lg:px-2.5 focus-visible:outline-2 ${!only.size ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                  <span>{t.showAll}</span>
+                  <span className="tabular-nums opacity-75">{index.length}</span>
+                </button>
                 {map.categories.filter(item => counts.get(item.code)).map(item => {
-                  const on = !hidden.has(item.code);
+                  const on = only.has(item.code);
+                  const color = categoryColor(map.categories, item.code);
                   return (
                     <button key={item.code} type="button" aria-pressed={on} onClick={() => toggle(item.code)}
-                      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm lg:min-h-9 lg:px-2.5 focus-visible:outline-2 ${on ? "" : "opacity-55"} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>
-                      <span aria-hidden="true" className="grid size-5 place-items-center rounded-full text-[11px]" style={{ backgroundColor: on ? categoryColor(map.categories, item.code) : "transparent", border: `2px solid ${categoryColor(map.categories, item.code)}` }}>{on ? item.icon : ""}</span>
+                      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm lg:min-h-9 lg:px-2.5 focus-visible:outline-2 ${on ? "font-semibold" : ""} ${darkMode ? "border-gray-600" : "border-gray-300"}`}
+                      style={on ? { borderColor: color, boxShadow: `inset 0 0 0 1px ${color}` } : undefined}>
+                      <span aria-hidden="true" className="grid size-5 place-items-center rounded-full text-[11px] text-white" style={{ backgroundColor: color }}>{item.icon}</span>
                       <span>{mapText(item.labels, locale)}</span>
                       <span className={`tabular-nums ${muted}`}>{counts.get(item.code)}</span>
                     </button>
                   );
                 })}
-              </div>
-              <div className="mt-1 flex gap-3 text-sm">
-                <button type="button" className="min-h-11 underline underline-offset-2 lg:min-h-8" onClick={() => setHidden(new Set())}>{t.showAll}</button>
-                <button type="button" className="min-h-11 underline underline-offset-2 lg:min-h-8" onClick={() => setHidden(new Set(map.categories.map(item => item.code)))}>{t.hideAll}</button>
               </div>
             </fieldset>
           )}
@@ -500,7 +537,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
-              <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+              <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
+            onOpenPin={openRelated} />
             </div>
           </div>
         )}
@@ -509,16 +547,22 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       {map && selectedPin && !desktop && (
         <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
-          <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+          <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
+            onOpenPin={openRelated} />
         </HostedSheet>
       )}
     </section>
   );
 }
 
-function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor }: {
+const LANGUAGE_BADGES: Record<string, string> = { en: "EN", zh: "中文", ja: "日本語", es: "ES", ko: "한국어", fr: "FR", de: "DE", pt: "PT", hi: "HI" };
+function languageBadge(lang: string) {
+  return LANGUAGE_BADGES[lang] ?? lang.toUpperCase();
+}
+
+function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor, onOpenPin }: {
   pin: MapPin; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed: boolean; t: InteractiveMapStrings;
-  locale: string; darkMode: boolean; listAnchor?: string;
+  locale: string; darkMode: boolean; listAnchor?: string; onOpenPin: (id: string) => void;
 }) {
   const category = map.categories.find(item => item.code === pin.category);
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
@@ -533,11 +577,22 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
       ids.add(note.video);
       listed.push({ id: note.video, t: note.t });
     }
-    return listed.filter(entry => videos[entry.id]);
+    // Official first, then most viewed.
+    return rankPinVideos(listed.filter(entry => videos[entry.id]), id => videos[id]);
   }, [pin, videos]);
+  // Language filter: start on the page language when some video speaks it.
+  const languages = useMemo(() => [...new Set(entries.map(entry => videoLanguage(videos[entry.id].lang)).filter(Boolean))], [entries, videos]);
+  const pageLanguage = videoLanguage(locale);
+  const [language, setLanguage] = useState(() => languages.includes(pageLanguage) ? pageLanguage : "");
+  // Official videos stay visible whatever the language filter says.
+  const shown = language ? entries.filter(entry => videos[entry.id].official || videoLanguage(videos[entry.id].lang) === language) : entries;
+  const related = (pin.related ?? []).map(id => map.pins.find(item => item.id === id)).filter((item): item is MapPin => !!item);
+  const links = [...(pin.links ?? [])].sort((a, b) => Number(!!b.official) - Number(!!a.official));
   const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const play = (id: string, at?: number) => {
+    // A note can cite a video the language filter hides: show everything then.
+    if (language && videoLanguage(videos[id]?.lang) !== language) setLanguage("");
     setPlaying(current => ({ id, t: at, n: (current?.n ?? 0) + 1 }));
     requestAnimationFrame(() => listRef.current?.querySelector(`[data-video="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
@@ -562,6 +617,18 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
         </span>
         {[mapText(pin.subtitle, locale), pin.area].filter(Boolean).map(text => <span key={text}>{text}</span>)}
       </p>
+      {links.length > 0 && (
+        <ul className="space-y-1">
+          {links.map(item => (
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-2 focus-visible:outline-2">
+                {item.official && <span className="shrink-0 whitespace-nowrap rounded bg-gray-900 px-1.5 py-0.5 text-xs font-semibold text-white no-underline">{t.official}</span>}
+                {mapText(item.label, locale)} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {notes.length > 0 && (
         <div>
           <h4 className="mb-1.5 text-sm font-semibold">{t.keyPoints}</h4>
@@ -590,11 +657,50 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
       {pin.href && (
         <a href={pin.href} className="inline-flex min-h-11 items-center underline underline-offset-2 focus-visible:outline-2">{t.guide}</a>
       )}
+      {(related.length > 0 || (pin.activities?.length ?? 0) > 0) && (
+        <div>
+          <h4 className="mb-1 text-sm font-semibold">{t.happensHere}</h4>
+          <ul className="divide-y divide-gray-500/20">
+            {related.map(item => (
+              <li key={item.id}>
+                <button type="button" onClick={() => onOpenPin(item.id)}
+                  className="flex min-h-11 w-full items-center gap-2 py-1.5 text-left hover:bg-gray-500/10 focus-visible:outline-2">
+                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, item.category) }} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{mapText(item.name, locale)}</span>
+                    <span className={`block text-xs ${muted}`}>{[mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), mapText(item.subtitle, locale)].filter(Boolean).join(" · ")}</span>
+                  </span>
+                  <span aria-hidden="true" className={muted}>›</span>
+                </button>
+              </li>
+            ))}
+            {(pin.activities ?? []).map((item, i) => (
+              <li key={`a${i}`} className="py-1.5">
+                <span className="block font-medium">{mapText(item.name, locale)}{item.href && <> <a href={item.href} target="_blank" rel="noopener noreferrer" className={`text-sm underline ${muted}`}>↗</a></>}</span>
+                {mapText(item.text, locale) && <span className={`block text-sm ${muted}`}>{mapText(item.text, locale)}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="space-y-3 border-t border-inherit pt-4">
         <h4 className="font-semibold">{t.videos}{entries.length > 0 && <span className={`ml-1.5 font-normal ${muted}`}>{entries.length}</span>}</h4>
+        {languages.length > 1 && (
+          <div role="group" aria-label={t.language} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            {["", ...languages].map(code => {
+              const count = code ? entries.filter(entry => videoLanguage(videos[entry.id].lang) === code).length : entries.length;
+              return (
+                <button key={code || "all"} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}
+                  className={`min-h-11 shrink-0 rounded-full border px-3 text-sm focus-visible:outline-2 lg:min-h-9 ${language === code ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                  {code ? languageBadge(code) : t.allLanguages} <span className="tabular-nums opacity-70">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         {entries.length === 0 && <p className={`text-sm ${muted}`}>{videosFailed && pinVideoIds(pin).length ? t.videosFailed : t.noVideos}</p>}
         <ul ref={listRef} className="space-y-5">
-          {entries.map(entry => (
+          {shown.map(entry => (
             <PinVideo key={entry.id} entry={entry} item={videos[entry.id]} t={t} muted={muted} locale={locale}
               request={playing?.id === entry.id ? playing : null} onPlay={() => play(entry.id, entry.t)} />
           ))}
@@ -638,6 +744,10 @@ function PinVideo({ entry, item, t, muted, locale, request, onPlay }: {
                 </span>
               </span>
             )}
+            <span className="absolute top-2 left-2 flex gap-1">
+              {item.official && <span className="rounded bg-white px-1.5 py-0.5 text-xs font-bold text-gray-950">{t.official}</span>}
+              {videoLanguage(item.lang) && <span className="rounded bg-black/80 px-1.5 py-0.5 text-xs font-semibold text-white">{languageBadge(videoLanguage(item.lang))}</span>}
+            </span>
             {entry.t ? (
               <span className="absolute bottom-2 left-2 rounded bg-black/75 px-1.5 py-0.5 text-xs font-semibold text-white">
                 {fill(t.startsAt, { time: durationLabel(entry.t) })}
@@ -649,7 +759,7 @@ function PinVideo({ entry, item, t, muted, locale, request, onPlay }: {
       <p className="font-medium leading-snug">{item.title}</p>
       {note && <p className="text-sm">{note}</p>}
       <p className={`text-sm ${muted}`}>
-        {[item.channel, durationLabel(item.duration)].join(" · ")} · <a href={watchUrl(item.url, at)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t.watch}</a>
+        {[item.channel, durationLabel(item.duration), item.views !== undefined ? fill(t.views, { count: new Intl.NumberFormat(locale).format(item.views) }) : ""].filter(Boolean).join(" · ")} · <a href={watchUrl(item.url, at)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t.watch}</a>
       </p>
     </li>
   );

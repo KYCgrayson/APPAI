@@ -49,7 +49,8 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   for (const item of map.pins) for (const note of item.notes ?? []) assert.ok(note.video || note.href, `${item.id} note cites a source`);
   // 146-地圖v2: every pin has 2–4 cited key points; missions, heists and side missions have 2+ videos
   // (Bricked Up: YouTube had only one walkthrough covering it on 2026-12-06).
-  for (const item of map.pins) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
+  // 146-地圖v3: pins with videos carry 2–4 notes; a pin with no video yet may have none.
+  for (const item of map.pins.filter(pin => pin.videos?.length)) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
   for (const item of map.pins.filter(pin => ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
     assert.ok((item.videos?.length ?? 0) >= 2, `${item.id} has 2+ videos`);
   }
@@ -217,4 +218,44 @@ test("map-level videos[]: pins may cite videos outside the catalog", async () =>
   assert.deepEqual(Object.keys(withOwnVideos(parsed, {})), ["ddddddddddd"]);
   const catalogCopy = { ...mapOwnVideos(parsed).ddddddddddd, title: "From catalog" };
   assert.equal(withOwnVideos(parsed, { ddddddddddd: catalogCopy }).ddddddddddd.title, "From catalog", "catalog wins");
+});
+
+test("146-地圖v3: category filter, related pins, video ranking and language keys", async () => {
+  const { toggleCategory, rankPinVideos, videoLanguage } = await import("../src/lib/interactive-map.ts");
+  // Empty selection = all; first click narrows to that layer; more clicks add/remove; last removal = all again.
+  let selection: Set<string> = new Set();
+  selection = toggleCategory(selection, "food");
+  assert.deepEqual([...selection], ["food"]);
+  selection = toggleCategory(selection, "labs");
+  assert.deepEqual([...selection].sort(), ["food", "labs"]);
+  selection = toggleCategory(toggleCategory(selection, "food"), "labs");
+  assert.equal(selection.size, 0);
+
+  const info: Record<string, { views?: number; official?: boolean }> = { a: { views: 10 }, b: { views: 900 }, c: { official: true, views: 5 }, d: {} };
+  assert.deepEqual(rankPinVideos([{ id: "a" }, { id: "d" }, { id: "b" }, { id: "c" }], id => info[id]).map(item => item.id), ["c", "b", "a", "d"]);
+  assert.equal(videoLanguage("zh-TW"), "zh");
+  assert.equal(videoLanguage(undefined), "");
+
+  const base = minimal();
+  const map = { ...base, pins: [
+    { ...base.pins[0], related: ["lab-a", "nope", "cafe"], activities: [{ name: { en: "Open mic" } }], links: [{ href: "https://example.com/cafe", label: { en: "Official page" }, official: true }] },
+    ...base.pins.slice(1),
+  ] };
+  const result = validateInteractiveMap(map);
+  assert.ok(result.valid);
+  const messages = result.warnings.map(item => `${item.path}: ${item.message}`);
+  assert.ok(messages.some(text => text.includes("\"nope\" is not a pin id")));
+  assert.ok(messages.some(text => text.includes("cannot relate to itself")));
+  assert.ok(!messages.some(text => text.includes("lab-a")));
+});
+
+test("localizeMap keeps one locale plus en, and every name", async () => {
+  const { localizeMap } = await import("../src/lib/interactive-map.ts");
+  const map = parseInteractiveMap(gtaMap)!;
+  const small = localizeMap(map, "zh-TW");
+  const pin = small.pins.find(item => item.notes?.length)!;
+  assert.deepEqual(Object.keys(pin.notes![0].text).sort(), ["en", "zh-TW"]);
+  assert.deepEqual(pin.name, map.pins.find(item => item.id === pin.id)!.name, "names keep every locale for search");
+  assert.ok(JSON.stringify(small).length < JSON.stringify(map).length * 0.8);
+  assert.ok(parseInteractiveMap(small), "still a valid map");
 });

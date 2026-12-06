@@ -6,7 +6,7 @@ import { isStaticVideoSourceUrl, type VideoAskSectionData, type VideoAskUiLang }
 import { STATIC_VIDEO_CATALOG_FORMAT, containsHan, createStaticVideoSearch, loadStaticVideoHanFold, parseStaticVideoCatalog, pickLocalized, staticVideoSummary, validateStaticVideoCatalog, type StaticVideoCatalog, type StaticVideoResult } from "@/lib/video-ask-static";
 import {
   CATALOG_PAGE_SIZE, CATALOG_QUERY_LIMIT, catalogFilterHints, catalogSort, filterCatalogResults,
-  parseCatalogState, serializeCatalogState, type CatalogSort, type CatalogState,
+  catalogDefaultLang, parseCatalogState, serializeCatalogState, type CatalogSort, type CatalogState,
 } from "@/lib/video-ask-catalog-state";
 import { fill, type VideoAskStrings } from "./video-ask-strings";
 
@@ -75,11 +75,16 @@ export function StaticVideoAskPanel(props: Props) {
 
 function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLang, visitorLocale, typographyActive, floating, active, initialQuery }: Props & { catalog: StaticVideoCatalog }) {
   const categories = useMemo(() => [...catalog.categories].sort((a, b) => b.count - a.count), [catalog]);
-  const options = useMemo(() => ({
-    lang: [...new Set(catalog.videos.map(({ lang }) => lang))].sort(),
-    cat: categories.map(({ code }) => code),
-    videos: new Set(catalog.videos.map(({ id }) => id)),
-  }), [catalog, categories]);
+  const options = useMemo(() => {
+    const lang = [...new Set(catalog.videos.map(({ lang }) => lang))].sort();
+    return {
+      lang,
+      cat: categories.map(({ code }) => code),
+      videos: new Set(catalog.videos.map(({ id }) => id)),
+      // Start on the page's language when the catalog has videos in it.
+      defaultLang: lang.length > 1 ? catalogDefaultLang(visitorLocale, lang) : undefined,
+    };
+  }, [catalog, categories, visitorLocale]);
   const wide = data.mode === "catalog";
   const [state, setState] = useState(() => parseCatalogState(
     new URLSearchParams(initialQuery), namespace, options,
@@ -128,7 +133,7 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
 
   function writeUrl(next: CatalogState, method: "replaceState" | "pushState", openedVideo = false) {
     const url = new URL(window.location.href);
-    url.search = serializeCatalogState(url.searchParams, namespace, next).toString();
+    url.search = serializeCatalogState(url.searchParams, namespace, next, options.defaultLang).toString();
     if (url.href !== window.location.href) {
       const historyState = { ...window.history.state };
       if (openedVideo) historyState[historyKey] = next.videoId;
@@ -234,11 +239,15 @@ function StaticCatalog({ catalog, namespace, data, darkMode, themeColor, t, uiLa
       />
     </div>
   );
-  const languageChoices = options.lang.map(code => (
+  const languageChoices = [
+    <button key="all" type="button" aria-pressed={!state.lang.length} onClick={() => update({ ...state, lang: [] })} className={`${chip} max-w-full break-words`}>
+      {t.catalog.allLanguages} <span className={muted}>{number.format(catalog.videos.length)}</span>
+    </button>,
+    ...options.lang.map(code => (
     <button key={code} type="button" aria-pressed={state.lang.includes(code)} onClick={() => toggle("lang", code)} className={`${chip} max-w-full break-words`}>
       {languageLabel(code)} <span className={muted}>{number.format(catalog.stats.languages[code] ?? 0)}</span>
     </button>
-  ));
+  ))];
   const categoryChoices = categories.map(({ code, count }) => (
     <button key={code} type="button" aria-pressed={state.cat.includes(code)} onClick={() => toggle("cat", code)} className={`${chip} max-w-full break-words`}>
       {labels.get(code)} <span className={muted}>{number.format(count)}</span>
