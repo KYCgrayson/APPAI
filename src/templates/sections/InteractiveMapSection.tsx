@@ -8,6 +8,7 @@ import "./interactive-map.css";
 import {
   categoryColor,
   mapLabelZoom,
+  mapOwnVideos,
   mapText,
   parseInteractiveMap,
   pinMatches,
@@ -118,13 +119,14 @@ async function fetchJson(url: string) {
 async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed?: boolean }> {
   const map = parseInteractiveMap(await fetchJson(url));
   if (!map) throw new Error("invalid map");
-  let videos: Record<string, MapVideo> = {};
   const wanted = new Set(map.pins.flatMap(pinVideoIds));
+  // The map's own videos first; catalog entries replace them below.
+  let videos: Record<string, MapVideo> = Object.fromEntries(Object.entries(mapOwnVideos(map)).filter(([id]) => wanted.has(id)));
   if (map.videoCatalog && wanted.size) {
     try {
       const catalog = parseStaticVideoCatalog(await fetchJson(map.videoCatalog));
-      videos = Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
-        [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang }]));
+      videos = { ...videos, ...Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
+        [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang }])) };
     } catch {
       // Pins still work without their videos; the card says the videos did not load.
       return { map, videos, videosFailed: true };

@@ -375,6 +375,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `title` | locale → string | Shown as the preview image's alt text |
 | `attribution` | `{text, href?}` | Credit shown on the map, e.g. `"Map © Rockstar Games"`. Use images you may publish |
 | `videoCatalog` | URL | A `video-ask-static/1` catalog; pins cite its videos by id |
+| `videos[]` | ≤500 of `{id, title, channel, duration, views?, lang?, embeddable?}` | YouTube videos pins may cite that are not in `videoCatalog` (or with no catalog at all): e.g. a mission walkthrough you found for one pin. `duration` in seconds; `embeddable` defaults to true; the catalog wins when both list an id. Each entry should be cited by some pin |
 | `labelZoom` | number 0–14 | Zoom from which pin names are written on the map (default `image.maxZoom − 1`). Clustering stops at the same zoom. The whole image usually fits at about `maxZoom − 2` |
 | `image.tiles` | URL template | Must contain `{z}`, `{x}`, `{y}`, e.g. `/data/maps/my-map/tiles/{z}/{x}/{y}.webp?v=1`. Tiles are cached for a day: bump `?v=` whenever you regenerate them |
 | `image.width`, `image.height` | integer | Native pixel size (at `maxZoom`) |
@@ -393,8 +394,8 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `pins[].area` | string ≤120 | Place name shown next to the category |
 | `pins[].description` | locale → string | 1–3 sentences in your own words |
 | `pins[].order` | integer | Sort key inside the layer (e.g. story order) |
-| `pins[].videos` | ≤20 of id or `{id, t?, note?}` | Videos from `videoCatalog` that cover exactly this pin, best first. `t` = second where the video starts on this pin (playback and the YouTube link start there); `note` locale → string, one line on why. A long tips video belongs here only with the `t` of its segment on this pin |
-| `pins[].notes` | ≤8 of `{text, video?, t?, href?}` | Key points shown first (aim for 2–4): a heist's loot and payout, how a mission unlocks, where a collectible hides. `text` locale → string. Cite where it is said: `video` (catalog id) + `t` adds a ▶ m:ss button that plays it from there; or `href` for a written source. Lines without either get a warning |
+| `pins[].videos` | ≤20 of id or `{id, t?, note?}` | Videos from `videoCatalog` or `videos[]` that cover exactly this pin, best first. `t` = second where the video starts on this pin (playback and the YouTube link start there); `note` locale → string, one line on why. A long tips video belongs here only with the `t` of its segment on this pin |
+| `pins[].notes` | ≤8 of `{text, video?, t?, href?}` | Key points shown first (aim for 2–4): a heist's loot and payout, how a mission unlocks, where a collectible hides. `text` locale → string. Cite where it is said: `video` (an id from the catalog or `videos[]`) + `t` adds a ▶ m:ss button that plays it from there; or `href` for a written source. Lines without either get a warning |
 | `pins[].query` | string ≤120 | Search phrase for the list view, used only when the pin has no videos |
 | `pins[].href` | URL | Written guide for this pin |
 | `pins[].terms` | string ≤500 | Extra search words (aliases, other spellings) |
