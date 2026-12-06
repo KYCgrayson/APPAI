@@ -94,7 +94,7 @@ test("validator warns about unknown categories, duplicates and missing videos", 
   assert.match(messages, /pins\[3\]\.name: add an "en" name/);
   assert.match(messages, /pins\[3\]\.description/);
   assert.match(messages, /set videoCatalog/);
-  assert.match(messages, /"AAAAAAAAAAA" is not in the video catalog/);
+  assert.match(messages, /"AAAAAAAAAAA" is neither in the video catalog nor in videos\[\]/);
 });
 
 test("pin search matches any locale, category labels and multiple words", () => {
@@ -180,7 +180,7 @@ test("v2 fields: video start seconds, cited notes, overzoom and labelZoom defaul
   const result = validateInteractiveMap(map, new Set(["aaaaaaaaaaa", "bbbbbbbbbbb"]));
   assert.ok(result.valid);
   const messages = result.warnings.map(item => `${item.path}: ${item.message}`);
-  assert.ok(messages.some(text => text.includes("\"ccccccccccc\" is not in the video catalog")), "note videos are checked against the catalog");
+  assert.ok(messages.some(text => text.includes("\"ccccccccccc\" is neither in the video catalog")), "note videos are checked against the catalog");
   assert.ok(messages.some(text => text.startsWith("pins[0].notes[2]") && text.includes("cite")), "uncited note warns");
   assert.ok(messages.some(text => text.startsWith("pins[0].notes[3].t")), "t without video warns");
   assert.equal(messages.filter(text => text.includes("notes[1]")).length, 0, "href counts as a citation");
@@ -194,4 +194,21 @@ test("citedVideos ships videos cited by notes too", () => {
   const base = minimal();
   const map = parseInteractiveMap({ ...base, pins: [{ ...base.pins[0], notes: [{ text: { en: "x" }, video: catalogVideo.id, t: 3 }] }] })!;
   assert.deepEqual(Object.keys(citedVideos(map, gtaCatalog.videos)), [catalogVideo.id]);
+});
+
+test("map-level videos[]: pins may cite videos outside the catalog", async () => {
+  const { withOwnVideos } = await import("../src/lib/hosted-map.ts");
+  const { mapOwnVideos } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const own = { id: "ddddddddddd", title: "Mission walkthrough", channel: "Someone", duration: 600, views: 12345 };
+  const map = { ...base, videos: [own], pins: [{ ...base.pins[0], videos: [{ id: "ddddddddddd", t: 30 }] }] };
+  const parsed = parseInteractiveMap(map)!;
+  assert.equal(parsed.videos![0].embeddable, true, "embeddable defaults to true");
+  assert.equal(mapOwnVideos(parsed).ddddddddddd.thumb, "https://i.ytimg.com/vi/ddddddddddd/hqdefault.jpg");
+  assert.deepEqual(validateInteractiveMap(map, new Set()), { valid: true, errors: [], warnings: [] }, "own videos need no catalog");
+  const unused = validateInteractiveMap({ ...map, videos: [own, { ...own, id: "eeeeeeeeeee" }] });
+  assert.ok(unused.warnings.some(item => item.message.includes("no pin cites \"eeeeeeeeeee\"")));
+  assert.deepEqual(Object.keys(withOwnVideos(parsed, {})), ["ddddddddddd"]);
+  const catalogCopy = { ...mapOwnVideos(parsed).ddddddddddd, title: "From catalog" };
+  assert.equal(withOwnVideos(parsed, { ddddddddddd: catalogCopy }).ddddddddddd.title, "From catalog", "catalog wins");
 });

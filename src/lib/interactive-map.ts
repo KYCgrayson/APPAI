@@ -75,6 +75,16 @@ const pin = z.object({
   terms: z.string().max(500).optional().describe("Extra search words (aliases, other spellings)."),
 });
 
+const ownVideo = z.object({
+  id: youtubeId,
+  title: z.string().min(1).max(300),
+  channel: z.string().max(120).default(""),
+  duration: z.number().int().min(0).max(86400).describe("Length in seconds."),
+  views: z.number().int().min(0).optional().describe("View count when you picked it; shown nowhere, kept for re-ranking."),
+  lang: z.string().max(16).optional(),
+  embeddable: z.boolean().default(true),
+});
+
 export const interactiveMapSchema = z.object({
   format: z.literal(INTERACTIVE_MAP_FORMAT),
   topic: z.string().max(80),
@@ -82,6 +92,7 @@ export const interactiveMapSchema = z.object({
   attribution: z.object({ text: z.string().min(1).max(200), href: link.optional() }).optional()
     .describe("Credit for the map image, shown on the map, e.g. \"Map © Rockstar Games\"."),
   videoCatalog: link.optional().describe("URL of a video-ask-static/1 catalog; pins cite its videos by id."),
+  videos: z.array(ownVideo).max(500).optional().describe("YouTube videos pins may cite that are not in videoCatalog (or when there is no catalog). The catalog wins when both list an id."),
   labelZoom: z.number().min(0).max(14).optional().describe("Zoom from which pin names are written on the map (overlapping names are skipped). Default maxZoom − 1."),
   image,
   categories: z.array(category).min(1).max(MAX_MAP_CATEGORIES),
@@ -101,6 +112,14 @@ export function pinVideos(item: MapPin): MapPinVideo[] {
 /** Every catalog id a pin needs: its videos plus the videos its notes cite. */
 export function pinVideoIds(item: MapPin): string[] {
   return [...pinVideos(item).map(entry => entry.id), ...(item.notes ?? []).flatMap(note => note.video ? [note.video] : [])];
+}
+
+/** The map file's own videos, in the shape pins render (thumbnail and link derived from the id). */
+export function mapOwnVideos(map: InteractiveMap): Record<string, { id: string; title: string; channel: string; thumb: string; url: string; embeddable: boolean; duration: number; lang: string }> {
+  return Object.fromEntries((map.videos ?? []).map(item => [item.id, {
+    id: item.id, title: item.title, channel: item.channel, duration: item.duration, embeddable: item.embeddable, lang: item.lang ?? "",
+    thumb: `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${item.id}`,
+  }]));
 }
 
 /** Zoom from which names are drawn; clustering stops at or before it so each pin can carry its name. */
@@ -131,6 +150,15 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     codes.add(item.code);
     if (!item.labels.en) warnings.push({ path: `categories[${i}].labels`, message: "add an \"en\" label; it is the fallback for other locales" });
   });
+  const own = new Set<string>();
+  (data.videos ?? []).forEach((item, i) => {
+    if (own.has(item.id)) warnings.push({ path: `videos[${i}].id`, message: `duplicate video "${item.id}"` });
+    own.add(item.id);
+  });
+  const cites = new Set(data.pins.flatMap(pinVideoIds));
+  (data.videos ?? []).forEach((item, i) => {
+    if (!cites.has(item.id)) warnings.push({ path: `videos[${i}]`, message: `no pin cites "${item.id}"` });
+  });
   const ids = new Set<string>();
   data.pins.forEach((item, i) => {
     const at = `pins[${i}]`;
@@ -141,10 +169,10 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     if (!item.description || !Object.values(item.description).some(text => text.trim())) {
       warnings.push({ path: `${at}.description`, message: "add a short description; visitors see an empty card" });
     }
-    const cited = pinVideoIds(item);
-    if (cited.length && !data.videoCatalog) warnings.push({ path: `${at}.videos`, message: "set videoCatalog so these ids can be shown" });
+    const cited = pinVideoIds(item).filter(id => !own.has(id));
+    if (cited.length && !data.videoCatalog) warnings.push({ path: `${at}.videos`, message: "set videoCatalog or list these ids in videos[] so they can be shown" });
     if (videoIds) for (const id of new Set(cited)) {
-      if (!videoIds.has(id)) warnings.push({ path: `${at}.videos`, message: `"${id}" is not in the video catalog` });
+      if (!videoIds.has(id)) warnings.push({ path: `${at}.videos`, message: `"${id}" is neither in the video catalog nor in videos[]` });
     }
     (item.notes ?? []).forEach((note, j) => {
       if (note.t !== undefined && !note.video) warnings.push({ path: `${at}.notes[${j}].t`, message: "t needs a video" });

@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open } from "node:fs/promises";
 import { join } from "node:path";
-import { parseInteractiveMap, pinVideoIds, type InteractiveMap } from "./interactive-map.ts";
+import { mapOwnVideos, parseInteractiveMap, pinVideoIds, type InteractiveMap } from "./interactive-map.ts";
 import { loadBundledVideoCatalog } from "./hosted-video-catalog.ts";
 import type { StaticVideo } from "./video-ask-static.ts";
 
@@ -16,6 +16,13 @@ export function compactMapVideo(item: StaticVideo): MapVideo {
 export function citedVideos(map: InteractiveMap, videos: readonly StaticVideo[]): Record<string, MapVideo> {
   const wanted = new Set(map.pins.flatMap(pinVideoIds));
   return Object.fromEntries(videos.filter(item => wanted.has(item.id)).map(item => [item.id, compactMapVideo(item)]));
+}
+
+/** Add the map file's own videos that pins cite; catalog entries win. */
+export function withOwnVideos(map: InteractiveMap, fromCatalog: Record<string, MapVideo>): Record<string, MapVideo> {
+  const wanted = new Set(map.pins.flatMap(pinVideoIds));
+  const own = Object.values(mapOwnVideos(map)).filter(item => wanted.has(item.id) && !fromCatalog[item.id]);
+  return { ...fromCatalog, ...Object.fromEntries(own.map(item => [item.id, item])) };
 }
 
 /**
@@ -36,7 +43,7 @@ export async function loadBundledMap(url: unknown): Promise<{ map: InteractiveMa
     }
     if (!map) return;
     const catalog = map.videoCatalog ? await loadBundledVideoCatalog(map.videoCatalog) : undefined;
-    return { map, videos: catalog ? citedVideos(map, catalog.videos) : {} };
+    return { map, videos: withOwnVideos(map, catalog ? citedVideos(map, catalog.videos) : {}) };
   } catch {
     return undefined;
   }
