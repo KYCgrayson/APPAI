@@ -141,15 +141,6 @@
       "embeddable": true
     },
     {
-      "id": "UzyhegrG_38",
-      "title": "#40 GTA 6 Story Mode - Afternoon Delight (Full Walkthrough)",
-      "channel": "Game Time Live",
-      "duration": 729,
-      "views": 45139,
-      "lang": "en",
-      "embeddable": true
-    },
-    {
       "id": "oSLCBTSaaiU",
       "title": "GTA 6 - Part 10 - Welcome To Vice City",
       "channel": "Hollow",
@@ -551,6 +542,24 @@
       "channel": "Swiss001",
       "duration": 981,
       "views": 261978,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "n5e0dgTUJ-s",
+      "title": "GTA 6 - Part 13 - The Delights Heist",
+      "channel": "TmarTn2",
+      "duration": 3482,
+      "views": 433905,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "ERtPJiUsN_M",
+      "title": "Where To Find The DRUG MULE KZ-59 ASSAULT RIFLE - Legendary Weapon Variant - GTA 6",
+      "channel": "rly avg DAVE",
+      "duration": 56,
+      "views": 676,
       "lang": "en",
       "embeddable": true
     }
@@ -1158,6 +1167,10 @@
       "query": "chapter 2 robbery tips",
       "videos": [
         {
+          "id": "n5e0dgTUJ-s",
+          "t": 2119
+        },
+        {
           "id": "rkwmcjJmjOI",
           "t": 0
         },
@@ -1166,26 +1179,11 @@
           "t": 0
         },
         {
-          "id": "UzyhegrG_38",
-          "t": 0
-        },
-        {
           "id": "rzbNsTljYZI",
           "t": 700
         }
       ],
       "notes": [
-        {
-          "text": {
-            "en": "Play pool at Delights before starting the mission; afterwards the pool opponent is gone until the club reopens much later.",
-            "zh-TW": "開始任務前先在 Delights 打幾場撞球，任務後對手會消失，要等俱樂部很久之後重開才會回來。",
-            "zh-CN": "开始任务前先在 Delights 打几场台球，任务后对手会消失，要等俱乐部很久之后重开才会回来。",
-            "ja": "ミッションの前にデライツでビリヤードを遊んでおこう。クリア後は、クラブが再開する遥か先まで対戦相手がいなくなる。",
-            "es": "Juega al billar en Delights antes de la misión: después el rival desaparece hasta que el club reabre mucho más tarde."
-          },
-          "video": "rzbNsTljYZI",
-          "t": 705
-        },
         {
           "text": {
             "en": "The mission pays a $10,000 cut to your Buck Me account the next in-game day, which usually gets you past the $15,000 needed to leave Port Gellhorn.",
@@ -1207,6 +1205,17 @@
           },
           "video": "rzbNsTljYZI",
           "t": 703
+        },
+        {
+          "text": {
+            "en": "Play pool at Delights before starting the mission; afterwards the pool opponent is gone until the club reopens much later.",
+            "zh-TW": "開始任務前先在 Delights 打幾場撞球，任務後對手會消失，要等俱樂部很久之後重開才會回來。",
+            "zh-CN": "开始任务前先在 Delights 打几场台球，任务后对手会消失，要等俱乐部很久之后重开才会回来。",
+            "ja": "ミッションの前にデライツでビリヤードを遊んでおこう。クリア後は、クラブが再開する遥か先まで対戦相手がいなくなる。",
+            "es": "Juega al billar en Delights antes de la misión: después el rival desaparece hasta que el club reabre mucho más tarde."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 705
         },
         {
           "video": "rkwmcjJmjOI",
@@ -1950,11 +1959,11 @@
           "video": "aVgzLQSe_40",
           "t": 335,
           "text": {
-            "en": "Your suite is room 701 on the seventh floor of a five-star hotel.",
-            "zh-TW": "你的套房是五星級飯店七樓的 701 號房。",
-            "zh-CN": "你的套房是五星级酒店七楼的 701 号房。",
-            "ja": "あなたのスイートは五つ星ホテル7階の701号室。",
-            "es": "Tu suite es la habitación 701, en la planta siete de un hotel de cinco estrellas."
+            "en": "Your suite is room 701 on the seventh floor.",
+            "zh-TW": "你的套房是七樓的 701 號房。",
+            "zh-CN": "你的套房是七楼的 701 号房。",
+            "ja": "スイートは7階の701号室。",
+            "es": "Tu suite es la habitación 701, en el séptimo piso."
           }
         },
         {
@@ -2207,17 +2216,6 @@
         },
         {
           "video": "nvoYJtvCRUs",
-          "t": 183,
-          "text": {
-            "en": "The biometric reader by the elevators is the only way down to the vault floor; blowing past it would set off the alarm.",
-            "zh-TW": "電梯旁的生物辨識讀取器是通往金庫樓層的唯一路徑；硬闖會觸發警報。",
-            "zh-CN": "电梯旁的生物识别读取器是通往金库楼层的唯一路径；硬闯会触发警报。",
-            "ja": "エレベーター脇の生体認証リーダーが金庫フロアへの唯一のルート。強引に突破すると警報が鳴る。",
-            "es": "El lector biométrico junto a los ascensores es la única vía al piso de la cámara; forzarlo dispararía la alarma."
-          }
-        },
-        {
-          "video": "nvoYJtvCRUs",
           "t": 75,
           "text": {
             "en": "The lobby has heavy camera coverage: about 105 points on this floor alone, so a full override is needed before anything loud.",
@@ -2225,6 +2223,17 @@
             "zh-CN": "大厅的监控覆盖很密，光这一层就有约 105 个监控点，想闹大前得先瘫痪整套系统。",
             "ja": "ロビーは監視が非常に濃く、このフロアだけで約105か所。派手に動く前に全面的な無力化が必要になる。",
             "es": "El vestíbulo está muy vigilado: unos 105 puntos de cobertura solo en esta planta, así que hace falta un control total antes de hacer ruido."
+          }
+        },
+        {
+          "video": "nvoYJtvCRUs",
+          "t": 183,
+          "text": {
+            "en": "The biometric reader by the elevators is the only way down to the vault floor; blowing past it would set off the alarm.",
+            "zh-TW": "電梯旁的生物辨識讀取器是通往金庫樓層的唯一路徑；硬闖會觸發警報。",
+            "zh-CN": "电梯旁的生物识别读取器是通往金库楼层的唯一路径；硬闯会触发警报。",
+            "ja": "エレベーター脇の生体認証リーダーが金庫フロアへの唯一のルート。強引に突破すると警報が鳴る。",
+            "es": "El lector biométrico junto a los ascensores es la única vía al piso de la cámara; forzarlo dispararía la alarma."
           }
         },
         {
@@ -2372,17 +2381,6 @@
         },
         {
           "text": {
-            "en": "Walk in calmly and pull your gun only once inside; if you come in shooting, someone hits a button and the shutters drop.",
-            "zh-TW": "要冷靜走進去、進門後再拔槍；如果一進門就開槍，有人會按下按鈕，鐵捲門落下搶案就泡湯了。",
-            "zh-CN": "要冷静走进去、进门后再拔枪；如果一进门就开枪，有人会按下按钮，卷帘门落下抢案就泡汤了。",
-            "ja": "落ち着いて入店し、入ってから銃を抜くこと。撃ちながら入るとボタンを押されてシャッターが下り、強盗は終わる。",
-            "es": "Entra con calma y saca el arma ya dentro; si entras disparando, alguien pulsa un botón, caen las persianas y se acabó el atraco."
-          },
-          "video": "6gWq2SOqFBA",
-          "t": 1421
-        },
-        {
-          "text": {
             "en": "Set a waypoint on the fence you want before leaving; your partner can sell the loot for you.",
             "zh-TW": "離開前先在想用的銷贓點設定導航點，搭檔可以幫你把贓物賣掉。",
             "zh-CN": "离开前先在想用的销赃点设置导航点，搭档可以帮你把赃物卖掉。",
@@ -2391,6 +2389,17 @@
           },
           "video": "6gWq2SOqFBA",
           "t": 1248
+        },
+        {
+          "text": {
+            "en": "Walk in calmly and pull your gun only once inside; if you come in shooting, someone hits a button and the shutters drop.",
+            "zh-TW": "要冷靜走進去、進門後再拔槍；如果一進門就開槍，有人會按下按鈕，鐵捲門落下搶案就泡湯了。",
+            "zh-CN": "要冷静走进去、进门后再拔枪；如果一进门就开枪，有人会按下按钮，卷帘门落下抢案就泡汤了。",
+            "ja": "落ち着いて入店し、入ってから銃を抜くこと。撃ちながら入るとボタンを押されてシャッターが下り、強盗は終わる。",
+            "es": "Entra con calma y saca el arma ya dentro; si entras disparando, alguien pulsa un botón, caen las persianas y se acabó el atraco."
+          },
+          "video": "6gWq2SOqFBA",
+          "t": 1421
         }
       ]
     },
@@ -2716,17 +2725,6 @@
         },
         {
           "text": {
-            "en": "It is the '97 Penumbra FF with the movie's plate (HAD YOU), no tracker, and $6,750 to register; registering swaps the plate.",
-            "zh-TW": "這是 97 年的 Penumbra FF，車牌就是電影裡的 HAD YOU，沒有追蹤器、登記費用 6,750 美元；登記後車牌會被換掉。",
-            "zh-CN": "这是 97 年的 Penumbra FF，车牌就是电影里的 HAD YOU，没有追踪器、登记费用 6,750 美元；登记后车牌会被换掉。",
-            "ja": "97年式ペヌンブラFFで、ナンバーは映画と同じ HAD YOU。トラッカーなし、登録費用は6,750ドルで、登録するとナンバーは変わる。",
-            "es": "Es el Penumbra FF del 97 con la matrícula de la película (HAD YOU), sin rastreador y con 6.750 $ de registro; al registrarlo cambia la matrícula."
-          },
-          "video": "_ij9mpMHB2A",
-          "t": 88
-        },
-        {
-          "text": {
             "en": "Wait until Chapter 2 (after Scooter Bros unlocks) to take it so you can register it and call it to you.",
             "zh-TW": "建議到第 2 章（解鎖 Scooter Bros 之後）再來開走，這樣才能登記並隨時叫車。",
             "zh-CN": "建议到第 2 章（解锁 Scooter Bros 之后）再来开走，这样才能登记并随时叫车。",
@@ -2735,6 +2733,17 @@
           },
           "video": "g6pNfpij-JE",
           "t": 52
+        },
+        {
+          "text": {
+            "en": "It is the '97 Penumbra FF with the movie's plate (HAD YOU), no tracker, and $6,750 to register; registering swaps the plate.",
+            "zh-TW": "這是 97 年的 Penumbra FF，車牌就是電影裡的 HAD YOU，沒有追蹤器、登記費用 6,750 美元；登記後車牌會被換掉。",
+            "zh-CN": "这是 97 年的 Penumbra FF，车牌就是电影里的 HAD YOU，没有追踪器、登记费用 6,750 美元；登记后车牌会被换掉。",
+            "ja": "97年式ペヌンブラFFで、ナンバーは映画と同じ HAD YOU。トラッカーなし、登録費用は6,750ドルで、登録するとナンバーは変わる。",
+            "es": "Es el Penumbra FF del 97 con la matrícula de la película (HAD YOU), sin rastreador y con 6.750 $ de registro; al registrarlo cambia la matrícula."
+          },
+          "video": "_ij9mpMHB2A",
+          "t": 88
         }
       ]
     },
@@ -2768,17 +2777,6 @@
       "notes": [
         {
           "text": {
-            "en": "An Infernus spawns easily at a house on Starfish Island.",
-            "zh-TW": "Starfish Island 的一間住宅很容易刷出 Infernus。",
-            "zh-CN": "Starfish Island 的一间住宅很容易刷出 Infernus。",
-            "ja": "スターフィッシュ島のある家で、インフェルナスが出現しやすい。",
-            "es": "Un Infernus aparece con facilidad en una casa de Starfish Island."
-          },
-          "video": "FeZgt7pZ7NI",
-          "t": 507
-        },
-        {
-          "text": {
             "en": "Most cars that spawn in Ocean Beach also spawn in Capri, and the Carbon RS spawns most often at a dealership in Ocean Beach or Capri.",
             "zh-TW": "Ocean Beach 會刷出的車大多也會出現在 Capri；Carbon RS 則最常出現在 Ocean Beach 或 Capri 的車行。",
             "zh-CN": "Ocean Beach 会刷出的车大多也会出现在 Capri；Carbon RS 则最常出现在 Ocean Beach 或 Capri 的车行。",
@@ -2787,6 +2785,17 @@
           },
           "video": "FeZgt7pZ7NI",
           "t": 482
+        },
+        {
+          "text": {
+            "en": "An Infernus spawns easily at a house on Starfish Island.",
+            "zh-TW": "Starfish Island 的一間住宅很容易刷出 Infernus。",
+            "zh-CN": "Starfish Island 的一间住宅很容易刷出 Infernus。",
+            "ja": "スターフィッシュ島のある家で、インフェルナスが出現しやすい。",
+            "es": "Un Infernus aparece con facilidad en una casa de Starfish Island."
+          },
+          "video": "FeZgt7pZ7NI",
+          "t": 507
         }
       ]
     },
@@ -3551,6 +3560,10 @@
       "videos": [
         {
           "id": "10sYwUR0ads",
+          "t": 0
+        },
+        {
+          "id": "ERtPJiUsN_M",
           "t": 0
         },
         {
