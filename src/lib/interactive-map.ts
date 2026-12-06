@@ -92,7 +92,7 @@ const ownVideo = z.object({
   title: z.string().min(1).max(300),
   channel: z.string().max(120).default(""),
   duration: z.number().int().min(0).max(86400).describe("Length in seconds."),
-  views: z.number().int().min(0).optional().describe("View count when you picked it; shown nowhere, kept for re-ranking."),
+  views: z.number().int().min(0).optional().describe("View count; cards list videos by it (official first) and show it. Refresh it when you republish."),
   lang: z.string().max(16).optional().describe("Spoken language, e.g. en, zh, ja, es; shown as a badge and used by the language filter."),
   embeddable: z.boolean().default(true),
   official: z.boolean().optional().describe("From the rights holder's own channel; listed first with an Official badge."),
@@ -144,7 +144,9 @@ export function localizeMap(map: InteractiveMap, locale: string): InteractiveMap
   const one = (text: Record<string, string> | undefined) => {
     if (!text) return text;
     const picked = pickLocalized(text, locale);
-    return { ...(picked !== undefined ? { [locale]: picked } : {}), ...(text.en !== undefined ? { en: text.en } : {}) };
+    // No translation for this locale: en alone is the fallback, so don't copy it.
+    const own = picked !== undefined && !(picked === text.en && text[locale] === undefined);
+    return { ...(own ? { [locale]: picked } : {}), ...(text.en !== undefined ? { en: text.en } : {}) };
   };
   const req = (text: Record<string, string>) => one(text) as Record<string, string>;
   return {

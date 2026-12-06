@@ -1095,15 +1095,6 @@
       "embeddable": true
     },
     {
-      "id": "BzG_ieu76V4",
-      "title": "Mount Kalaga National Park - What We Know So Far (GTA 6)",
-      "channel": "Strange Man",
-      "duration": 455,
-      "views": 31276,
-      "lang": "en",
-      "embeddable": true
-    },
-    {
       "id": "TjDL9M-Yg98",
       "title": "Exploring Mount Kalaga National Park In GTA 6",
       "channel": "RDTL",
@@ -1419,15 +1410,6 @@
       "embeddable": true
     },
     {
-      "id": "UMNjbBLTPoU",
-      "title": "GTA 6 MAP - Where Is The Military Base Mile Zero Air Station, Goose Key LOCATION GUIDE TUTORIAL",
-      "channel": "Project Lan",
-      "duration": 95,
-      "views": 912,
-      "lang": "en",
-      "embeddable": true
-    },
-    {
       "id": "BPVAIIrwq8Y",
       "title": "GTA 6 - Mile Zero Air Station (Military Base) exploration",
       "channel": "The Chaoas ",
@@ -1597,6 +1579,71 @@
       "views": 111,
       "lang": "fr",
       "embeddable": true
+    },
+    {
+      "id": "flsUYQyZBgw",
+      "title": "GTA 6: Mount Kalaga",
+      "channel": "SubscribeForTacos",
+      "duration": 1250,
+      "views": 146144,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "9pdykuZlisI",
+      "title": "GTA 6 - Exploring Mount Kalaga - I Found JACK!! (PS5 Gameplay)",
+      "channel": "zWORMz Gaming",
+      "duration": 1625,
+      "views": 69554,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "A-Dr2y0DC48",
+      "title": "Stealing a jet in GTA 6 from mile zero military base is impossible",
+      "channel": "MajesticDrama",
+      "duration": 138,
+      "views": 3159,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "VjIz5GPptrs",
+      "title": "Breaking Into Mile Zero Base for Every GTA 6 Military Vehicle",
+      "channel": "NoobSter Gaming",
+      "duration": 1190,
+      "views": 1234,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Qz_4FcFQKYw",
+      "title": "Tisha Wocka Flea Market | GTA 6 TV Commercial",
+      "channel": "GTA VI Random",
+      "duration": 80,
+      "views": 1145,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "VQRLujxTm3c",
+      "title": "Grand Theft Auto VI Trailer 2",
+      "channel": "Rockstar Games",
+      "duration": 167,
+      "views": 195907604,
+      "lang": "en",
+      "embeddable": true,
+      "official": true
+    },
+    {
+      "id": "QdBZY2fkU-0",
+      "title": "Grand Theft Auto VI Trailer 1",
+      "channel": "Rockstar Games",
+      "duration": 90,
+      "views": 313957692,
+      "lang": "en",
+      "embeddable": true,
+      "official": true
     }
   ],
   "labelZoom": 2,
@@ -3735,6 +3782,19 @@
           },
           "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k"
         }
+      ],
+      "links": [
+        {
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k",
+          "official": true,
+          "label": {
+            "en": "Rockstar video: An Extended Look (YouTube, sign-in for age check)",
+            "zh-TW": "Rockstar 官方影片：An Extended Look（YouTube 需登入確認年齡）",
+            "zh-CN": "Rockstar 官方视频：An Extended Look（YouTube 需登录确认年龄）",
+            "ja": "Rockstar公式動画：An Extended Look（YouTubeで年齢確認のログインが必要）",
+            "es": "Vídeo de Rockstar: An Extended Look (YouTube, requiere iniciar sesión)"
+          }
+        }
       ]
     },
     {
@@ -3912,6 +3972,14 @@
       },
       "query": "vice city map guide",
       "videos": [
+        {
+          "id": "VQRLujxTm3c",
+          "t": 0
+        },
+        {
+          "id": "QdBZY2fkU-0",
+          "t": 0
+        },
         {
           "id": "OsZHHIfqDI0",
           "t": 0
@@ -4265,6 +4333,17 @@
             "es": "Rockstar oficial: Ambrosia (Only in Leonida)"
           },
           "official": true
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k",
+          "official": true,
+          "label": {
+            "en": "Rockstar video: An Extended Look (YouTube, sign-in for age check)",
+            "zh-TW": "Rockstar 官方影片：An Extended Look（YouTube 需登入確認年齡）",
+            "zh-CN": "Rockstar 官方视频：An Extended Look（YouTube 需登录确认年龄）",
+            "ja": "Rockstar公式動画：An Extended Look（YouTubeで年齢確認のログインが必要）",
+            "es": "Vídeo de Rockstar: An Extended Look (YouTube, requiere iniciar sesión)"
+          }
         }
       ]
     },
@@ -5781,11 +5860,11 @@
         },
         {
           "text": {
-            "en": "The targets start at the Calique rooftop bar right behind the van, and they're about twice the size of everyone else, so they're easy to spot.",
-            "zh-TW": "目標一開始在貨車正後方的 Calique 屋頂酒吧，體型比其他人大上一倍，很容易認出來。",
-            "zh-CN": "目标一开始在货车正后方的 Calique 屋顶酒吧，体型比其他人大一倍，很容易认出来。",
+            "en": "The targets start at the Khalique rooftop bar right behind the van, and they're about twice the size of everyone else, so they're easy to spot.",
+            "zh-TW": "目標一開始在貨車正後方的 Khalique 屋頂酒吧，體型比其他人大上一倍，很容易認出來。",
+            "zh-CN": "目标一开始在货车正后方的 Khalique 屋顶酒吧，体型比其他人大一倍，很容易认出来。",
             "ja": "標的は最初、バンのすぐ後ろにあるカリークの屋上バーにいる。体格が周りの倍ほどあるので見つけやすい。",
-            "es": "Los objetivos empiezan en el bar de azotea Calique, justo detrás de la furgoneta, y miden el doble que los demás, así que son fáciles de ver."
+            "es": "Los objetivos empiezan en el bar de azotea Khalique, justo detrás de la furgoneta, y miden el doble que los demás, así que son fáciles de ver."
           },
           "video": "ayIPTlbmtsQ",
           "t": 59
@@ -6342,11 +6421,15 @@
       ],
       "videos": [
         {
-          "id": "xoz-Vaiw1BE",
-          "t": 0
+          "id": "flsUYQyZBgw",
+          "t": 63
         },
         {
-          "id": "BzG_ieu76V4",
+          "id": "9pdykuZlisI",
+          "t": 120
+        },
+        {
+          "id": "xoz-Vaiw1BE",
           "t": 0
         },
         {
@@ -6387,6 +6470,17 @@
           },
           "video": "TjDL9M-Yg98",
           "t": 1920
+        },
+        {
+          "text": {
+            "en": "Cougars roam the park's back country; one player tracks them through the Mount Kalaga woods.",
+            "zh-TW": "國家公園深處有美洲獅出沒，有玩家專門在 Mount Kalaga 林地追蹤牠們。",
+            "zh-CN": "国家公园深处有美洲狮出没，有玩家专门在 Mount Kalaga 林地追踪它们。",
+            "ja": "公園の奥地にはクーガーがいて、マウント・カラガの森で追跡するプレイヤーもいる。",
+            "es": "Por el interior del parque rondan pumas; un jugador los rastrea por los bosques de Mount Kalaga."
+          },
+          "video": "9pdykuZlisI",
+          "t": 21
         }
       ]
     },
@@ -6627,6 +6721,19 @@
           },
           "video": "zpf6p9WqqIM",
           "t": 56
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k",
+          "official": true,
+          "label": {
+            "en": "Rockstar video: An Extended Look (YouTube, sign-in for age check)",
+            "zh-TW": "Rockstar 官方影片：An Extended Look（YouTube 需登入確認年齡）",
+            "zh-CN": "Rockstar 官方视频：An Extended Look（YouTube 需登录确认年龄）",
+            "ja": "Rockstar公式動画：An Extended Look（YouTubeで年齢確認のログインが必要）",
+            "es": "Vídeo de Rockstar: An Extended Look (YouTube, requiere iniciar sesión)"
+          }
         }
       ]
     },
@@ -7296,8 +7403,12 @@
           "t": 0
         },
         {
-          "id": "UMNjbBLTPoU",
+          "id": "A-Dr2y0DC48",
           "t": 0
+        },
+        {
+          "id": "VjIz5GPptrs",
+          "t": 9
         },
         {
           "id": "BPVAIIrwq8Y",
@@ -7975,7 +8086,37 @@
         "zh-CN": "Tisha-Wocka Flea Market 印在 Rockstar 官方 Visit Leonida 海报上。",
         "ja": "Tisha-Wocka Flea Market はRockstar公式「Visit Leonida」ポスターに載っている。",
         "es": "Tisha-Wocka Flea Market aparece en el póster oficial Visit Leonida de Rockstar."
-      }
+      },
+      "videos": [
+        {
+          "id": "Qz_4FcFQKYw",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "Its in-game TV ad pitches it as the place that has everything: hair extensions, IDs, 26-inch rims.",
+            "zh-TW": "遊戲內電視廣告說這裡什麼都有：接髮、證件、26 吋輪框。",
+            "zh-CN": "游戏内电视广告说这里什么都有：接发、证件、26 寸轮毂。",
+            "ja": "ゲーム内のテレビCMでは、エクステからIDや26インチホイールまで何でも揃うと宣伝している。",
+            "es": "Su anuncio de televisión en el juego dice que lo tiene todo: extensiones, identificaciones, llantas de 26 pulgadas."
+          },
+          "video": "Qz_4FcFQKYw",
+          "t": 17
+        },
+        {
+          "text": {
+            "en": "Cash only, with designer knockoffs on sale, per the same ad.",
+            "zh-TW": "同一支廣告說只收現金，還賣名牌仿冒品。",
+            "zh-CN": "同一支广告说只收现金，还卖名牌仿冒品。",
+            "ja": "同じCMによれば現金のみで、ブランドのコピー品も売っている。",
+            "es": "Solo efectivo, y venden imitaciones de marca, según el mismo anuncio."
+          },
+          "video": "Qz_4FcFQKYw",
+          "t": 37
+        }
+      ]
     }
   ]
 }

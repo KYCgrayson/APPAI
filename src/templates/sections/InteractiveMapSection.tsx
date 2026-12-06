@@ -414,6 +414,12 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   useEffect(() => { closeRef.current = closePanel; }, [closePanel]);
 
   const toggle = (code: string) => setOnly(current => toggleCategory(current, code));
+  // A related pin whose layer is filtered out would open with no marker: show all layers first.
+  const openRelated = (id: string) => {
+    const target = map?.pins.find(item => item.id === id);
+    if (target && only.size && !only.has(target.category)) setOnly(new Set());
+    select(id, { fly: true });
+  };
 
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
   const panel = darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white";
@@ -532,7 +538,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
               <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            onOpenPin={id => select(id, { fly: true })} />
+            onOpenPin={openRelated} />
             </div>
           </div>
         )}
@@ -542,7 +548,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
           <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            onOpenPin={id => select(id, { fly: true })} />
+            onOpenPin={openRelated} />
         </HostedSheet>
       )}
     </section>
@@ -578,7 +584,8 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
   const languages = useMemo(() => [...new Set(entries.map(entry => videoLanguage(videos[entry.id].lang)).filter(Boolean))], [entries, videos]);
   const pageLanguage = videoLanguage(locale);
   const [language, setLanguage] = useState(() => languages.includes(pageLanguage) ? pageLanguage : "");
-  const shown = language ? entries.filter(entry => videoLanguage(videos[entry.id].lang) === language) : entries;
+  // Official videos stay visible whatever the language filter says.
+  const shown = language ? entries.filter(entry => videos[entry.id].official || videoLanguage(videos[entry.id].lang) === language) : entries;
   const related = (pin.related ?? []).map(id => map.pins.find(item => item.id === id)).filter((item): item is MapPin => !!item);
   const links = [...(pin.links ?? [])].sort((a, b) => Number(!!b.official) - Number(!!a.official));
   const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);
