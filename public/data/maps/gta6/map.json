@@ -1644,6 +1644,15 @@
       "lang": "en",
       "embeddable": true,
       "official": true
+    },
+    {
+      "id": "EDfkvvpSACs",
+      "title": "GTA 6 - Crosstown Traffic (Meet Raul) - Full Walkthrough",
+      "channel": "Trophy Tom",
+      "duration": 700,
+      "views": 27978,
+      "lang": "en",
+      "embeddable": true
     }
   ],
   "labelZoom": 2,
@@ -8117,6 +8126,2107 @@
           "t": 37
         }
       ]
+    },
+    {
+      "id": "prologue",
+      "category": "main-story",
+      "name": {
+        "en": "Prologue",
+        "zh-TW": "序章",
+        "zh-CN": "Prologue",
+        "ja": "Prologue",
+        "es": "Prologue"
+      },
+      "subtitle": {
+        "en": "Prologue",
+        "zh-TW": "序章",
+        "zh-CN": "序章",
+        "ja": "プロローグ",
+        "es": "Prólogo"
+      },
+      "order": 11,
+      "description": {
+        "en": "Prologue story mission; location not yet mapped.",
+        "zh-TW": "序章主線任務；地點尚未標示。",
+        "zh-CN": "序章主线任务；地点尚未标注。",
+        "ja": "プロローグのメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del prólogo; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "8oBk9CMZ4qk",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "In this full playthrough the Prologue runs from the start to about 17:13, where Gone Fishing begins.",
+            "zh-TW": "這支完整通關影片裡，序章從開頭播到約 17:13，之後才接上〈Gone Fishing〉。",
+            "zh-CN": "这支完整通关视频里，序章从开头播到约 17:13，之后才接上《Gone Fishing》。",
+            "ja": "このフル攻略動画では、プロローグは冒頭から約17:13まで続き、その後に Gone Fishing が始まる。",
+            "es": "En este recorrido completo el prólogo dura desde el inicio hasta cerca de 17:13, donde empieza Gone Fishing."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 0
+        },
+        {
+          "text": {
+            "en": "Early on, Lucia calls in from Hamlet Correctional Facility (named in the captions).",
+            "zh-TW": "前段劇情中，露西亞從 Hamlet 教養所打電話出來（字幕有提到設施名稱）。",
+            "zh-CN": "前段剧情中，露西亚从 Hamlet 教养所打电话出来（字幕里提到了设施名称）。",
+            "ja": "序盤、ルシアがハムレット矯正施設から電話をかけてくる（字幕に施設名が出る）。",
+            "es": "Al principio Lucia llama desde el Centro Correccional de Hamlet (el nombre aparece en los subtítulos)."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 269
+        }
+      ]
+    },
+    {
+      "id": "lab-fees",
+      "category": "main-story",
+      "name": {
+        "en": "Lab Fees",
+        "zh-TW": "實驗室費用",
+        "zh-CN": "Lab Fees",
+        "ja": "ラボの経費",
+        "es": "Lab Fees"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1031,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "8oBk9CMZ4qk",
+          "t": 3900
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "This playthrough starts Lab Fees at 1:05:00 (chapter marker in the video).",
+            "zh-TW": "這支通關影片在 1:05:00 開始〈Lab Fees〉（影片章節標記）。",
+            "zh-CN": "这支通关视频在 1:05:00 开始《Lab Fees》（视频章节标记）。",
+            "ja": "この攻略動画では 1:05:00 から Lab Fees が始まる（動画のチャプター表記）。",
+            "es": "En este recorrido Lab Fees empieza en 1:05:00 (marca de capítulo del vídeo)."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 3900
+        },
+        {
+          "text": {
+            "en": "Brian sends Jason to a boutique that is really an acid lab, to collect overdue rent and get the tenant out.",
+            "zh-TW": "布萊恩派傑森去一間其實是迷幻藥實驗室的精品店收欠租，並把房客趕走。",
+            "zh-CN": "布莱恩派杰森去一家其实是迷幻药实验室的精品店收欠租，并把租客赶走。",
+            "ja": "ブライアンはジェイソンを、実は薬物ラボのブティックへ送り、滞納家賃の回収と立ち退きを任せる。",
+            "es": "Brian envía a Jason a una boutique que en realidad es un laboratorio de ácido, a cobrar el alquiler atrasado y sacar al inquilino."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4037
+        },
+        {
+          "text": {
+            "en": "Instead of rent, the tenant hands over his stash from the back room; the captions give the door code as 0420.",
+            "zh-TW": "房客拿不出租金，改把後房的存貨交出來；字幕中給的門鎖密碼是 0420。",
+            "zh-CN": "租客拿不出租金，改把后房的存货交出来；字幕里给的门锁密码是 0420。",
+            "ja": "借主は家賃の代わりに奥の部屋の在庫を差し出す。字幕で聞き取れるドアコードは 0420。",
+            "es": "El inquilino entrega su alijo del cuarto trasero en vez del alquiler; según los subtítulos, el código de la puerta es 0420."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4122
+        },
+        {
+          "text": {
+            "en": "Next stop is the private club next door, where Brian wants the strong box checked.",
+            "zh-TW": "下一站是隔壁的私人俱樂部，布萊恩要你去查看保險箱。",
+            "zh-CN": "下一站是隔壁的私人俱乐部，布莱恩要你去查看保险箱。",
+            "ja": "次は隣の会員制クラブで、ブライアンは金庫の確認を頼んでくる。",
+            "es": "La siguiente parada es el club privado de al lado, donde Brian quiere que revises la caja fuerte."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4215
+        }
+      ]
+    },
+    {
+      "id": "pipework",
+      "category": "main-story",
+      "name": {
+        "en": "Pipework",
+        "zh-TW": "Pipework",
+        "zh-CN": "Pipework",
+        "ja": "パイプ工事",
+        "es": "Pipework"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1041,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "gear-up",
+      "category": "main-story",
+      "name": {
+        "en": "Gear Up",
+        "zh-TW": "整裝待發",
+        "zh-CN": "Gear Up",
+        "ja": "武器調達",
+        "es": "Gear Up"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1051,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "8oBk9CMZ4qk",
+          "t": 4557
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "This playthrough starts Gear Up at 1:15:57 (chapter marker in the video).",
+            "zh-TW": "這支通關影片在 1:15:57 開始〈Gear Up〉（影片章節標記）。",
+            "zh-CN": "这支通关视频在 1:15:57 开始《Gear Up》（视频章节标记）。",
+            "ja": "この攻略動画では 1:15:57 から Gear Up が始まる（動画のチャプター表記）。",
+            "es": "En este recorrido Gear Up empieza en 1:15:57 (marca de capítulo del vídeo)."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4557
+        },
+        {
+          "text": {
+            "en": "Jason visits Andrew's shop to buy a clean weapon; Andrew takes cash and recommends a few options.",
+            "zh-TW": "傑森到安德魯的店買一把乾淨的槍；安德魯收現金，並推薦幾款。",
+            "zh-CN": "杰森到安德鲁的店买一把干净的枪；安德鲁收现金，并推荐几款。",
+            "ja": "ジェイソンはアンドリューの店で足のつかない銃を買う。アンドリューは現金で受け付け、いくつか薦めてくれる。",
+            "es": "Jason visita la tienda de Andrew para comprar un arma limpia; Andrew acepta efectivo y recomienda algunas opciones."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4660
+        }
+      ]
+    },
+    {
+      "id": "just-a-scratch",
+      "category": "main-story",
+      "name": {
+        "en": "Just a Scratch",
+        "zh-TW": "只是小擦傷",
+        "zh-CN": "Just a Scratch",
+        "ja": "ただのかすり傷",
+        "es": "Just a Scratch"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1061,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "8oBk9CMZ4qk",
+          "t": 4390
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "This playthrough starts Just a Scratch at 1:13:10 (chapter marker in the video).",
+            "zh-TW": "這支通關影片在 1:13:10 開始〈Just a Scratch〉（影片章節標記）。",
+            "zh-CN": "这支通关视频在 1:13:10 开始《Just a Scratch》（视频章节标记）。",
+            "ja": "この攻略動画では 1:13:10 から Just a Scratch が始まる（動画のチャプター表記）。",
+            "es": "En este recorrido Just a Scratch empieza en 1:13:10 (marca de capítulo del vídeo)."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4390
+        },
+        {
+          "text": {
+            "en": "A mechanic at Coastal Auto Care looks over Jason's car and hears the worn rod bearings from down the street.",
+            "zh-TW": "沿海汽車保養廠的技師檢查傑森的車，隔著一條街就聽得出連桿軸承磨損。",
+            "zh-CN": "沿海汽车保养厂的技师检查杰森的车，隔着一条街就听得出连杆轴承磨损。",
+            "ja": "コースタル・オートケアの整備士がジェイソンの車を見て、通りの向こうからでもロッドベアリングの傷みが分かると言う。",
+            "es": "Un mecánico de Coastal Auto Care revisa el coche de Jason y oye los cojinetes de biela gastados desde la calle."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4443
+        },
+        {
+          "text": {
+            "en": "He does the repair and a respray at his own cost, and offers to tow cars on Brian's account.",
+            "zh-TW": "他自掏腰包修車並免費重噴漆，還說可以記在布萊恩的帳上幫忙拖車。",
+            "zh-CN": "他自掏腰包修车并免费重喷漆，还说可以记在布莱恩的账上帮忙拖车。",
+            "ja": "修理と再塗装は店持ちで、牽引はブライアンのツケにできると言ってくれる。",
+            "es": "Hace la reparación y un repintado por su cuenta, y ofrece remolcar coches a cargo de la cuenta de Brian."
+          },
+          "video": "8oBk9CMZ4qk",
+          "t": 4545
+        }
+      ]
+    },
+    {
+      "id": "hey-arnold",
+      "category": "main-story",
+      "name": {
+        "en": "Hey Arnold!",
+        "zh-TW": "Hey Arnold!",
+        "zh-CN": "Hey Arnold!",
+        "ja": "ヘイアーノルド！",
+        "es": "Hey Arnold!"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1071,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "3-DB9LLfYTo",
+          "t": 31
+        },
+        {
+          "id": "1YEHOKYVTho",
+          "t": 49
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "When Brian orders you to shoot Arnold, letting him live instead makes him swim away; much later you are wired $10,000 as thanks.",
+            "zh-TW": "布萊恩叫你開槍解決阿諾時，如果改為放他一條生路，他會游走；很久以後你會收到一筆 1 萬美元的匯款當作謝禮。",
+            "zh-CN": "布莱恩叫你开枪解决阿诺时，如果改为放他一条生路，他会游走；很久以后你会收到一笔 1 万美元的汇款作为谢礼。",
+            "ja": "ブライアンに撃てと言われたアーノルドをあえて見逃すと、彼は泳いで逃げる。ずっと後になって、お礼として1万ドルが振り込まれる。",
+            "es": "Si en vez de disparar a Arnold, como ordena Brian, lo dejas vivir, se va nadando; mucho después te transfieren 10 000 dólares como agradecimiento."
+          },
+          "video": "3-DB9LLfYTo",
+          "t": 31
+        },
+        {
+          "text": {
+            "en": "Kenton is introduced during this mission and soon asks you to visit his workplace, which leads to the treasure-diving side income.",
+            "zh-TW": "肯頓在這個任務中登場，之後很快會請你去他的工作地點，進而開啟尋寶潛水賺錢的支線。",
+            "zh-CN": "肯顿在这个任务中登场，之后很快会请你去他的工作地点，进而开启寻宝潜水赚钱的支线。",
+            "ja": "このミッションでケントンと出会い、まもなく職場へ来るよう頼まれる。そこから宝探しダイビングの稼ぎにつながる。",
+            "es": "Kenton aparece en esta misión y pronto te pide que pases por su lugar de trabajo, lo que abre el buceo de tesoros como fuente de dinero."
+          },
+          "video": "1YEHOKYVTho",
+          "t": 49
+        }
+      ]
+    },
+    {
+      "id": "island-dreams",
+      "category": "main-story",
+      "name": {
+        "en": "Island Dreams",
+        "zh-TW": "Island Dreams",
+        "zh-CN": "Island Dreams",
+        "ja": "アイランド・ドリームズ",
+        "es": "Island Dreams"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1081,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "feng-shui",
+      "category": "main-story",
+      "name": {
+        "en": "Feng Shui",
+        "zh-TW": "Feng Shui",
+        "zh-CN": "Feng Shui",
+        "ja": "風水",
+        "es": "Feng Shui"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1091,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "if-the-clothes-fit",
+      "category": "main-story",
+      "name": {
+        "en": "If the Clothes Fit",
+        "zh-TW": "If the Clothes Fit",
+        "zh-CN": "If the Clothes Fit",
+        "ja": "If the Clothes Fit",
+        "es": "If the Clothes Fit"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1101,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "buck-me",
+      "category": "main-story",
+      "name": {
+        "en": "Buck Me",
+        "zh-TW": "Buck Me",
+        "zh-CN": "Buck Me",
+        "ja": "バックミー",
+        "es": "Buck Me"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1121,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "down-to-earth",
+      "category": "main-story",
+      "name": {
+        "en": "Down to Earth",
+        "zh-TW": "Down to Earth",
+        "zh-CN": "Down to Earth",
+        "ja": "Down to Earth",
+        "es": "Down to Earth"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1141,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "day-release",
+      "category": "main-story",
+      "name": {
+        "en": "Day Release",
+        "zh-TW": "Day Release",
+        "zh-CN": "Day Release",
+        "ja": "Day Release",
+        "es": "Day Release"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1151,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "T1vPOG71oHk",
+          "t": 1166
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "This is the first mission you play as Lucia, at the end of Chapter 1 (roughly 6 to 10 hours in).",
+            "zh-TW": "這是你第一次操作露西亞的任務，位在第 1 章尾聲（大約遊玩 6 至 10 小時後）。",
+            "zh-CN": "这是你第一次操作露西亚的任务，位于第 1 章尾声（大约游玩 6 至 10 小时后）。",
+            "ja": "ルシアを初めて操作するミッションで、第1章の終わり（プレイ開始から約6〜10時間後）にある。",
+            "es": "Es la primera misión en la que juegas como Lucia, al final del capítulo 1 (unas 6 a 10 horas de juego)."
+          },
+          "video": "T1vPOG71oHk",
+          "t": 1166
+        },
+        {
+          "text": {
+            "en": "Free switching between Jason and Lucia unlocks much later, and some missions lock you to one character.",
+            "zh-TW": "要很後面才解鎖在傑森與露西亞之間自由切換，而且有些任務會鎖定單一角色。",
+            "zh-CN": "要很后面才解锁在杰森与露西亚之间自由切换，而且有些任务会锁定单一角色。",
+            "ja": "ジェイソンとルシアの自由な切り替えはずっと後で解放され、片方に固定されるミッションもある。",
+            "es": "El cambio libre entre Jason y Lucia se desbloquea mucho más tarde, y algunas misiones te fijan a un personaje."
+          },
+          "video": "T1vPOG71oHk",
+          "t": 1183
+        }
+      ]
+    },
+    {
+      "id": "recalibration",
+      "category": "main-story",
+      "name": {
+        "en": "Recalibration",
+        "zh-TW": "Recalibration",
+        "zh-CN": "Recalibration",
+        "ja": "Recalibration",
+        "es": "Recalibration"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1191,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "home-sweet-home",
+      "category": "main-story",
+      "name": {
+        "en": "Home Sweet Home",
+        "zh-TW": "Home Sweet Home",
+        "zh-CN": "Home Sweet Home",
+        "ja": "愛しの我が家",
+        "es": "Home Sweet Home"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1211,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "discharge-time",
+      "category": "main-story",
+      "name": {
+        "en": "Discharge Time",
+        "zh-TW": "Discharge Time",
+        "zh-CN": "Discharge Time",
+        "ja": "退院時間",
+        "es": "Discharge Time"
+      },
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1221,
+      "description": {
+        "en": "Chapter 1 story mission; location not yet mapped.",
+        "zh-TW": "第 1 章主線任務；地點尚未標示。",
+        "zh-CN": "第 1 章主线任务；地点尚未标注。",
+        "ja": "第1章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 1; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "ambulance-chaser",
+      "category": "main-story",
+      "name": {
+        "en": "Ambulance Chaser",
+        "zh-TW": "Ambulance Chaser",
+        "zh-CN": "Ambulance Chaser",
+        "ja": "Ambulance Chaser",
+        "es": "Ambulance Chaser"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2021,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "moses",
+      "category": "main-story",
+      "name": {
+        "en": "Moses",
+        "zh-TW": "Moses",
+        "zh-CN": "Moses",
+        "ja": "Moses",
+        "es": "Moses"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2051,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "daily-driver",
+      "category": "main-story",
+      "name": {
+        "en": "Daily Driver",
+        "zh-TW": "Daily Driver",
+        "zh-CN": "Daily Driver",
+        "ja": "日常の足",
+        "es": "Daily Driver"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2061,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "rzbNsTljYZI",
+          "t": 325
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "A Moses mission: steal a white '82 Canis Cooler and bring it back to him.",
+            "zh-TW": "摩西的任務：偷一輛白色 82 年款 Canis Cooler 送回給他。",
+            "zh-CN": "摩西的任务：偷一辆白色 82 年款 Canis Cooler 送回给他。",
+            "ja": "モーゼスの依頼で、白い82年式カニス・クーラーを盗んで届ける。",
+            "es": "Misión de Moses: robar un Canis Cooler blanco del 82 y llevárselo."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 327
+        },
+        {
+          "text": {
+            "en": "Finishing it unlocks the Port Gellhorn Station garage for free, and it stays with you into Chapter 3.",
+            "zh-TW": "完成後可免費獲得 Port Gellhorn 車站車庫，並且會保留到第 3 章。",
+            "zh-CN": "完成后可免费获得 Port Gellhorn 车站车库，并且会保留到第 3 章。",
+            "ja": "クリアするとポート・ゲルホーン駅のガレージが無料で手に入り、第3章でも使える。",
+            "es": "Al terminarla obtienes gratis el garaje de la estación de Port Gellhorn, que conservas en el capítulo 3."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 332
+        },
+        {
+          "text": {
+            "en": "Afterwards Moses texts you photos of cars he wants stolen; there are six.",
+            "zh-TW": "之後摩西會傳訊息給你他想要的車款照片，一共六台。",
+            "zh-CN": "之后摩西会发信息给你他想要的车款照片，一共六辆。",
+            "ja": "その後モーゼスが欲しい車の写真を送ってくる。全部で6台。",
+            "es": "Después Moses te envía fotos de coches que quiere; son seis."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 379
+        }
+      ]
+    },
+    {
+      "id": "slam-dunk",
+      "category": "main-story",
+      "name": {
+        "en": "Slam Dunk",
+        "zh-TW": "Slam Dunk",
+        "zh-CN": "Slam Dunk",
+        "ja": "スラムダンク",
+        "es": "Slam Dunk"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2071,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "rzbNsTljYZI",
+          "t": 408
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "After this mission you can drop stolen goods into the trunk of the old car behind Dunk's trailer.",
+            "zh-TW": "完成這個任務後，可以把贓物丟進鄧克拖車後面那輛舊車的後車廂。",
+            "zh-CN": "完成这个任务后，可以把赃物丢进邓克拖车后面那辆旧车的后备箱。",
+            "ja": "このミッションの後は、ダンクのトレーラー裏にある古い車のトランクへ盗品を入れられる。",
+            "es": "Tras esta misión puedes dejar bienes robados en el maletero del coche viejo detrás del remolque de Dunk."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 411
+        },
+        {
+          "text": {
+            "en": "Dunk pays you later through the Buck Me app; one player reported $12,400 from a single drop.",
+            "zh-TW": "鄧克之後會透過 Buck Me 應用程式付款；有玩家回報單次放貨拿到 12,400 美元。",
+            "zh-CN": "邓克之后会通过 Buck Me 应用付款；有玩家反馈单次放货拿到 12,400 美元。",
+            "ja": "ダンクは後でBuck Meアプリ経由で支払う。1回の投函で12,400ドルを得たプレイヤーもいる。",
+            "es": "Dunk paga más tarde por la app Buck Me; un jugador reportó 12 400 dólares en una sola entrega."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 415
+        }
+      ]
+    },
+    {
+      "id": "breakfast-run",
+      "category": "main-story",
+      "name": {
+        "en": "Breakfast Run",
+        "zh-TW": "Breakfast Run",
+        "zh-CN": "Breakfast Run",
+        "ja": "朝飯前",
+        "es": "Breakfast Run"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2081,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "coffee-break",
+      "category": "main-story",
+      "name": {
+        "en": "Coffee Break",
+        "zh-TW": "Coffee Break",
+        "zh-CN": "Coffee Break",
+        "ja": "コーヒーブレイク",
+        "es": "Coffee Break"
+      },
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2091,
+      "description": {
+        "en": "Chapter 2 story mission; location not yet mapped.",
+        "zh-TW": "第 2 章主線任務；地點尚未標示。",
+        "zh-CN": "第 2 章主线任务；地点尚未标注。",
+        "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "rzbNsTljYZI",
+          "t": 515
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "After it, play as Jason and wait for a text from a man called Brett; meeting him alone unlocks a unique hunting rifle (Jason only).",
+            "zh-TW": "完成後用傑森等候一位叫布雷特的人傳訊息；自己去見他可拿到一把獨特獵槍（僅限傑森）。",
+            "zh-CN": "完成后用杰森等候一位叫布雷特的人发信息；自己去见他可拿到一把独特猎枪（仅限杰森）。",
+            "ja": "クリア後はジェイソンでブレットからのメッセージを待ち、一人で会うと固有の狩猟用ライフルがもらえる（ジェイソン専用）。",
+            "es": "Después, juega como Jason y espera un mensaje de un tal Brett; si vas solo a verlo consigues un rifle de caza único (solo Jason)."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 517
+        },
+        {
+          "text": {
+            "en": "A job called Impounded Vehicle appears after it and gets Lucia's car back; do it before leaving Port Gellhorn.",
+            "zh-TW": "之後會出現「Impounded Vehicle」任務，可把露西亞的車領回來；離開 Port Gellhorn 前要先做完。",
+            "zh-CN": "之后会出现“Impounded Vehicle”任务，可把露西亚的车领回来；离开 Port Gellhorn 前要先做完。",
+            "ja": "この後に「Impounded Vehicle」が現れ、ルシアの車を取り戻せる。ポート・ゲルホーンを離れる前に済ませたい。",
+            "es": "Después aparece el trabajo Impounded Vehicle, que recupera el coche de Lucia; hazlo antes de salir de Port Gellhorn."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 647
+        },
+        {
+          "text": {
+            "en": "Free switching between Jason and Lucia is available from here on, so finish the warehouse meeting of the Missing Tourists story first.",
+            "zh-TW": "從這裡開始可以在傑森與露西亞之間自由切換；建議先做完失蹤遊客支線在倉庫的最後會面。",
+            "zh-CN": "从这里开始可以在杰森与露西亚之间自由切换；建议先做完失踪游客支线在仓库的最后会面。",
+            "ja": "ここからジェイソンとルシアを自由に切り替えられる。行方不明の観光客のストーリーは倉庫での最終面会まで済ませたい。",
+            "es": "A partir de aquí puedes cambiar libremente entre Jason y Lucia, así que termina antes la reunión final en el almacén de la historia de los turistas desaparecidos."
+          },
+          "video": "rzbNsTljYZI",
+          "t": 757
+        }
+      ]
+    },
+    {
+      "id": "tyrone",
+      "category": "main-story",
+      "name": {
+        "en": "Tyrone",
+        "zh-TW": "Tyrone",
+        "zh-CN": "Tyrone",
+        "ja": "Tyrone",
+        "es": "Tyrone"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3041,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "here-kitty-kitty",
+      "category": "main-story",
+      "name": {
+        "en": "Here, Kitty Kitty",
+        "zh-TW": "Here, Kitty Kitty",
+        "zh-CN": "Here, Kitty Kitty",
+        "ja": "おいでネコちゃん",
+        "es": "Here, Kitty Kitty"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3051,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "mami-knows-best",
+      "category": "main-story",
+      "name": {
+        "en": "Mami Knows Best",
+        "zh-TW": "Mami Knows Best",
+        "zh-CN": "Mami Knows Best",
+        "ja": "Mami Knows Best",
+        "es": "Mami Knows Best"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3071,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "south-leonida-real-estate",
+      "category": "main-story",
+      "name": {
+        "en": "South Leonida Real Estate",
+        "zh-TW": "South Leonida Real Estate",
+        "zh-CN": "South Leonida Real Estate",
+        "ja": "南レオナイダ不動産",
+        "es": "South Leonida Real Estate"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3081,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "meet-the-heders",
+      "category": "main-story",
+      "name": {
+        "en": "Meet the Heders",
+        "zh-TW": "Meet the Heders",
+        "zh-CN": "Meet the Heders",
+        "ja": "ミート・ザ・へダー夫妻",
+        "es": "Meet the Heders"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3091,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "first-impressions",
+      "category": "main-story",
+      "name": {
+        "en": "First Impressions",
+        "zh-TW": "First Impressions",
+        "zh-CN": "First Impressions",
+        "ja": "第一印象",
+        "es": "First Impressions"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3111,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "crosstown-traffic",
+      "category": "main-story",
+      "name": {
+        "en": "Crosstown Traffic",
+        "zh-TW": "Crosstown Traffic",
+        "zh-CN": "Crosstown Traffic",
+        "ja": "クロスタウン・トラフィック",
+        "es": "Crosstown Traffic"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3121,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      },
+      "videos": [
+        {
+          "id": "EDfkvvpSACs",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "text": {
+            "en": "Lucia and Jason tail a group along the river; stay close to the water to keep eyes on the boats.",
+            "zh-TW": "露西亞與傑森沿著河邊跟蹤一群人；靠近水邊才能盯住船隻。",
+            "zh-CN": "露西亚与杰森沿着河边跟踪一群人；靠近水边才能盯住船只。",
+            "ja": "ルシアとジェイソンは川沿いで一団を尾行する。船を見失わないよう水際に近づいて走る。",
+            "es": "Lucia y Jason siguen a un grupo por el río; mantente cerca del agua para vigilar las lanchas."
+          },
+          "video": "EDfkvvpSACs",
+          "t": 49
+        },
+        {
+          "text": {
+            "en": "The chase later crosses a railway bridge, then takes the left fork of the tracks toward a cement plant.",
+            "zh-TW": "追逐途中會越過一座鐵路橋，接著在岔路走左邊的軌道前往水泥廠。",
+            "zh-CN": "追逐途中会越过一座铁路桥，接着在岔路走左边的轨道前往水泥厂。",
+            "ja": "追跡は鉄道橋を渡り、線路の分岐を左へ進んでセメント工場へ向かう。",
+            "es": "La persecución cruza un puente ferroviario y toma la bifurcación izquierda de las vías hacia una planta de cemento."
+          },
+          "video": "EDfkvvpSACs",
+          "t": 283
+        }
+      ]
+    },
+    {
+      "id": "security-expert",
+      "category": "main-story",
+      "name": {
+        "en": "Security Expert",
+        "zh-TW": "Security Expert",
+        "zh-CN": "Security Expert",
+        "ja": "セキュリティエキスパート",
+        "es": "Security Expert"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3151,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "company-property",
+      "category": "main-story",
+      "name": {
+        "en": "Company Property",
+        "zh-TW": "Company Property",
+        "zh-CN": "Company Property",
+        "ja": "とある会社の所有物",
+        "es": "Company Property"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3171,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "safe-word",
+      "category": "main-story",
+      "name": {
+        "en": "Safe Word",
+        "zh-TW": "Safe Word",
+        "zh-CN": "Safe Word",
+        "ja": "セーフワード",
+        "es": "Safe Word"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3181,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "caught-slipping",
+      "category": "main-story",
+      "name": {
+        "en": "Caught Slipping",
+        "zh-TW": "Caught Slipping",
+        "zh-CN": "Caught Slipping",
+        "ja": "油断",
+        "es": "Caught Slipping"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3201,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "top-billing",
+      "category": "main-story",
+      "name": {
+        "en": "Top Billing",
+        "zh-TW": "Top Billing",
+        "zh-CN": "Top Billing",
+        "ja": "Top Billing",
+        "es": "Top Billing"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3211,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "ride-or-die",
+      "category": "main-story",
+      "name": {
+        "en": "Ride or Die",
+        "zh-TW": "Ride or Die",
+        "zh-CN": "Ride or Die",
+        "ja": "ライド・オア・ダイ",
+        "es": "Ride or Die"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3221,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "cooties",
+      "category": "main-story",
+      "name": {
+        "en": "Cooties",
+        "zh-TW": "Cooties",
+        "zh-CN": "Cooties",
+        "ja": "Cooties",
+        "es": "Cooties"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3231,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "hidden-charges",
+      "category": "main-story",
+      "name": {
+        "en": "Hidden Charges",
+        "zh-TW": "Hidden Charges",
+        "zh-CN": "Hidden Charges",
+        "ja": "Hidden Charges",
+        "es": "Hidden Charges"
+      },
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3241,
+      "description": {
+        "en": "Chapter 3 story mission; location not yet mapped.",
+        "zh-TW": "第 3 章主線任務；地點尚未標示。",
+        "zh-CN": "第 3 章主线任务；地点尚未标注。",
+        "ja": "第3章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 3; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "another-life",
+      "category": "main-story",
+      "name": {
+        "en": "Another Life",
+        "zh-TW": "Another Life",
+        "zh-CN": "Another Life",
+        "ja": "もうひとつの人生",
+        "es": "Another Life"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4021,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "pool-day",
+      "category": "main-story",
+      "name": {
+        "en": "Pool Day",
+        "zh-TW": "Pool Day",
+        "zh-CN": "Pool Day",
+        "ja": "プール日和",
+        "es": "Pool Day"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4031,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "lawyer-up",
+      "category": "main-story",
+      "name": {
+        "en": "Lawyer Up",
+        "zh-TW": "Lawyer Up",
+        "zh-CN": "Lawyer Up",
+        "ja": "弁護士に相談",
+        "es": "Lawyer Up"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4041,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "company-cars",
+      "category": "main-story",
+      "name": {
+        "en": "Company Cars",
+        "zh-TW": "Company Cars",
+        "zh-CN": "Company Cars",
+        "ja": "Company Cars",
+        "es": "Company Cars"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4051,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "party-hard",
+      "category": "main-story",
+      "name": {
+        "en": "Party Hard",
+        "zh-TW": "Party Hard",
+        "zh-CN": "Party Hard",
+        "ja": "パーティーハード",
+        "es": "Party Hard"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4061,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "heavy-lifting",
+      "category": "main-story",
+      "name": {
+        "en": "Heavy Lifting",
+        "zh-TW": "Heavy Lifting",
+        "zh-CN": "Heavy Lifting",
+        "ja": "ヘビーリフティング",
+        "es": "Heavy Lifting"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4071,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "making-gainz",
+      "category": "main-story",
+      "name": {
+        "en": "Making Gainz",
+        "zh-TW": "Making Gainz",
+        "zh-CN": "Making Gainz",
+        "ja": "Making Gainz",
+        "es": "Making Gainz"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4081,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "photo-shoot",
+      "category": "main-story",
+      "name": {
+        "en": "Photo/Shoot",
+        "zh-TW": "Photo/Shoot",
+        "zh-CN": "Photo/Shoot",
+        "ja": "フォト/シューティング",
+        "es": "Photo/Shoot"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4091,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "watch-it",
+      "category": "main-story",
+      "name": {
+        "en": "Watch It",
+        "zh-TW": "Watch It",
+        "zh-CN": "Watch It",
+        "ja": "ウォッチ！",
+        "es": "Watch It"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4101,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "adventures-in-babysitting",
+      "category": "main-story",
+      "name": {
+        "en": "Adventures in Babysitting",
+        "zh-TW": "Adventures in Babysitting",
+        "zh-CN": "Adventures in Babysitting",
+        "ja": "ベビーシッター・アドベンチャー",
+        "es": "Adventures in Babysitting"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4111,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "blood-sweat-and-gear",
+      "category": "main-story",
+      "name": {
+        "en": "Blood Sweat and Gear",
+        "zh-TW": "Blood Sweat and Gear",
+        "zh-CN": "Blood Sweat and Gear",
+        "ja": "Blood Sweat and Gear",
+        "es": "Blood Sweat and Gear"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4121,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "amateur-hour",
+      "category": "main-story",
+      "name": {
+        "en": "Amateur Hour",
+        "zh-TW": "Amateur Hour",
+        "zh-CN": "Amateur Hour",
+        "ja": "Amateur Hour",
+        "es": "Amateur Hour"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4141,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "fresh-evidence",
+      "category": "main-story",
+      "name": {
+        "en": "Fresh Evidence",
+        "zh-TW": "Fresh Evidence",
+        "zh-CN": "Fresh Evidence",
+        "ja": "フレッシュな証拠",
+        "es": "Fresh Evidence"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4161,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "dirty-work",
+      "category": "main-story",
+      "name": {
+        "en": "Dirty Work",
+        "zh-TW": "Dirty Work",
+        "zh-CN": "Dirty Work",
+        "ja": "Dirty Work",
+        "es": "Dirty Work"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4171,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "childs-play",
+      "category": "main-story",
+      "name": {
+        "en": "Child's Play",
+        "zh-TW": "Child's Play",
+        "zh-CN": "Child's Play",
+        "ja": "子どもの遊び",
+        "es": "Child's Play"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4181,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "team-building",
+      "category": "main-story",
+      "name": {
+        "en": "Team Building",
+        "zh-TW": "Team Building",
+        "zh-CN": "Team Building",
+        "ja": "チームビルディング",
+        "es": "Team Building"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4201,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "delivery-method",
+      "category": "main-story",
+      "name": {
+        "en": "Delivery Method",
+        "zh-TW": "Delivery Method",
+        "zh-CN": "Delivery Method",
+        "ja": "配送方法",
+        "es": "Delivery Method"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4221,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "headliners",
+      "category": "main-story",
+      "name": {
+        "en": "Headliners",
+        "zh-TW": "Headliners",
+        "zh-CN": "Headliners",
+        "ja": "ヘッドライナー",
+        "es": "Headliners"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4241,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "sunset",
+      "category": "main-story",
+      "name": {
+        "en": "Sunset",
+        "zh-TW": "Sunset",
+        "zh-CN": "Sunset",
+        "ja": "斜陽",
+        "es": "Sunset"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4261,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "starting-from-zero",
+      "category": "main-story",
+      "name": {
+        "en": "Starting From Zero",
+        "zh-TW": "Starting From Zero",
+        "zh-CN": "Starting From Zero",
+        "ja": "ゼロからのスタート",
+        "es": "Starting From Zero"
+      },
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4271,
+      "description": {
+        "en": "Chapter 4 story mission; location not yet mapped.",
+        "zh-TW": "第 4 章主線任務；地點尚未標示。",
+        "zh-CN": "第 4 章主线任务；地点尚未标注。",
+        "ja": "第4章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 4; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "taking-liberties",
+      "category": "main-story",
+      "name": {
+        "en": "Taking Liberties",
+        "zh-TW": "Taking Liberties",
+        "zh-CN": "Taking Liberties",
+        "ja": "Taking Liberties",
+        "es": "Taking Liberties"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5021,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "vc-baby",
+      "category": "main-story",
+      "name": {
+        "en": "VC Baby",
+        "zh-TW": "VC Baby",
+        "zh-CN": "VC Baby",
+        "ja": "バイスシティ・ベイビー",
+        "es": "VC Baby"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5031,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "doggie-bag",
+      "category": "main-story",
+      "name": {
+        "en": "Doggie Bag",
+        "zh-TW": "Doggie Bag",
+        "zh-CN": "Doggie Bag",
+        "ja": "Doggie Bag",
+        "es": "Doggie Bag"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5041,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "operation-savage-glory",
+      "category": "main-story",
+      "name": {
+        "en": "Operation Savage Glory",
+        "zh-TW": "Operation Savage Glory",
+        "zh-CN": "Operation Savage Glory",
+        "ja": "サベージ・グローリー作戦",
+        "es": "Operation Savage Glory"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5051,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "honest-abe",
+      "category": "main-story",
+      "name": {
+        "en": "Honest Abe",
+        "zh-TW": "Honest Abe",
+        "zh-CN": "Honest Abe",
+        "ja": "嘘偽りなきエイブ",
+        "es": "Honest Abe"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5061,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "protective-custody",
+      "category": "main-story",
+      "name": {
+        "en": "Protective Custody",
+        "zh-TW": "Protective Custody",
+        "zh-CN": "Protective Custody",
+        "ja": "身柄の保護",
+        "es": "Protective Custody"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5071,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "the-end-of-the-road",
+      "category": "main-story",
+      "name": {
+        "en": "The End of the Road",
+        "zh-TW": "The End of the Road",
+        "zh-CN": "The End of the Road",
+        "ja": "道の果て",
+        "es": "The End of the Road"
+      },
+      "subtitle": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      },
+      "order": 5081,
+      "description": {
+        "en": "Chapter 5 story mission; location not yet mapped.",
+        "zh-TW": "第 5 章主線任務；地點尚未標示。",
+        "zh-CN": "第 5 章主线任务；地点尚未标注。",
+        "ja": "第5章のメインミッション。場所はまだ地図に載せていない。",
+        "es": "Misión principal del capítulo 5; ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "gellhorns-missing-tourists",
+      "category": "side-missions",
+      "name": {
+        "en": "Gellhorn's Missing Tourists",
+        "zh-TW": "Gellhorn's Missing Tourists",
+        "zh-CN": "Gellhorn's Missing Tourists",
+        "ja": "Gellhorn's Missing Tourists",
+        "es": "Gellhorn's Missing Tourists"
+      },
+      "subtitle": {
+        "en": "Stranger mission",
+        "zh-TW": "路人任務",
+        "zh-CN": "路人任务",
+        "ja": "ストレンジャー任務",
+        "es": "Misión de extraño"
+      },
+      "order": 6011,
+      "description": {
+        "en": "Stranger side mission (Alvan West); location not yet mapped.",
+        "zh-TW": "路人支線任務（Alvan West）；地點尚未標示。",
+        "zh-CN": "路人支线任务（Alvan West）；地点尚未标注。",
+        "ja": "ストレンジャーのサイドミッション（Alvan West）。場所はまだ地図に載せていない。",
+        "es": "Misión secundaria de extraño (Alvan West); ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "missing-person",
+      "category": "side-missions",
+      "name": {
+        "en": "Missing Person",
+        "zh-TW": "Missing Person",
+        "zh-CN": "Missing Person",
+        "ja": "Missing Person",
+        "es": "Missing Person"
+      },
+      "subtitle": {
+        "en": "Stranger mission",
+        "zh-TW": "路人任務",
+        "zh-CN": "路人任务",
+        "ja": "ストレンジャー任務",
+        "es": "Misión de extraño"
+      },
+      "order": 6021,
+      "description": {
+        "en": "Stranger side mission (Alvan West); location not yet mapped.",
+        "zh-TW": "路人支線任務（Alvan West）；地點尚未標示。",
+        "zh-CN": "路人支线任务（Alvan West）；地点尚未标注。",
+        "ja": "ストレンジャーのサイドミッション（Alvan West）。場所はまだ地図に載せていない。",
+        "es": "Misión secundaria de extraño (Alvan West); ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "bring-out-the-chimp",
+      "category": "side-missions",
+      "name": {
+        "en": "Bring Out the Chimp",
+        "zh-TW": "Bring Out the Chimp",
+        "zh-CN": "Bring Out the Chimp",
+        "ja": "Bring Out the Chimp",
+        "es": "Bring Out the Chimp"
+      },
+      "subtitle": {
+        "en": "Stranger mission",
+        "zh-TW": "路人任務",
+        "zh-CN": "路人任务",
+        "ja": "ストレンジャー任務",
+        "es": "Misión de extraño"
+      },
+      "order": 6031,
+      "description": {
+        "en": "Stranger side mission (Dodos Rising!); location not yet mapped.",
+        "zh-TW": "路人支線任務（Dodos Rising!）；地點尚未標示。",
+        "zh-CN": "路人支线任务（Dodos Rising!）；地点尚未标注。",
+        "ja": "ストレンジャーのサイドミッション（Dodos Rising!）。場所はまだ地図に載せていない。",
+        "es": "Misión secundaria de extraño (Dodos Rising!); ubicación aún sin marcar en el mapa."
+      }
+    },
+    {
+      "id": "twin-flames",
+      "category": "side-missions",
+      "name": {
+        "en": "Twin Flames",
+        "zh-TW": "Twin Flames",
+        "zh-CN": "Twin Flames",
+        "ja": "Twin Flames",
+        "es": "Twin Flames"
+      },
+      "subtitle": {
+        "en": "Stranger mission",
+        "zh-TW": "路人任務",
+        "zh-CN": "路人任务",
+        "ja": "ストレンジャー任務",
+        "es": "Misión de extraño"
+      },
+      "order": 6041,
+      "description": {
+        "en": "Stranger side mission (Dodos Rising!); location not yet mapped.",
+        "zh-TW": "路人支線任務（Dodos Rising!）；地點尚未標示。",
+        "zh-CN": "路人支线任务（Dodos Rising!）；地点尚未标注。",
+        "ja": "ストレンジャーのサイドミッション（Dodos Rising!）。場所はまだ地図に載せていない。",
+        "es": "Misión secundaria de extraño (Dodos Rising!); ubicación aún sin marcar en el mapa."
+      }
     }
   ]
 }

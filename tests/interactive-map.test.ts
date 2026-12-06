@@ -51,7 +51,8 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   // (Bricked Up: YouTube had only one walkthrough covering it on 2026-12-06).
   // 146-地圖v3: pins with videos carry 2–4 notes; a pin with no video yet may have none.
   for (const item of map.pins.filter(pin => pin.videos?.length)) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
-  for (const item of map.pins.filter(pin => ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
+  // Entries without x/y ("no location yet", 146-任務清單) carry videos only where some exist.
+  for (const item of map.pins.filter(pin => pin.x !== undefined && ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
     assert.ok((item.videos?.length ?? 0) >= 2, `${item.id} has 2+ videos`);
   }
   for (const item of map.pins) for (const locale of ["en", "zh-TW", "zh-CN", "ja", "es"]) {
