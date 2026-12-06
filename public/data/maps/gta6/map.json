@@ -10936,12 +10936,11 @@
     {
       "id": "hit-thrillbilly-mud-club",
       "category": "heists",
-      "x": 48.4,
-      "y": 31.0,
-      "approximate": true,
+      "x": 48.2,
+      "y": 30.8,
       "shape": {
         "type": "circle",
-        "radius": 1.5
+        "radius": 1.2
       },
       "name": {
         "en": "Thrillbilly Mud Club robbery",
@@ -10959,11 +10958,11 @@
         "es": "Capítulo 2"
       },
       "description": {
-        "en": "The third of Lucia's three Chapter 2 robbery targets, at the Thrillbilly Mud Club in Ambrosia. No gta.wiki mission entry; the exact building is not known.",
-        "zh-TW": "Lucia 在第 2 章給的三個搶劫目標之三，位在 Ambrosia 的 Thrillbilly Mud Club。gta.wiki 沒有任務條目，確切建築不明。",
-        "zh-CN": "Lucia 在第 2 章给的三个抢劫目标之三，位在 Ambrosia 的 Thrillbilly Mud Club。gta.wiki 没有任务条目，确切建筑不明。",
-        "ja": "第2章で Lucia が示す3つの強盗先のひとつで、Ambrosia の Thrillbilly Mud Club。gta.wiki にミッション項目はなく、正確な建物は不明。",
-        "es": "El tercero de los tres objetivos de robo que ofrece Lucia en el capítulo 2, en el Thrillbilly Mud Club de Ambrosia. Sin entrada de misión en gta.wiki; no se sabe el edificio exacto."
+        "en": "The third of Lucia's three Chapter 2 robbery targets, at the Thrillbilly Mud Club in Ambrosia. No gta.wiki mission entry.",
+        "zh-TW": "Lucia 在第 2 章給的三個搶劫目標之三，位在 Ambrosia 的 Thrillbilly Mud Club。gta.wiki 沒有任務條目。",
+        "zh-CN": "Lucia 在第 2 章给的三个抢劫目标之三，位在 Ambrosia 的 Thrillbilly Mud Club。gta.wiki 没有任务条目。",
+        "ja": "第2章で Lucia が示す3つの強盗先のひとつで、Ambrosia の Thrillbilly Mud Club。gta.wiki にミッション項目はない。",
+        "es": "El tercero de los tres objetivos de robo que ofrece Lucia en el capítulo 2, en el Thrillbilly Mud Club de Ambrosia. Sin entrada de misión en gta.wiki."
       },
       "order": 2225,
       "chapter": "chapter-2",
@@ -10979,9 +10978,9 @@
         },
         {
           "text": {
-            "en": "The robbery itself happens at the Thrillbilly Mud Club; its exact building is not known.",
-            "zh-TW": "搶劫就發生在 Thrillbilly Mud Club；確切建築不明。",
-            "zh-CN": "抢劫就发生在 Thrillbilly Mud Club；确切建筑不明。"
+            "en": "The robbery happens at the Thrillbilly Mud Club, which Rockstar's map prints inside its off-road track complex north-west of Ambrosia.",
+            "zh-TW": "搶劫就發生在 Thrillbilly Mud Club；Rockstar 地圖把它印在 Ambrosia 西北邊的越野賽道園區裡。",
+            "zh-CN": "抢劫就发生在 Thrillbilly Mud Club；Rockstar 地图把它印在 Ambrosia 西北边的越野赛道园区里。"
           },
           "video": "rzbNsTljYZI",
           "t": 239
