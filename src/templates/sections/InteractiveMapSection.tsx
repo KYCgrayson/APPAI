@@ -622,7 +622,7 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
           {links.map(item => (
             <li key={item.href}>
               <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-2 focus-visible:outline-2">
-                {item.official && <span className="rounded bg-gray-900 px-1.5 py-0.5 text-xs font-semibold text-white no-underline">{t.official}</span>}
+                {item.official && <span className="shrink-0 whitespace-nowrap rounded bg-gray-900 px-1.5 py-0.5 text-xs font-semibold text-white no-underline">{t.official}</span>}
                 {mapText(item.label, locale)} <span aria-hidden="true">↗</span>
               </a>
             </li>
