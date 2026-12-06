@@ -670,7 +670,7 @@
         "ja": "第1章",
         "es": "Capítulo 1"
       },
-      "order": 100,
+      "order": 1000,
       "description": {
         "en": "Jason and Cal go out on a boat to help Donnie after a smuggling run falls apart. The job ends with a sneaky rescue in Kingfisher territory.",
         "zh-TW": "Jason 與 Cal 出海接應 Donnie，因為一趟走私行動出了差錯。任務最後要潛入 Kingfishers 的地盤把人救出來。",
@@ -764,7 +764,7 @@
         "ja": "第1章",
         "es": "Capítulo 1"
       },
-      "order": 101,
+      "order": 1010,
       "description": {
         "en": "Jason recovers a payment hidden in a stolen car at the Hamlet impound, then drops it off at Brian's storage unit. A Pay 'n' Spray is part of the run.",
         "zh-TW": "Jason 到 Hamlet 的扣押場，取回藏在贓車裡的款項，再送到 Brian 的倉庫。途中還會用到 Pay 'n' Spray 修車廠。",
@@ -843,7 +843,7 @@
         "ja": "第1章",
         "es": "Capítulo 1"
       },
-      "order": 102,
+      "order": 1020,
       "description": {
         "en": "After Donnie's death, Jason has to make Donnie's trailer look as if its owner simply skipped town.",
         "zh-TW": "Donnie 死後，Jason 得把他的拖車佈置成屋主只是自己離開小鎮的樣子。",
@@ -915,7 +915,7 @@
         "ja": "第1章",
         "es": "Capítulo 1"
       },
-      "order": 103,
+      "order": 1030,
       "description": {
         "en": "A plane delivery runs smoothly until Donnie makes an unscheduled sale to a biker gang. The meeting does not go the way he planned.",
         "zh-TW": "一趟飛機運送原本很順利，直到 Donnie 擅自把貨賣給飛車黨，場面就失控了。",
@@ -994,7 +994,7 @@
         "ja": "第1章",
         "es": "Capítulo 1"
       },
-      "order": 104,
+      "order": 1040,
       "description": {
         "en": "Jason and Lucia try to grab a bag at the Grassrivers Visitor Center, but the heist goes wrong. It is the turning point of Chapter 1.",
         "zh-TW": "Jason 和 Lucia 想在 Grassrivers 遊客中心拿到一只袋子，行動卻出了狀況，這是第一章的轉折點。",
@@ -1073,7 +1073,7 @@
         "ja": "第2章",
         "es": "Capítulo 2"
       },
-      "order": 205,
+      "order": 2050,
       "description": {
         "en": "After fleeing west, the pair holes up in a motel in Port Gellhorn and finally opens the bag they took. Inside they find an old statue and a hard drive.",
         "zh-TW": "兩人往西逃到 Port Gellhorn 的汽車旅館，終於打開搶來的袋子，裡面是一座古老雕像和一顆硬碟。",
@@ -1156,7 +1156,7 @@
         "ja": "第2章",
         "es": "Capítulo 2"
       },
-      "order": 206,
+      "order": 2060,
       "description": {
         "en": "With help from Vicki, Jason and Lucia rob the Delights cabaret on ladies' night.",
         "zh-TW": "在 Vicki 的幫忙下，Jason 與 Lucia 趁女士之夜搶劫 Delights 脫衣舞俱樂部。",
@@ -1250,7 +1250,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 307,
+      "order": 3070,
       "description": {
         "en": "The duo reaches Vice City and meets Dre'Quan and Boobie Ike at Jack of Hearts in Crosstown. They then settle into Dre'Quan's apartment.",
         "zh-TW": "兩人抵達 Vice City，在 Crosstown 的 Jack of Hearts 見到 Dre'Quan 與 Boobie Ike，之後住進 Dre'Quan 的公寓。",
@@ -1318,7 +1318,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 308,
+      "order": 3080,
       "description": {
         "en": "Jason drives Boobie around on his collection rounds through Little Cuba and meets Yasmani.",
         "zh-TW": "Jason 開車載著 Boobie 到 Little Cuba 一帶收錢，並認識了 Yasmani。",
@@ -1401,7 +1401,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 309,
+      "order": 3090,
       "description": {
         "en": "Lucia takes the statue to an antique store in Capri. The appraiser offers his watch as collateral while he assesses it.",
         "zh-TW": "Lucia 帶著雕像到 Capri 的古董店，鑑定師拿出自己的手錶當抵押品。",
@@ -1495,7 +1495,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 310,
+      "order": 3100,
       "description": {
         "en": "Lucia steals a car for Raul in Salton, then delivers it to Randy Kozlov in Balsero.",
         "zh-TW": "Lucia 在 Salton 幫 Raul 偷車，再把車送到 Balsero 交給 Randy Kozlov。",
@@ -1582,7 +1582,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 311,
+      "order": 3110,
       "description": {
         "en": "Working from a base in Stockyard, the crew robs a string of small banks as practice for a much bigger job.",
         "zh-TW": "以 Stockyard 的據點為基地，團隊連續搶劫幾間小銀行，為更大的案子練手。",
@@ -1680,7 +1680,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 312,
+      "order": 3120,
       "description": {
         "en": "Jason and Lucia pick up cocaine from San4San in Rockridge and get caught up in a police raid led by Méndez.",
         "zh-TW": "Jason 與 Lucia 到 Rockridge 向 San4San 取貨（古柯鹼），結果撞上 Méndez 帶隊的警方突襲。",
@@ -1751,7 +1751,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 313,
+      "order": 3130,
       "description": {
         "en": "Using Randy's key cloner, Jason and Lucia steal a high-end car from an apartment building in Ocean Beach.",
         "zh-TW": "Jason 與 Lucia 用 Randy 的鑰匙複製器，從 Ocean Beach 的公寓大樓偷走一輛高級車。",
@@ -1845,7 +1845,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 314,
+      "order": 3140,
       "description": {
         "en": "The pair captures Monty, a cartel enforcer, around Watson Bay and then interrogates him back in Vice City.",
         "zh-TW": "兩人在 Watson Bay 一帶抓住卡特爾打手 Monty，再帶回 Vice City 審問。",
@@ -1924,7 +1924,7 @@
         "ja": "第4章",
         "es": "Capítulo 4"
       },
-      "order": 415,
+      "order": 4150,
       "description": {
         "en": "Chapter 4 begins as the duo moves into a suite at the Y Hotel. Valentina sets up a meeting with the lawyer Abraham Gonzalez.",
         "zh-TW": "第四章一開始，兩人搬進 Y Hotel 的套房，Valentina 安排他們與律師 Abraham Gonzalez 見面。",
@@ -2010,7 +2010,7 @@
         "ja": "第4章",
         "es": "Capítulo 4"
       },
-      "order": 416,
+      "order": 4160,
       "description": {
         "en": "The crew's airport heist at Vice City International Airport turns into a double-cross, ending with a jet crashing into Vice City Bay.",
         "zh-TW": "團隊在 Vice City 國際機場的搶案演變成背叛，最後一架噴射機墜入 Vice City Bay。",
@@ -2096,7 +2096,7 @@
         "ja": "第5章",
         "es": "Capítulo 5"
       },
-      "order": 517,
+      "order": 5170,
       "description": {
         "en": "In Chapter 5 the pair steals back Giorgio's seized cocaine. The route takes them from his penthouse through the coast guard HQ and Mile Zero Air Station.",
         "zh-TW": "第五章中，兩人要奪回被扣押的 Giorgio 的古柯鹼，路線從他的頂樓公寓經海岸防衛隊總部，到 Mile Zero Air Station。",
@@ -2179,7 +2179,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 318,
+      "order": 3180,
       "description": {
         "en": "Jason and Lucia scout the bank, check its security features and meet security expert Nicole Park. It is the groundwork for the big Cartel Heist.",
         "zh-TW": "Jason 與 Lucia 勘查這間銀行、檢查保全設施，並認識保全專家 Nicole Park，為之後的大案做準備。",
@@ -2269,7 +2269,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 319,
+      "order": 3190,
       "description": {
         "en": "Raul's crew robs Sinfrontera National Bank, and the vault is cracked through a cable-routing minigame. Afterwards the team gets an advance and a hotel suite.",
         "zh-TW": "Raul 的團隊搶劫 Sinfrontera National Bank，金庫要靠接線小遊戲才能打開。得手後，團隊拿到預付款和一間飯店套房。",
@@ -2344,7 +2344,7 @@
         "ja": "第2章",
         "es": "Capítulo 2"
       },
-      "order": 220,
+      "order": 2200,
       "description": {
         "en": "An optional Chapter 2 robbery job set at a pawn shop in Port Gellhorn.",
         "zh-TW": "第二章的選擇性搶案，目標是 Port Gellhorn 的一間當鋪。",
@@ -2406,8 +2406,8 @@
     {
       "id": "thrillbilly-mud-club",
       "category": "side-missions",
-      "x": 44,
-      "y": 33.52,
+      "x": 47.8,
+      "y": 30.5,
       "name": {
         "en": "Thrillbilly Mud Club",
         "zh-TW": "Thrillbilly Mud Club",
@@ -2415,7 +2415,7 @@
         "ja": "Thrillbilly Mud Club",
         "es": "Thrillbilly Mud Club"
       },
-      "area": "Frogswater",
+      "area": "Ambrosia",
       "subtitle": {
         "en": "Chapter 2",
         "zh-TW": "第 2 章",
@@ -2423,7 +2423,7 @@
         "ja": "第2章",
         "es": "Capítulo 2"
       },
-      "order": 221,
+      "order": 2210,
       "description": {
         "en": "A mud-racing venue in Kelly County where the optional 'Thrillbillies' stranger missions send you. Guides list several dirt and oval-track races there.",
         "zh-TW": "位於 Kelly County 的泥地競速場，是選擇性任務「Thrillbillies」的舞台，攻略中列有數場泥地與橢圓賽道賽事。",
@@ -2544,6 +2544,9 @@
           "video": "wnm6wB1ZZu8",
           "t": 36
         }
+      ],
+      "related": [
+        "unwanted-attention"
       ]
     },
     {
@@ -2677,6 +2680,25 @@
           },
           "video": "HHKmYPKnn5Y",
           "t": 210
+        }
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Getaway Driver (Extended Look)",
+            "zh-TW": "Getaway Driver (Extended Look)",
+            "zh-CN": "Getaway Driver (Extended Look)",
+            "ja": "Getaway Driver (Extended Look)",
+            "es": "Getaway Driver (Extended Look)"
+          },
+          "text": {
+            "en": "In \"An Extended Look\", Lucia drives Raul Bautista away from a robbery to a getaway van on the Rialto Islands (scene 3, per gta.wiki).",
+            "zh-TW": "「An Extended Look」中，Lucia 載著 Raul Bautista 逃離搶案，前往 Rialto Islands 上的逃亡廂型車（第 3 場，依 gta.wiki）。",
+            "zh-CN": "《An Extended Look》中，Lucia 载着 Raul Bautista 逃离抢案，前往 Rialto Islands 上的逃亡厢型车（第 3 场，依 gta.wiki）。",
+            "ja": "「An Extended Look」で、ルシアがラウル・バウティスタを乗せて強盗現場から逃走し、リアルト諸島の逃走用バンへ向かう（gta.wikiの第3場面）。",
+            "es": "En \"An Extended Look\", Lucia conduce a Raul Bautista tras un robo hasta una furgoneta de huida en las islas Rialto (escena 3 según gta.wiki)."
+          },
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k"
         }
       ]
     },
@@ -2849,6 +2871,85 @@
           "video": "tSCXQF-g4Fs",
           "t": 583
         }
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Tyrone",
+            "zh-TW": "Tyrone",
+            "zh-CN": "Tyrone",
+            "ja": "Tyrone",
+            "es": "Tyrone"
+          },
+          "text": {
+            "en": "Chapter 3 mission that gta.wiki places only at \"Vice City\" (no street-level location), so it has no pin.",
+            "zh-TW": "第 3 章任務，gta.wiki 僅標示「Vice City」（沒有更細的位置），因此沒有釘點。",
+            "zh-CN": "第 3 章任务，gta.wiki 仅标示“Vice City”（没有更细的位置），因此没有钉点。",
+            "ja": "第3章のミッション。gta.wiki は「Vice City」としか記載しておらず、詳細な場所が無いためピン無し。",
+            "es": "Misión del capítulo 3 que gta.wiki ubica solo en \"Vice City\" (sin lugar concreto), por eso no tiene pin."
+          }
+        },
+        {
+          "name": {
+            "en": "Here, Kitty Kitty",
+            "zh-TW": "Here, Kitty Kitty",
+            "zh-CN": "Here, Kitty Kitty",
+            "ja": "Here, Kitty Kitty",
+            "es": "Here, Kitty Kitty"
+          },
+          "text": {
+            "en": "Chapter 3 mission that gta.wiki places only at \"Vice City\" (no street-level location), so it has no pin.",
+            "zh-TW": "第 3 章任務，gta.wiki 僅標示「Vice City」（沒有更細的位置），因此沒有釘點。",
+            "zh-CN": "第 3 章任务，gta.wiki 仅标示“Vice City”（没有更细的位置），因此没有钉点。",
+            "ja": "第3章のミッション。gta.wiki は「Vice City」としか記載しておらず、詳細な場所が無いためピン無し。",
+            "es": "Misión del capítulo 3 que gta.wiki ubica solo en \"Vice City\" (sin lugar concreto), por eso no tiene pin."
+          }
+        },
+        {
+          "name": {
+            "en": "Safe Word",
+            "zh-TW": "Safe Word",
+            "zh-CN": "Safe Word",
+            "ja": "Safe Word",
+            "es": "Safe Word"
+          },
+          "text": {
+            "en": "Chapter 3 mission that gta.wiki places only at \"Vice City\" (no street-level location), so it has no pin.",
+            "zh-TW": "第 3 章任務，gta.wiki 僅標示「Vice City」（沒有更細的位置），因此沒有釘點。",
+            "zh-CN": "第 3 章任务，gta.wiki 仅标示“Vice City”（没有更细的位置），因此没有钉点。",
+            "ja": "第3章のミッション。gta.wiki は「Vice City」としか記載しておらず、詳細な場所が無いためピン無し。",
+            "es": "Misión del capítulo 3 que gta.wiki ubica solo en \"Vice City\" (sin lugar concreto), por eso no tiene pin."
+          }
+        },
+        {
+          "name": {
+            "en": "Hidden Charges",
+            "zh-TW": "Hidden Charges",
+            "zh-CN": "Hidden Charges",
+            "ja": "Hidden Charges",
+            "es": "Hidden Charges"
+          },
+          "text": {
+            "en": "Chapter 3 mission that gta.wiki places only at \"Vice City\" (no street-level location), so it has no pin.",
+            "zh-TW": "第 3 章任務，gta.wiki 僅標示「Vice City」（沒有更細的位置），因此沒有釘點。",
+            "zh-CN": "第 3 章任务，gta.wiki 仅标示“Vice City”（没有更细的位置），因此没有钉点。",
+            "ja": "第3章のミッション。gta.wiki は「Vice City」としか記載しておらず、詳細な場所が無いためピン無し。",
+            "es": "Misión del capítulo 3 que gta.wiki ubica solo en \"Vice City\" (sin lugar concreto), por eso no tiene pin."
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/vice-city",
+          "label": {
+            "en": "Rockstar: Vice City (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Vice City（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Vice City（Only in Leonida）",
+            "ja": "Rockstar公式：Vice City（Only in Leonida）",
+            "es": "Rockstar oficial: Vice City (Only in Leonida)"
+          },
+          "official": true
+        }
       ]
     },
     {
@@ -2935,6 +3036,12 @@
             "es": "Los aviones comerciales llevan un localizador que envía tu posición a la policía, así que robar uno te da enseguida cuatro estrellas y cazas en tu contra."
           }
         }
+      ],
+      "related": [
+        "vcia-takedown",
+        "too-much-baggage",
+        "power-play",
+        "fully-catered"
       ]
     },
     {
@@ -2986,6 +3093,41 @@
           },
           "video": "rzbNsTljYZI",
           "t": 309
+        }
+      ],
+      "related": [
+        "thrillbilly-mud-club"
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Red Tulip theft (Extended Look)",
+            "zh-TW": "Red Tulip theft (Extended Look)",
+            "zh-CN": "Red Tulip theft (Extended Look)",
+            "ja": "Red Tulip theft (Extended Look)",
+            "es": "Red Tulip theft (Extended Look)"
+          },
+          "text": {
+            "en": "In Rockstar's \"An Extended Look\" video, Jason and Lucia steal a red Tulip in Ambrosia (about 6:00, per gta.wiki's scene list).",
+            "zh-TW": "Rockstar「An Extended Look」影片中，Jason 與 Lucia 在 Ambrosia 偷走一輛紅色 Tulip（約 6:00，依 gta.wiki 場景列表）。",
+            "zh-CN": "Rockstar《An Extended Look》视频中，Jason 与 Lucia 在 Ambrosia 偷走一辆红色 Tulip（约 6:00，依 gta.wiki 场景列表）。",
+            "ja": "Rockstar公式「An Extended Look」で、ジェイソンとルシアがアンブロシアで赤いチューリップを盗む（gta.wikiの場面表で約6:00）。",
+            "es": "En el vídeo oficial \"An Extended Look\", Jason y Lucia roban un Tulip rojo en Ambrosia (hacia el 6:00 según gta.wiki)."
+          },
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k&t=360s"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/ambrosia",
+          "label": {
+            "en": "Rockstar: Ambrosia (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Ambrosia（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Ambrosia（Only in Leonida）",
+            "ja": "Rockstar公式：Ambrosia（Only in Leonida）",
+            "es": "Rockstar oficial: Ambrosia (Only in Leonida)"
+          },
+          "official": true
         }
       ]
     },
@@ -3065,7 +3207,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 315,
+      "order": 3150,
       "description": {
         "en": "Meet Yasmani first, then take her jewelry-store job in Little Cuba; she offers three stores to choose from.",
         "zh-TW": "先認識 Yasmani，再到 Little Cuba 接她的珠寶店任務；她會給你三間店挑選。",
@@ -3140,7 +3282,7 @@
         "ja": "第3章",
         "es": "Capítulo 3"
       },
-      "order": 316,
+      "order": 3160,
       "description": {
         "en": "An invitation to Yago's street races in Salton arrives about halfway through the main story; there are four stages.",
         "zh-TW": "主線進行到一半會收到 Yago 的街頭賽車邀請，地點在 Salton，共四個階段。",
@@ -3234,7 +3376,7 @@
         "ja": "第2章",
         "es": "Capítulo 2"
       },
-      "order": 222,
+      "order": 2220,
       "description": {
         "en": "One of the three robbery targets Lucia offers in Chapter 2: the bowling alley, the pawn shop or the mud club.",
         "zh-TW": "第 2 章 Lucia 提供的三個搶劫目標之一：保齡球館、當鋪、泥地俱樂部。",
@@ -3391,6 +3533,24 @@
           },
           "video": "rzbNsTljYZI",
           "t": 325
+        }
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Daily Driver",
+            "zh-TW": "Daily Driver",
+            "zh-CN": "Daily Driver",
+            "ja": "Daily Driver",
+            "es": "Daily Driver"
+          },
+          "text": {
+            "en": "Moses' car-list mission (rzbNsTljYZI@327); gta.wiki lists it with no location, Moses is in Port Gellhorn.",
+            "zh-TW": "Moses 的車輛清單任務（rzbNsTljYZI@327）；gta.wiki 未列地點，Moses 位於 Port Gellhorn。",
+            "zh-CN": "Moses 的车辆清单任务（rzbNsTljYZI@327）；gta.wiki 未列地点，Moses 位于 Port Gellhorn。",
+            "ja": "モーゼスの車リスト任務（rzbNsTljYZI@327）。gta.wiki に場所の記載は無いが、モーゼスは Port Gellhorn にいる。",
+            "es": "Misión de la lista de coches de Moses (rzbNsTljYZI@327); gta.wiki no da lugar, Moses está en Port Gellhorn."
+          }
         }
       ]
     },
@@ -3621,6 +3781,1173 @@
           }
         }
       ]
+    },
+    {
+      "id": "coming-home",
+      "category": "main-story",
+      "x": 58.2,
+      "y": 84.6,
+      "name": {
+        "en": "Coming Home",
+        "zh-TW": "Coming Home",
+        "zh-CN": "Coming Home",
+        "ja": "Coming Home",
+        "es": "Coming Home"
+      },
+      "area": "Key Lento",
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1013,
+      "description": {
+        "en": "Chapter 1 story mission located at Key Lento per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Key Lento。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 1 章主线任务，据 gta.wiki 位于 Key Lento。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第1章のメインミッションで、gta.wiki によれば舞台は Key Lento。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 1 ubicada en Key Lento según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "clean-up-after-donnie",
+      "category": "main-story",
+      "x": 43.2,
+      "y": 66.4,
+      "name": {
+        "en": "Clean Up After Donnie",
+        "zh-TW": "Clean Up After Donnie",
+        "zh-CN": "Clean Up After Donnie",
+        "ja": "Clean Up After Donnie",
+        "es": "Clean Up After Donnie"
+      },
+      "area": "Grassrivers",
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1016,
+      "description": {
+        "en": "Chapter 1 story mission located at Grassrivers per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Grassrivers。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 1 章主线任务，据 gta.wiki 位于 Grassrivers。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第1章のメインミッションで、gta.wiki によれば舞台は Grassrivers。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 1 ubicada en Grassrivers según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "swamped",
+      "category": "main-story",
+      "x": 46.2,
+      "y": 66.8,
+      "name": {
+        "en": "Swamped",
+        "zh-TW": "Swamped",
+        "zh-CN": "Swamped",
+        "ja": "Swamped",
+        "es": "Swamped"
+      },
+      "area": "Grassrivers",
+      "subtitle": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      },
+      "order": 1035,
+      "description": {
+        "en": "Chapter 1 story mission located at Grassrivers per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Grassrivers。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 1 章主线任务，据 gta.wiki 位于 Grassrivers。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第1章のメインミッションで、gta.wiki によれば舞台は Grassrivers。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 1 ubicada en Grassrivers según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "just-moved-in",
+      "category": "main-story",
+      "x": 28.1,
+      "y": 34.6,
+      "name": {
+        "en": "Just Moved In",
+        "zh-TW": "Just Moved In",
+        "zh-CN": "Just Moved In",
+        "ja": "Just Moved In",
+        "es": "Just Moved In"
+      },
+      "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2053,
+      "description": {
+        "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 2 章主线任务，据 gta.wiki 位于 Port Gellhorn。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第2章のメインミッションで、gta.wiki によれば舞台は Port Gellhorn。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 2 ubicada en Port Gellhorn según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "girls-trip",
+      "category": "main-story",
+      "x": 30.6,
+      "y": 35.9,
+      "name": {
+        "en": "Girls' Trip",
+        "zh-TW": "Girls' Trip",
+        "zh-CN": "Girls' Trip",
+        "ja": "Girls' Trip",
+        "es": "Girls' Trip"
+      },
+      "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2056,
+      "description": {
+        "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 2 章主线任务，据 gta.wiki 位于 Port Gellhorn。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第2章のメインミッションで、gta.wiki によれば舞台は Port Gellhorn。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 2 ubicada en Port Gellhorn según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "checking-out",
+      "category": "main-story",
+      "x": 29.4,
+      "y": 36.5,
+      "name": {
+        "en": "Checking Out",
+        "zh-TW": "Checking Out",
+        "zh-CN": "Checking Out",
+        "ja": "Checking Out",
+        "es": "Checking Out"
+      },
+      "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "order": 2070,
+      "description": {
+        "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 2 章主线任务，据 gta.wiki 位于 Port Gellhorn。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第2章のメインミッションで、gta.wiki によれば舞台は Port Gellhorn。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 2 ubicada en Port Gellhorn según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "dealers-choice",
+      "category": "main-story",
+      "x": 70.2,
+      "y": 49.2,
+      "name": {
+        "en": "Dealer's Choice",
+        "zh-TW": "Dealer's Choice",
+        "zh-CN": "Dealer's Choice",
+        "ja": "Dealer's Choice",
+        "es": "Dealer's Choice"
+      },
+      "area": "Crosstown",
+      "subtitle": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      },
+      "order": 3075,
+      "description": {
+        "en": "Chapter 3 story mission located at Crosstown per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 3 章主線任務，據 gta.wiki 位於 Crosstown。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 3 章主线任务，据 gta.wiki 位于 Crosstown。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第3章のメインミッションで、gta.wiki によれば舞台は Crosstown。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 3 ubicada en Crosstown según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "too-much-baggage",
+      "category": "main-story",
+      "x": 55.7,
+      "y": 58.1,
+      "name": {
+        "en": "Too Much Baggage",
+        "zh-TW": "Too Much Baggage",
+        "zh-CN": "Too Much Baggage",
+        "ja": "Too Much Baggage",
+        "es": "Too Much Baggage"
+      },
+      "area": "VCIA",
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4153,
+      "description": {
+        "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 4 章主线任务，据 gta.wiki 位于 VCIA。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第4章のメインミッションで、gta.wiki によれば舞台は VCIA。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 4 ubicada en VCIA según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "cash-injections",
+      "category": "main-story",
+      "x": 87.8,
+      "y": 52.9,
+      "name": {
+        "en": "Cash Injections",
+        "zh-TW": "Cash Injections",
+        "zh-CN": "Cash Injections",
+        "ja": "Cash Injections",
+        "es": "Cash Injections"
+      },
+      "area": "Ocean Beach",
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4155,
+      "description": {
+        "en": "Chapter 4 story mission located at Ocean Beach per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 Ocean Beach。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 4 章主线任务，据 gta.wiki 位于 Ocean Beach。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第4章のメインミッションで、gta.wiki によれば舞台は Ocean Beach。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 4 ubicada en Ocean Beach según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "power-play",
+      "category": "main-story",
+      "x": 58.8,
+      "y": 56.8,
+      "name": {
+        "en": "Power Play",
+        "zh-TW": "Power Play",
+        "zh-CN": "Power Play",
+        "ja": "Power Play",
+        "es": "Power Play"
+      },
+      "area": "VCIA",
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4157,
+      "description": {
+        "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 4 章主线任务，据 gta.wiki 位于 VCIA。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第4章のメインミッションで、gta.wiki によれば舞台は VCIA。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 4 ubicada en VCIA según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "close-surveillance",
+      "category": "main-story",
+      "x": 89.7,
+      "y": 52.0,
+      "name": {
+        "en": "Close Surveillance",
+        "zh-TW": "Close Surveillance",
+        "zh-CN": "Close Surveillance",
+        "ja": "Close Surveillance",
+        "es": "Close Surveillance"
+      },
+      "area": "Ocean Beach",
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4158,
+      "description": {
+        "en": "Chapter 4 story mission located at Ocean Beach per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 Ocean Beach。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 4 章主线任务，据 gta.wiki 位于 Ocean Beach。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第4章のメインミッションで、gta.wiki によれば舞台は Ocean Beach。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 4 ubicada en Ocean Beach según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "fully-catered",
+      "category": "main-story",
+      "x": 54.2,
+      "y": 59.0,
+      "name": {
+        "en": "Fully Catered",
+        "zh-TW": "Fully Catered",
+        "zh-CN": "Fully Catered",
+        "ja": "Fully Catered",
+        "es": "Fully Catered"
+      },
+      "area": "VCIA",
+      "subtitle": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      },
+      "order": 4159,
+      "description": {
+        "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
+        "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
+        "zh-CN": "第 4 章主线任务，据 gta.wiki 位于 VCIA。目前只有地点有来源，暂无剧情摘要。",
+        "ja": "第4章のメインミッションで、gta.wiki によれば舞台は VCIA。出典があるのは場所のみで、あらすじはまだ無い。",
+        "es": "Misión principal del capítulo 4 ubicada en VCIA según gta.wiki. Solo la ubicación tiene fuente; aún sin resumen de la trama."
+      }
+    },
+    {
+      "id": "sisters-of-the-sea",
+      "category": "side-missions",
+      "x": 74.6,
+      "y": 61.3,
+      "name": {
+        "en": "Sisters of the Sea",
+        "zh-TW": "Sisters of the Sea",
+        "zh-CN": "Sisters of the Sea",
+        "ja": "Sisters of the Sea",
+        "es": "Sisters of the Sea"
+      },
+      "area": "Catalan Key",
+      "description": {
+        "en": "Side mission set at the Catalan Key (Dodos Rising! series). Only the location is sourced here; the Oceanarium label is on Rockstar's poster.",
+        "zh-TW": "發生在 Catalan Key 的支線任務（Dodos Rising! 系列）。目前只有地點有來源；Catalan Key 的標示印在 Rockstar 的海報上。",
+        "zh-CN": "发生在 Catalan Key 的支线任务（Dodos Rising! 系列）。目前只有地点有来源；Catalan Key 的标注印在 Rockstar 的海报上。",
+        "ja": "Catalan Key が舞台のサイドミッション（Dodos Rising! シリーズ）。出典があるのは場所のみ。Catalan Key の表記はRockstar公式ポスターに載っている。",
+        "es": "Misión secundaria ambientada en Catalan Key (serie Dodos Rising!). Solo la ubicación tiene fuente; la etiqueta aparece en el póster de Rockstar."
+      }
+    },
+    {
+      "id": "port-gellhorn",
+      "category": "places",
+      "x": 26.7,
+      "y": 35.7,
+      "name": {
+        "en": "Port Gellhorn",
+        "zh-TW": "Port Gellhorn",
+        "zh-CN": "Port Gellhorn",
+        "ja": "Port Gellhorn",
+        "es": "Port Gellhorn"
+      },
+      "area": "Port Gellhorn",
+      "description": {
+        "en": "Port Gellhorn is printed on Rockstar's official Visit Leonida poster. It is also one of the Explore destinations on Rockstar's official GTA VI site. Missions here: What's in the Bag?, Afternoon Delight, Avery Pawn, Hit Kingpin Bowling, Just Moved In, Girls' Trip, Checking Out, Gellhorn Outfitters (Ammu-Nation), Moses' Car Garage.",
+        "zh-TW": "Port Gellhorn 印在 Rockstar 官方 Visit Leonida 海報上。也是 Rockstar 官方 GTA VI 網站列出的探索地點之一。這裡的任務：袋子裡裝什麼？、午後歡豔、洗劫英佛瑞當鋪、洗劫霸道保齡球館、Just Moved In、Girls' Trip、Checking Out、Gellhorn Outfitters (Ammu-Nation)、Moses' Car Garage。",
+        "zh-CN": "Port Gellhorn 印在 Rockstar 官方 Visit Leonida 海报上。也是 Rockstar 官方 GTA VI 网站列出的探索地点之一。这里的任务：What's in the Bag?、Afternoon Delight、打劫艾弗里当铺、Hit Kingpin Bowling、Just Moved In、Girls' Trip、Checking Out、Gellhorn Outfitters (Ammu-Nation)、Moses' Car Garage。",
+        "ja": "Port Gellhorn はRockstar公式「Visit Leonida」ポスターに載っている。Rockstar公式GTA VIサイトの「Explore」先の一つでもある。ここのミッション：バッグの中身は何だ？、ディライツ狂騒曲、アヴェリー質店を襲え、キングピンボウリングを襲え、Just Moved In、Girls' Trip、Checking Out、Gellhorn Outfitters (Ammu-Nation)、Moses' Car Garage。",
+        "es": "Port Gellhorn aparece en el póster oficial Visit Leonida de Rockstar. También es uno de los destinos \"Explore\" del sitio oficial de GTA VI de Rockstar. Misiones aquí: What's in the Bag?, Afternoon Delight, Avery Pawn, Hit Kingpin Bowling, Just Moved In, Girls' Trip, Checking Out, Gellhorn Outfitters (Ammu-Nation), Moses' Car Garage."
+      },
+      "related": [
+        "whats-in-the-bag",
+        "afternoon-delight",
+        "hit-avery-pawn",
+        "hit-kingpin-bowling",
+        "just-moved-in",
+        "girls-trip",
+        "checking-out",
+        "gellhorn-outfitters",
+        "moses-garage"
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Gellhorn's Missing Tourists",
+            "zh-TW": "Gellhorn's Missing Tourists",
+            "zh-CN": "Gellhorn's Missing Tourists",
+            "ja": "Gellhorn's Missing Tourists",
+            "es": "Gellhorn's Missing Tourists"
+          },
+          "text": {
+            "en": "Side missions that gta.wiki lists under Port Gellhorn only as \"implied\"; no confirmed spot yet.",
+            "zh-TW": "gta.wiki 僅以「隱含」方式把這組支線列在 Port Gellhorn，尚無確切地點。",
+            "zh-CN": "gta.wiki 仅以“隐含”方式把这组支线列在 Port Gellhorn，暂无确切地点。",
+            "ja": "gta.wiki は Port Gellhorn の「暗示」としてのみ記載。具体的な場所は未確認。",
+            "es": "gta.wiki solo las sitúa en Port Gellhorn de forma \"implícita\"; aún sin lugar confirmado."
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/port-gellhorn",
+          "label": {
+            "en": "Rockstar: Port Gellhorn (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Port Gellhorn（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Port Gellhorn（Only in Leonida）",
+            "ja": "Rockstar公式：Port Gellhorn（Only in Leonida）",
+            "es": "Rockstar oficial: Port Gellhorn (Only in Leonida)"
+          },
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "grassrivers",
+      "category": "places",
+      "x": 44.7,
+      "y": 66.4,
+      "name": {
+        "en": "Grassrivers",
+        "zh-TW": "Grassrivers",
+        "zh-CN": "Grassrivers",
+        "ja": "Grassrivers",
+        "es": "Grassrivers"
+      },
+      "area": "Grassrivers",
+      "description": {
+        "en": "Grassrivers is printed on Rockstar's official Visit Leonida poster. It is also one of the Explore destinations on Rockstar's official GTA VI site. Missions here: Tourist Trap, Clean Up After Donnie, Swamped.",
+        "zh-TW": "Grassrivers 印在 Rockstar 官方 Visit Leonida 海報上。也是 Rockstar 官方 GTA VI 網站列出的探索地點之一。這裡的任務：遊客陷阱、Clean Up After Donnie、Swamped。",
+        "zh-CN": "Grassrivers 印在 Rockstar 官方 Visit Leonida 海报上。也是 Rockstar 官方 GTA VI 网站列出的探索地点之一。这里的任务：游客陷阱、Clean Up After Donnie、Swamped。",
+        "ja": "Grassrivers はRockstar公式「Visit Leonida」ポスターに載っている。Rockstar公式GTA VIサイトの「Explore」先の一つでもある。ここのミッション：気を付けて観光を、Clean Up After Donnie、Swamped。",
+        "es": "Grassrivers aparece en el póster oficial Visit Leonida de Rockstar. También es uno de los destinos \"Explore\" del sitio oficial de GTA VI de Rockstar. Misiones aquí: Tourist Trap, Clean Up After Donnie, Swamped."
+      },
+      "related": [
+        "tourist-trap",
+        "clean-up-after-donnie",
+        "swamped"
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Day Release",
+            "zh-TW": "Day Release",
+            "zh-CN": "Day Release",
+            "ja": "Day Release",
+            "es": "Day Release"
+          },
+          "text": {
+            "en": "Chapter 1 mission that gta.wiki places at Key Lento, Vice City and Grassrivers (several stops, so no pin of its own).",
+            "zh-TW": "第 1 章任務，gta.wiki 列出 Key Lento、Vice City 與 Grassrivers（多處地點，因此不單獨立釘）。",
+            "zh-CN": "第 1 章任务，gta.wiki 列出 Key Lento、Vice City 与 Grassrivers（多处地点，因此不单独立钉）。",
+            "ja": "第1章のミッション。gta.wiki では Key Lento・Vice City・Grassrivers が舞台（複数箇所のため単独ピン無し）。",
+            "es": "Misión del capítulo 1 que gta.wiki sitúa en Key Lento, Vice City y Grassrivers (varias paradas, sin pin propio)."
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/grassrivers",
+          "label": {
+            "en": "Rockstar: Grassrivers (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Grassrivers（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Grassrivers（Only in Leonida）",
+            "ja": "Rockstar公式：Grassrivers（Only in Leonida）",
+            "es": "Rockstar oficial: Grassrivers (Only in Leonida)"
+          },
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "key-lento",
+      "category": "places",
+      "x": 55.7,
+      "y": 84.8,
+      "name": {
+        "en": "Key Lento (Leonida Keys)",
+        "zh-TW": "Key Lento (Leonida Keys)",
+        "zh-CN": "Key Lento (Leonida Keys)",
+        "ja": "Key Lento (Leonida Keys)",
+        "es": "Key Lento (Leonida Keys)"
+      },
+      "area": "Key Lento",
+      "description": {
+        "en": "Key Lento (Leonida Keys) is printed on Rockstar's official Visit Leonida poster. It is also one of the Explore destinations on Rockstar's official GTA VI site. Missions here: Coming Home, Don Gone.",
+        "zh-TW": "Key Lento (Leonida Keys) 印在 Rockstar 官方 Visit Leonida 海報上。也是 Rockstar 官方 GTA VI 網站列出的探索地點之一。這裡的任務：Coming Home、阿唐的消失。",
+        "zh-CN": "Key Lento (Leonida Keys) 印在 Rockstar 官方 Visit Leonida 海报上。也是 Rockstar 官方 GTA VI 网站列出的探索地点之一。这里的任务：Coming Home、Don Gone。",
+        "ja": "Key Lento (Leonida Keys) はRockstar公式「Visit Leonida」ポスターに載っている。Rockstar公式GTA VIサイトの「Explore」先の一つでもある。ここのミッション：Coming Home、さらばドニー。",
+        "es": "Key Lento (Leonida Keys) aparece en el póster oficial Visit Leonida de Rockstar. También es uno de los destinos \"Explore\" del sitio oficial de GTA VI de Rockstar. Misiones aquí: Coming Home, Don Gone."
+      },
+      "related": [
+        "coming-home",
+        "don-gone"
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Day Release",
+            "zh-TW": "Day Release",
+            "zh-CN": "Day Release",
+            "ja": "Day Release",
+            "es": "Day Release"
+          },
+          "text": {
+            "en": "Chapter 1 mission that gta.wiki places at Key Lento, Vice City and Grassrivers (several stops, so no pin of its own).",
+            "zh-TW": "第 1 章任務，gta.wiki 列出 Key Lento、Vice City 與 Grassrivers（多處地點，因此不單獨立釘）。",
+            "zh-CN": "第 1 章任务，gta.wiki 列出 Key Lento、Vice City 与 Grassrivers（多处地点，因此不单独立钉）。",
+            "ja": "第1章のミッション。gta.wiki では Key Lento・Vice City・Grassrivers が舞台（複数箇所のため単独ピン無し）。",
+            "es": "Misión del capítulo 1 que gta.wiki sitúa en Key Lento, Vice City y Grassrivers (varias paradas, sin pin propio)."
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/leonida-keys",
+          "label": {
+            "en": "Rockstar: Leonida Keys (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Leonida Keys（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Leonida Keys（Only in Leonida）",
+            "ja": "Rockstar公式：Leonida Keys（Only in Leonida）",
+            "es": "Rockstar oficial: Leonida Keys (Only in Leonida)"
+          },
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "mount-kalaga",
+      "category": "places",
+      "x": 49.8,
+      "y": 21.2,
+      "name": {
+        "en": "Mount Kalaga National Park",
+        "zh-TW": "Mount Kalaga National Park",
+        "zh-CN": "Mount Kalaga National Park",
+        "ja": "Mount Kalaga National Park",
+        "es": "Mount Kalaga National Park"
+      },
+      "area": "Mount Kalaga",
+      "description": {
+        "en": "Mount Kalaga National Park is printed on Rockstar's official Visit Leonida poster. It is also one of the Explore destinations on Rockstar's official GTA VI site.",
+        "zh-TW": "Mount Kalaga National Park 印在 Rockstar 官方 Visit Leonida 海報上。也是 Rockstar 官方 GTA VI 網站列出的探索地點之一。",
+        "zh-CN": "Mount Kalaga National Park 印在 Rockstar 官方 Visit Leonida 海报上。也是 Rockstar 官方 GTA VI 网站列出的探索地点之一。",
+        "ja": "Mount Kalaga National Park はRockstar公式「Visit Leonida」ポスターに載っている。Rockstar公式GTA VIサイトの「Explore」先の一つでもある。",
+        "es": "Mount Kalaga National Park aparece en el póster oficial Visit Leonida de Rockstar. También es uno de los destinos \"Explore\" del sitio oficial de GTA VI de Rockstar."
+      },
+      "links": [
+        {
+          "href": "https://www.rockstargames.com/VI/only-in-leonida/kalaga",
+          "label": {
+            "en": "Rockstar: Mount Kalaga (Only in Leonida)",
+            "zh-TW": "Rockstar 官方：Mount Kalaga（Only in Leonida）",
+            "zh-CN": "Rockstar 官方：Mount Kalaga（Only in Leonida）",
+            "ja": "Rockstar公式：Mount Kalaga（Only in Leonida）",
+            "es": "Rockstar oficial: Mount Kalaga (Only in Leonida)"
+          },
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "little-cuba",
+      "category": "places",
+      "x": 66.0,
+      "y": 53.5,
+      "name": {
+        "en": "Little Cuba",
+        "zh-TW": "Little Cuba",
+        "zh-CN": "Little Cuba",
+        "ja": "Little Cuba",
+        "es": "Little Cuba"
+      },
+      "area": "Little Cuba",
+      "description": {
+        "en": "Little Cuba is printed on Rockstar's official Visit Leonida poster. Missions here: Boobie Time, Yasmani's Jewelry Jobs.",
+        "zh-TW": "Little Cuba 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：波比時間、亞斯馬尼的珠寶差事。",
+        "zh-CN": "Little Cuba 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：波比时间、亚斯马尼的珠宝活儿。",
+        "ja": "Little Cuba はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：ブービータイム、ヤスマニの宝石強盗。",
+        "es": "Little Cuba aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Boobie Time, Yasmani's Jewelry Jobs."
+      },
+      "related": [
+        "boobie-time",
+        "yasmanis-jewelry-jobs"
+      ]
+    },
+    {
+      "id": "salton",
+      "category": "places",
+      "x": 63.2,
+      "y": 54.1,
+      "name": {
+        "en": "Salton",
+        "zh-TW": "Salton",
+        "zh-CN": "Salton",
+        "ja": "Salton",
+        "es": "Salton"
+      },
+      "area": "Salton",
+      "description": {
+        "en": "Salton is printed on Rockstar's official Visit Leonida poster. Missions here: Yago's Street Races, Car Service.",
+        "zh-TW": "Salton 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Yago's Street Races、汽車服務。",
+        "zh-CN": "Salton 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：与亚戈竞速、汽车服务。",
+        "ja": "Salton はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：ヤーゴとのレース、カーサービス。",
+        "es": "Salton aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Yago's Street Races, Car Service."
+      },
+      "related": [
+        "yagos-street-races",
+        "car-service"
+      ]
+    },
+    {
+      "id": "rockridge",
+      "category": "places",
+      "x": 65.6,
+      "y": 49.7,
+      "name": {
+        "en": "Rockridge",
+        "zh-TW": "Rockridge",
+        "zh-CN": "Rockridge",
+        "ja": "Rockridge",
+        "es": "Rockridge"
+      },
+      "area": "Rockridge",
+      "description": {
+        "en": "Rockridge is printed on Rockstar's official Visit Leonida poster. Missions here: Bricked Up.",
+        "zh-TW": "Rockridge 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Bricked Up。",
+        "zh-CN": "Rockridge 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Bricked Up。",
+        "ja": "Rockridge はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：Bricked Up。",
+        "es": "Rockridge aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Bricked Up."
+      },
+      "related": [
+        "bricked-up"
+      ],
+      "activities": [
+        {
+          "name": {
+            "en": "Drug bust at the Venture Apartments (Extended Look)",
+            "zh-TW": "Drug bust at the Venture Apartments (Extended Look)",
+            "zh-CN": "Drug bust at the Venture Apartments (Extended Look)",
+            "ja": "Drug bust at the Venture Apartments (Extended Look)",
+            "es": "Drug bust at the Venture Apartments (Extended Look)"
+          },
+          "text": {
+            "en": "Opening scene of Rockstar's \"An Extended Look\": the drug pickup at the Venture Apartments in Rockridge turns into a police raid (0:00 to about 5:59, per gta.wiki).",
+            "zh-TW": "Rockstar「An Extended Look」開場：Rockridge 的 Venture Apartments 取貨變成警方突襲（0:00 至約 5:59，依 gta.wiki）。",
+            "zh-CN": "Rockstar《An Extended Look》开场：Rockridge 的 Venture Apartments 取货变成警方突袭（0:00 至约 5:59，依 gta.wiki）。",
+            "ja": "Rockstar公式「An Extended Look」の冒頭：ロックリッジのヴェンチャー・アパートでの取引が警察の強制捜査に変わる（gta.wikiで0:00〜約5:59）。",
+            "es": "Escena inicial de \"An Extended Look\": la recogida de droga en Venture Apartments (Rockridge) acaba en redada policial (0:00 a ~5:59 según gta.wiki)."
+          },
+          "href": "https://www.youtube.com/watch?v=tJbzMqJGH4k"
+        }
+      ]
+    },
+    {
+      "id": "crosstown",
+      "category": "places",
+      "x": 72.1,
+      "y": 49.6,
+      "name": {
+        "en": "Crosstown",
+        "zh-TW": "Crosstown",
+        "zh-CN": "Crosstown",
+        "ja": "Crosstown",
+        "es": "Crosstown"
+      },
+      "area": "Crosstown",
+      "description": {
+        "en": "Crosstown is printed on Rockstar's official Visit Leonida poster. Missions here: Welcome to Vice City, Dealer's Choice.",
+        "zh-TW": "Crosstown 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：歡迎來到罪惡市、Dealer's Choice。",
+        "zh-CN": "Crosstown 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：欢迎来到罪恶都市、Dealer's Choice。",
+        "ja": "Crosstown はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：ようこそバイスシティへ、Dealer's Choice。",
+        "es": "Crosstown aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Welcome to Vice City, Dealer's Choice."
+      },
+      "related": [
+        "welcome-to-vice-city",
+        "dealers-choice"
+      ]
+    },
+    {
+      "id": "balsero",
+      "category": "places",
+      "x": 58.4,
+      "y": 50.0,
+      "name": {
+        "en": "Balsero",
+        "zh-TW": "Balsero",
+        "zh-CN": "Balsero",
+        "ja": "Balsero",
+        "es": "Balsero"
+      },
+      "area": "Balsero",
+      "description": {
+        "en": "Balsero is printed on Rockstar's official Visit Leonida poster. Missions here: Car Service.",
+        "zh-TW": "Balsero 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：汽車服務。",
+        "zh-CN": "Balsero 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：汽车服务。",
+        "ja": "Balsero はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：カーサービス。",
+        "es": "Balsero aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Car Service."
+      },
+      "related": [
+        "car-service"
+      ]
+    },
+    {
+      "id": "stockyard",
+      "category": "places",
+      "x": 72.9,
+      "y": 44.7,
+      "name": {
+        "en": "Stockyard",
+        "zh-TW": "Stockyard",
+        "zh-CN": "Stockyard",
+        "ja": "Stockyard",
+        "es": "Stockyard"
+      },
+      "area": "Stockyard",
+      "description": {
+        "en": "Stockyard is printed on Rockstar's official Visit Leonida poster. Missions here: Credit Check.",
+        "zh-TW": "Stockyard 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：信用調查。",
+        "zh-CN": "Stockyard 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：信用检查。",
+        "ja": "Stockyard はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：信用調査。",
+        "es": "Stockyard aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Credit Check."
+      },
+      "related": [
+        "credit-check"
+      ]
+    },
+    {
+      "id": "ocean-beach",
+      "category": "places",
+      "x": 88.8,
+      "y": 52.4,
+      "name": {
+        "en": "Ocean Beach",
+        "zh-TW": "Ocean Beach",
+        "zh-CN": "Ocean Beach",
+        "ja": "Ocean Beach",
+        "es": "Ocean Beach"
+      },
+      "area": "Ocean Beach",
+      "description": {
+        "en": "Ocean Beach is printed on Rockstar's official Visit Leonida poster. Missions here: Clonin' Keys, Makin' Gs, Ocean Beach (Y Hotel), Cash Injections, Close Surveillance.",
+        "zh-TW": "Ocean Beach 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Clonin' Keys, Makin' Gs、Ocean Beach (Y Hotel)、Cash Injections、Close Surveillance。",
+        "zh-CN": "Ocean Beach 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Clonin' Keys, Makin' Gs、海洋海滩（Y Hotel）、Cash Injections、Close Surveillance。",
+        "ja": "Ocean Beach はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：Clonin' Keys, Makin' Gs、オーシャン・ビーチ（Y Hotel）、Cash Injections、Close Surveillance。",
+        "es": "Ocean Beach aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Clonin' Keys, Makin' Gs, Ocean Beach (Y Hotel), Cash Injections, Close Surveillance."
+      },
+      "related": [
+        "clonin-keys",
+        "y-hotel-ocean-beach",
+        "cash-injections",
+        "close-surveillance"
+      ]
+    },
+    {
+      "id": "tequesta",
+      "category": "places",
+      "x": 69.5,
+      "y": 60.0,
+      "name": {
+        "en": "Tequesta",
+        "zh-TW": "Tequesta",
+        "zh-CN": "Tequesta",
+        "ja": "Tequesta",
+        "es": "Tequesta"
+      },
+      "area": "Tequesta",
+      "description": {
+        "en": "Tequesta is printed on Rockstar's official Visit Leonida poster. Missions here: Sinfrontera National Bank (Scope Out), The Cartel Heist.",
+        "zh-TW": "Tequesta 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Sinfrontera National Bank (Scope Out)、The Cartel Heist。",
+        "zh-CN": "Tequesta 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：无疆银行（勘察银行）、卡特尔抢劫。",
+        "ja": "Tequesta はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：シンフロンテラ国立銀行、カルテル強盗。",
+        "es": "Tequesta aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Sinfrontera National Bank (Scope Out), The Cartel Heist."
+      },
+      "related": [
+        "sinfrontera-scope-out",
+        "cartel-heist"
+      ]
+    },
+    {
+      "id": "capri",
+      "category": "places",
+      "x": 26.0,
+      "y": 53.1,
+      "name": {
+        "en": "Capri",
+        "zh-TW": "Capri",
+        "zh-CN": "Capri",
+        "ja": "Capri",
+        "es": "Capri"
+      },
+      "area": "Capri",
+      "description": {
+        "en": "Capri is printed on Rockstar's official Visit Leonida poster. Missions here: Dubious Provenance.",
+        "zh-TW": "Capri 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：來歷不明。",
+        "zh-CN": "Capri 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Dubious Provenance。",
+        "ja": "Capri はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：出処不明。",
+        "es": "Capri aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Dubious Provenance."
+      },
+      "related": [
+        "dubious-provenance"
+      ]
+    },
+    {
+      "id": "watson-bay",
+      "category": "places",
+      "x": 41.7,
+      "y": 71.7,
+      "name": {
+        "en": "Watson Bay",
+        "zh-TW": "Watson Bay",
+        "zh-CN": "Watson Bay",
+        "ja": "Watson Bay",
+        "es": "Watson Bay"
+      },
+      "area": "Watson Bay",
+      "description": {
+        "en": "Watson Bay is printed on Rockstar's official Visit Leonida poster. Missions here: The Missing Link.",
+        "zh-TW": "Watson Bay 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：The Missing Link。",
+        "zh-CN": "Watson Bay 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：缺失的一环。",
+        "ja": "Watson Bay はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：欠けたリンク。",
+        "es": "Watson Bay aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: The Missing Link."
+      },
+      "related": [
+        "the-missing-link"
+      ]
+    },
+    {
+      "id": "pelican-valley",
+      "category": "places",
+      "x": 51.1,
+      "y": 74.8,
+      "name": {
+        "en": "Pelican Valley",
+        "zh-TW": "Pelican Valley",
+        "zh-CN": "Pelican Valley",
+        "ja": "Pelican Valley",
+        "es": "Pelican Valley"
+      },
+      "area": "Pelican Valley",
+      "description": {
+        "en": "Pelican Valley is printed on Rockstar's official Visit Leonida poster. Missions here: Gone Fishing.",
+        "zh-TW": "Pelican Valley 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：出門獵魚。",
+        "zh-CN": "Pelican Valley 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Gone Fishing。",
+        "ja": "Pelican Valley はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：ちょっとした釣り。",
+        "es": "Pelican Valley aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Gone Fishing."
+      },
+      "related": [
+        "gone-fishing"
+      ]
+    },
+    {
+      "id": "vice-city-oceanarium",
+      "category": "places",
+      "x": 75.5,
+      "y": 61.8,
+      "name": {
+        "en": "Vice City Oceanarium",
+        "zh-TW": "Vice City Oceanarium",
+        "zh-CN": "Vice City Oceanarium",
+        "ja": "Vice City Oceanarium",
+        "es": "Vice City Oceanarium"
+      },
+      "area": "Catalan Key",
+      "description": {
+        "en": "Vice City Oceanarium is printed on Rockstar's official Visit Leonida poster. Missions here: Sisters of the Sea.",
+        "zh-TW": "Vice City Oceanarium 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Sisters of the Sea。",
+        "zh-CN": "Vice City Oceanarium 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Sisters of the Sea。",
+        "ja": "Vice City Oceanarium はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：Sisters of the Sea。",
+        "es": "Vice City Oceanarium aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Sisters of the Sea."
+      },
+      "related": [
+        "sisters-of-the-sea"
+      ]
+    },
+    {
+      "id": "mile-zero-air-station",
+      "category": "places",
+      "x": 26.7,
+      "y": 89.5,
+      "name": {
+        "en": "Mile Zero Air Station",
+        "zh-TW": "Mile Zero Air Station",
+        "zh-CN": "Mile Zero Air Station",
+        "ja": "Mile Zero Air Station",
+        "es": "Mile Zero Air Station"
+      },
+      "area": "Mile Zero Air Station",
+      "description": {
+        "en": "Mile Zero Air Station is printed on Rockstar's official Visit Leonida poster. Missions here: Bird in the Hand, Clear Skies.",
+        "zh-TW": "Mile Zero Air Station 印在 Rockstar 官方 Visit Leonida 海報上。這裡的任務：Bird in the Hand、萬里無雲。",
+        "zh-CN": "Mile Zero Air Station 印在 Rockstar 官方 Visit Leonida 海报上。这里的任务：Bird in the Hand、Clear Skies。",
+        "ja": "Mile Zero Air Station はRockstar公式「Visit Leonida」ポスターに載っている。ここのミッション：掌中の鳥、視界良好。",
+        "es": "Mile Zero Air Station aparece en el póster oficial Visit Leonida de Rockstar. Misiones aquí: Bird in the Hand, Clear Skies."
+      },
+      "related": [
+        "bird-in-the-hand",
+        "clear-skies"
+      ]
+    },
+    {
+      "id": "port-vice-city",
+      "category": "places",
+      "x": 82.8,
+      "y": 55.9,
+      "name": {
+        "en": "Port Vice City",
+        "zh-TW": "Port Vice City",
+        "zh-CN": "Port Vice City",
+        "ja": "Port Vice City",
+        "es": "Port Vice City"
+      },
+      "area": "Port Vice City",
+      "description": {
+        "en": "Port Vice City is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Port Vice City 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Port Vice City 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Port Vice City はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Port Vice City aparece en el póster oficial Visit Leonida de Rockstar."
+      },
+      "activities": [
+        {
+          "name": {
+            "en": "Meet the Heders",
+            "zh-TW": "Meet the Heders",
+            "zh-CN": "Meet the Heders",
+            "ja": "Meet the Heders",
+            "es": "Meet the Heders"
+          },
+          "text": {
+            "en": "Chapter 3 mission; gta.wiki lists \"Rooftop bar; Port VC\", which is ambiguous, so no pin yet.",
+            "zh-TW": "第 3 章任務；gta.wiki 列為「Rooftop bar; Port VC」，地點有歧義，暫不立釘。",
+            "zh-CN": "第 3 章任务；gta.wiki 列为“Rooftop bar; Port VC”，地点有歧义，暂不立钉。",
+            "ja": "第3章のミッション。gta.wiki は「Rooftop bar; Port VC」と記載するが曖昧なためピン無し。",
+            "es": "Misión del capítulo 3; gta.wiki indica \"Rooftop bar; Port VC\", ambiguo, sin pin por ahora."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vice-beach",
+      "category": "places",
+      "x": 87.7,
+      "y": 48.9,
+      "name": {
+        "en": "Vice Beach",
+        "zh-TW": "Vice Beach",
+        "zh-CN": "Vice Beach",
+        "ja": "Vice Beach",
+        "es": "Vice Beach"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "Vice Beach is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Vice Beach 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Vice Beach 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Vice Beach はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Vice Beach aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "bayside",
+      "category": "places",
+      "x": 73.4,
+      "y": 47.1,
+      "name": {
+        "en": "Bayside",
+        "zh-TW": "Bayside",
+        "zh-CN": "Bayside",
+        "ja": "Bayside",
+        "es": "Bayside"
+      },
+      "area": "Bayside",
+      "description": {
+        "en": "Bayside is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Bayside 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Bayside 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Bayside はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Bayside aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "waning-sands",
+      "category": "places",
+      "x": 75.7,
+      "y": 31.3,
+      "name": {
+        "en": "Waning Sands",
+        "zh-TW": "Waning Sands",
+        "zh-CN": "Waning Sands",
+        "ja": "Waning Sands",
+        "es": "Waning Sands"
+      },
+      "area": "Waning Sands",
+      "description": {
+        "en": "Waning Sands is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Waning Sands 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Waning Sands 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Waning Sands はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Waning Sands aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "draper-island",
+      "category": "places",
+      "x": 22.7,
+      "y": 28.9,
+      "name": {
+        "en": "Draper Island",
+        "zh-TW": "Draper Island",
+        "zh-CN": "Draper Island",
+        "ja": "Draper Island",
+        "es": "Draper Island"
+      },
+      "area": "Draper Island",
+      "description": {
+        "en": "Draper Island is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Draper Island 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Draper Island 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Draper Island はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Draper Island aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "leonida-state-prison",
+      "category": "places",
+      "x": 39.5,
+      "y": 45.8,
+      "name": {
+        "en": "Leonida State Prison",
+        "zh-TW": "Leonida State Prison",
+        "zh-CN": "Leonida State Prison",
+        "ja": "Leonida State Prison",
+        "es": "Leonida State Prison"
+      },
+      "area": "Gellhorn",
+      "description": {
+        "en": "Leonida State Prison is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Leonida State Prison 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Leonida State Prison 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Leonida State Prison はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Leonida State Prison aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "hamlet-correctional",
+      "category": "places",
+      "x": 55.4,
+      "y": 68.1,
+      "name": {
+        "en": "Hamlet Correctional Institution",
+        "zh-TW": "Hamlet Correctional Institution",
+        "zh-CN": "Hamlet Correctional Institution",
+        "ja": "Hamlet Correctional Institution",
+        "es": "Hamlet Correctional Institution"
+      },
+      "area": "Hamlet",
+      "description": {
+        "en": "Hamlet Correctional Institution is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Hamlet Correctional Institution 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Hamlet Correctional Institution 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Hamlet Correctional Institution はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Hamlet Correctional Institution aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "henry-j-edwards-airport",
+      "category": "places",
+      "x": 35.4,
+      "y": 66.6,
+      "name": {
+        "en": "Henry J Edwards Airport",
+        "zh-TW": "Henry J Edwards Airport",
+        "zh-CN": "Henry J Edwards Airport",
+        "ja": "Henry J Edwards Airport",
+        "es": "Henry J Edwards Airport"
+      },
+      "area": "Big Pine",
+      "description": {
+        "en": "Henry J Edwards Airport is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Henry J Edwards Airport 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Henry J Edwards Airport 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Henry J Edwards Airport はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Henry J Edwards Airport aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "sahara-arena",
+      "category": "places",
+      "x": 73.7,
+      "y": 51.7,
+      "name": {
+        "en": "Sahara Arena",
+        "zh-TW": "Sahara Arena",
+        "zh-CN": "Sahara Arena",
+        "ja": "Sahara Arena",
+        "es": "Sahara Arena"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "Sahara Arena is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Sahara Arena 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Sahara Arena 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Sahara Arena はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Sahara Arena aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "mount-hailes-country-club",
+      "category": "places",
+      "x": 67.6,
+      "y": 26.1,
+      "name": {
+        "en": "Mount Hailes Country Club",
+        "zh-TW": "Mount Hailes Country Club",
+        "zh-CN": "Mount Hailes Country Club",
+        "ja": "Mount Hailes Country Club",
+        "es": "Mount Hailes Country Club"
+      },
+      "area": "Leonard County",
+      "description": {
+        "en": "Mount Hailes Country Club is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Mount Hailes Country Club 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Mount Hailes Country Club 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Mount Hailes Country Club はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Mount Hailes Country Club aparece en el póster oficial Visit Leonida de Rockstar."
+      }
+    },
+    {
+      "id": "tisha-wocka-flea-market",
+      "category": "shops-services",
+      "x": 55.7,
+      "y": 50.1,
+      "name": {
+        "en": "Tisha-Wocka Flea Market",
+        "zh-TW": "Tisha-Wocka Flea Market",
+        "zh-CN": "Tisha-Wocka Flea Market",
+        "ja": "Tisha-Wocka Flea Market",
+        "es": "Tisha-Wocka Flea Market"
+      },
+      "area": "Balsero",
+      "description": {
+        "en": "Tisha-Wocka Flea Market is printed on Rockstar's official Visit Leonida poster.",
+        "zh-TW": "Tisha-Wocka Flea Market 印在 Rockstar 官方 Visit Leonida 海報上。",
+        "zh-CN": "Tisha-Wocka Flea Market 印在 Rockstar 官方 Visit Leonida 海报上。",
+        "ja": "Tisha-Wocka Flea Market はRockstar公式「Visit Leonida」ポスターに載っている。",
+        "es": "Tisha-Wocka Flea Market aparece en el póster oficial Visit Leonida de Rockstar."
+      }
     }
   ]
 }
