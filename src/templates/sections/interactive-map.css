@@ -2,19 +2,24 @@
 .appai-map .appai-map-grid {
   grid-template-areas: "controls" "map" "list";
 }
+.appai-map .appai-map-detail { grid-area: detail; }
 .appai-map .appai-map-grid > * { min-width: 0; }
 .appai-map .appai-map-controls { grid-area: controls; }
 .appai-map .appai-map-frame { grid-area: map; height: var(--map-height); }
 .appai-map .appai-map-list { grid-area: list; }
 @media (min-width: 1024px) {
   .appai-map .appai-map-grid {
-    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-columns: 24rem minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "controls map" "list map";
     /* The left column is exactly as tall as the map; the pin list scrolls inside it. */
     height: var(--map-height);
   }
   .appai-map .appai-map-frame { height: auto; }
+  /* An open pin takes the whole left column, beside the map instead of over it. */
+  .appai-map .appai-map-grid[data-panel="pin"] { grid-template-areas: "detail map" "detail map"; }
+  .appai-map .appai-map-grid[data-panel="pin"] > .appai-map-controls,
+  .appai-map .appai-map-grid[data-panel="pin"] > .appai-map-list { display: none; }
 }
 /* Leaflet panes use z-index 400–1000; keep them below page chrome and sheets. */
 .appai-map .appai-map-frame {
@@ -30,6 +35,31 @@
   background: none;
   border: 0;
 }
+/* Pin names: drawn beside the dot once zoomed to labelZoom; placeLabels() skips overlaps. */
+.appai-map .appai-map-pin-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  transform: translateY(-50%);
+  display: none;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(17 24 39 / 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.appai-map [data-labels="on"] .appai-map-pin-label { display: block; }
+.appai-map [data-labels="on"] .appai-map-pin-label.is-hidden { display: none; }
+.appai-map .appai-map-pin-label.is-left { left: auto; right: calc(100% + 3px); }
+.appai-map .appai-map-pin.is-selected .appai-map-pin-label { background: #111827; outline: 2px solid #fff; }
+.appai-map .appai-map-pin:hover { z-index: 10000 !important; }
 .appai-map .appai-map-pin-dot {
   display: grid;
   place-items: center;

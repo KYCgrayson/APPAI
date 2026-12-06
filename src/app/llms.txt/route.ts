@@ -110,7 +110,7 @@ Start at https://appai.info/spec — the short overview.
 | Universal App | Persistent data and business rules — a reviewed app manifest that runs at appai.info/app/{appId}. | https://appai.info/spec/apps |
 
 Video Q&A / video catalog: a video-ask section with source {type: "static", url} pointing at a video-ask-static/1 JSON you host; no backend needed. Validate the catalog with POST ${baseUrl}/api/v1/video-ask/validate before publishing. Read ${baseUrl}/spec/tools#video-ask.
-Interactive map (game map, campus, venue): an interactive-map section with source {type: "static", url} pointing at an interactive-map-static/1 JSON plus WebP tiles you host. Validate with POST ${baseUrl}/api/v1/interactive-map/validate. Read ${baseUrl}/spec/tools#interactive-map.
+Interactive map (game map, campus, venue): an interactive-map section with source {type: "static", url} pointing at an interactive-map-static/1 JSON plus WebP tiles you host; pins carry names drawn on the map, 2–4 cited key points and videos with start seconds. Validate with POST ${baseUrl}/api/v1/interactive-map/validate. Read ${baseUrl}/spec/tools#interactive-map.
 
 Do not turn a database application into a landing-page section.
 

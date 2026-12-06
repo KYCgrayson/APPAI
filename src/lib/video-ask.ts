@@ -211,8 +211,9 @@ export function youtubeThumbnail(videoId: string): string {
 }
 
 /** Official privacy-enhanced embed, from the beginning (no start second). */
-export function youtubeEmbedUrl(videoId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+export function youtubeEmbedUrl(videoId: string, start?: number): string {
+  const from = start && start > 0 ? `&start=${Math.floor(start)}` : "";
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1${from}`;
 }
 
 export function youtubeWatchUrl(videoId: string): string {

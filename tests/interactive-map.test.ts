@@ -7,6 +7,7 @@ import {
   parseInteractiveMap,
   pinMatches,
   pinSearchText,
+  pinVideoIds,
   sortedPins,
   validateInteractiveMap,
   type InteractiveMap,
@@ -25,7 +26,7 @@ function minimal(): InteractiveMap {
     format: "interactive-map-static/1",
     topic: "campus",
     title: { en: "Campus" },
-    image: { tiles: "/t/{z}/{x}/{y}.webp", width: 1000, height: 500, tileSize: 256, maxZoom: 2 },
+    image: { tiles: "/t/{z}/{x}/{y}.webp", width: 1000, height: 500, tileSize: 256, maxZoom: 2, overzoom: 2 },
     categories: [{ code: "food", labels: { en: "Food", "zh-TW": "美食" } }, { code: "labs", labels: { en: "Labs" } }],
     pins: [
       { id: "cafe", category: "food", x: 10, y: 20, name: { en: "North Café", "zh-TW": "北邊咖啡" }, description: { en: "Coffee and bagels." } },
@@ -42,6 +43,10 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   const map = parseInteractiveMap(gtaMap)!;
   assert.ok(map.pins.length >= 30);
   assert.match(map.attribution!.text, /Rockstar Games/);
+  // #196: at least two zoom levels past the old top (native + 1), names drawn on the map.
+  assert.ok(map.image.maxZoom + map.image.overzoom >= map.image.maxZoom + 3, "zooms 3 levels past native");
+  assert.ok(map.labelZoom !== undefined && map.labelZoom < map.image.maxZoom, "names show before native zoom");
+  for (const item of map.pins) for (const note of item.notes ?? []) assert.ok(note.video || note.href, `${item.id} note cites a source`);
   for (const item of map.pins) for (const locale of ["en", "zh-TW", "zh-CN", "ja", "es"]) {
     assert.ok(item.name[locale]?.trim(), `${item.id} name.${locale}`);
     assert.ok(item.description?.[locale]?.trim(), `${item.id} description.${locale}`);
@@ -130,7 +135,7 @@ test("section data is checked on page writes", () => {
 test("bundled loader ships only cited videos and refuses paths outside /data/maps", async () => {
   const loaded = await loadBundledMap("/data/maps/gta6/map.json");
   assert.ok(loaded);
-  const cited = new Set(loaded.map.pins.flatMap(item => item.videos ?? []));
+  const cited = new Set(loaded.map.pins.flatMap(pinVideoIds));
   assert.deepEqual(new Set(Object.keys(loaded.videos)), cited);
   assert.equal(await loadBundledMap("/data/maps/../video-ask/gta6.json"), undefined);
   assert.equal(await loadBundledMap("https://example.com/data/maps/x/map.json"), undefined);
@@ -146,4 +151,47 @@ test("JSON Schema and UI strings cover the format and five languages", () => {
   assert.equal(interactiveMapStrings("zh").mapView, "地图");
   assert.equal(interactiveMapStrings("ja-JP").mapView, "マップ");
   assert.equal(interactiveMapStrings("fr").mapView, "Map");
+});
+
+test("v2 fields: video start seconds, cited notes, overzoom and labelZoom defaults", async () => {
+  const { pinVideos, pinVideoIds, mapLabelZoom } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const parsed = parseInteractiveMap({ ...base, image: { ...base.image, overzoom: undefined } })!;
+  assert.equal(parsed.image.overzoom, 2, "overzoom defaults to 2");
+  assert.equal(mapLabelZoom(parsed), 1, "labelZoom defaults to maxZoom - 1");
+  assert.equal(mapLabelZoom({ ...parsed, labelZoom: 9 }), 4, "labelZoom never exceeds the top zoom");
+  assert.equal(parseInteractiveMap({ ...base, image: { ...base.image, overzoom: 5 } }), null, "overzoom is capped at 4");
+
+  const pin = {
+    ...base.pins[0],
+    videos: ["aaaaaaaaaaa", { id: "bbbbbbbbbbb", t: 95, note: { en: "Vault from 1:35" } }],
+    notes: [
+      { text: { en: "Pays $10M." }, video: "ccccccccccc", t: 30 },
+      { text: { en: "Unlocks after chapter 2." }, href: "https://example.com/guide" },
+      { text: { en: "Uncited line." } },
+      { text: { en: "Time without a video." }, t: 4 },
+    ],
+  };
+  const map = { ...base, videoCatalog: "/v.json", pins: [pin] };
+  assert.ok(parseInteractiveMap(map), "mixed id / {id,t} videos and notes parse");
+  assert.deepEqual(pinVideos(parseInteractiveMap(map)!.pins[0]), [{ id: "aaaaaaaaaaa" }, { id: "bbbbbbbbbbb", t: 95, note: { en: "Vault from 1:35" } }]);
+  assert.deepEqual(pinVideoIds(parseInteractiveMap(map)!.pins[0]), ["aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc"]);
+
+  const result = validateInteractiveMap(map, new Set(["aaaaaaaaaaa", "bbbbbbbbbbb"]));
+  assert.ok(result.valid);
+  const messages = result.warnings.map(item => `${item.path}: ${item.message}`);
+  assert.ok(messages.some(text => text.includes("\"ccccccccccc\" is not in the video catalog")), "note videos are checked against the catalog");
+  assert.ok(messages.some(text => text.startsWith("pins[0].notes[2]") && text.includes("cite")), "uncited note warns");
+  assert.ok(messages.some(text => text.startsWith("pins[0].notes[3].t")), "t without video warns");
+  assert.equal(messages.filter(text => text.includes("notes[1]")).length, 0, "href counts as a citation");
+
+  assert.equal(parseInteractiveMap({ ...map, pins: [{ ...pin, videos: [{ id: "aaaaaaaaaaa", t: -1 }] }] }), null, "negative t rejected");
+  assert.ok(pinSearchText(parseInteractiveMap(map)!.pins[0], () => undefined).includes("pays $10m"), "notes are searchable");
+});
+
+test("citedVideos ships videos cited by notes too", () => {
+  const catalogVideo = gtaCatalog.videos[0];
+  const base = minimal();
+  const map = parseInteractiveMap({ ...base, pins: [{ ...base.pins[0], notes: [{ text: { en: "x" }, video: catalogVideo.id, t: 3 }] }] })!;
+  assert.deepEqual(Object.keys(citedVideos(map, gtaCatalog.videos)), [catalogVideo.id]);
 });
