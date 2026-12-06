@@ -276,3 +276,44 @@ test("146-任務清單: entries without x/y are listed, not on the map", async (
   assert.ok(pinSearchText(map.pins[3], () => undefined).includes("lab z"));
   assert.ok(sortedPins(map.pins, map.categories, "en").some(item => item.id === "no-spot"));
 });
+
+test("146-地圖v4: chapters group pins in file order, sorted by order", async () => {
+  const { chapterGroups, localizeMap } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const map = parseInteractiveMap({
+    ...base,
+    chapters: [{ code: "two", labels: { en: "Chapter 2" } }, { code: "one", labels: { en: "Chapter 1", "zh-TW": "第 1 章" } }, { code: "empty", labels: { en: "Empty" } }],
+    pins: [
+      { ...base.pins[1], chapter: "one" },
+      { ...base.pins[2], chapter: "one" },
+      { id: "later", category: "food", name: { en: "Later" }, description: { en: "No spot." }, chapter: "two" },
+      { ...base.pins[0], chapter: "nope" },
+    ],
+  })!;
+  assert.ok(map, "chapters and pin.chapter parse");
+  assert.deepEqual(chapterGroups(map, "en").map(group => [group.chapter.code, group.pins.map(item => item.id)]),
+    [["two", ["later"]], ["one", ["lab-a", "lab-b"]]], "file order, empty chapters dropped, unplaced included, order sorts");
+  const messages = validateInteractiveMap(map).warnings.map(item => `${item.path}: ${item.message}`);
+  assert.ok(messages.some(text => text.includes("\"nope\" is not a code in chapters[]")));
+  assert.deepEqual(Object.keys(localizeMap(map, "ja").chapters![1].labels), ["en"]);
+
+  const gta = chapterGroups(parseInteractiveMap(gtaMap)!, "zh-TW");
+  assert.deepEqual(gta.map(group => group.chapter.labels["zh-TW"]), ["序章", "第 1 章", "第 2 章", "第 3 章", "第 4 章", "第 5 章", "路人任務"]);
+  for (const group of gta) for (const item of group.pins) {
+    if (group.chapter.code.startsWith("chapter-")) assert.equal(item.subtitle?.en, group.chapter.labels.en, `${item.id} subtitle matches its chapter`);
+  }
+});
+
+test("146-地圖v4: section language filter counts non-official videos by language", async () => {
+  const { videoLanguages } = await import("../src/lib/interactive-map.ts");
+  assert.deepEqual(videoLanguages({ a: { lang: "zh-TW" }, b: { lang: "zh" }, c: { lang: "en" }, d: { lang: "en", official: true }, e: {} }),
+    [{ code: "zh", count: 2 }, { code: "en", count: 1 }]);
+});
+
+test("146-地圖v4: the AppAI favicon is default metadata a hosted page's logo replaces", () => {
+  const rootDocument = readFileSync(new URL("src/app/RootDocument.tsx", root), "utf8");
+  assert.doesNotMatch(rootDocument, /<link rel="(?:icon|apple-touch-icon)"/, "a hard-coded <link> would be listed before the page's own icon");
+  assert.match(rootDocument, /icons: \{ icon: "\/appai-logo2\.png", apple: "\/appai-logo2\.png" \}/);
+  const page = readFileSync(new URL("src/app/(legacy)/p/[...segments]/page.tsx", root), "utf8");
+  assert.match(page, /icons: logoUrl \? \{ icon: logoUrl, apple: logoUrl \} : undefined/);
+});
