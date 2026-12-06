@@ -48,7 +48,7 @@ const en: InteractiveMapStrings = {
   showAll: "Show all",
   hideAll: "Hide all",
   places: "Places",
-  noMatches: "Nothing on the map matches. Try another word, or search the video list.",
+  noMatches: "Nothing matches. Try another word, or search the video list.",
   pinCount: "{shown} of {total} on the map",
   videos: "Guide videos",
   noVideos: "No video covers just this spot yet.",
@@ -85,7 +85,7 @@ const strings: Record<string, InteractiveMapStrings> = {
   "zh-TW": {
     mapView: "地圖", listView: "影片列表", search: "搜尋地圖", searchPlaceholder: "搜尋地點或任務",
     layers: "圖層", showAll: "全部顯示", hideAll: "全部隱藏", places: "地點",
-    noMatches: "地圖上沒有符合的點。換個詞，或到影片列表搜尋。", pinCount: "地圖上顯示 {shown}／{total} 個",
+    noMatches: "沒有符合的項目。換個詞，或到影片列表搜尋。", pinCount: "地圖上顯示 {shown}／{total} 個",
     videos: "攻略影片", noVideos: "目前還沒有專講這個地點的影片。", moreVideos: "搜尋相關影片：「{query}」",
     guide: "文字攻略", watch: "到 YouTube 觀看", play: "播放 {title}", close: "關閉",
     loading: "地圖載入中…", loadError: "地圖載入失敗，下方清單仍可使用。",
@@ -96,7 +96,7 @@ const strings: Record<string, InteractiveMapStrings> = {
   "zh-CN": {
     mapView: "地图", listView: "视频列表", search: "搜索地图", searchPlaceholder: "搜索地点或任务",
     layers: "图层", showAll: "全部显示", hideAll: "全部隐藏", places: "地点",
-    noMatches: "地图上没有符合的点。换个词，或到视频列表搜索。", pinCount: "地图上显示 {shown}／{total} 个",
+    noMatches: "没有符合的项目。换个词，或到视频列表搜索。", pinCount: "地图上显示 {shown}／{total} 个",
     videos: "攻略视频", noVideos: "目前还没有专讲这个地点的视频。", moreVideos: "搜索相关视频：“{query}”",
     guide: "文字攻略", watch: "到 YouTube 观看", play: "播放 {title}", close: "关闭",
     loading: "地图加载中…", loadError: "地图加载失败，下方列表仍可使用。",
@@ -107,7 +107,7 @@ const strings: Record<string, InteractiveMapStrings> = {
   ja: {
     mapView: "マップ", listView: "動画リスト", search: "マップを検索", searchPlaceholder: "場所やミッションを検索",
     layers: "レイヤー", showAll: "すべて表示", hideAll: "すべて非表示", places: "スポット",
-    noMatches: "マップに一致するものがありません。別の言葉を試すか、動画リストで検索してください。", pinCount: "マップ上に {shown}／{total} 件",
+    noMatches: "一致するものがありません。別の言葉を試すか、動画リストで検索してください。", pinCount: "マップ上に {shown}／{total} 件",
     videos: "攻略動画", noVideos: "この場所だけを扱う動画はまだありません。", moreVideos: "関連動画を検索：「{query}」",
     guide: "文章ガイド", watch: "YouTube で見る", play: "{title} を再生", close: "閉じる",
     loading: "マップを読み込み中…", loadError: "マップを読み込めませんでした。下のリストは使えます。",
@@ -118,7 +118,7 @@ const strings: Record<string, InteractiveMapStrings> = {
   es: {
     mapView: "Mapa", listView: "Lista de vídeos", search: "Buscar en el mapa", searchPlaceholder: "Busca lugares y misiones",
     layers: "Capas", showAll: "Mostrar todo", hideAll: "Ocultar todo", places: "Lugares",
-    noMatches: "Nada en el mapa coincide. Prueba otra palabra o busca en la lista de vídeos.", pinCount: "{shown} de {total} en el mapa",
+    noMatches: "Nada coincide. Prueba otra palabra o busca en la lista de vídeos.", pinCount: "{shown} de {total} en el mapa",
     videos: "Vídeos guía", noVideos: "Aún no hay un vídeo solo sobre este lugar.", moreVideos: "Buscar vídeos relacionados: «{query}»",
     guide: "Guía escrita", watch: "Ver en YouTube", play: "Reproducir {title}", close: "Cerrar",
     loading: "Cargando mapa…", loadError: "No se pudo cargar el mapa. La lista de abajo sigue funcionando.",

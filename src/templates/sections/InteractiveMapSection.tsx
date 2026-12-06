@@ -518,7 +518,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                       <Fragment key={item.id}>
                         {/* Entries with no position follow the map's pins under their own heading. */}
                         {!placed && i === visiblePlaced.length && (
-                          <li role="presentation" className={`sticky top-0 z-[1] py-2 text-xs font-semibold uppercase tracking-wide ${muted} ${darkMode ? "bg-gray-900" : "bg-white"}`}>
+                          <li className={`sticky top-0 z-[1] pt-2 pb-1.5 text-xs font-semibold uppercase tracking-wide ${muted} ${darkMode ? "bg-gray-900" : "bg-white"}`}>
                             <h4>{t.unplacedGroup} <span className="tabular-nums">{visibleUnplaced.length}</span></h4>
                           </li>
                         )}

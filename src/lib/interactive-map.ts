@@ -62,7 +62,7 @@ const pin = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/, "must be a lowercase id (a-z, 0-9, -)"),
   category: z.string(),
   x: percent.optional().describe("Horizontal position, 0 (left edge) to 100 (right edge) of the image. Leave x and y out for an entry that is listed but not on the map yet."),
-  y: percent.optional().describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image."),
+  y: percent.optional().describe("Vertical position, 0 (top edge) to 100 (bottom edge) of the image. Set together with x, or leave both out."),
   name: localizedName,
   area: z.string().max(120).optional(),
   subtitle: localizedText.optional().describe("Short line under the name, e.g. a chapter or opening hours."),
