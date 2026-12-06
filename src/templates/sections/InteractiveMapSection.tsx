@@ -480,7 +480,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
     flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
-    if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
+    const shape = target ? leaflet.shapes.get(target.id) : undefined;
+    // An area opens fitted, like choosing it from the list.
+    if (shape) leaflet.map.fitBounds(shape.bounds, { padding: [48, 48], maxZoom: map.image.maxZoom + map.image.overzoom });
+    else if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
   }, [mapStatus, selected, map]);
 
   // Show only pins that pass the layer and search filters.

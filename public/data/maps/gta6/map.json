@@ -2653,9 +2653,9 @@
       "notes": [
         {
           "text": {
-            "en": "The score: the safe in Frankie's office; Vicki launders the take and pays shares later. No source gives the amount.",
-            "zh-TW": "目標：Frankie 辦公室的保險箱；Vicki 幫忙洗錢，之後再分錢。目前沒有來源寫出金額。",
-            "zh-CN": "目标：Frankie 办公室的保险箱；Vicki 帮忙洗钱，之后再分钱。目前没有来源写出金额。"
+            "en": "The score: the safe in Frankie's office; Vicki launders the take and pays shares later.",
+            "zh-TW": "目標：Frankie 辦公室的保險箱；Vicki 幫忙洗錢，之後再分錢。",
+            "zh-CN": "目标：Frankie 办公室的保险箱；Vicki 帮忙洗钱，之后再分钱。"
           },
           "href": "https://gta.wiki/w/Afternoon_Delight"
         },
@@ -2696,7 +2696,7 @@
       "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 0.9
+        "radius": 1.5
       }
     },
     {
@@ -3966,7 +3966,7 @@
       "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 0.9
+        "radius": 1.5
       },
       "related": [
         "hit-kingpin-bowling",
@@ -5138,17 +5138,6 @@
         },
         {
           "text": {
-            "en": "One of the three robbery targets Lucia offers in Chapter 2: the bowling alley, the pawn shop or the mud club.",
-            "zh-TW": "第 2 章 Lucia 提供的三個搶劫目標之一：保齡球館、當鋪、泥地俱樂部。",
-            "zh-CN": "第 2 章 Lucia 提供的三个抢劫目标之一：保龄球馆、当铺、泥地俱乐部。",
-            "ja": "第2章でルシアが提示する3つの強盗先の一つ：ボウリング場、質店、マッドクラブ。",
-            "es": "Uno de los tres objetivos de atraco que ofrece Lucia en el Capítulo 2: la bolera, la casa de empeños o el club de barro."
-          },
-          "video": "rzbNsTljYZI",
-          "t": 566
-        },
-        {
-          "text": {
             "en": "Read notices, maps and writing inside robbery spots (some reveal a new robbery), and look for the 'all key valuables found' tick before leaving.",
             "zh-TW": "在搶劫地點內多讀公告、地圖與牆上文字（有些會在地圖上新增搶案），離開前確認有「已找到所有關鍵貴重物品」的勾勾。",
             "zh-CN": "在抢劫地点内多读公告、地图与墙上文字（有些会在地图上新增抢案），离开前确认有“已找到所有关键贵重物品”的勾。",
@@ -5162,7 +5151,7 @@
       "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 0.9
+        "radius": 1.5
       },
       "related": [
         "brooks-boatworks",
@@ -10877,7 +10866,7 @@
       "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 0.9
+        "radius": 1.5
       },
       "name": {
         "en": "Brooks Boatworks",
@@ -10895,11 +10884,11 @@
         "es": "Capítulo 2"
       },
       "description": {
-        "en": "A Kolt & Associates compound at the Port Gellhorn docks, robbed in Chapter 2: a high-security robbery with a warehouse safe. Not a gta.wiki heist mission; guides list it under robberies.",
-        "zh-TW": "Port Gellhorn 碼頭的 Kolt & Associates 據點，第 2 章可以洗劫：守衛森嚴，倉庫裡有保險箱。gta.wiki 沒有把它列為搶案任務，攻略網站列在「搶劫」。",
-        "zh-CN": "Port Gellhorn 码头的 Kolt & Associates 据点，第 2 章可以洗劫：守卫森严，仓库里有保险箱。gta.wiki 没有把它列为抢案任务，攻略网站列在“抢劫”。",
-        "ja": "Port Gellhorn の港にある Kolt & Associates の拠点。第2章で襲撃できる警備の厳しい強盗先で、倉庫に金庫がある。gta.wiki のハイストミッションではなく、攻略サイトは強盗に分類している。",
-        "es": "Un recinto de Kolt & Associates en los muelles de Port Gellhorn que se asalta en el capítulo 2: un robo de alta seguridad con una caja fuerte en el almacén. No es una misión de golpe en gta.wiki; las guías lo listan como robo."
+        "en": "A Kolt & Associates compound in Port Gellhorn, robbed in Chapter 2: a high-security robbery with a warehouse safe. Not a gta.wiki heist mission; guides list it under robberies.",
+        "zh-TW": "Port Gellhorn 的 Kolt & Associates 據點，第 2 章可以洗劫：守衛森嚴，倉庫裡有保險箱。gta.wiki 沒有把它列為搶案任務，攻略網站列在「搶劫」。",
+        "zh-CN": "Port Gellhorn 的 Kolt & Associates 据点，第 2 章可以洗劫：守卫森严，仓库里有保险箱。gta.wiki 没有把它列为抢案任务，攻略网站列在“抢劫”。",
+        "ja": "Port Gellhorn にある Kolt & Associates の拠点。第2章で襲撃できる警備の厳しい強盗先で、倉庫に金庫がある。gta.wiki のハイストミッションではなく、攻略サイトは強盗に分類している。",
+        "es": "Un recinto de Kolt & Associates en Port Gellhorn que se asalta en el capítulo 2: un robo de alta seguridad con una caja fuerte en el almacén. No es una misión de golpe en gta.wiki; las guías lo listan como robo."
       },
       "order": 2215,
       "chapter": "chapter-2",
@@ -10952,7 +10941,7 @@
       "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 0.9
+        "radius": 1.5
       },
       "name": {
         "en": "Thrillbilly Mud Club robbery",
@@ -10990,11 +10979,12 @@
         },
         {
           "text": {
-            "en": "Exact building and payout: no source yet; the area marks the club grounds only.",
-            "zh-TW": "確切建築與報酬：目前沒有來源；範圍只標出俱樂部一帶。",
-            "zh-CN": "确切建筑与报酬：目前没有来源；范围只标出俱乐部一带。"
+            "en": "The robbery itself happens at the Thrillbilly Mud Club; its exact building is not known.",
+            "zh-TW": "搶劫就發生在 Thrillbilly Mud Club；確切建築不明。",
+            "zh-CN": "抢劫就发生在 Thrillbilly Mud Club；确切建筑不明。"
           },
-          "href": "https://gta.wiki/w/Missions_in_GTA_VI"
+          "video": "rzbNsTljYZI",
+          "t": 239
         }
       ],
       "related": [
