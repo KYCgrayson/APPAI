@@ -1740,6 +1740,78 @@
       "icon": "🛒"
     }
   ],
+  "chapters": [
+    {
+      "code": "prologue",
+      "labels": {
+        "en": "Prologue",
+        "zh-TW": "序章",
+        "zh-CN": "序章",
+        "ja": "プロローグ",
+        "es": "Prólogo"
+      }
+    },
+    {
+      "code": "chapter-1",
+      "labels": {
+        "en": "Chapter 1",
+        "zh-TW": "第 1 章",
+        "zh-CN": "第 1 章",
+        "ja": "第1章",
+        "es": "Capítulo 1"
+      }
+    },
+    {
+      "code": "chapter-2",
+      "labels": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      }
+    },
+    {
+      "code": "chapter-3",
+      "labels": {
+        "en": "Chapter 3",
+        "zh-TW": "第 3 章",
+        "zh-CN": "第 3 章",
+        "ja": "第3章",
+        "es": "Capítulo 3"
+      }
+    },
+    {
+      "code": "chapter-4",
+      "labels": {
+        "en": "Chapter 4",
+        "zh-TW": "第 4 章",
+        "zh-CN": "第 4 章",
+        "ja": "第4章",
+        "es": "Capítulo 4"
+      }
+    },
+    {
+      "code": "chapter-5",
+      "labels": {
+        "en": "Chapter 5",
+        "zh-TW": "第 5 章",
+        "zh-CN": "第 5 章",
+        "ja": "第5章",
+        "es": "Capítulo 5"
+      }
+    },
+    {
+      "code": "strangers",
+      "labels": {
+        "en": "Stranger missions",
+        "zh-TW": "路人任務",
+        "zh-CN": "路人任务",
+        "ja": "ストレンジャー任務",
+        "es": "Misiones de extraños"
+      }
+    }
+  ],
   "pins": [
     {
       "id": "gone-fishing",
@@ -1762,6 +1834,7 @@
         "es": "Capítulo 1"
       },
       "order": 1000,
+      "chapter": "chapter-1",
       "description": {
         "en": "Jason and Cal go out on a boat to help Donnie after a smuggling run falls apart. The job ends with a sneaky rescue in Kingfisher territory.",
         "zh-TW": "Jason 與 Cal 出海接應 Donnie，因為一趟走私行動出了差錯。任務最後要潛入 Kingfishers 的地盤把人救出來。",
@@ -1856,6 +1929,7 @@
         "es": "Capítulo 1"
       },
       "order": 1010,
+      "chapter": "chapter-1",
       "description": {
         "en": "Jason recovers a payment hidden in a stolen car at the Hamlet impound, then drops it off at Brian's storage unit. A Pay 'n' Spray is part of the run.",
         "zh-TW": "Jason 到 Hamlet 的扣押場，取回藏在贓車裡的款項，再送到 Brian 的倉庫。途中還會用到 Pay 'n' Spray 修車廠。",
@@ -1935,6 +2009,7 @@
         "es": "Capítulo 1"
       },
       "order": 1020,
+      "chapter": "chapter-1",
       "description": {
         "en": "After Donnie's death, Jason has to make Donnie's trailer look as if its owner simply skipped town.",
         "zh-TW": "Donnie 死後，Jason 得把他的拖車佈置成屋主只是自己離開小鎮的樣子。",
@@ -2007,6 +2082,7 @@
         "es": "Capítulo 1"
       },
       "order": 1030,
+      "chapter": "chapter-1",
       "description": {
         "en": "A plane delivery runs smoothly until Donnie makes an unscheduled sale to a biker gang. The meeting does not go the way he planned.",
         "zh-TW": "一趟飛機運送原本很順利，直到 Donnie 擅自把貨賣給飛車黨，場面就失控了。",
@@ -2086,6 +2162,7 @@
         "es": "Capítulo 1"
       },
       "order": 1040,
+      "chapter": "chapter-1",
       "description": {
         "en": "Jason and Lucia try to grab a bag at the Grassrivers Visitor Center, but the heist goes wrong. It is the turning point of Chapter 1.",
         "zh-TW": "Jason 和 Lucia 想在 Grassrivers 遊客中心拿到一只袋子，行動卻出了狀況，這是第一章的轉折點。",
@@ -2165,6 +2242,7 @@
         "es": "Capítulo 2"
       },
       "order": 2050,
+      "chapter": "chapter-2",
       "description": {
         "en": "After fleeing west, the pair holes up in a motel in Port Gellhorn and finally opens the bag they took. Inside they find an old statue and a hard drive.",
         "zh-TW": "兩人往西逃到 Port Gellhorn 的汽車旅館，終於打開搶來的袋子，裡面是一座古老雕像和一顆硬碟。",
@@ -2248,6 +2326,7 @@
         "es": "Capítulo 2"
       },
       "order": 2060,
+      "chapter": "chapter-2",
       "description": {
         "en": "With help from Vicki, Jason and Lucia rob the Delights cabaret on ladies' night.",
         "zh-TW": "在 Vicki 的幫忙下，Jason 與 Lucia 趁女士之夜搶劫 Delights 脫衣舞俱樂部。",
@@ -2342,6 +2421,7 @@
         "es": "Capítulo 3"
       },
       "order": 3070,
+      "chapter": "chapter-3",
       "description": {
         "en": "The duo reaches Vice City and meets Dre'Quan and Boobie Ike at Jack of Hearts in Crosstown. They then settle into Dre'Quan's apartment.",
         "zh-TW": "兩人抵達 Vice City，在 Crosstown 的 Jack of Hearts 見到 Dre'Quan 與 Boobie Ike，之後住進 Dre'Quan 的公寓。",
@@ -2410,6 +2490,7 @@
         "es": "Capítulo 3"
       },
       "order": 3080,
+      "chapter": "chapter-3",
       "description": {
         "en": "Jason drives Boobie around on his collection rounds through Little Cuba and meets Yasmani.",
         "zh-TW": "Jason 開車載著 Boobie 到 Little Cuba 一帶收錢，並認識了 Yasmani。",
@@ -2493,6 +2574,7 @@
         "es": "Capítulo 3"
       },
       "order": 3090,
+      "chapter": "chapter-3",
       "description": {
         "en": "Lucia takes the statue to an antique store in Capri. The appraiser offers his watch as collateral while he assesses it.",
         "zh-TW": "Lucia 帶著雕像到 Capri 的古董店，鑑定師拿出自己的手錶當抵押品。",
@@ -2587,6 +2669,7 @@
         "es": "Capítulo 3"
       },
       "order": 3100,
+      "chapter": "chapter-3",
       "description": {
         "en": "Lucia steals a car for Raul in Salton, then delivers it to Randy Kozlov in Balsero.",
         "zh-TW": "Lucia 在 Salton 幫 Raul 偷車，再把車送到 Balsero 交給 Randy Kozlov。",
@@ -2674,6 +2757,7 @@
         "es": "Capítulo 3"
       },
       "order": 3110,
+      "chapter": "chapter-3",
       "description": {
         "en": "Working from a base in Stockyard, the crew robs a string of small banks as practice for a much bigger job.",
         "zh-TW": "以 Stockyard 的據點為基地，團隊連續搶劫幾間小銀行，為更大的案子練手。",
@@ -2772,6 +2856,7 @@
         "es": "Capítulo 3"
       },
       "order": 3120,
+      "chapter": "chapter-3",
       "description": {
         "en": "Jason and Lucia pick up cocaine from San4San in Rockridge and get caught up in a police raid led by Méndez.",
         "zh-TW": "Jason 與 Lucia 到 Rockridge 向 San4San 取貨（古柯鹼），結果撞上 Méndez 帶隊的警方突襲。",
@@ -2843,6 +2928,7 @@
         "es": "Capítulo 3"
       },
       "order": 3130,
+      "chapter": "chapter-3",
       "description": {
         "en": "Using Randy's key cloner, Jason and Lucia steal a high-end car from an apartment building in Ocean Beach.",
         "zh-TW": "Jason 與 Lucia 用 Randy 的鑰匙複製器，從 Ocean Beach 的公寓大樓偷走一輛高級車。",
@@ -2937,6 +3023,7 @@
         "es": "Capítulo 3"
       },
       "order": 3140,
+      "chapter": "chapter-3",
       "description": {
         "en": "The pair captures Monty, a cartel enforcer, around Watson Bay and then interrogates him back in Vice City.",
         "zh-TW": "兩人在 Watson Bay 一帶抓住卡特爾打手 Monty，再帶回 Vice City 審問。",
@@ -3016,6 +3103,7 @@
         "es": "Capítulo 4"
       },
       "order": 4150,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 begins as the duo moves into a suite at the Y Hotel. Valentina sets up a meeting with the lawyer Abraham Gonzalez.",
         "zh-TW": "第四章一開始，兩人搬進 Y Hotel 的套房，Valentina 安排他們與律師 Abraham Gonzalez 見面。",
@@ -3102,6 +3190,7 @@
         "es": "Capítulo 4"
       },
       "order": 4160,
+      "chapter": "chapter-4",
       "description": {
         "en": "The crew's airport heist at Vice City International Airport turns into a double-cross, ending with a jet crashing into Vice City Bay.",
         "zh-TW": "團隊在 Vice City 國際機場的搶案演變成背叛，最後一架噴射機墜入 Vice City Bay。",
@@ -3188,6 +3277,7 @@
         "es": "Capítulo 5"
       },
       "order": 5170,
+      "chapter": "chapter-5",
       "description": {
         "en": "In Chapter 5 the pair steals back Giorgio's seized cocaine. The route takes them from his penthouse through the coast guard HQ and Mile Zero Air Station.",
         "zh-TW": "第五章中，兩人要奪回被扣押的 Giorgio 的古柯鹼，路線從他的頂樓公寓經海岸防衛隊總部，到 Mile Zero Air Station。",
@@ -3271,6 +3361,7 @@
         "es": "Capítulo 3"
       },
       "order": 3180,
+      "chapter": "chapter-3",
       "description": {
         "en": "Jason and Lucia scout the bank, check its security features and meet security expert Nicole Park. It is the groundwork for the big Cartel Heist.",
         "zh-TW": "Jason 與 Lucia 勘查這間銀行、檢查保全設施，並認識保全專家 Nicole Park，為之後的大案做準備。",
@@ -3361,6 +3452,7 @@
         "es": "Capítulo 3"
       },
       "order": 3190,
+      "chapter": "chapter-3",
       "description": {
         "en": "Raul's crew robs Sinfrontera National Bank, and the vault is cracked through a cable-routing minigame. Afterwards the team gets an advance and a hotel suite.",
         "zh-TW": "Raul 的團隊搶劫 Sinfrontera National Bank，金庫要靠接線小遊戲才能打開。得手後，團隊拿到預付款和一間飯店套房。",
@@ -3436,6 +3528,7 @@
         "es": "Capítulo 2"
       },
       "order": 2200,
+      "chapter": "chapter-2",
       "description": {
         "en": "An optional Chapter 2 robbery job set at a pawn shop in Port Gellhorn.",
         "zh-TW": "第二章的選擇性搶案，目標是 Port Gellhorn 的一間當鋪。",
@@ -3515,6 +3608,7 @@
         "es": "Capítulo 2"
       },
       "order": 2210,
+      "chapter": "chapter-2",
       "description": {
         "en": "A mud-racing venue in Kelly County where the optional 'Thrillbillies' stranger missions send you. Guides list several dirt and oval-track races there.",
         "zh-TW": "位於 Kelly County 的泥地競速場，是選擇性任務「Thrillbillies」的舞台，攻略中列有數場泥地與橢圓賽道賽事。",
@@ -4433,6 +4527,7 @@
         "es": "Capítulo 3"
       },
       "order": 3150,
+      "chapter": "chapter-3",
       "description": {
         "en": "Meet Yasmani first, then take her jewelry-store job in Little Cuba; she offers three stores to choose from.",
         "zh-TW": "先認識 Yasmani，再到 Little Cuba 接她的珠寶店任務；她會給你三間店挑選。",
@@ -4508,6 +4603,7 @@
         "es": "Capítulo 3"
       },
       "order": 3160,
+      "chapter": "chapter-3",
       "description": {
         "en": "An invitation to Yago's street races in Salton arrives about halfway through the main story; there are four stages.",
         "zh-TW": "主線進行到一半會收到 Yago 的街頭賽車邀請，地點在 Salton，共四個階段。",
@@ -4602,6 +4698,7 @@
         "es": "Capítulo 2"
       },
       "order": 2220,
+      "chapter": "chapter-2",
       "description": {
         "en": "One of the three robbery targets Lucia offers in Chapter 2: the bowling alley, the pawn shop or the mud club.",
         "zh-TW": "第 2 章 Lucia 提供的三個搶劫目標之一：保齡球館、當鋪、泥地俱樂部。",
@@ -5028,6 +5125,7 @@
         "es": "Capítulo 1"
       },
       "order": 1013,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission located at Key Lento per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Key Lento。目前只有地點有來源，尚無劇情摘要。",
@@ -5117,6 +5215,7 @@
         "es": "Capítulo 1"
       },
       "order": 1016,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission located at Grassrivers per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Grassrivers。目前只有地點有來源，尚無劇情摘要。",
@@ -5195,6 +5294,7 @@
         "es": "Capítulo 1"
       },
       "order": 1035,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission located at Grassrivers per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 1 章主線任務，據 gta.wiki 位於 Grassrivers。目前只有地點有來源，尚無劇情摘要。",
@@ -5273,6 +5373,7 @@
         "es": "Capítulo 2"
       },
       "order": 2053,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
@@ -5355,6 +5456,7 @@
         "es": "Capítulo 2"
       },
       "order": 2056,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
@@ -5433,6 +5535,7 @@
         "es": "Capítulo 2"
       },
       "order": 2070,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission located at Port Gellhorn per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 2 章主線任務，據 gta.wiki 位於 Port Gellhorn。目前只有地點有來源，尚無劇情摘要。",
@@ -5511,6 +5614,7 @@
         "es": "Capítulo 3"
       },
       "order": 3075,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission located at Crosstown per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 3 章主線任務，據 gta.wiki 位於 Crosstown。目前只有地點有來源，尚無劇情摘要。",
@@ -5589,6 +5693,7 @@
         "es": "Capítulo 4"
       },
       "order": 4153,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
@@ -5678,6 +5783,7 @@
         "es": "Capítulo 4"
       },
       "order": 4155,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission located at Ocean Beach per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 Ocean Beach。目前只有地點有來源，尚無劇情摘要。",
@@ -5756,6 +5862,7 @@
         "es": "Capítulo 4"
       },
       "order": 4157,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
@@ -5834,6 +5941,7 @@
         "es": "Capítulo 4"
       },
       "order": 4158,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission located at Ocean Beach per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 Ocean Beach。目前只有地點有來源，尚無劇情摘要。",
@@ -5923,6 +6031,7 @@
         "es": "Capítulo 4"
       },
       "order": 4159,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission located at VCIA per gta.wiki. Only the location is sourced here; no plot summary yet.",
         "zh-TW": "第 4 章主線任務，據 gta.wiki 位於 VCIA。目前只有地點有來源，尚無劇情摘要。",
@@ -5992,6 +6101,7 @@
         "ja": "Sisters of the Sea",
         "es": "Sisters of the Sea"
       },
+      "chapter": "strangers",
       "area": "Catalan Key",
       "description": {
         "en": "Side mission set at the Catalan Key (Dodos Rising! series). Only the location is sourced here; the Oceanarium label is on Rockstar's poster.",
@@ -8145,6 +8255,7 @@
         "es": "Prólogo"
       },
       "order": 11,
+      "chapter": "prologue",
       "description": {
         "en": "Prologue story mission; location not yet mapped.",
         "zh-TW": "序章主線任務；地點尚未標示。",
@@ -8201,6 +8312,7 @@
         "es": "Capítulo 1"
       },
       "order": 1031,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8279,6 +8391,7 @@
         "es": "Capítulo 1"
       },
       "order": 1041,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8305,6 +8418,7 @@
         "es": "Capítulo 1"
       },
       "order": 1051,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8361,6 +8475,7 @@
         "es": "Capítulo 1"
       },
       "order": 1061,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8428,6 +8543,7 @@
         "es": "Capítulo 1"
       },
       "order": 1071,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8488,6 +8604,7 @@
         "es": "Capítulo 1"
       },
       "order": 1081,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8514,6 +8631,7 @@
         "es": "Capítulo 1"
       },
       "order": 1091,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8540,6 +8658,7 @@
         "es": "Capítulo 1"
       },
       "order": 1101,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8566,6 +8685,7 @@
         "es": "Capítulo 1"
       },
       "order": 1121,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8592,6 +8712,7 @@
         "es": "Capítulo 1"
       },
       "order": 1141,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8618,6 +8739,7 @@
         "es": "Capítulo 1"
       },
       "order": 1151,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8674,6 +8796,7 @@
         "es": "Capítulo 1"
       },
       "order": 1191,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8700,6 +8823,7 @@
         "es": "Capítulo 1"
       },
       "order": 1211,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8726,6 +8850,7 @@
         "es": "Capítulo 1"
       },
       "order": 1221,
+      "chapter": "chapter-1",
       "description": {
         "en": "Chapter 1 story mission; location not yet mapped.",
         "zh-TW": "第 1 章主線任務；地點尚未標示。",
@@ -8752,6 +8877,7 @@
         "es": "Capítulo 2"
       },
       "order": 2021,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -8778,6 +8904,7 @@
         "es": "Capítulo 2"
       },
       "order": 2051,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -8804,6 +8931,7 @@
         "es": "Capítulo 2"
       },
       "order": 2061,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -8871,6 +8999,7 @@
         "es": "Capítulo 2"
       },
       "order": 2071,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -8927,6 +9056,7 @@
         "es": "Capítulo 2"
       },
       "order": 2081,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -8953,6 +9083,7 @@
         "es": "Capítulo 2"
       },
       "order": 2091,
+      "chapter": "chapter-2",
       "description": {
         "en": "Chapter 2 story mission; location not yet mapped.",
         "zh-TW": "第 2 章主線任務；地點尚未標示。",
@@ -9020,6 +9151,7 @@
         "es": "Capítulo 3"
       },
       "order": 3041,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9046,6 +9178,7 @@
         "es": "Capítulo 3"
       },
       "order": 3051,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9072,6 +9205,7 @@
         "es": "Capítulo 3"
       },
       "order": 3071,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9098,6 +9232,7 @@
         "es": "Capítulo 3"
       },
       "order": 3081,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9124,6 +9259,7 @@
         "es": "Capítulo 3"
       },
       "order": 3091,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9150,6 +9286,7 @@
         "es": "Capítulo 3"
       },
       "order": 3111,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9176,6 +9313,7 @@
         "es": "Capítulo 3"
       },
       "order": 3121,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9232,6 +9370,7 @@
         "es": "Capítulo 3"
       },
       "order": 3151,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9258,6 +9397,7 @@
         "es": "Capítulo 3"
       },
       "order": 3171,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9284,6 +9424,7 @@
         "es": "Capítulo 3"
       },
       "order": 3181,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9310,6 +9451,7 @@
         "es": "Capítulo 3"
       },
       "order": 3201,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9336,6 +9478,7 @@
         "es": "Capítulo 3"
       },
       "order": 3211,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9362,6 +9505,7 @@
         "es": "Capítulo 3"
       },
       "order": 3221,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9388,6 +9532,7 @@
         "es": "Capítulo 3"
       },
       "order": 3231,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9414,6 +9559,7 @@
         "es": "Capítulo 3"
       },
       "order": 3241,
+      "chapter": "chapter-3",
       "description": {
         "en": "Chapter 3 story mission; location not yet mapped.",
         "zh-TW": "第 3 章主線任務；地點尚未標示。",
@@ -9440,6 +9586,7 @@
         "es": "Capítulo 4"
       },
       "order": 4021,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9466,6 +9613,7 @@
         "es": "Capítulo 4"
       },
       "order": 4031,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9492,6 +9640,7 @@
         "es": "Capítulo 4"
       },
       "order": 4041,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9518,6 +9667,7 @@
         "es": "Capítulo 4"
       },
       "order": 4051,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9544,6 +9694,7 @@
         "es": "Capítulo 4"
       },
       "order": 4061,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9570,6 +9721,7 @@
         "es": "Capítulo 4"
       },
       "order": 4071,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9596,6 +9748,7 @@
         "es": "Capítulo 4"
       },
       "order": 4081,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9622,6 +9775,7 @@
         "es": "Capítulo 4"
       },
       "order": 4091,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9648,6 +9802,7 @@
         "es": "Capítulo 4"
       },
       "order": 4101,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9674,6 +9829,7 @@
         "es": "Capítulo 4"
       },
       "order": 4111,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9700,6 +9856,7 @@
         "es": "Capítulo 4"
       },
       "order": 4121,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9726,6 +9883,7 @@
         "es": "Capítulo 4"
       },
       "order": 4141,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9752,6 +9910,7 @@
         "es": "Capítulo 4"
       },
       "order": 4161,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9778,6 +9937,7 @@
         "es": "Capítulo 4"
       },
       "order": 4171,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9804,6 +9964,7 @@
         "es": "Capítulo 4"
       },
       "order": 4181,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9830,6 +9991,7 @@
         "es": "Capítulo 4"
       },
       "order": 4201,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9856,6 +10018,7 @@
         "es": "Capítulo 4"
       },
       "order": 4221,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9882,6 +10045,7 @@
         "es": "Capítulo 4"
       },
       "order": 4241,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9908,6 +10072,7 @@
         "es": "Capítulo 4"
       },
       "order": 4261,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9934,6 +10099,7 @@
         "es": "Capítulo 4"
       },
       "order": 4271,
+      "chapter": "chapter-4",
       "description": {
         "en": "Chapter 4 story mission; location not yet mapped.",
         "zh-TW": "第 4 章主線任務；地點尚未標示。",
@@ -9960,6 +10126,7 @@
         "es": "Capítulo 5"
       },
       "order": 5021,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -9986,6 +10153,7 @@
         "es": "Capítulo 5"
       },
       "order": 5031,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10012,6 +10180,7 @@
         "es": "Capítulo 5"
       },
       "order": 5041,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10038,6 +10207,7 @@
         "es": "Capítulo 5"
       },
       "order": 5051,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10064,6 +10234,7 @@
         "es": "Capítulo 5"
       },
       "order": 5061,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10090,6 +10261,7 @@
         "es": "Capítulo 5"
       },
       "order": 5071,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10116,6 +10288,7 @@
         "es": "Capítulo 5"
       },
       "order": 5081,
+      "chapter": "chapter-5",
       "description": {
         "en": "Chapter 5 story mission; location not yet mapped.",
         "zh-TW": "第 5 章主線任務；地點尚未標示。",
@@ -10142,6 +10315,7 @@
         "es": "Misión de extraño"
       },
       "order": 6011,
+      "chapter": "strangers",
       "description": {
         "en": "Stranger side mission (Alvan West); location not yet mapped.",
         "zh-TW": "路人支線任務（Alvan West）；地點尚未標示。",
@@ -10168,6 +10342,7 @@
         "es": "Misión de extraño"
       },
       "order": 6021,
+      "chapter": "strangers",
       "description": {
         "en": "Stranger side mission (Alvan West); location not yet mapped.",
         "zh-TW": "路人支線任務（Alvan West）；地點尚未標示。",
@@ -10194,6 +10369,7 @@
         "es": "Misión de extraño"
       },
       "order": 6031,
+      "chapter": "strangers",
       "description": {
         "en": "Stranger side mission (Dodos Rising!); location not yet mapped.",
         "zh-TW": "路人支線任務（Dodos Rising!）；地點尚未標示。",
@@ -10220,6 +10396,7 @@
         "es": "Misión de extraño"
       },
       "order": 6041,
+      "chapter": "strangers",
       "description": {
         "en": "Stranger side mission (Dodos Rising!); location not yet mapped.",
         "zh-TW": "路人支線任務（Dodos Rising!）；地點尚未標示。",

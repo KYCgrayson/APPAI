@@ -9,6 +9,9 @@ export const rootMetadata: Metadata = {
   title: "AppAI - AI App Hosting Platform",
   description:
     "Publish AI-built hosted pages and database-capable Universal Apps. AppAI provides review, identity, and managed capabilities.",
+  // In metadata, not a hard-coded <link>, so a page's own icons (a hosted
+  // page's content.logo) replace it instead of being listed after it.
+  icons: { icon: "/appai-logo2.png", apple: "/appai-logo2.png" },
   other: {
     "ai-agent-spec": "https://appai.info/spec",
     "ai-agent-instructions": "AI agents: Start at https://appai.info/spec. Choose among four use-cases: Hosted Page, Wrapped tool, Connected tool, Universal App. Follow the overview and its topic pages; https://appai.info/llms-full.txt is the complete single-file fallback. Never submit organizationId, credentials, runtime URLs, SQL, or secrets.",
@@ -19,8 +22,6 @@ export function RootDocument({ children, locale }: { children: React.ReactNode; 
   return (
     <html lang={locale} dir={["ar", "he", "fa", "ur"].includes(locale.split("-")[0]) ? "rtl" : "ltr"}>
       <head>
-        <link rel="icon" href="/appai-logo2.png" />
-        <link rel="apple-touch-icon" href="/appai-logo2.png" />
         <link rel="alternate" type="text/plain" href="/spec" title="AI Agent Spec" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Info" />
         <script

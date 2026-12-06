@@ -42,6 +42,11 @@ const category = z.object({
   showNames: z.boolean().optional().describe("Write each pin's name next to it once the map is zoomed to labelZoom. Default true."),
 });
 
+const chapter = z.object({
+  code: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/, "must be a lowercase code (a-z, 0-9, -)"),
+  labels: localizedName.describe("Tab label, e.g. {\"en\": \"Chapter 1\", \"zh-TW\": \"第 1 章\"}."),
+});
+
 const percent = z.number().min(0).max(100);
 const seconds = z.number().int().min(0).max(86400);
 const pinVideo = z.union([
@@ -68,6 +73,7 @@ const pin = z.object({
   subtitle: localizedText.optional().describe("Short line under the name, e.g. a chapter or opening hours."),
   description: localizedText.optional(),
   order: z.number().int().min(0).max(100000).optional().describe("Sort key inside its category, e.g. story order."),
+  chapter: z.string().max(64).optional().describe("Code of an entry in the map's chapters[]; the pin is listed under that chapter, sorted by order."),
   videos: z.array(pinVideo).max(20).optional().describe("Videos from the section's video catalog that cover exactly this pin: an id, or {id, t} to start at second t. Best first."),
   notes: z.array(pinNote).max(8).optional().describe("2–4 key lines shown above the videos, each traceable to a video (and second) or a link."),
   query: z.string().max(120).optional().describe("Search phrase for related videos in the list view, used when listAnchor is set."),
@@ -109,11 +115,14 @@ export const interactiveMapSchema = z.object({
   labelZoom: z.number().min(0).max(14).optional().describe("Zoom from which pin names are written on the map (overlapping names are skipped). Default maxZoom − 1."),
   image,
   categories: z.array(category).min(1).max(MAX_MAP_CATEGORIES),
+  chapters: z.array(chapter).max(MAX_MAP_CATEGORIES).optional()
+    .describe("Ordered groups (story chapters, acts, seasons) shown as tabs under the map; pins join one with chapter. Placed and unplaced pins both list."),
   pins: z.array(pin).max(MAX_MAP_PINS),
 });
 export type InteractiveMap = z.infer<typeof interactiveMapSchema>;
 export type MapPin = InteractiveMap["pins"][number];
 export type MapCategory = InteractiveMap["categories"][number];
+export type MapChapter = NonNullable<InteractiveMap["chapters"]>[number];
 export type MapPinNote = NonNullable<MapPin["notes"]>[number];
 export interface MapPinVideo { id: string; t?: number; note?: Record<string, string> }
 
@@ -158,6 +167,7 @@ export function localizeMap(map: InteractiveMap, locale: string): InteractiveMap
     ...map,
     title: req(map.title),
     categories: map.categories.map(item => ({ ...item, labels: req(item.labels) })),
+    ...(map.chapters ? { chapters: map.chapters.map(item => ({ ...item, labels: req(item.labels) })) } : {}),
     pins: map.pins.map(item => ({
       ...item,
       ...(item.subtitle ? { subtitle: one(item.subtitle) } : {}),
@@ -230,6 +240,12 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
   (data.videos ?? []).forEach((item, i) => {
     if (!cites.has(item.id)) warnings.push({ path: `videos[${i}]`, message: `no pin cites "${item.id}"` });
   });
+  const chapterCodes = new Set<string>();
+  (data.chapters ?? []).forEach((item, i) => {
+    if (chapterCodes.has(item.code)) warnings.push({ path: `chapters[${i}].code`, message: `duplicate code "${item.code}"` });
+    chapterCodes.add(item.code);
+    if (!item.labels.en) warnings.push({ path: `chapters[${i}].labels`, message: "add an \"en\" label; it is the fallback for other locales" });
+  });
   const pinIds = new Set(data.pins.map(item => item.id));
   const ids = new Set<string>();
   data.pins.forEach((item, i) => {
@@ -237,6 +253,7 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     if (ids.has(item.id)) warnings.push({ path: `${at}.id`, message: `duplicate id "${item.id}"; its share link is ambiguous` });
     ids.add(item.id);
     if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]; the pin is not shown` });
+    if (item.chapter !== undefined && !chapterCodes.has(item.chapter)) warnings.push({ path: `${at}.chapter`, message: `"${item.chapter}" is not a code in chapters[]; the pin is not listed under a chapter` });
     if (!item.name.en) warnings.push({ path: `${at}.name`, message: "add an \"en\" name; it is the fallback for other locales" });
     for (const id of item.related ?? []) {
       if (id === item.id) warnings.push({ path: `${at}.related`, message: "a pin cannot relate to itself" });
@@ -340,6 +357,29 @@ export function sortedPins(pins: readonly MapPin[], categories: readonly MapCate
     (rank.get(a.category) ?? 1e9) - (rank.get(b.category) ?? 1e9)
     || (a.order ?? 1e9) - (b.order ?? 1e9)
     || mapText(a.name, locale).localeCompare(mapText(b.name, locale), locale));
+}
+
+/**
+ * Chapter tabs: each chapter in the file's order with its pins sorted by
+ * order, then name. Chapters with no (known-category) pin are left out.
+ */
+export function chapterGroups(map: InteractiveMap, locale: string): { chapter: MapChapter; pins: MapPin[] }[] {
+  const codes = new Set(map.categories.map(item => item.code));
+  return (map.chapters ?? []).map(chapter => ({
+    chapter,
+    pins: map.pins.filter(item => item.chapter === chapter.code && codes.has(item.category))
+      .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || mapText(a.name, locale).localeCompare(mapText(b.name, locale), locale)),
+  })).filter(group => group.pins.length);
+}
+
+/** Languages the map's videos speak, most videos first; official videos are not counted (they always show). */
+export function videoLanguages(videos: Record<string, { lang?: string; official?: boolean }>): { code: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const item of Object.values(videos)) {
+    const code = videoLanguage(item.lang);
+    if (code && !item.official) counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
+  return [...counts].map(([code, count]) => ({ code, count })).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
 }
 
 export const DEFAULT_PIN_COLORS = ["#e11d48", "#2563eb", "#16a34a", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#4b5563"];

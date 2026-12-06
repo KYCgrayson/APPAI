@@ -1,12 +1,13 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Map as LeafletMap, Marker, MarkerClusterGroup } from "leaflet";
+import type { Map as LeafletMap, Marker, MarkerClusterGroup, Point } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "./interactive-map.css";
 import {
   categoryColor,
+  chapterGroups,
   isPlaced,
   mapLabelZoom,
   mapOwnVideos,
@@ -20,6 +21,7 @@ import {
   sortedPins,
   toggleCategory,
   videoLanguage,
+  videoLanguages,
   type InteractiveMap,
   type InteractiveMapSectionData,
   type MapPin,
@@ -32,6 +34,7 @@ import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { fill, interactiveMapStrings, type InteractiveMapStrings } from "./interactive-map-strings";
 
 const PIN_PARAM = "im.pin";
+const NO_VIDEOS: Record<string, MapVideo> = {};
 const DESKTOP = "(min-width: 1024px)";
 
 function subscribeDesktop(onChange: () => void) {
@@ -178,7 +181,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   }, [initial, sourceUrl]);
 
   const map = state.status === "ready" ? state.map : null;
-  const videos = state.status === "ready" ? state.videos : {};
+  const videos = state.status === "ready" ? state.videos : NO_VIDEOS;
   const videosFailed = state.status === "ready" && !!state.videosFailed;
 
   const index = useMemo(() => {
@@ -200,6 +203,20 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     for (const { pin } of index) result.set(pin.category, (result.get(pin.category) ?? 0) + 1);
     return result;
   }, [index]);
+
+  // Video language, chosen once at the top for every pin. Default: the page
+  // language when some video speaks it, else all. Official videos always show.
+  const languages = useMemo(() => videoLanguages(videos), [videos]);
+  const [chosenLanguage, setChosenLanguage] = useState<string | null>(null);
+  const pageLanguage = videoLanguage(locale);
+  const language = chosenLanguage ?? (languages.some(item => item.code === pageLanguage) ? pageLanguage : "");
+
+  // Chapter tabs under the map; the tab follows the open pin until the visitor picks one.
+  const chapters = useMemo(() => map ? chapterGroups(map, locale) : [], [map, locale]);
+  const [chapterCode, setChapterCode] = useState<string | null>(null);
+  const chapter = chapters.find(group => group.chapter.code === chapterCode)
+    ?? (selected ? chapters.find(group => group.pins.some(item => item.id === selected)) : undefined) ?? chapters[0];
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const select = useCallback((id: string | null, { fly = false, from }: { fly?: boolean; from?: HTMLElement | null } = {}) => {
     if (from !== undefined) returnRef.current = from;
@@ -253,8 +270,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         maxZoom: topZoom,
         zoomSnap: 0,
         zoomDelta: 1,
-        wheelPxPerZoomLevel: 80,
-        wheelDebounceTime: 20,
+        // Wheel, trackpad and Safari pinch are handled below (zoomAround).
+        scrollWheelZoom: false,
         bounceAtZoomLimits: false,
         zoomControl: false,
         attributionControl: false,
@@ -273,8 +290,53 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
           .addTo(leaflet);
       }
       leaflet.fitBounds(bounds);
-      leaflet.setMinZoom(Math.max(0, leaflet.getZoom() - 0.5));
+      // The whole-image view; wheel scrolling never zooms out past it.
+      let fitted = leaflet.getZoom();
+      leaflet.setMinZoom(Math.max(0, fitted - 0.5));
       leaflet.setMaxBounds(bounds.pad(0.15));
+      // Wheel over the map zooms around the pointer, in proportion to the scroll:
+      // a mouse notch is about half a level, a trackpad glides. Once fully zoomed
+      // out, scrolling down passes to the page so the map never traps it.
+      let wheelZoom: number | null = null;
+      let wheelAt = L.point(0, 0);
+      let wheelFrame = 0;
+      const zoomAround = (at: Point, zoom: number) => {
+        wheelZoom = Math.min(leaflet.getMaxZoom(), Math.max(leaflet.getMinZoom(), zoom));
+        wheelAt = at;
+        cancelAnimationFrame(wheelFrame);
+        wheelFrame = requestAnimationFrame(() => {
+          if (wheelZoom !== null) leaflet.setZoomAround(wheelAt, wheelZoom, { animate: false });
+          wheelZoom = null;
+        });
+      };
+      const onWheel = (event: WheelEvent) => {
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
+        // A trackpad pinch arrives as ctrl+wheel with small steps.
+        const step = -event.deltaY * unit / (event.ctrlKey ? 60 : 200);
+        const from = wheelZoom ?? leaflet.getZoom();
+        // Scrolling (not pinching) out stops at the fitted view, then the page scrolls.
+        const floor = event.ctrlKey ? leaflet.getMinZoom() : Math.min(from, fitted);
+        if (!step || (step < 0 && from <= floor + 0.01)) return;
+        event.preventDefault();
+        zoomAround(leaflet.mouseEventToContainerPoint(event), Math.max(floor, from + step));
+      };
+      element.addEventListener("wheel", onWheel, { passive: false });
+      // Safari sends trackpad pinch as gesture events, not ctrl+wheel.
+      let gestureFrom = 0;
+      const onGestureStart = (event: Event) => { event.preventDefault(); gestureFrom = leaflet.getZoom(); };
+      const onGestureChange = (event: Event) => {
+        event.preventDefault();
+        const gesture = event as Event & { scale: number; clientX: number; clientY: number };
+        if (gesture.scale > 0) zoomAround(leaflet.mouseEventToContainerPoint(gesture as unknown as MouseEvent), gestureFrom + Math.log2(gesture.scale));
+      };
+      element.addEventListener("gesturestart", onGestureStart);
+      element.addEventListener("gesturechange", onGestureChange);
+      leaflet.on("unload", () => {
+        cancelAnimationFrame(wheelFrame);
+        element.removeEventListener("wheel", onWheel);
+        element.removeEventListener("gesturestart", onGestureStart);
+        element.removeEventListener("gesturechange", onGestureChange);
+      });
       const markers = new Map<string, Marker>();
       const categoryOf = new Map<Marker, string>();
       const cluster = L.markerClusterGroup({
@@ -316,7 +378,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       for (const type of ["pointerdown", "wheel", "keydown"]) element.addEventListener(type, touch, { once: true, passive: true });
       const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => {
         leaflet.invalidateSize();
-        if (!touched && !leafletSelected.current) leaflet.fitBounds(bounds);
+        if (!touched && !leafletSelected.current) {
+          leaflet.fitBounds(bounds);
+          fitted = leaflet.getZoom();
+        }
       });
       resize?.observe(element);
       leaflet.on("unload", () => resize?.disconnect());
@@ -427,6 +492,16 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     select(id, { fly: true });
   };
 
+  // From the chapter list: make sure the pin is not filtered away, open it, and bring the map into view.
+  const openFromChapter = (item: MapPin, from: HTMLElement) => {
+    if (!visibleIds.has(item.id)) {
+      setOnly(new Set());
+      setQuery("");
+    }
+    select(item.id, { fly: isPlaced(item), from });
+    if (desktop || isPlaced(item)) gridRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
   const panel = darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white";
   const selectedPin = selected ? map?.pins.find(item => item.id === selected) : undefined;
@@ -448,8 +523,23 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         </nav>
       )}
 
+      {languages.length > 1 && (
+        <div role="group" aria-labelledby={`${searchId}-lang`} className={`mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border px-4 py-3 ${panel}`}>
+          <span id={`${searchId}-lang`} className="text-sm font-semibold">{t.videoLanguage}</span>
+          <div className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-0.5">
+            {[{ code: "", count: 0 }, ...languages].map(item => (
+              <button key={item.code || "all"} type="button" aria-pressed={language === item.code} onClick={() => setChosenLanguage(item.code)}
+                className={`min-h-11 shrink-0 rounded-full border px-3 text-sm focus-visible:outline-2 lg:min-h-9 ${language === item.code ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                {item.code ? languageBadge(item.code) : t.allLanguages}{item.code && <span className="ml-1 tabular-nums opacity-70">{item.count}</span>}
+              </button>
+            ))}
+          </div>
+          <span className={`text-xs ${muted}`}>{t.officialAlways}</span>
+        </div>
+      )}
+
       {/* Phones: search and layers above the map, pin list below. Desktop: both in the left column. */}
-      <div className="appai-map-grid grid gap-4" data-panel={panelOpen ? "pin" : "list"} style={{ "--map-height": `max(min(${height}px, 75dvh), 320px)` } as React.CSSProperties}>
+      <div ref={gridRef} className="appai-map-grid grid gap-4" data-panel={panelOpen ? "pin" : "list"} style={{ "--map-height": `max(min(${height}px, 75dvh), 320px)` } as React.CSSProperties}>
         <div className={`appai-map-frame relative overflow-hidden rounded-2xl border ${panel}`}
           style={{ backgroundColor: map?.image.background }}>
           {map?.image.preview && mapStatus !== "ready" && (
@@ -559,17 +649,53 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
               <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            onOpenPin={openRelated} />
+            language={language} onOpenPin={openRelated} />
             </div>
           </div>
         )}
       </div>
 
+      {map && chapter && (
+        <div className={`mt-4 rounded-2xl border p-4 ${panel}`}>
+          <h3 className="mb-3 text-lg font-bold">{t.chapters}</h3>
+          <div role="group" aria-label={t.chapters} className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap">
+            {chapters.map(group => (
+              <button key={group.chapter.code} type="button" aria-pressed={group === chapter} onClick={() => setChapterCode(group.chapter.code)}
+                className={`min-h-11 shrink-0 rounded-full border px-3 text-sm focus-visible:outline-2 lg:min-h-9 ${group === chapter ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
+                {mapText(group.chapter.labels, locale)} <span className="tabular-nums opacity-70">{group.pins.length}</span>
+              </button>
+            ))}
+          </div>
+          <ol className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+            {chapter.pins.map(item => {
+              const placed = isPlaced(item);
+              const color = categoryColor(map.categories, item.category);
+              return (
+                <li key={item.id} className="border-b border-gray-500/20">
+                  <button type="button" onClick={event => openFromChapter(item, event.currentTarget)}
+                    aria-current={item.id === selected ? "true" : undefined}
+                    className={`flex min-h-11 w-full items-start gap-2 py-2 text-left hover:bg-gray-500/10 focus-visible:outline-2 ${item.id === selected ? "font-semibold" : ""}`}>
+                    <span aria-hidden="true" className={`mt-1 size-3 shrink-0 rounded-full ${placed ? "" : "border-2 bg-transparent"}`}
+                      style={placed ? { backgroundColor: color } : { borderColor: color }} />
+                    <span className="min-w-0">
+                      <span className="block font-medium">{mapText(item.name, locale)}</span>
+                      <span className={`block text-xs font-normal ${muted}`}>
+                        {[mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), placed ? item.area : t.unplacedGroup, item.videos?.length ? `▶ ${item.videos.length}` : ""].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+
       {map && selectedPin && !desktop && (
         <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
           <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            onOpenPin={openRelated} />
+            language={language} onOpenPin={openRelated} />
         </HostedSheet>
       )}
     </section>
@@ -581,9 +707,9 @@ function languageBadge(lang: string) {
   return LANGUAGE_BADGES[lang] ?? lang.toUpperCase();
 }
 
-function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor, onOpenPin }: {
+function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor, language, onOpenPin }: {
   pin: MapPin; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed: boolean; t: InteractiveMapStrings;
-  locale: string; darkMode: boolean; listAnchor?: string; onOpenPin: (id: string) => void;
+  locale: string; darkMode: boolean; listAnchor?: string; language: string; onOpenPin: (id: string) => void;
 }) {
   const category = map.categories.find(item => item.code === pin.category);
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
@@ -601,19 +727,18 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
     // Official first, then most viewed.
     return rankPinVideos(listed.filter(entry => videos[entry.id]), id => videos[id]);
   }, [pin, videos]);
-  // Language filter: start on the page language when some video speaks it.
-  const languages = useMemo(() => [...new Set(entries.map(entry => videoLanguage(videos[entry.id].lang)).filter(Boolean))], [entries, videos]);
-  const pageLanguage = videoLanguage(locale);
-  const [language, setLanguage] = useState(() => languages.includes(pageLanguage) ? pageLanguage : "");
-  // Official videos stay visible whatever the language filter says.
-  const shown = language ? entries.filter(entry => videos[entry.id].official || videoLanguage(videos[entry.id].lang) === language) : entries;
+  const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);
+  // The section's language filter. Official videos always show; a pin with no
+  // video in that language shows the others (and says so) rather than nothing;
+  // a video a note plays stays visible.
+  const speaks = (id: string) => videoLanguage(videos[id].lang) === language;
+  const fallback = !!language && entries.length > 0 && !entries.some(entry => !videos[entry.id].official && speaks(entry.id));
+  const shown = !language || fallback ? entries : entries.filter(entry => videos[entry.id].official || speaks(entry.id) || entry.id === playing?.id);
   const related = (pin.related ?? []).map(id => map.pins.find(item => item.id === id)).filter((item): item is MapPin => !!item);
   const links = [...(pin.links ?? [])].sort((a, b) => Number(!!b.official) - Number(!!a.official));
-  const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const play = (id: string, at?: number) => {
-    // A note can cite a video the language filter hides: show everything then.
-    if (language && videoLanguage(videos[id]?.lang) !== language) setLanguage("");
+    // A note can cite a video the language filter hides: \`shown\` keeps the playing one.
     setPlaying(current => ({ id, t: at, n: (current?.n ?? 0) + 1 }));
     requestAnimationFrame(() => listRef.current?.querySelector(`[data-video="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
@@ -709,19 +834,7 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
       )}
       <div className="space-y-3 border-t border-inherit pt-4">
         <h4 className="font-semibold">{t.videos}{entries.length > 0 && <span className={`ml-1.5 font-normal ${muted}`}>{entries.length}</span>}</h4>
-        {languages.length > 1 && (
-          <div role="group" aria-label={t.language} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-            {["", ...languages].map(code => {
-              const count = code ? entries.filter(entry => videoLanguage(videos[entry.id].lang) === code).length : entries.length;
-              return (
-                <button key={code || "all"} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}
-                  className={`min-h-11 shrink-0 rounded-full border px-3 text-sm focus-visible:outline-2 lg:min-h-9 ${language === code ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
-                  {code ? languageBadge(code) : t.allLanguages} <span className="tabular-nums opacity-70">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {fallback && <p className={`text-sm ${muted}`}>{fill(t.noVideosInLanguage, { language: languageBadge(language) })}</p>}
         {entries.length === 0 && <p className={`text-sm ${muted}`}>{videosFailed && pinVideoIds(pin).length ? t.videosFailed : t.noVideos}</p>}
         <ul ref={listRef} className="space-y-5">
           {shown.map(entry => (
