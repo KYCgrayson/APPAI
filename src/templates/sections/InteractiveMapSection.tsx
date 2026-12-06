@@ -274,18 +274,33 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       const markers = new Map<string, Marker>();
       const categoryOf = new Map<Marker, string>();
       const cluster = L.markerClusterGroup({
-        maxClusterRadius: 44,
+        // Small radius: only pins that would really overlap merge, so a filter shows its pins at once.
+        maxClusterRadius: 22,
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
         // Names need single pins: clusters end where labels begin.
         disableClusteringAtZoom: Math.max(0, Math.ceil(labelZoom)),
         // A cluster of one category takes that category's colour, so a filter shows on the map at once.
         iconCreateFunction: group => {
-          const codes = new Set(group.getAllChildMarkers().map(child => categoryOf.get(child)));
-          const color = codes.size === 1 ? categoryColor(map.categories, [...codes][0] ?? "") : "#111827";
+          // Mixed clusters get a ring split by category share.
+          const tally = new Map<string, number>();
+          for (const child of group.getAllChildMarkers()) {
+            const code = categoryOf.get(child) ?? "";
+            tally.set(code, (tally.get(code) ?? 0) + 1);
+          }
+          const total = group.getChildCount();
+          let from = 0;
+          const stops = [...tally].map(([code, n]) => {
+            const to = from + n / total * 360;
+            const stop = `${categoryColor(map.categories, code)} ${from}deg ${to}deg`;
+            from = to;
+            return stop;
+          });
+          const fill = tally.size === 1 ? categoryColor(map.categories, [...tally.keys()][0]) : "#111827";
+          const ring = tally.size === 1 ? "linear-gradient(#fff,#fff)" : `conic-gradient(${stops.join(",")})`;
           return L.divIcon({
             className: "appai-map-cluster",
-            html: `<span style="background:${color}">${group.getChildCount()}</span>`,
+            html: `<span style="background:${fill};border:3px solid transparent;background-image:linear-gradient(${fill},${fill}),${ring};background-origin:border-box;background-clip:padding-box,border-box">${total}</span>`,
             iconSize: [36, 36],
           });
         },
