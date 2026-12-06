@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Map as LeafletMap, Marker, MarkerClusterGroup, Point } from "leaflet";
+import type { LatLngBounds, LayerGroup, Map as LeafletMap, Marker, MarkerClusterGroup, Path, Point } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "./interactive-map.css";
@@ -9,6 +9,7 @@ import {
   categoryColor,
   chapterGroups,
   isPlaced,
+  shapeExtent,
   mapLabelZoom,
   mapOwnVideos,
   mapText,
@@ -157,7 +158,12 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const [selected, setSelected] = useState<string | null>(null);
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
   const containerRef = useRef<HTMLDivElement>(null);
-  const leafletRef = useRef<{ map: LeafletMap; cluster: MarkerClusterGroup; markers: Map<string, Marker>; toLatLng: (item: MapPin) => [number, number]; relabel: () => void } | null>(null);
+  const leafletRef = useRef<{
+    map: LeafletMap; cluster: MarkerClusterGroup; markers: Map<string, Marker>; relabel: () => void;
+    toLatLng: (item: MapPin) => [number, number];
+    // Pins drawn as areas (pins[].shape): the outline and its bounds.
+    shapes: Map<string, { path: Path; bounds: LatLngBounds }>; areas: LayerGroup;
+  } | null>(null);
   const selectedRef = useRef<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktop();
@@ -230,7 +236,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     const target = id && map?.pins.find(item => item.id === id);
     if (fly && leaflet && target && isPlaced(target)) {
       const marker = leaflet.markers.get(target.id);
-      if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
+      const shape = leaflet.shapes.get(target.id);
+      // An area flies to show all of it.
+      if (shape) leaflet.map.flyToBounds(shape.bounds, { padding: [48, 48], maxZoom: map!.image.maxZoom + map!.image.overzoom, duration: 0.6 });
+      else if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
       else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom + map!.image.overzoom)), { duration: 0.6 });
     }
   }, [map]);
@@ -398,6 +407,25 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         const point = project((item.x ?? 50) / 100 * width, (item.y ?? 50) / 100 * height);
         return [point.lat, point.lng];
       };
+      // Areas sit under the markers (overlay pane) and open their pin like the marker does.
+      const areas = L.layerGroup().addTo(leaflet);
+      const shapes = new Map<string, { path: Path; bounds: LatLngBounds }>();
+      const toLatLngXY = (x: number, y: number) => project(x / 100 * width, y / 100 * height);
+      for (const item of map.pins) {
+        if (!isPlaced(item) || !item.shape || !map.categories.some(entry => entry.code === item.category)) continue;
+        const color = categoryColor(map.categories, item.category);
+        const extent = shapeExtent(item, width / height)!;
+        const bounds = L.latLngBounds(toLatLngXY(extent.minX, extent.maxY), toLatLngXY(extent.maxX, extent.minY));
+        // Approximate areas are dashed so they never read as an exact footprint.
+        const style = { color, weight: 2, opacity: 0.9, fillColor: color, fillOpacity: item.approximate ? 0.1 : 0.18, dashArray: item.approximate ? "6 5" : undefined, className: "appai-map-area" };
+        const path = item.shape.type === "polygon"
+          ? L.polygon(item.shape.points.map(([x, y]) => toLatLngXY(x, y)), style)
+          // CRS.Simple measures in map units: radius % of width → pixels at maxZoom → units.
+          : L.circle(toLatLngXY(item.x, item.y), { ...style, radius: item.shape.radius / 100 * width / 2 ** maxZoom });
+        path.bindTooltip(escapeHtml(mapText(item.name, locale)), { sticky: true, direction: "top", className: "appai-map-area-tip" });
+        path.on("click", () => select(item.id, { from: null }));
+        shapes.set(item.id, { path, bounds });
+      }
       for (const item of map.pins) {
         // Entries without x/y are listed only ("no location yet").
         if (!isPlaced(item)) continue;
@@ -433,7 +461,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       leaflet.on("zoomend moveend resize", relabel);
       cluster.on("animationend", relabel);
       leaflet.on("unload", () => cancelAnimationFrame(frame));
-      leafletRef.current = { map: leaflet, cluster, markers, toLatLng, relabel };
+      leafletRef.current = { map: leaflet, cluster, markers, toLatLng, relabel, shapes, areas };
       setMapStatus("ready");
     })().catch(() => { if (!disposed) setMapStatus("error"); });
     return () => {
@@ -452,7 +480,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
     flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
-    if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
+    const shape = target ? leaflet.shapes.get(target.id) : undefined;
+    // An area opens fitted, like choosing it from the list.
+    if (shape) leaflet.map.fitBounds(shape.bounds, { padding: [48, 48], maxZoom: map.image.maxZoom + map.image.overzoom });
+    else if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
   }, [mapStatus, selected, map]);
 
   // Show only pins that pass the layer and search filters.
@@ -465,9 +496,18 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       if (!show && leaflet.cluster.hasLayer(marker)) leaflet.cluster.removeLayer(marker);
       marker.getElement()?.classList.toggle("is-selected", id === selected);
     }
+    for (const [id, { path }] of leaflet.shapes) {
+      const show = visibleIds.has(id);
+      if (show && !leaflet.areas.hasLayer(path)) leaflet.areas.addLayer(path);
+      if (!show && leaflet.areas.hasLayer(path)) leaflet.areas.removeLayer(path);
+      // The open pin's area is outlined boldly and filled stronger.
+      const rough = map?.pins.find(item => item.id === id)?.approximate;
+      path.setStyle(id === selected ? { weight: 4, fillOpacity: rough ? 0.24 : 0.38 } : { weight: 2, fillOpacity: rough ? 0.1 : 0.18 });
+      if (id === selected && show) path.bringToFront();
+    }
     selectedRef.current = selected;
     leaflet.relabel();
-  }, [visibleIds, selected, mapStatus]);
+  }, [visibleIds, selected, mapStatus, map]);
 
   // Desktop: the pin panel replaces the left column, so move focus into it;
   // Escape closes it. (The phone drawer handles both itself.)
@@ -767,8 +807,8 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
   return (
     <div className="space-y-4 break-words">
       {original && <p className={`-mt-2 text-sm ${muted}`}>{fill(t.originalName, { name: original })}</p>}
-      {!isPlaced(pin) && (
-        <p className={`rounded-lg border border-dashed px-3 py-2 text-sm ${muted} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>{t.notOnMap}</p>
+      {(!isPlaced(pin) || pin.approximate) && (
+        <p className={`rounded-lg border border-dashed px-3 py-2 text-sm ${muted} ${darkMode ? "border-gray-600" : "border-gray-300"}`}>{isPlaced(pin) ? t.approximate : t.notOnMap}</p>
       )}
       <p className={`flex flex-wrap items-center gap-2 text-sm ${muted}`}>
         <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium text-white" style={{ backgroundColor: categoryColor(map.categories, pin.category) }}>

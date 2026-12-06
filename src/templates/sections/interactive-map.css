@@ -121,3 +121,13 @@
 @media (max-width: 640px) {
   .appai-map .appai-map-pin-dot { width: 26px; height: 26px; font-size: 12px; margin: 2px; }
 }
+/* Areas (pins[].shape): the name follows the pointer. */
+.appai-map .appai-map-area-tip {
+  border: 0;
+  border-radius: 6px;
+  background: rgb(17 24 39 / 0.88);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none;
+}
+.appai-map .appai-map-area-tip::before { display: none; }
