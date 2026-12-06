@@ -47,6 +47,12 @@ test("bundled GTA 6 map is valid with no warnings and cites only catalog videos"
   assert.ok(map.image.maxZoom + map.image.overzoom >= map.image.maxZoom + 3, "zooms 3 levels past native");
   assert.ok(map.labelZoom !== undefined && map.labelZoom < map.image.maxZoom, "names show before native zoom");
   for (const item of map.pins) for (const note of item.notes ?? []) assert.ok(note.video || note.href, `${item.id} note cites a source`);
+  // 146-地圖v2: every pin has 2–4 cited key points; missions, heists and side missions have 2+ videos
+  // (Bricked Up: YouTube had only one walkthrough covering it on 2026-12-06).
+  for (const item of map.pins) assert.ok((item.notes?.length ?? 0) >= 2 && item.notes!.length <= 4, `${item.id} has 2–4 notes`);
+  for (const item of map.pins.filter(pin => ["main-story", "heists", "side-missions"].includes(pin.category) && pin.id !== "bricked-up")) {
+    assert.ok((item.videos?.length ?? 0) >= 2, `${item.id} has 2+ videos`);
+  }
   for (const item of map.pins) for (const locale of ["en", "zh-TW", "zh-CN", "ja", "es"]) {
     assert.ok(item.name[locale]?.trim(), `${item.id} name.${locale}`);
     assert.ok(item.description?.[locale]?.trim(), `${item.id} description.${locale}`);

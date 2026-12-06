@@ -13,6 +13,548 @@
     "href": "https://www.rockstargames.com/VI"
   },
   "videoCatalog": "/data/video-ask/gta6.json",
+  "videos": [
+    {
+      "id": "8oBk9CMZ4qk",
+      "title": "俠盜獵車手6 劇情攻略 (1) 序章、出門獵魚、實驗室費用、只是小擦傷、整裝待發",
+      "channel": "AMU Game Channel",
+      "duration": 5009,
+      "views": 88284,
+      "lang": "zh",
+      "embeddable": true
+    },
+    {
+      "id": "5EUGKWjs3ac",
+      "title": "GTA 6 - Gone Fishing - Full Walkthrough",
+      "channel": "Trophy Tom",
+      "duration": 970,
+      "views": 31312,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Mw3tlft4cb4",
+      "title": "GTA 6 - Mission #2 - Gone Fishing | 4K Ultra HD",
+      "channel": "StoryDriven",
+      "duration": 1757,
+      "views": 25604,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "m2APlrqUlqY",
+      "title": "GTA 6 Mission #6 - Unwanted Attention (Chapter 1) [Full Walkthrough - PS5 4K]",
+      "channel": "GTA Series Videos",
+      "duration": 735,
+      "views": 359666,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "pknmtgdrltI",
+      "title": "Search the impound for the Phoenix (Unwanted Attention) - GTA6",
+      "channel": "I.Eat.Games.",
+      "duration": 363,
+      "views": 265026,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "1ObWY6uezrA",
+      "title": "GTA 6 - UNWANTED ATTENTION Mission Guide",
+      "channel": "The Keyboard Warrior",
+      "duration": 446,
+      "views": 79275,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "HKvWN48ln8A",
+      "title": "GTA 6 Mission #15 - Clear Skies (Chapter 1) [Full Walkthrough - PS5 4K]",
+      "channel": "GTA Series Videos",
+      "duration": 1746,
+      "views": 129031,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Fnx_KeEVEo4",
+      "title": "GTA 6 Gameplay Walkthrough Part 7 - CLEAR SKIES & FIND THE LOST DRUGS",
+      "channel": "GameRiot",
+      "duration": 3591,
+      "views": 98818,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "wbTz9RvWWmE",
+      "title": "GTA 6 | Clear Skies | Full Mission (PS5 Pro Gameplay 4K)",
+      "channel": "BenedictPlays",
+      "duration": 1612,
+      "views": 26183,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "YuS9EunFmrs",
+      "title": "GTA 6 Mission #23 - What's in the Bag? (Chapter 2) [Full Walkthrough - PS5 4K]",
+      "channel": "GTA Series Videos",
+      "duration": 285,
+      "views": 69187,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "qsSBzVtHwQE",
+      "title": "GTA 6 | What's in the Bag? | Full Mission (PS5 Pro Gameplay 4K)",
+      "channel": "BenedictPlays",
+      "duration": 457,
+      "views": 5349,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "VRVgLChHHjY",
+      "title": "GTA 6 - 100% Walkthrough Part 23 – What’s In The Bag?",
+      "channel": "All The Shinies",
+      "duration": 1166,
+      "views": 1582,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "rkwmcjJmjOI",
+      "title": "GTA 6 - Afternoon Delight (Rob Vicki’s Boss) - Full Walkthrough",
+      "channel": "Trophy Tom",
+      "duration": 536,
+      "views": 175693,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "dKhq7WNgqXQ",
+      "title": "GTA 6 Afternoon Delight Walkthrough (Rob Vicki's Boss Guide) Help or Don't Help Explained",
+      "channel": "Kibbles Gaming",
+      "duration": 592,
+      "views": 45887,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "UzyhegrG_38",
+      "title": "#40 GTA 6 Story Mode - Afternoon Delight (Full Walkthrough)",
+      "channel": "Game Time Live",
+      "duration": 729,
+      "views": 45139,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "oSLCBTSaaiU",
+      "title": "GTA 6 - Part 10 - Welcome To Vice City",
+      "channel": "Hollow",
+      "duration": 3533,
+      "views": 413519,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "FYZ89Li1U38",
+      "title": "GTA 6 Walkthrough Gameplay Part 13 - WELCOME TO VICE CITY (GRAND THEFT AUTO 6)",
+      "channel": "theRadBrad",
+      "duration": 3838,
+      "views": 384240,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "kP9eXF7qzuk",
+      "title": "GTA 6 - Chapter 3 Intro - Welcome to Vice City [Mission Playthrough - 4K 60fps]",
+      "channel": "Aquish GTA",
+      "duration": 623,
+      "views": 42440,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "-BWqzOICZqQ",
+      "title": "GTA 6 - Boobie Time (Talk to Boobie - Full Walkthrough",
+      "channel": "Trophy Tom",
+      "duration": 530,
+      "views": 53705,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Jt_SeKD9A8c",
+      "title": "GTA 6 Mission #43 - Boobie Time (Chapter 3) [Full Walkthrough - PS5 4K]",
+      "channel": "GTA Series Videos",
+      "duration": 897,
+      "views": 23278,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Gq8WgmTkx98",
+      "title": "GTA 6 - Chapter 3 Mission #11 - Boobie Time [Mission Playthrough - 4K 60fps]",
+      "channel": "Aquish GTA",
+      "duration": 764,
+      "views": 13882,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "0gFQXcGUZGI",
+      "title": "GTA 6 Dubious Provenance: Halifax Won't Call Back? Here's the Fix",
+      "channel": "Dot",
+      "duration": 113,
+      "views": 103599,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "5klu2RYOvNA",
+      "title": "GTA 6: Statue Appraisal Guide (Dubious Provenance) - Wait For a Call",
+      "channel": "Accelerated Ideas",
+      "duration": 117,
+      "views": 79069,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "RV-GVC81BUo",
+      "title": "GTA 6 - Find Halifax (Dubious Provenance) - Walkthrough Part 69",
+      "channel": "Trophygamers",
+      "duration": 528,
+      "views": 75709,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "xproHAYbWME",
+      "title": "Easy! Car Service Mission GTA 6",
+      "channel": "Gacha Chief",
+      "duration": 257,
+      "views": 28661,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "ZgBWZVhEti4",
+      "title": "GTA 6 Mission #40 - Car Service (Chapter 3)",
+      "channel": "Pink Boi",
+      "duration": 365,
+      "views": 3471,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "REjBmhuOrdk",
+      "title": "GTA 6：カーサービス（ラウールのために車を盗め）- PS5 4K プレイ動画",
+      "channel": "Cangbino",
+      "duration": 394,
+      "views": 1593,
+      "lang": "ja",
+      "embeddable": true
+    },
+    {
+      "id": "Mr-H3Kn9Bws",
+      "title": "How To GET MAX MONEY On The CREDIT CHECK HEISTS In GTA 6! (Full Guide)",
+      "channel": "NoobBlox",
+      "duration": 395,
+      "views": 65027,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "qTJ9s-QtCZs",
+      "title": "GTA 6 Fleeca Bank Safe Codes - Credit Check Mission",
+      "channel": "GosuNoob",
+      "duration": 610,
+      "views": 53133,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "2lYybouYLtQ",
+      "title": "GTA 6 Credit Check Mission - Fleeca Bank Robberies - Safe Codes - Precise, clean, and fast Guide",
+      "channel": "360GameTV",
+      "duration": 294,
+      "views": 37152,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "CgjqzuSI9fE",
+      "title": "GTA 6 Gameplay Walkthrough Part 26 - BRICKED UP & BOOBIES LAPTOP (PS5 Pro 4K)",
+      "channel": "GameRiot",
+      "duration": 4009,
+      "views": 48945,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "9yBG8atjQs0",
+      "title": "How to Unlock the Key Cloner in GTA 6 (Clonin' Keys, Makin' Gs)",
+      "channel": "Perfect Score",
+      "duration": 80,
+      "views": 220287,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "fMpfD8M5Tj8",
+      "title": "Steal the Zorrusso for Randy – GTA 6 – Clonin’ Keys, Makin’ Gs",
+      "channel": "Game Guides Channel",
+      "duration": 488,
+      "views": 11562,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "WH79uu81MzI",
+      "title": "Clonin’ Keys, Makin’ GS FULL GUIDE GTA 6",
+      "channel": "ZaFrostPet",
+      "duration": 473,
+      "views": 5570,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "vtxt6rY3Cvw",
+      "title": "The Missing Link FULL QUEST GTA 6",
+      "channel": "ZaFrostPet",
+      "duration": 720,
+      "views": 8678,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Z05t5SFJDDo",
+      "title": "GTA 6 - The Missing Link - Walkthrough Part 76",
+      "channel": "Trophygamers",
+      "duration": 1206,
+      "views": 6181,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Jq6D2mDu4eM",
+      "title": "Should You Kill Monty In GTA 6's “The Missing Link” Mission?",
+      "channel": "How To GTA 6 Tutorials",
+      "duration": 126,
+      "views": 5384,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "xhnvFpg8Dp8",
+      "title": "Exploring the Y Hotel in GTA 6 | Full Tour",
+      "channel": "ET4",
+      "duration": 985,
+      "views": 76804,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "aVgzLQSe_40",
+      "title": "GTA 6 - Chapter 4 Mission #1 - Ocean Beach [Mission Playthrough - 4K 60fps]",
+      "channel": "Aquish GTA",
+      "duration": 663,
+      "views": 12944,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "cGpq5Tmg3_Q",
+      "title": "GTA 6 -- VCIA TAKEDOWN 100% Guide (Airport Heist)",
+      "channel": "Jay Dunna ",
+      "duration": 506,
+      "views": 56445,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "C5Evkc3cIrQ",
+      "title": "GTA 6 - Mission #74 - Bird In The Hand | 4K Ultra HD",
+      "channel": "StoryDriven",
+      "duration": 1821,
+      "views": 54954,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "V8Rf9uUkshI",
+      "title": "GTA 6 Gameplay Walkthrough Part 39 - BIRD IN THE HAND (PS5 Pro 4K)",
+      "channel": "GameRiot",
+      "duration": 2751,
+      "views": 20752,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "lZrNIZ4yD2g",
+      "title": "GTA 6 - Go to the Hangar (Undetected) | Bird in the Hand Mission",
+      "channel": "Gacha Chief",
+      "duration": 303,
+      "views": 6836,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "nvoYJtvCRUs",
+      "title": "GTA 6 - Sinfrontera National Bank (Scope Out the Bank) - Full Walkthrough",
+      "channel": "Trophy Tom",
+      "duration": 360,
+      "views": 39672,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "IX7Mk_lkxYs",
+      "title": "Gta 6 - How to check for security features in the bank (Locations) | SINFRONTERA NATIONAL BANK",
+      "channel": "GuidingLight",
+      "duration": 166,
+      "views": 23505,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "ZlcZgfB-frg",
+      "title": "GTA 6 - ミッション#40 - シンフロンテラ国立銀行 | 4K Ultra HD",
+      "channel": "StoryDriven",
+      "duration": 994,
+      "views": 16944,
+      "lang": "ja",
+      "embeddable": true
+    },
+    {
+      "id": "QZKINBRnvB0",
+      "title": "GTA 6 - Part 20 - Yago's R32 GTR Build & Street Racing",
+      "channel": "TmarTn2",
+      "duration": 2445,
+      "views": 420452,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "XeZ38Sd7YIY",
+      "title": "Grand Theft Auto 6 (GTA 6) Yago Street Race Ending 4K",
+      "channel": "GamersPrey",
+      "duration": 182,
+      "views": 52637,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Jl2h78s5Xbs",
+      "title": "GTA 6: How to Get a UNIQUE Racing Car (Yago Questline)",
+      "channel": "SpookyFairy",
+      "duration": 348,
+      "views": 27515,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "3--JEQYRQDI",
+      "title": "GTA 6 - How to Get the Kingpin Bowling Safe Code",
+      "channel": "IGN",
+      "duration": 236,
+      "views": 360536,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "pku92f5JFMk",
+      "title": "GTA 6 - Kingpin Bowling 100% Stealth Walkthrough (Valuables, Safe Code, Drugs, Cash, Guns)",
+      "channel": "LunarGaming",
+      "duration": 545,
+      "views": 317264,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "cUxoSac-ydo",
+      "title": "GTA 6 Kingpin Bowling All Key Valuables Locations Guide, Safe, Watch, Gun",
+      "channel": "Kibbles Gaming",
+      "duration": 222,
+      "views": 200374,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "JBRUQw47ZKw",
+      "title": "GTA 6 – Chatfield Storage & Logistics Undetected Guide  | ALL Valuables & Hidden Safe Code",
+      "channel": "Maxemilio Gaming",
+      "duration": 390,
+      "views": 33580,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "iLNxf7WSP60",
+      "title": "Chatfield Storage & Logistics All Key Valuables GTA 6 (Vice Beach Waxman Island)",
+      "channel": "WoW Quests",
+      "duration": 76,
+      "views": 11929,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "E4pHHMRaK0I",
+      "title": "How To STEAL ALL KEY VALUABLES In Chatfield Storage & Logistics In GTA 6! (Safe Code Full Guide)",
+      "channel": "NoobBlox",
+      "duration": 240,
+      "views": 11016,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "10sYwUR0ads",
+      "title": "GTA 6 Unique Weapon Location: Drug Mule KZ-59",
+      "channel": "100% Guides",
+      "duration": 78,
+      "views": 12664,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "Rz1ZvpCHJ7s",
+      "title": "How To Find The Drug Mule KZ-59 Assault Rifle In GTA 6",
+      "channel": "GameNation",
+      "duration": 76,
+      "views": 296,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "_BB1d3y6NNU",
+      "title": "Invading the Airport in GTA 6 Free Roam!",
+      "channel": "Typical Gamer",
+      "duration": 1419,
+      "views": 338033,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "vXDlXkQ_rDA",
+      "title": "GTA 6 Vice City Airport is MASSIVE! (Full Terminal & Plane Interiors)",
+      "channel": "Hakiii",
+      "duration": 677,
+      "views": 264230,
+      "lang": "en",
+      "embeddable": true
+    },
+    {
+      "id": "R6mu104My2Y",
+      "title": "I Finally Got My Own Jet In GTA 6",
+      "channel": "Swiss001",
+      "duration": 981,
+      "views": 261978,
+      "lang": "en",
+      "embeddable": true
+    }
+  ],
   "labelZoom": 2,
   "image": {
     "tiles": "/data/maps/gta6/tiles/{z}/{x}/{y}.webp?v=2",
@@ -130,6 +672,18 @@
       "query": "gta 6 chapter 1 early missions",
       "videos": [
         {
+          "id": "8oBk9CMZ4qk",
+          "t": 1033
+        },
+        {
+          "id": "5EUGKWjs3ac",
+          "t": 0
+        },
+        {
+          "id": "Mw3tlft4cb4",
+          "t": 0
+        },
+        {
           "id": "89Ay2_X4l60",
           "t": 60
         }
@@ -145,6 +699,39 @@
           },
           "video": "89Ay2_X4l60",
           "t": 63
+        },
+        {
+          "video": "5EUGKWjs3ac",
+          "t": 20,
+          "text": {
+            "en": "At the start you drive the boat while Jason hooks the floating packages, so keep it slow and steady alongside each one.",
+            "zh-TW": "一開始由你駕駛船，Jason 負責用鉤子鉤起漂浮的貨包，靠近每一包時放慢速度。",
+            "zh-CN": "一开始由你驾驶船，Jason 负责用钩子钩起漂浮的货包，靠近每一包时放慢速度。",
+            "ja": "序盤はあなたがボートを操縦し、ジェイソンが浮いている荷物をフックで回収する。各荷物に近づくときは速度を落とそう。",
+            "es": "Al principio conduces la lancha mientras Jason engancha los paquetes flotantes; ve despacio junto a cada uno."
+          }
+        },
+        {
+          "video": "5EUGKWjs3ac",
+          "t": 240,
+          "text": {
+            "en": "When Donnie is taken, the front is covered: they decide to find a side way into the camp instead of going in head-on.",
+            "zh-TW": "Donnie 被帶走後，正面入口有人把守，劇中決定改從側面找路潛入營地，而不是正面硬闖。",
+            "zh-CN": "Donnie 被带走后，正面入口有人把守，剧中决定改从侧面找路潜入营地，而不是正面硬闯。",
+            "ja": "ドニーが連れて行かれた後、正面は守りが固いので、正面突破ではなく側面からキャンプに入るルートを探すことになる。",
+            "es": "Cuando se llevan a Donnie, la entrada principal está vigilada: deciden buscar una entrada lateral al campamento."
+          }
+        },
+        {
+          "video": "5EUGKWjs3ac",
+          "t": 666,
+          "text": {
+            "en": "The getaway is by seaplane: take off from the lake and taxi it up to the dock, which takes a while.",
+            "zh-TW": "撤離用的是水上飛機：從湖面起飛，再慢慢滑行靠到碼頭邊，需要一點時間。",
+            "zh-CN": "撤离用的是水上飞机：从湖面起飞，再慢慢滑行靠到码头边，需要一点时间。",
+            "ja": "脱出には水上飛行機を使う。湖から離陸し、桟橋まで水上を滑走して寄せるので少し時間がかかる。",
+            "es": "La huida es en hidroavión: despega del lago y rueda hasta el muelle, lo que lleva un buen rato."
+          }
         }
       ]
     },
@@ -177,7 +764,55 @@
         "es": "Jason recupera un pago escondido en un coche robado en el depósito de Hamlet y lo lleva al trastero de Brian. También pasa por un Pay 'n' Spray."
       },
       "query": "hamlet impound chapter 1",
-      "videos": []
+      "videos": [
+        {
+          "id": "m2APlrqUlqY",
+          "t": 0
+        },
+        {
+          "id": "pknmtgdrltI",
+          "t": 0
+        },
+        {
+          "id": "1ObWY6uezrA",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "m2APlrqUlqY",
+          "t": 165,
+          "text": {
+            "en": "Before you go, Cal puts an app on your phone that shows when and where cops are being dispatched; check it during the job.",
+            "zh-TW": "出發前 Cal 會在你的手機裡裝一個程式，可以看到警方何時、往哪裡出動，行動時記得看。",
+            "zh-CN": "出发前 Cal 会在你的手机里装一个程序，可以看到警方何时、往哪里出动，行动时记得看。",
+            "ja": "出発前にカルがスマホにアプリを入れてくれ、警察がいつどこへ出動しているかが分かる。作戦中はこれを確認しよう。",
+            "es": "Antes de ir, Cal instala en tu móvil una app que muestra cuándo y dónde se despacha a la policía; consúltala durante el trabajo."
+          }
+        },
+        {
+          "video": "m2APlrqUlqY",
+          "t": 190,
+          "text": {
+            "en": "The target is a red Phoenix sitting in the police impound in Hamlet; it holds roughly 20 lbs of weed.",
+            "zh-TW": "目標是停在 Hamlet 警方扣押場裡的一輛紅色 Phoenix，車上大約有 20 磅的大麻。",
+            "zh-CN": "目标是停在 Hamlet 警方扣押场里的一辆红色 Phoenix，车上大约有 20 磅的大麻。",
+            "ja": "狙いはハムレットの警察押収場にある赤いフェニックスで、車内には約20ポンドのマリファナがある。",
+            "es": "El objetivo es un Phoenix rojo en el depósito policial de Hamlet, con unas 20 libras de hierba."
+          }
+        },
+        {
+          "video": "m2APlrqUlqY",
+          "t": 430,
+          "text": {
+            "en": "Don't hand the car over as is: Brian wants it cleaned up first, so take it to the paint-and-spray shop in Hamlet.",
+            "zh-TW": "別直接把車交出去：Brian 要你先處理乾淨，所以先把車開去 Hamlet 的噴漆廠。",
+            "zh-CN": "别直接把车交出去：Brian 要你先处理干净，所以先把车开去 Hamlet 的喷漆厂。",
+            "ja": "そのまま車を渡さないこと。ブライアンが先に洗って欲しがるので、ハムレットの塗装屋に持ち込もう。",
+            "es": "No entregues el coche tal cual: Brian quiere que lo limpies antes, así que llévalo al taller de pintura de Hamlet."
+          }
+        }
+      ]
     },
     {
       "id": "don-gone",
@@ -280,7 +915,55 @@
         "es": "Una entrega en avión sale bien hasta que Donnie hace una venta no autorizada a una banda de moteros y todo se tuerce."
       },
       "query": "cal hampton donnie plane",
-      "videos": []
+      "videos": [
+        {
+          "id": "HKvWN48ln8A",
+          "t": 0
+        },
+        {
+          "id": "Fnx_KeEVEo4",
+          "t": 155
+        },
+        {
+          "id": "wbTz9RvWWmE",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "HKvWN48ln8A",
+          "t": 0,
+          "text": {
+            "en": "Donnie calls you to Sherwin Boat Works in Southwind; Brian is in the bar and briefs you before the flight.",
+            "zh-TW": "Donnie 會叫你去 Southwind 的 Sherwin Boat Works；Brian 在酒吧裡，起飛前先聽他說明任務。",
+            "zh-CN": "Donnie 会叫你去 Southwind 的 Sherwin Boat Works；Brian 在酒吧里，起飞前先听他说明任务。",
+            "ja": "ドニーに呼ばれてサウスウィンドのシャーウィン造船所へ向かう。ブライアンは併設のバーにいて、離陸前にそこで説明を受ける。",
+            "es": "Donnie te llama a Sherwin Boat Works, en Southwind; Brian está en el bar y te explica el trabajo antes de volar."
+          }
+        },
+        {
+          "video": "HKvWN48ln8A",
+          "t": 342,
+          "text": {
+            "en": "The job is a plane escort: stay close to Pete's plane so air traffic control sees one aircraft on radar instead of two.",
+            "zh-TW": "任務是護航：貼近 Pete 的飛機飛行，讓空管雷達上只看到一架飛機而不是兩架。",
+            "zh-CN": "任务是护航：贴近 Pete 的飞机飞行，让空管雷达上只看到一架飞机而不是两架。",
+            "ja": "任務は飛行機の護衛。ピートの機体にぴったり付いて飛び、管制のレーダーに2機ではなく1機に見えるようにする。",
+            "es": "El trabajo es escoltar un avión: mantente pegado al de Pete para que el control aéreo vea un solo aparato en el radar."
+          }
+        },
+        {
+          "video": "HKvWN48ln8A",
+          "t": 387,
+          "text": {
+            "en": "When Pete comes in through the clouds, fly above him and watch your speed so you match his.",
+            "zh-TW": "Pete 從雲層出現後，飛到他上方並留意自己的速度，和他保持一致。",
+            "zh-CN": "Pete 从云层出现后，飞到他上方并留意自己的速度，和他保持一致。",
+            "ja": "ピートが雲の中から現れたら、彼の上を飛び、速度に注意して彼に合わせる。",
+            "es": "Cuando Pete aparece entre las nubes, vuela por encima de él y vigila tu velocidad para igualar la suya."
+          }
+        }
+      ]
     },
     {
       "id": "tourist-trap",
@@ -392,6 +1075,18 @@
       "query": "chapter 2 motel port gellhorn",
       "videos": [
         {
+          "id": "YuS9EunFmrs",
+          "t": 0
+        },
+        {
+          "id": "qsSBzVtHwQE",
+          "t": 0
+        },
+        {
+          "id": "VRVgLChHHjY",
+          "t": 0
+        },
+        {
           "id": "rzbNsTljYZI",
           "t": 130
         }
@@ -418,6 +1113,17 @@
           },
           "video": "rzbNsTljYZI",
           "t": 170
+        },
+        {
+          "video": "YuS9EunFmrs",
+          "t": 60,
+          "text": {
+            "en": "The motel manager asks you to pay for the stay upfront, so check your cash before you talk to her.",
+            "zh-TW": "汽車旅館經理要你先付清住宿費，找她談話前先確認身上的現金。",
+            "zh-CN": "汽车旅馆经理要你先付清住宿费，找她谈话前先确认身上的现金。",
+            "ja": "モーテルの管理人から宿泊費の前払いを求められるので、話しかける前に所持金を確認しておこう。",
+            "es": "La gerente del motel te pide pagar la estancia por adelantado, así que revisa tu efectivo antes de hablar con ella."
+          }
         }
       ]
     },
@@ -451,6 +1157,18 @@
       },
       "query": "chapter 2 robbery tips",
       "videos": [
+        {
+          "id": "rkwmcjJmjOI",
+          "t": 0
+        },
+        {
+          "id": "dKhq7WNgqXQ",
+          "t": 0
+        },
+        {
+          "id": "UzyhegrG_38",
+          "t": 0
+        },
         {
           "id": "rzbNsTljYZI",
           "t": 700
@@ -489,6 +1207,17 @@
           },
           "video": "rzbNsTljYZI",
           "t": 703
+        },
+        {
+          "video": "rkwmcjJmjOI",
+          "t": 60,
+          "text": {
+            "en": "Vicky sends you the safe combo; once the show starts, go through the kitchen to the manager's office.",
+            "zh-TW": "Vicky 會把保險箱密碼傳給你；表演一開始，就穿過廚房前往經理辦公室。",
+            "zh-CN": "Vicky 会把保险箱密码发给你；表演一开始，就穿过厨房前往经理办公室。",
+            "ja": "ヴィッキーが金庫の暗証番号を送ってくれる。ショーが始まったら厨房を抜けて支配人室へ向かう。",
+            "es": "Vicky te envía la combinación de la caja fuerte; cuando empiece el espectáculo, cruza la cocina hasta el despacho del gerente."
+          }
         }
       ]
     },
@@ -521,7 +1250,44 @@
         "es": "La pareja llega a Vice City y conoce a Dre'Quan y Boobie Ike en Jack of Hearts, en Crosstown. Luego se instalan en el apartamento de Dre'Quan."
       },
       "query": "chapter 3 vice city start",
-      "videos": []
+      "videos": [
+        {
+          "id": "oSLCBTSaaiU",
+          "t": 1840
+        },
+        {
+          "id": "FYZ89Li1U38",
+          "t": 1140
+        },
+        {
+          "id": "kP9eXF7qzuk",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "oSLCBTSaaiU",
+          "t": 1860,
+          "text": {
+            "en": "Duval tells you to come straight to his office at the Jack of Hearts club in Crosstown.",
+            "zh-TW": "Duval 叫你們直接到他位於 Crosstown 的 Jack of Hearts 俱樂部辦公室找他。",
+            "zh-CN": "Duval 叫你们直接到他位于 Crosstown 的 Jack of Hearts 俱乐部办公室找他。",
+            "ja": "デュヴァルから、クロスタウンのクラブ「ジャック・オブ・ハーツ」にある彼のオフィスへ直接来るよう言われる。",
+            "es": "Duval te dice que vayas directo a su oficina en el club Jack of Hearts, en Crosstown."
+          }
+        },
+        {
+          "video": "oSLCBTSaaiU",
+          "t": 1900,
+          "text": {
+            "en": "The plan on arrival is to keep a low profile in Vice City, get money coming in and sell what is in the bag.",
+            "zh-TW": "抵達後的計畫是在 Vice City 低調行事、先賺進一些錢，並把袋子裡的東西賣掉。",
+            "zh-CN": "抵达后的计划是在 Vice City 低调行事、先赚进一些钱，并把袋子里的东西卖掉。",
+            "ja": "到着後の方針は、バイスシティでは目立たず、まず収入を確保し、バッグの中身を売ること。",
+            "es": "El plan al llegar es pasar desapercibidos en Vice City, conseguir dinero y vender lo que hay en la bolsa."
+          }
+        }
+      ]
     },
     {
       "id": "boobie-time",
@@ -552,7 +1318,24 @@
         "es": "Jason lleva a Boobie en coche por sus cobros en Little Cuba y conoce a Yasmani."
       },
       "query": "yasmani jobs little cuba",
-      "videos": [],
+      "videos": [
+        {
+          "id": "-BWqzOICZqQ",
+          "t": 0
+        },
+        {
+          "id": "Jt_SeKD9A8c",
+          "t": 0
+        },
+        {
+          "id": "Gq8WgmTkx98",
+          "t": 0
+        },
+        {
+          "id": "dSV10cxL8IU",
+          "t": 157
+        }
+      ],
       "notes": [
         {
           "text": {
@@ -564,6 +1347,28 @@
           },
           "video": "dSV10cxL8IU",
           "t": 157
+        },
+        {
+          "video": "-BWqzOICZqQ",
+          "t": 60,
+          "text": {
+            "en": "Dre has you drive his car and calls out the stops one at a time, starting with North Vice Ave and then Northwest Fisheries.",
+            "zh-TW": "Dre 要你開他的車，並一站一站指路，先到 North Vice Ave，再到 Northwest Fisheries。",
+            "zh-CN": "Dre 要你开他的车，并一站一站指路，先到 North Vice Ave，再到 Northwest Fisheries。",
+            "ja": "ドレの車を運転し、彼が行き先を順番に指示する。最初はノース・バイス・アベニュー、次がノースウェスト・フィッシャリーズ。",
+            "es": "Dre te hace conducir su coche y te va indicando las paradas una a una: primero North Vice Ave y luego Northwest Fisheries."
+          }
+        },
+        {
+          "video": "-BWqzOICZqQ",
+          "t": 180,
+          "text": {
+            "en": "At some stops he asks you to blow the horn to call people out, so expect to wait in the car for a moment.",
+            "zh-TW": "有幾個停靠點他會要你按喇叭把人叫出來，所以要有在車上稍等一下的心理準備。",
+            "zh-CN": "有几个停靠点他会要你按喇叭把人叫出来，所以要有在车上稍等一下的心理准备。",
+            "ja": "停車先で、彼が人を呼び出すためにクラクションを鳴らすよう頼むことがある。車内で少し待つつもりでいよう。",
+            "es": "En algunas paradas te pide tocar el claxon para sacar a la gente, así que cuenta con esperar un poco en el coche."
+          }
         }
       ]
     },
@@ -598,6 +1403,18 @@
       "query": "capri antique statue",
       "videos": [
         {
+          "id": "0gFQXcGUZGI",
+          "t": 0
+        },
+        {
+          "id": "5klu2RYOvNA",
+          "t": 0
+        },
+        {
+          "id": "RV-GVC81BUo",
+          "t": 0
+        },
+        {
           "id": "dSV10cxL8IU",
           "t": 280
         }
@@ -613,6 +1430,39 @@
           },
           "video": "dSV10cxL8IU",
           "t": 282
+        },
+        {
+          "video": "0gFQXcGUZGI",
+          "t": 0,
+          "text": {
+            "en": "Halifax never calls back; just keep playing chapter 3 and a 'Find Halifax' step appears, sending you to Evelyn's antique shop in Capri.",
+            "zh-TW": "Halifax 不會回電；繼續玩第 3 章主線，會出現「Find Halifax」步驟，帶你回 Capri 的 Evelyn 古董店。",
+            "zh-CN": "Halifax 不会回电；继续玩第 3 章主线，会出现“Find Halifax”步骤，带你回 Capri 的 Evelyn 古董店。",
+            "ja": "ハリファックスは折り返してこない。第3章の本編を進めると「Find Halifax」が現れ、カプリのエヴリンの骨董店へ向かうことになる。",
+            "es": "Halifax nunca devuelve la llamada; sigue con el capítulo 3 y aparecerá el paso «Find Halifax», que te lleva a la tienda de antigüedades de Evelyn en Capri."
+          }
+        },
+        {
+          "video": "0gFQXcGUZGI",
+          "t": 36,
+          "text": {
+            "en": "The shop break-in happens at night: Lucia takes the back stairs and the roof, climbs in through a window and lets Jason in; use focus on the desk to find the clue.",
+            "zh-TW": "古董店的潛入發生在夜裡：Lucia 走後樓梯、翻過屋頂從窗戶爬進去，再讓 Jason 進來；用專注模式檢查書桌就能找到線索。",
+            "zh-CN": "古董店的潜入发生在夜里：Lucia 走后楼梯、翻过屋顶从窗户爬进去，再让 Jason 进来；用专注模式检查书桌就能找到线索。",
+            "ja": "店への侵入は夜。ルシアが裏階段から屋根を越えて窓から入り、ジェイソンを招き入れる。フォーカスで机を調べると手がかりが見つかる。",
+            "es": "El allanamiento de la tienda es de noche: Lucia sube por la escalera trasera y el tejado, entra por una ventana y deja pasar a Jason; usa el foco en el escritorio para hallar la pista."
+          }
+        },
+        {
+          "video": "0gFQXcGUZGI",
+          "t": 48,
+          "text": {
+            "en": "The desk points you to a motel down the road: ask around, then knock on the upstairs doors until you find room 110.",
+            "zh-TW": "書桌上的線索會指向附近的汽車旅館：先向住客打聽，再去敲樓上的門，直到找到 110 號房。",
+            "zh-CN": "书桌上的线索会指向附近的汽车旅馆：先向住客打听，再去敲楼上的门，直到找到 110 号房。",
+            "ja": "机の手がかりは近くのモーテルを指している。住人に聞き込みをして、2階のドアを順に叩き、110号室を探そう。",
+            "es": "El escritorio te lleva a un motel cercano: pregunta por ahí y llama a las puertas de arriba hasta dar con la habitación 110."
+          }
         }
       ]
     },
@@ -646,6 +1496,18 @@
       },
       "videos": [
         {
+          "id": "xproHAYbWME",
+          "t": 0
+        },
+        {
+          "id": "ZgBWZVhEti4",
+          "t": 0
+        },
+        {
+          "id": "REjBmhuOrdk",
+          "t": 0
+        },
+        {
           "id": "18PWqFgCQ4U",
           "t": 70
         },
@@ -677,6 +1539,17 @@
           },
           "video": "FeZgt7pZ7NI",
           "t": 0
+        },
+        {
+          "video": "xproHAYbWME",
+          "t": 135,
+          "text": {
+            "en": "You drop the stolen car at Randy's place; he pays you, then gives you his number and talks about supply and demand for cars.",
+            "zh-TW": "你把偷來的車送到 Randy 那裡；他付錢給你，接著留下電話號碼，並談起車輛的供需生意。",
+            "zh-CN": "你把偷来的车送到 Randy 那里；他付钱给你，接着留下电话号码，并谈起车辆的供需生意。",
+            "ja": "盗んだ車をランディの所へ届けると報酬をもらえ、さらに彼の電話番号を渡され、車の需要と供給の話をされる。",
+            "es": "Dejas el coche robado en casa de Randy; te paga, te da su número y te habla del negocio de oferta y demanda de coches."
+          }
         }
       ]
     },
@@ -711,6 +1584,18 @@
       "query": "bank robbery tips",
       "videos": [
         {
+          "id": "Mr-H3Kn9Bws",
+          "t": 0
+        },
+        {
+          "id": "qTJ9s-QtCZs",
+          "t": 0
+        },
+        {
+          "id": "2lYybouYLtQ",
+          "t": 0
+        },
+        {
           "id": "1YEHOKYVTho",
           "t": 170
         },
@@ -741,6 +1626,28 @@
           },
           "video": "1YEHOKYVTho",
           "t": 186
+        },
+        {
+          "video": "Mr-H3Kn9Bws",
+          "t": 24,
+          "text": {
+            "en": "Put on your mask and threaten the staff right away to get the safe code; a bank employee will hand it over.",
+            "zh-TW": "戴上面具後立刻威脅行員來取得保險箱密碼；有行員會把密碼告訴你。",
+            "zh-CN": "戴上面具后立刻威胁行员来获取保险箱密码；有行员会把密码告诉你。",
+            "ja": "マスクを着けたらすぐ行員を脅して金庫の暗証番号を聞き出そう。番号を知っている行員が教えてくれる。",
+            "es": "Ponte la máscara y amenaza enseguida al personal para sacarles el código de la caja fuerte; un empleado te lo dará."
+          }
+        },
+        {
+          "video": "qTJ9s-QtCZs",
+          "t": 39,
+          "text": {
+            "en": "If the alarm goes off you get about a 20-second window before the first police car arrives, after that you are on your own.",
+            "zh-TW": "如果警報響起，第一輛警車到場前大約有 20 秒的空檔，之後就只能靠自己。",
+            "zh-CN": "如果警报响起，第一辆警车到场前大约有 20 秒的空档，之后就只能靠自己。",
+            "ja": "警報が鳴ると最初のパトカーが来るまで約20秒の猶予がある。その後は自力で切り抜けるしかない。",
+            "es": "Si salta la alarma, tienes unos 20 segundos antes de que llegue el primer coche de policía; después estás solo."
+          }
         }
       ]
     },
@@ -773,7 +1680,47 @@
         "es": "Jason y Lucia recogen cocaína de San4San en Rockridge y quedan atrapados en una redada policial dirigida por Méndez."
       },
       "query": "chapter 3 vice city missions",
-      "videos": []
+      "videos": [
+        {
+          "id": "CgjqzuSI9fE",
+          "t": 180
+        }
+      ],
+      "notes": [
+        {
+          "video": "CgjqzuSI9fE",
+          "t": 297,
+          "text": {
+            "en": "Bobby wants his stuff fetched from the top floor of the Venture Apartments and brought to his club.",
+            "zh-TW": "Bobby 要你去 Venture Apartments 頂樓把他的東西拿回來，送到他的俱樂部。",
+            "zh-CN": "Bobby 要你去 Venture Apartments 顶楼把他的东西拿回来，送到他的俱乐部。",
+            "ja": "ボビーから、ベンチャー・アパートの最上階にある彼の荷物を取ってクラブへ持ってくるよう頼まれる。",
+            "es": "Bobby quiere que recojas sus cosas en el último piso de Venture Apartments y se las lleves a su club."
+          }
+        },
+        {
+          "video": "CgjqzuSI9fE",
+          "t": 438,
+          "text": {
+            "en": "Don't park right in front of the pickup spot: the pair agree to find a place nearby, and the car you drive is not made for a getaway.",
+            "zh-TW": "別把車直接停在取貨地點門口：兩人決定停在附近，而且你開的這輛車並不適合用來逃跑。",
+            "zh-CN": "别把车直接停在取货地点门口：两人决定停在附近，而且你开的这辆车并不适合用来逃跑。",
+            "ja": "取引場所の真ん前には停めない。二人は近くに停めることにするし、乗っている車は逃走向きではない。",
+            "es": "No aparques justo delante del punto de recogida: acuerdan buscar sitio cerca, y el coche que llevas no sirve para huir."
+          }
+        },
+        {
+          "video": "CgjqzuSI9fE",
+          "t": 547,
+          "text": {
+            "en": "Once inside, ask for Raymond; tell them Bobby sent you to pick up an order.",
+            "zh-TW": "進去後找一個叫 Raymond 的人，並說是 Bobby 派你們來取貨。",
+            "zh-CN": "进去后找一个叫 Raymond 的人，并说是 Bobby 派你们来取货。",
+            "ja": "中に入ったらレイモンドを呼んでもらい、ボビーに頼まれて品物を受け取りに来たと伝える。",
+            "es": "Dentro, pregunta por Raymond y di que Bobby os manda a recoger un pedido."
+          }
+        }
+      ]
     },
     {
       "id": "clonin-keys",
@@ -806,6 +1753,18 @@
       "query": "steal high end cars",
       "videos": [
         {
+          "id": "9yBG8atjQs0",
+          "t": 0
+        },
+        {
+          "id": "fMpfD8M5Tj8",
+          "t": 0
+        },
+        {
+          "id": "WH79uu81MzI",
+          "t": 0
+        },
+        {
           "id": "6gWq2SOqFBA",
           "t": 1796
         }
@@ -823,15 +1782,37 @@
           "t": 1796
         },
         {
+          "video": "9yBG8atjQs0",
+          "t": 11,
           "text": {
-            "en": "You can open several cars in a row on a busy street; only a tracker going off or the owner standing next to the car causes trouble.",
-            "zh-TW": "可以在人多的街上連開好幾輛車；只有追蹤器響起或車主就站在旁邊才會出事。",
-            "zh-CN": "可以在人多的街上连开好几辆车；只有追踪器响起或车主就站在旁边才会出事。",
-            "ja": "人通りの多い道でも続けて何台も開けられる。問題になるのはトラッカーが作動したときと、持ち主が車のすぐそばにいるときだけ。",
-            "es": "Puedes abrir varios coches seguidos en una calle concurrida; solo dan problemas un rastreador que salta o el dueño junto al coche."
-          },
-          "video": "6gWq2SOqFBA",
-          "t": 1809
+            "en": "The key cloner is gated behind the Car Service mission: steal the car for Raul, deliver it to Randy, then finish the next Raul story mission.",
+            "zh-TW": "Key Cloner 要先經過 Car Service 任務才會解鎖：幫 Raul 偷車、送去給 Randy，再完成 Raul 的下一個主線任務。",
+            "zh-CN": "Key Cloner 要先经过 Car Service 任务才会解锁：帮 Raul 偷车、送去给 Randy，再完成 Raul 的下一个主线任务。",
+            "ja": "キークローナーは「Car Service」ミッションが入口。ラウルのために車を盗んでランディに届け、次のラウル関連の本編ミッションを終わらせる。",
+            "es": "El clonador de llaves depende de la misión Car Service: roba el coche para Raul, entrégaselo a Randy y termina la siguiente misión de Raul."
+          }
+        },
+        {
+          "video": "9yBG8atjQs0",
+          "t": 45,
+          "text": {
+            "en": "Then answer all your messages and clear missed calls, and sleep to pass about a day; Randy then calls with Clonin' Keys, Makin' Gs.",
+            "zh-TW": "接著把所有訊息回完、清掉未接來電，再睡覺跳過大約一天；Randy 就會來電給你 Clonin' Keys, Makin' Gs。",
+            "zh-CN": "接着把所有消息回完、清掉未接来电，再睡觉跳过大约一天；Randy 就会来电给你 Clonin' Keys, Makin' Gs。",
+            "ja": "その後は全メッセージに返信して不在着信を消し、寝て約1日進める。するとランディから「Clonin' Keys, Makin' Gs」の連絡が来る。",
+            "es": "Después responde todos los mensajes, limpia las llamadas perdidas y duerme para pasar un día; Randy te llamará con Clonin' Keys, Makin' Gs."
+          }
+        },
+        {
+          "video": "WH79uu81MzI",
+          "t": 45,
+          "text": {
+            "en": "The Zorrusso is keyless and has an advanced tracker that alerts the cops; it can't be disabled, so just drive fast.",
+            "zh-TW": "那輛 Zorrusso 是免鑰匙車，帶有會通知警方的進階追蹤器；無法關閉，只能快速開走。",
+            "zh-CN": "那辆 Zorrusso 是免钥匙车，带有会通知警方的高级追踪器；无法关闭，只能快速开走。",
+            "ja": "ゾルッソはキーレス車で、警察に通報する高度なトラッカー付き。無効化はできないので、とにかく速く走り去ろう。",
+            "es": "El Zorrusso no usa llave y lleva un localizador avanzado que avisa a la policía; no se puede desactivar, así que conduce rápido."
+          }
         }
       ]
     },
@@ -864,7 +1845,55 @@
         "es": "La pareja captura a Monty, un sicario del cártel, cerca de Watson Bay y lo interroga después en Vice City."
       },
       "query": "cartel enforcer monty",
-      "videos": []
+      "videos": [
+        {
+          "id": "vtxt6rY3Cvw",
+          "t": 0
+        },
+        {
+          "id": "Z05t5SFJDDo",
+          "t": 0
+        },
+        {
+          "id": "Jq6D2mDu4eM",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "vtxt6rY3Cvw",
+          "t": 30,
+          "text": {
+            "en": "Dress to impress: the target is a cartel money man at a party, and the plan is to get him alone and bring him to Raul.",
+            "zh-TW": "穿得體面一點：目標是在派對上的販毒集團財務人物，計畫是把他單獨帶開，再帶去見 Raul。",
+            "zh-CN": "穿得体面一点：目标是在派对上的贩毒集团财务人物，计划是把他单独带开，再带去见 Raul。",
+            "ja": "ドレスアップして臨もう。標的はパーティーにいるカルテルの金庫番で、彼を一人にしてラウルのところへ連れて行く計画だ。",
+            "es": "Vístete bien: el objetivo es un financiero del cártel en una fiesta, y el plan es apartarlo y llevárselo a Raul."
+          }
+        },
+        {
+          "video": "Jq6D2mDu4eM",
+          "t": 35,
+          "text": {
+            "en": "In the interrogation Monty hangs from a crane over a gator pool; raise and lower him as Raul asks, and don't drop him fully or kill him early or you lose info and the pro-rating bonus.",
+            "zh-TW": "審問時 Monty 會被吊車吊在鱷魚池上方；照 Raul 的問題升降他，別太早完全放下或讓他死掉，否則會損失情報與專業評價獎勵。",
+            "zh-CN": "审问时 Monty 会被吊车吊在鳄鱼池上方；照 Raul 的问题升降他，别太早完全放下或让他死掉，否则会损失情报与专业评价奖励。",
+            "ja": "尋問ではモンティがクレーンでワニの池の上に吊られる。ラウルの質問に合わせて上げ下げし、早く沈めすぎたり死なせたりすると情報とプロ評価ボーナスを失う。",
+            "es": "En el interrogatorio Monty cuelga de una grúa sobre un estanque con caimán; súbelo y bájalo según pregunta Raul, y no lo sumerjas del todo ni lo mates pronto o perderás información y la bonificación de nota profesional."
+          }
+        },
+        {
+          "video": "Jq6D2mDu4eM",
+          "t": 105,
+          "text": {
+            "en": "After the first fight inside the building, go back to the photo room: Monty's 1992 pistol lies on the floor and cannot be collected once you leave.",
+            "zh-TW": "在大樓內第一場交火後，回到攝影室：Monty 的 1992 年手槍就掉在地上，離開後就拿不到了。",
+            "zh-CN": "在大楼内第一场交火后，回到摄影室：Monty 的 1992 年手枪就掉在地上，离开后就拿不到了。",
+            "ja": "建物内の最初の戦闘の後、撮影室に戻ろう。モンティの1992年製ピストルが床に落ちており、その場を離れると入手できなくなる。",
+            "es": "Tras el primer tiroteo dentro del edificio, vuelve al cuarto de fotos: la pistola de 1992 de Monty está en el suelo y no se puede recoger una vez que te vas."
+          }
+        }
+      ]
     },
     {
       "id": "y-hotel-ocean-beach",
@@ -895,7 +1924,62 @@
         "es": "El Capítulo 4 empieza con la mudanza a una suite del Y Hotel. Valentina organiza una reunión con el abogado Abraham Gonzalez."
       },
       "query": "chapter 4 start vice city",
-      "videos": []
+      "videos": [
+        {
+          "id": "xhnvFpg8Dp8",
+          "t": 0
+        },
+        {
+          "id": "aVgzLQSe_40",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "aVgzLQSe_40",
+          "t": 150,
+          "text": {
+            "en": "On arrival a valet takes your car and bags while you check in at reception.",
+            "zh-TW": "抵達時會有代客泊車接手你的車與行李，你到櫃檯辦理入住。",
+            "zh-CN": "抵达时会有代客泊车接手你的车与行李，你到柜台办理入住。",
+            "ja": "到着するとバレットが車と荷物を預かってくれるので、その間にフロントでチェックインする。",
+            "es": "Al llegar, un aparcacoches se lleva el coche y el equipaje mientras te registras en recepción."
+          }
+        },
+        {
+          "video": "aVgzLQSe_40",
+          "t": 335,
+          "text": {
+            "en": "Your suite is room 701 on the seventh floor of a five-star hotel.",
+            "zh-TW": "你的套房是五星級飯店七樓的 701 號房。",
+            "zh-CN": "你的套房是五星级酒店七楼的 701 号房。",
+            "ja": "あなたのスイートは五つ星ホテル7階の701号室。",
+            "es": "Tu suite es la habitación 701, en la planta siete de un hotel de cinco estrellas."
+          }
+        },
+        {
+          "video": "xhnvFpg8Dp8",
+          "t": 185,
+          "text": {
+            "en": "In the suite, use the phone to call your vehicle and the car service; the fridge is stocked and the balcony looks over the ocean.",
+            "zh-TW": "在套房內可用電話叫出你的車輛與汽車服務；冰箱裡已備好食物，陽台正對海景。",
+            "zh-CN": "在套房内可用电话叫出你的车辆与汽车服务；冰箱里已备好食物，阳台正对海景。",
+            "ja": "スイート内の電話で自分の車やカーサービスを呼べる。冷蔵庫には食料が揃っていて、バルコニーは海に面している。",
+            "es": "En la suite puedes usar el teléfono para pedir tu vehículo y el servicio de coches; la nevera está llena y el balcón da al mar."
+          }
+        },
+        {
+          "video": "xhnvFpg8Dp8",
+          "t": 360,
+          "text": {
+            "en": "The hotel has a gym with a basketball court, plus a pool and beach club you can walk down to.",
+            "zh-TW": "飯店設有附籃球場的健身房，還有可以走下去的泳池與海灘俱樂部。",
+            "zh-CN": "酒店设有附篮球场的健身房，还有可以走下去的泳池与海滩俱乐部。",
+            "ja": "ホテルにはバスケットコート付きのジムがあり、下にはプールとビーチクラブもある。",
+            "es": "El hotel tiene un gimnasio con pista de baloncesto, además de piscina y club de playa a los que puedes bajar."
+          }
+        }
+      ]
     },
     {
       "id": "vcia-takedown",
@@ -927,6 +2011,10 @@
       },
       "videos": [
         {
+          "id": "cGpq5Tmg3_Q",
+          "t": 0
+        },
+        {
           "id": "zp1-8v1HtO8",
           "t": 0
         }
@@ -954,6 +2042,28 @@
           },
           "video": "zp1-8v1HtO8",
           "t": 58
+        },
+        {
+          "video": "cGpq5Tmg3_Q",
+          "t": 0,
+          "text": {
+            "en": "Make a hard save first and visit a gun store before meeting at Raul's: you can bring whatever weapons you want to this heist.",
+            "zh-TW": "先手動存檔，並在去 Raul 那裡集合前先逛一趟槍店：這次搶劫可以自帶任何想用的武器。",
+            "zh-CN": "先手动存档，并在去 Raul 那里集合前先逛一趟枪店：这次抢劫可以自带任何想用的武器。",
+            "ja": "まず手動セーブをして、ラウルの所へ集合する前に銃砲店へ寄ろう。この強盗には好きな武器を持ち込める。",
+            "es": "Haz un guardado manual y pasa por una armería antes de ir a casa de Raul: en este golpe puedes llevar las armas que quieras."
+          }
+        },
+        {
+          "video": "cGpq5Tmg3_Q",
+          "t": 452,
+          "text": {
+            "en": "Don't miss the legendary Francisco's LMG 6 at the truck during the trooper fight; it is missable and can't be picked up afterwards.",
+            "zh-TW": "別錯過卡車旁、對付特警那一段的傳說武器 Francisco's LMG 6；錯過後就無法再取得。",
+            "zh-CN": "别错过卡车旁、对付特警那一段的传说武器 Francisco's LMG 6；错过后就无法再获取。",
+            "ja": "特殊部隊との戦闘中、トラックのそばにあるレジェンダリー武器「フランシスコのLMG 6」を忘れずに。取り逃すと後から入手できない。",
+            "es": "No te pierdas la legendaria Francisco's LMG 6 junto al camión durante el combate contra los soldados; es perdible y no se puede recoger después."
+          }
         }
       ]
     },
@@ -986,7 +2096,24 @@
         "es": "En el Capítulo 5 roban de vuelta la cocaína incautada de Giorgio, pasando por su ático, la sede de la guardia costera y Mile Zero Air Station."
       },
       "query": "mile zero air station military base",
-      "videos": [],
+      "videos": [
+        {
+          "id": "C5Evkc3cIrQ",
+          "t": 0
+        },
+        {
+          "id": "V8Rf9uUkshI",
+          "t": 0
+        },
+        {
+          "id": "lZrNIZ4yD2g",
+          "t": 0
+        },
+        {
+          "id": "cni5Y0VtxBQ",
+          "t": 111
+        }
+      ],
       "notes": [
         {
           "text": {
@@ -998,6 +2125,28 @@
           },
           "video": "cni5Y0VtxBQ",
           "t": 111
+        },
+        {
+          "video": "lZrNIZ4yD2g",
+          "t": 150,
+          "text": {
+            "en": "At the approach to the hangar the team asks 'shadow or hammer': stealth and loud are both on the table.",
+            "zh-TW": "接近機庫時，隊友會問你要走「潛行」還是「強攻」，兩種打法都可以。",
+            "zh-CN": "接近机库时，队友会问你要走“潜行”还是“强攻”，两种打法都可以。",
+            "ja": "格納庫に近づくと、仲間から「静かにいくか、派手にいくか」と聞かれる。ステルスでも強行突破でも進められる。",
+            "es": "Al acercarte al hangar, el equipo pregunta «sigilo o martillo»: puedes ir en silencio o a lo bruto."
+          }
+        },
+        {
+          "video": "lZrNIZ4yD2g",
+          "t": 175,
+          "text": {
+            "en": "A ladder gets you onto the roof so you can drop in from above, then head for the cargo bay.",
+            "zh-TW": "沿著梯子可以爬上屋頂，從上方潛入，再前往貨艙區。",
+            "zh-CN": "沿着梯子可以爬上屋顶，从上方潜入，再前往货舱区。",
+            "ja": "ハシゴで屋根に上がり、上から降りて侵入し、貨物ベイを目指せる。",
+            "es": "Una escalera te sube al tejado para entrar desde arriba y luego ir hacia la bodega de carga."
+          }
         }
       ]
     },
@@ -1030,7 +2179,66 @@
         "es": "Jason y Lucia inspeccionan el banco, revisan su seguridad y conocen a la experta Nicole Park. Es la preparación del gran golpe."
       },
       "query": "bank heist prep",
-      "videos": []
+      "videos": [
+        {
+          "id": "nvoYJtvCRUs",
+          "t": 0
+        },
+        {
+          "id": "IX7Mk_lkxYs",
+          "t": 0
+        },
+        {
+          "id": "ZlcZgfB-frg",
+          "t": 0
+        }
+      ],
+      "notes": [
+        {
+          "video": "IX7Mk_lkxYs",
+          "t": 25,
+          "text": {
+            "en": "Hold the focus buttons and scan in order: the ceiling camera, the man in the jacket, the guards at the back, the tellers and finally the security panel by the elevators.",
+            "zh-TW": "按住專注鍵依序掃描：天花板攝影機、穿外套的男子、後方守衛、櫃台行員，最後是電梯旁的安全面板。",
+            "zh-CN": "按住专注键依次扫描：天花板摄像机、穿外套的男子、后方守卫、柜台行员，最后是电梯旁的安全面板。",
+            "ja": "フォーカスボタンを押しながら順にスキャンする。天井のカメラ、ジャケットの男、奥の警備員、窓口の行員、最後にエレベーター脇のセキュリティパネル。",
+            "es": "Mantén el botón de enfoque y escanea en orden: la cámara del techo, el hombre de chaqueta, los guardias del fondo, los cajeros y por último el panel de seguridad junto a los ascensores."
+          }
+        },
+        {
+          "video": "nvoYJtvCRUs",
+          "t": 183,
+          "text": {
+            "en": "The biometric reader by the elevators is the only way down to the vault floor; blowing past it would set off the alarm.",
+            "zh-TW": "電梯旁的生物辨識讀取器是通往金庫樓層的唯一路徑；硬闖會觸發警報。",
+            "zh-CN": "电梯旁的生物识别读取器是通往金库楼层的唯一路径；硬闯会触发警报。",
+            "ja": "エレベーター脇の生体認証リーダーが金庫フロアへの唯一のルート。強引に突破すると警報が鳴る。",
+            "es": "El lector biométrico junto a los ascensores es la única vía al piso de la cámara; forzarlo dispararía la alarma."
+          }
+        },
+        {
+          "video": "nvoYJtvCRUs",
+          "t": 75,
+          "text": {
+            "en": "The lobby has heavy camera coverage: about 105 points on this floor alone, so a full override is needed before anything loud.",
+            "zh-TW": "大廳的監視覆蓋很密，光這一層就有約 105 個監視點，想鬧大前得先癱瘓整套系統。",
+            "zh-CN": "大厅的监控覆盖很密，光这一层就有约 105 个监控点，想闹大前得先瘫痪整套系统。",
+            "ja": "ロビーは監視が非常に濃く、このフロアだけで約105か所。派手に動く前に全面的な無力化が必要になる。",
+            "es": "El vestíbulo está muy vigilado: unos 105 puntos de cobertura solo en esta planta, así que hace falta un control total antes de hacer ruido."
+          }
+        },
+        {
+          "video": "nvoYJtvCRUs",
+          "t": 200,
+          "text": {
+            "en": "The guards on the floor are Colombian special forces and the undercover man is a cartel sicario: this is a cartel-run bank.",
+            "zh-TW": "大廳的守衛是哥倫比亞特種部隊，那個便衣男子是集團殺手：這是一間由販毒集團經營的銀行。",
+            "zh-CN": "大厅的守卫是哥伦比亚特种部队，那个便衣男子是集团杀手：这是一家由贩毒集团经营的银行。",
+            "ja": "フロアの警備員はコロンビア特殊部隊で、私服の男はシカリオ。ここはカルテルが運営する銀行だ。",
+            "es": "Los guardias de la planta son fuerzas especiales colombianas y el hombre de paisano es un sicario: es un banco del cártel."
+          }
+        }
+      ]
     },
     {
       "id": "cartel-heist",
@@ -1654,7 +2862,24 @@
         "ja": "ダウンタウンの西にある大きな空港で、VCIAテイクダウンの強盗の舞台になる。",
         "es": "El gran aeropuerto al oeste del centro, escenario del golpe VCIA Takedown."
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "_BB1d3y6NNU",
+          "t": 0
+        },
+        {
+          "id": "vXDlXkQ_rDA",
+          "t": 0
+        },
+        {
+          "id": "R6mu104My2Y",
+          "t": 50
+        },
+        {
+          "id": "cni5Y0VtxBQ",
+          "t": 111
+        }
+      ],
       "query": "airport free planes reveal map",
       "notes": [
         {
@@ -1667,6 +2892,39 @@
           },
           "video": "cni5Y0VtxBQ",
           "t": 111
+        },
+        {
+          "video": "vXDlXkQ_rDA",
+          "t": 96,
+          "text": {
+            "en": "Runway access is possible, but police will chase you as soon as you get onto it; the runways are far longer than in Los Santos.",
+            "zh-TW": "可以進入跑道，但一踏上去警察就會追你；這裡的跑道比 Los Santos 長得多。",
+            "zh-CN": "可以进入跑道，但一踏上去警察就会追你；这里的跑道比 Los Santos 长得多。",
+            "ja": "滑走路には入れるが、足を踏み入れた途端に警察に追われる。滑走路はロスサントスよりずっと長い。",
+            "es": "Se puede acceder a la pista, pero la policía te perseguirá en cuanto entres; las pistas son mucho más largas que en Los Santos."
+          }
+        },
+        {
+          "video": "vXDlXkQ_rDA",
+          "t": 303,
+          "text": {
+            "en": "To reach the terminal, climb the steps into a parked plane and run straight through: you can get into part of the terminal that way.",
+            "zh-TW": "想進航廈的話，可以爬上停放中飛機的階梯並直接穿過去，就能進入部分航廈區域。",
+            "zh-CN": "想进航站楼的话，可以爬上停放中飞机的台阶并直接穿过去，就能进入部分航站楼区域。",
+            "ja": "ターミナルへは、駐機中の飛行機のタラップを登ってそのまま走り抜けると、ターミナルの一部に入れる。",
+            "es": "Para entrar a la terminal, sube la escalerilla de un avión estacionado y cruza corriendo: así accedes a parte de la terminal."
+          }
+        },
+        {
+          "video": "R6mu104My2Y",
+          "t": 105,
+          "text": {
+            "en": "Airliners carry a location tracker that sends your position to the police, so stealing one quickly brings a four-star response with fighter jets.",
+            "zh-TW": "客機上有定位追蹤器，會把你的位置傳給警方，所以偷客機很快就會被追到四星通緝，連戰鬥機都會出動。",
+            "zh-CN": "客机上有定位追踪器，会把你的位置发给警方，所以偷客机很快就会被追到四星通缉，连战斗机都会出动。",
+            "ja": "旅客機には位置追跡装置があり、位置が警察に送られる。盗むとすぐ4つ星になり、戦闘機まで出動してくる。",
+            "es": "Los aviones comerciales llevan un localizador que envía tu posición a la policía, así que robar uno te da enseguida cuatro estrellas y cazas en tu contra."
+          }
         }
       ]
     },
@@ -1884,6 +3142,18 @@
       "query": "yago street race vango",
       "videos": [
         {
+          "id": "QZKINBRnvB0",
+          "t": 119
+        },
+        {
+          "id": "XeZ38Sd7YIY",
+          "t": 0
+        },
+        {
+          "id": "Jl2h78s5Xbs",
+          "t": 0
+        },
+        {
           "id": "dSV10cxL8IU",
           "t": 299
         }
@@ -1921,6 +3191,17 @@
           },
           "video": "dSV10cxL8IU",
           "t": 320
+        },
+        {
+          "video": "Jl2h78s5Xbs",
+          "t": 60,
+          "text": {
+            "en": "Yago's mentoring starts at the restaurant in Little Cuba: visit it on the map, then upgrade the car (two upgrades) and paint it before the drive.",
+            "zh-TW": "Yago 的指導任務從 Little Cuba 的餐廳開始：到地圖上標示的餐廳報到，接著替車子升級（兩項）並上漆，再出發。",
+            "zh-CN": "Yago 的指导任务从 Little Cuba 的餐厅开始：到地图上标示的餐厅报到，接着替车子升级（两项）并上漆，再出发。",
+            "ja": "ヤーゴの指導ミッションはリトル・キューバのレストランから始まる。地図の印の店へ行き、車に2つのアップグレードと塗装を施してから走り出す。",
+            "es": "La tutoría de Yago empieza en el restaurante de Little Cuba: ve al marcador del mapa, mejora el coche (dos mejoras) y píntalo antes de salir."
+          }
         }
       ]
     },
@@ -1955,6 +3236,18 @@
       "query": "kingpin bowling robbery safe code brooks boatworks",
       "videos": [
         {
+          "id": "3--JEQYRQDI",
+          "t": 0
+        },
+        {
+          "id": "pku92f5JFMk",
+          "t": 0
+        },
+        {
+          "id": "cUxoSac-ydo",
+          "t": 0
+        },
+        {
           "id": "rzbNsTljYZI",
           "t": 560
         }
@@ -1981,6 +3274,28 @@
           },
           "video": "rzbNsTljYZI",
           "t": 589
+        },
+        {
+          "video": "3--JEQYRQDI",
+          "t": 20,
+          "text": {
+            "en": "The safe code isn't at the bowling alley: a notebook in the office says it is at the docks, in a Brooks Boatworks trailer north of it, on a wall map.",
+            "zh-TW": "保險箱密碼不在保齡球館裡：辦公室的筆記本寫著密碼在碼頭，要到北邊 Brooks Boatworks 的拖車，看牆上的地圖。",
+            "zh-CN": "保险箱密码不在保龄球馆里：办公室的笔记本写着密码在码头，要到北边 Brooks Boatworks 的拖车，看墙上的地图。",
+            "ja": "金庫の暗証番号はボウリング場にはない。オフィスのノートに「番号は埠頭にある」と書かれており、北のブルックス造船所のトレーラーにある壁の地図で分かる。",
+            "es": "El código de la caja no está en la bolera: una libreta de la oficina dice que está en los muelles, en un mapa de pared dentro de un remolque de Brooks Boatworks, al norte."
+          }
+        },
+        {
+          "video": "3--JEQYRQDI",
+          "t": 120,
+          "text": {
+            "en": "Sneak in through the gap in the south fence, climb the ladder at the back corner to the roof, and enter code 0300 in the safe room for about $3,000.",
+            "zh-TW": "從南側圍欄的缺口潛入，爬上後角的梯子到屋頂，進保險箱房間輸入 0300，可拿到約 3,000 美元。",
+            "zh-CN": "从南侧围栏的缺口潜入，爬上后角的梯子到屋顶，进保险箱房间输入 0300，可拿到约 3,000 美元。",
+            "ja": "南側のフェンスの隙間から忍び込み、裏手の角のハシゴで屋根へ上がり、金庫の部屋で0300を入力すると約3,000ドルが手に入る。",
+            "es": "Entra por el hueco de la valla sur, sube por la escalera de la esquina trasera al tejado y mete 0300 en la caja de la oficina para unos 3.000 dólares."
+          }
         }
       ]
     },
@@ -2093,6 +3408,18 @@
       "query": "short barrel es9 silenced pistol chatfield storage waxman island",
       "videos": [
         {
+          "id": "JBRUQw47ZKw",
+          "t": 0
+        },
+        {
+          "id": "iLNxf7WSP60",
+          "t": 0
+        },
+        {
+          "id": "E4pHHMRaK0I",
+          "t": 0
+        },
+        {
           "id": "dSV10cxL8IU",
           "t": 232
         }
@@ -2130,6 +3457,17 @@
           },
           "video": "dSV10cxL8IU",
           "t": 262
+        },
+        {
+          "video": "E4pHHMRaK0I",
+          "t": 205,
+          "text": {
+            "en": "The car you drive out in can be sold afterwards for about $27,000, which makes up for the small cash haul inside.",
+            "zh-TW": "你開著離開的那輛車事後可以賣到約 27,000 美元，能彌補場內現金收穫偏少的問題。",
+            "zh-CN": "你开着离开的那辆车事后可以卖到约 27,000 美元，能弥补场内现金收获偏少的问题。",
+            "ja": "乗って脱出する車は後で約27,000ドルで売れる。中の現金が少なめでも十分に埋め合わせになる。",
+            "es": "El coche con el que sales se puede vender luego por unos 27.000 dólares, lo que compensa el poco efectivo del interior."
+          }
         }
       ]
     },
@@ -2212,6 +3550,14 @@
       "query": "drag mule kz59 legendary assault rifle mile zero underwater",
       "videos": [
         {
+          "id": "10sYwUR0ads",
+          "t": 0
+        },
+        {
+          "id": "Rz1ZvpCHJ7s",
+          "t": 0
+        },
+        {
           "id": "RbH6LN1MYHA",
           "t": 729
         }
@@ -2238,6 +3584,28 @@
           },
           "video": "RbH6LN1MYHA",
           "t": 753
+        },
+        {
+          "video": "Rz1ZvpCHJ7s",
+          "t": 7,
+          "text": {
+            "en": "Steal a boat or jet ski at the docks north of Jason's house; the spot is on a cluster of small islands just north of Mile Zero Air Station.",
+            "zh-TW": "到 Jason 家北邊的碼頭偷一艘船或水上摩托車；地點在 Mile Zero Air Station 正北方一小群島嶼附近。",
+            "zh-CN": "到 Jason 家北边的码头偷一艘船或水上摩托车；地点在 Mile Zero Air Station 正北方一小群岛屿附近。",
+            "ja": "ジェイソンの家の北にある埠頭でボートかジェットスキーを盗もう。場所はマイル・ゼロ空軍基地のすぐ北にある小島群の先。",
+            "es": "Roba una lancha o moto acuática en los muelles al norte de la casa de Jason; el sitio está en un grupo de islitas justo al norte de Mile Zero Air Station."
+          }
+        },
+        {
+          "video": "Rz1ZvpCHJ7s",
+          "t": 20,
+          "text": {
+            "en": "Floating packages and debris mark the spot; dive there, grab the nearby product and look under the sunken speedboat for the rifle.",
+            "zh-TW": "水面上漂浮的貨包與殘骸標示了位置；潛下去拿附近的違禁品，再看沉沒快艇的側面底下就能找到步槍。",
+            "zh-CN": "水面上漂浮的货包与残骸标示了位置；潜下去拿附近的违禁品，再看沉没快艇的侧面底下就能找到步枪。",
+            "ja": "水面に浮かぶ荷物や破片が目印。そこへ潜り、近くの違法品を回収してから、沈んだスピードボートの下を探すとライフルがある。",
+            "es": "Los paquetes y restos flotantes marcan el lugar; bucea, coge el producto cercano y busca bajo el costado de la lancha hundida para hallar el rifle."
+          }
         }
       ]
     }
