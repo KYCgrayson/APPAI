@@ -136,6 +136,33 @@ export function mapOwnVideos(map: InteractiveMap): Record<string, { id: string; 
   }]));
 }
 
+/**
+ * Trim locale maps to one locale plus the en fallback before a map is embedded
+ * in a page. Names keep every locale (search matches any language's name).
+ */
+export function localizeMap(map: InteractiveMap, locale: string): InteractiveMap {
+  const one = (text: Record<string, string> | undefined) => {
+    if (!text) return text;
+    const picked = pickLocalized(text, locale);
+    return { ...(picked !== undefined ? { [locale]: picked } : {}), ...(text.en !== undefined ? { en: text.en } : {}) };
+  };
+  const req = (text: Record<string, string>) => one(text) as Record<string, string>;
+  return {
+    ...map,
+    title: req(map.title),
+    categories: map.categories.map(item => ({ ...item, labels: req(item.labels) })),
+    pins: map.pins.map(item => ({
+      ...item,
+      ...(item.subtitle ? { subtitle: one(item.subtitle) } : {}),
+      ...(item.description ? { description: one(item.description) } : {}),
+      ...(item.notes ? { notes: item.notes.map(note => ({ ...note, text: req(note.text) })) } : {}),
+      ...(item.activities ? { activities: item.activities.map(entry => ({ ...entry, name: req(entry.name), ...(entry.text ? { text: one(entry.text) } : {}) })) } : {}),
+      ...(item.links ? { links: item.links.map(entry => ({ ...entry, label: req(entry.label) })) } : {}),
+      ...(item.videos ? { videos: item.videos.map(entry => typeof entry === "string" || !entry.note ? entry : { ...entry, note: one(entry.note) }) } : {}),
+    })),
+  };
+}
+
 /** Card order: official first, then most viewed; ties keep the author's order. */
 export function rankPinVideos<T extends { id: string }>(entries: readonly T[], info: (id: string) => { views?: number; official?: boolean } | undefined): T[] {
   return entries.map((entry, i) => ({ entry, i, meta: info(entry.id) }))
