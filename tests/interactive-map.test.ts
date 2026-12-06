@@ -338,3 +338,14 @@ test("146-搶案: pins may carry a circle or polygon area", async () => {
   assert.equal(validateInteractiveMap({ ...base, pins: [unplaced] }).valid, false, "a shape needs x/y");
   assert.equal(validateInteractiveMap({ ...base, pins: [{ ...polygon, shape: { type: "polygon", points: [[1, 1], [2, 2]] } }] }).valid, false, "≥3 corners");
 });
+
+test("146-搶案2: alsoIn puts a pin under more than one layer", async () => {
+  const { pinLayers, pinInSelection } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const map = parseInteractiveMap({ ...base, pins: [{ ...base.pins[0], alsoIn: ["labs", "food", "nope"] }, ...base.pins.slice(1)] })!;
+  assert.deepEqual(pinLayers(map.pins[0]), ["food", "labs", "nope"]);
+  assert.ok(pinInSelection(map.pins[0], new Set(["labs"])));
+  assert.ok(pinInSelection(map.pins[0], new Set()));
+  assert.ok(!pinInSelection(map.pins[1], new Set(["food"])));
+  assert.match(validateInteractiveMap(map).warnings.map(item => item.message).join(" "), /"nope" is not a code in categories/);
+});

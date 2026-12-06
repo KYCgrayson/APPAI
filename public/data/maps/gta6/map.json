@@ -2034,6 +2034,20 @@
       },
       "color": "#4b5563",
       "icon": "🛒"
+    },
+    {
+      "code": "robbery-spots",
+      "labels": {
+        "en": "Robbery spots",
+        "zh-TW": "搶劫地點",
+        "zh-CN": "抢劫地点",
+        "ja": "強盗スポット",
+        "es": "Lugares para robar"
+      },
+      "color": "#b45309",
+      "icon": "¤",
+      "hidden": true,
+      "showNames": false
     }
   ],
   "chapters": [
@@ -3135,6 +3149,9 @@
       ],
       "related": [
         "cartel-heist"
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -3882,8 +3899,8 @@
     {
       "id": "hit-avery-pawn",
       "category": "heists",
-      "x": 29,
-      "y": 34.24,
+      "x": 30.75,
+      "y": 34.74,
       "name": {
         "en": "Avery Pawn",
         "zh-TW": "洗劫英佛瑞當鋪",
@@ -3963,14 +3980,28 @@
           "t": 1421
         }
       ],
-      "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 1.5
+        "radius": 0.8
       },
       "related": [
         "hit-kingpin-bowling",
         "hit-thrillbilly-mud-club"
+      ],
+      "alsoIn": [
+        "robbery-spots"
+      ],
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-avery-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
       ]
     },
     {
@@ -4969,6 +5000,9 @@
           "video": "dSV10cxL8IU",
           "t": 171
         }
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -5069,8 +5103,8 @@
     {
       "id": "hit-kingpin-bowling",
       "category": "heists",
-      "x": 30.6,
-      "y": 34.9,
+      "x": 30.63,
+      "y": 37.9,
       "name": {
         "en": "Hit Kingpin Bowling",
         "zh-TW": "洗劫霸道保齡球館",
@@ -5148,15 +5182,29 @@
           "t": 589
         }
       ],
-      "approximate": true,
       "shape": {
         "type": "circle",
-        "radius": 1.5
+        "radius": 0.8
       },
       "related": [
         "brooks-boatworks",
         "hit-avery-pawn",
         "hit-thrillbilly-mud-club"
+      ],
+      "alsoIn": [
+        "robbery-spots"
+      ],
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-kingpin-bowling",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
       ]
     },
     {
@@ -6311,6 +6359,9 @@
       ],
       "related": [
         "vcia-takedown"
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -8691,6 +8742,9 @@
           "video": "8oBk9CMZ4qk",
           "t": 269
         }
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -9462,7 +9516,10 @@
         "zh-CN": "第 2 章主线任务；地点尚未标注。",
         "ja": "第2章のメインミッション。場所はまだ地図に載せていない。",
         "es": "Misión principal del capítulo 2; ubicación aún sin marcar en el mapa."
-      }
+      },
+      "alsoIn": [
+        "heists"
+      ]
     },
     {
       "id": "coffee-break",
@@ -9749,6 +9806,9 @@
           "video": "EDfkvvpSACs",
           "t": 283
         }
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -9839,6 +9899,9 @@
       },
       "related": [
         "cartel-heist"
+      ],
+      "alsoIn": [
+        "heists"
       ]
     },
     {
@@ -10861,12 +10924,11 @@
     {
       "id": "brooks-boatworks",
       "category": "heists",
-      "x": 30.0,
-      "y": 34.0,
-      "approximate": true,
+      "x": 29.46,
+      "y": 32.28,
       "shape": {
         "type": "circle",
-        "radius": 1.5
+        "radius": 0.8
       },
       "name": {
         "en": "Brooks Boatworks",
@@ -10931,6 +10993,21 @@
         "kv-qhSDrB8g",
         "xw68dhRoCbQ",
         "aPyhEQbCGH8"
+      ],
+      "alsoIn": [
+        "robbery-spots"
+      ],
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-brooks-boatworks",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
       ]
     },
     {
@@ -10995,6 +11072,2295 @@
         {
           "id": "rzbNsTljYZI",
           "t": 239
+        }
+      ]
+    },
+    {
+      "id": "yasmanis-atm-jobs",
+      "category": "heists",
+      "name": {
+        "en": "Yasmani's ATM Jobs",
+        "zh-TW": "Yasmani's ATM Jobs",
+        "zh-CN": "Yasmani's ATM Jobs",
+        "ja": "Yasmani's ATM Jobs",
+        "es": "Yasmani's ATM Jobs"
+      },
+      "subtitle": {
+        "en": "Robbery jobs",
+        "zh-TW": "搶劫任務",
+        "zh-CN": "抢劫任务",
+        "ja": "強盗ジョブ",
+        "es": "Trabajos de robo"
+      },
+      "description": {
+        "en": "Yasmani's job series: pull ATM cash cases out with a winch vehicle, then fence the cash with Yasmani in Little Cuba.",
+        "zh-TW": "Yasmani 的系列任務：用絞盤車把 ATM 現金箱拉出來，再到 Little Cuba 找 Yasmani 銷贓。",
+        "zh-CN": "Yasmani 的系列任务：用绞盘车把 ATM 现金箱拉出来，再到 Little Cuba 找 Yasmani 销赃。",
+        "ja": "Yasmani のジョブ：ウインチ付きの車で ATM の現金ケースを引き抜き、Little Cuba の Yasmani に売る。",
+        "es": "Serie de trabajos de Yasmani: arranca las cajas de efectivo de los cajeros con un vehículo con cabrestante y vende el dinero a Yasmani en Little Cuba."
+      },
+      "order": 6101,
+      "links": [
+        {
+          "href": "https://finalboss.io/gta-6-yasmani-jobs",
+          "label": {
+            "en": "Guide (source)",
+            "zh-TW": "攻略（來源）",
+            "zh-CN": "攻略（来源）",
+            "ja": "攻略（出典）",
+            "es": "Guía (fuente)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yasmanis-payday-loans-jobs",
+      "category": "heists",
+      "name": {
+        "en": "Yasmani's Payday Loans Jobs",
+        "zh-TW": "Yasmani's Payday Loans Jobs",
+        "zh-CN": "Yasmani's Payday Loans Jobs",
+        "ja": "Yasmani's Payday Loans Jobs",
+        "es": "Yasmani's Payday Loans Jobs"
+      },
+      "subtitle": {
+        "en": "Robbery jobs",
+        "zh-TW": "搶劫任務",
+        "zh-CN": "抢劫任务",
+        "ja": "強盗ジョブ",
+        "es": "Trabajos de robo"
+      },
+      "description": {
+        "en": "Rob the counter and the back-room safe at payday-loan stores (one guide: a MoneyShack in Rockridge, with marked bills in the safe). Unlocked after Credit Check.",
+        "zh-TW": "搶劫發薪日貸款店的櫃台和後面的保險箱（某攻略的例子：Rockridge 的 MoneyShack，保險箱裡是記號鈔）。完成 Credit Check 後解鎖。",
+        "zh-CN": "抢劫发薪日贷款店的柜台和后面的保险箱（某攻略的例子：Rockridge 的 MoneyShack，保险箱里是记号钞）。完成 Credit Check 后解锁。",
+        "ja": "ペイデイローン店のカウンターと奥の金庫を襲う（攻略例：Rockridge の MoneyShack、金庫にはマーク付き紙幣）。Credit Check 後に解放。",
+        "es": "Roba el mostrador y la caja fuerte trasera de las tiendas de préstamos (una guía: un MoneyShack en Rockridge, con billetes marcados). Se desbloquea tras Credit Check."
+      },
+      "order": 6102,
+      "links": [
+        {
+          "href": "https://www.gtaboom.com/gta-6-yasmani-rockridge-payday-loans-robbery-a91e",
+          "label": {
+            "en": "Guide (source)",
+            "zh-TW": "攻略（來源）",
+            "zh-CN": "攻略（来源）",
+            "ja": "攻略（出典）",
+            "es": "Guía (fuente)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yasmanis-bank-jobs",
+      "category": "heists",
+      "name": {
+        "en": "Yasmani's Bank Jobs",
+        "zh-TW": "Yasmani's Bank Jobs",
+        "zh-CN": "Yasmani's Bank Jobs",
+        "ja": "Yasmani's Bank Jobs",
+        "es": "Yasmani's Bank Jobs"
+      },
+      "subtitle": {
+        "en": "Robbery jobs",
+        "zh-TW": "搶劫任務",
+        "zh-CN": "抢劫任务",
+        "ja": "強盗ジョブ",
+        "es": "Trabajos de robo"
+      },
+      "description": {
+        "en": "Yasmani's bank robbery jobs, starting in Little Cuba; Credit Check unlocks the small-bank jobs. Guides give little detail on each job.",
+        "zh-TW": "Yasmani 的銀行搶劫任務，從 Little Cuba 開始；完成 Credit Check 後解鎖小銀行任務。攻略對各任務的細節寫得不多。",
+        "zh-CN": "Yasmani 的银行抢劫任务，从 Little Cuba 开始；完成 Credit Check 后解锁小银行任务。攻略对各任务的细节写得不多。",
+        "ja": "Yasmani の銀行強盗ジョブ。Little Cuba から始まり、Credit Check で小規模銀行のジョブが解放される。各ジョブの詳細は攻略にあまりない。",
+        "es": "Trabajos de robo de bancos de Yasmani, que empiezan en Little Cuba; Credit Check desbloquea los bancos pequeños. Las guías dan poco detalle de cada uno."
+      },
+      "order": 6103,
+      "links": [
+        {
+          "href": "https://games.gg/grand-theft-auto-vi/guides/yasmanis-bank-jobs-without-kills-gta-6/",
+          "label": {
+            "en": "Guide (source)",
+            "zh-TW": "攻略（來源）",
+            "zh-CN": "攻略（来源）",
+            "ja": "攻略（出典）",
+            "es": "Guía (fuente)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dunks-robbery-tips",
+      "category": "heists",
+      "name": {
+        "en": "Dunk's Robbery Tips",
+        "zh-TW": "Dunk's Robbery Tips",
+        "zh-CN": "Dunk's Robbery Tips",
+        "ja": "Dunk's Robbery Tips",
+        "es": "Dunk's Robbery Tips"
+      },
+      "subtitle": {
+        "en": "Robbery jobs",
+        "zh-TW": "搶劫任務",
+        "zh-CN": "抢劫任务",
+        "ja": "強盗ジョブ",
+        "es": "Trabajos de robo"
+      },
+      "description": {
+        "en": "Dunk's tips point to drug stashes around Port Gellhorn (pills at Lost Vista Trailer Park, crystal at Scattered Pines); you sell the haul at Dunk's trailer.",
+        "zh-TW": "Dunk 的情報指向 Port Gellhorn 一帶的毒品藏匿點（Lost Vista 拖車公園的藥丸、Scattered Pines 的冰毒）；戰利品拿回 Dunk 的拖車賣掉。",
+        "zh-CN": "Dunk 的情报指向 Port Gellhorn 一带的毒品藏匿点（Lost Vista 拖车公园的药丸、Scattered Pines 的冰毒）；战利品拿回 Dunk 的拖车卖掉。",
+        "ja": "Dunk の情報は Port Gellhorn 周辺のドラッグの隠し場所（Lost Vista トレーラーパークの錠剤、Scattered Pines のクリスタル）を示し、戦利品は Dunk のトレーラーで売る。",
+        "es": "Los soplos de Dunk llevan a alijos de droga en Port Gellhorn (pastillas en Lost Vista Trailer Park, cristal en Scattered Pines); vendes el botín en el tráiler de Dunk."
+      },
+      "order": 6104,
+      "links": [
+        {
+          "href": "https://nerdschalk.com/use-dunks-robbery-tips-gta-6/",
+          "label": {
+            "en": "Guide (source)",
+            "zh-TW": "攻略（來源）",
+            "zh-CN": "攻略（来源）",
+            "ja": "攻略（出典）",
+            "es": "Guía (fuente)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyrones-robbery-tips",
+      "category": "heists",
+      "name": {
+        "en": "Tyrone's Robbery Tips",
+        "zh-TW": "Tyrone's Robbery Tips",
+        "zh-CN": "Tyrone's Robbery Tips",
+        "ja": "Tyrone's Robbery Tips",
+        "es": "Tyrone's Robbery Tips"
+      },
+      "subtitle": {
+        "en": "Robbery jobs",
+        "zh-TW": "搶劫任務",
+        "zh-CN": "抢劫任务",
+        "ja": "強盗ジョブ",
+        "es": "Trabajos de robo"
+      },
+      "description": {
+        "en": "Tyrone's tips point to drug stashes in Vice City: acid in Little Cuba and ecstasy at the Ocala Court Apartments rooftop pool.",
+        "zh-TW": "Tyrone 的情報指向 Vice City 的毒品藏匿點：Little Cuba 的迷幻藥、Ocala Court Apartments 頂樓泳池的搖頭丸。",
+        "zh-CN": "Tyrone 的情报指向 Vice City 的毒品藏匿点：Little Cuba 的迷幻药、Ocala Court Apartments 顶楼泳池的摇头丸。",
+        "ja": "Tyrone の情報は Vice City のドラッグの隠し場所を示す：Little Cuba のアシッド、Ocala Court Apartments 屋上プールのエクスタシー。",
+        "es": "Los soplos de Tyrone llevan a alijos de droga en Vice City: ácido en Little Cuba y éxtasis en la piscina de la azotea de Ocala Court Apartments."
+      },
+      "order": 6105,
+      "links": [
+        {
+          "href": "https://gtabase.com/gta-6/strangers/tyrones-robbery-tips",
+          "label": {
+            "en": "Guide (source)",
+            "zh-TW": "攻略（來源）",
+            "zh-CN": "攻略（来源）",
+            "ja": "攻略（出典）",
+            "es": "Guía (fuente)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-backroom-weed-front",
+      "category": "robbery-spots",
+      "x": 30.99,
+      "y": 37.56,
+      "name": {
+        "en": "Backroom Weed Front",
+        "zh-TW": "Backroom Weed Front",
+        "zh-CN": "Backroom Weed Front",
+        "ja": "Backroom Weed Front",
+        "es": "Backroom Weed Front"
+      },
+      "area": "Port Gellhorn",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Port Gellhorn.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Port Gellhorn。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Port Gellhorn。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Port Gellhorn）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Port Gellhorn."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-backroom-weed-front",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-carter-mining-boathouse",
+      "category": "robbery-spots",
+      "x": 48.06,
+      "y": 10.98,
+      "name": {
+        "en": "Carter Mining Boathouse",
+        "zh-TW": "Carter Mining Boathouse",
+        "zh-CN": "Carter Mining Boathouse",
+        "ja": "Carter Mining Boathouse",
+        "es": "Carter Mining Boathouse"
+      },
+      "area": "Bonanza",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Bonanza.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Bonanza。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Bonanza。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Bonanza）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Bonanza."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-carter-mining-boathouse",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-casa-guardia",
+      "category": "robbery-spots",
+      "x": 67.33,
+      "y": 52.04,
+      "name": {
+        "en": "Casa Guardia",
+        "zh-TW": "Casa Guardia",
+        "zh-CN": "Casa Guardia",
+        "ja": "Casa Guardia",
+        "es": "Casa Guardia"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-casa-guardia",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-chatfield-storage-logistics",
+      "category": "robbery-spots",
+      "x": 76.03,
+      "y": 52.06,
+      "name": {
+        "en": "Chatfield Storage & Logistics",
+        "zh-TW": "Chatfield Storage & Logistics",
+        "zh-CN": "Chatfield Storage & Logistics",
+        "ja": "Chatfield Storage & Logistics",
+        "es": "Chatfield Storage & Logistics"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice Beach。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice Beach）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-chatfield-storage-logistics",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-cigar-import-front",
+      "category": "robbery-spots",
+      "x": 67.78,
+      "y": 47.68,
+      "name": {
+        "en": "Cigar Import Front",
+        "zh-TW": "Cigar Import Front",
+        "zh-CN": "Cigar Import Front",
+        "ja": "Cigar Import Front",
+        "es": "Cigar Import Front"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-cigar-import-front",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-criminals-industrial-weed-grow",
+      "category": "robbery-spots",
+      "x": 37.94,
+      "y": 59.83,
+      "name": {
+        "en": "Criminals: Industrial Weed Grow",
+        "zh-TW": "Criminals: Industrial Weed Grow",
+        "zh-CN": "Criminals: Industrial Weed Grow",
+        "ja": "Criminals: Industrial Weed Grow",
+        "es": "Criminals: Industrial Weed Grow"
+      },
+      "area": "North Mariana County",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in North Mariana County.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 North Mariana County。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 North Mariana County。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（North Mariana County）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en North Mariana County."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-industrial-weed-grow",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-criminals-mill-station-radar-base",
+      "category": "robbery-spots",
+      "x": 40.68,
+      "y": 66.72,
+      "name": {
+        "en": "Criminals: Mill Station Radar Base",
+        "zh-TW": "Criminals: Mill Station Radar Base",
+        "zh-CN": "Criminals: Mill Station Radar Base",
+        "ja": "Criminals: Mill Station Radar Base",
+        "es": "Criminals: Mill Station Radar Base"
+      },
+      "area": "Grassrivers",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Grassrivers.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Grassrivers。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Grassrivers。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Grassrivers）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Grassrivers."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-mill-station-radar-base",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-criminals-ocean-beach-lab",
+      "category": "robbery-spots",
+      "x": 87.89,
+      "y": 50.97,
+      "name": {
+        "en": "Criminals: Ocean Beach Lab",
+        "zh-TW": "Criminals: Ocean Beach Lab",
+        "zh-CN": "Criminals: Ocean Beach Lab",
+        "ja": "Criminals: Ocean Beach Lab",
+        "es": "Criminals: Ocean Beach Lab"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice Beach。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice Beach）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-ocean-beach-lab",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-criminals-vespucci-mansion",
+      "category": "robbery-spots",
+      "x": 78.68,
+      "y": 47.92,
+      "name": {
+        "en": "Criminals: Vespucci Mansion",
+        "zh-TW": "Criminals: Vespucci Mansion",
+        "zh-CN": "Criminals: Vespucci Mansion",
+        "ja": "Criminals: Vespucci Mansion",
+        "es": "Criminals: Vespucci Mansion"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice Beach。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice Beach）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-vespucci-mansion",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-criminals-walker-farm",
+      "category": "robbery-spots",
+      "x": 42.3,
+      "y": 33.22,
+      "name": {
+        "en": "Criminals: Walker Farm",
+        "zh-TW": "Criminals: Walker Farm",
+        "zh-CN": "Criminals: Walker Farm",
+        "ja": "Criminals: Walker Farm",
+        "es": "Criminals: Walker Farm"
+      },
+      "area": "Frogswater",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Frogswater.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Frogswater。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Frogswater。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Frogswater）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Frogswater."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-walker-farm",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-exotic-animals-front",
+      "category": "robbery-spots",
+      "x": 58.07,
+      "y": 83.91,
+      "name": {
+        "en": "Exotic Animals Front",
+        "zh-TW": "Exotic Animals Front",
+        "zh-CN": "Exotic Animals Front",
+        "ja": "Exotic Animals Front",
+        "es": "Exotic Animals Front"
+      },
+      "area": "Key Lento",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Key Lento.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Key Lento。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Key Lento。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Key Lento）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Key Lento."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-exotic-animals-front",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-farm-fix-meth-lab",
+      "category": "robbery-spots",
+      "x": 66.85,
+      "y": 35.37,
+      "name": {
+        "en": "Farm Fix Meth Lab",
+        "zh-TW": "Farm Fix Meth Lab",
+        "zh-CN": "Farm Fix Meth Lab",
+        "ja": "Farm Fix Meth Lab",
+        "es": "Farm Fix Meth Lab"
+      },
+      "area": "Belville",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Belville.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Belville。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Belville。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Belville）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Belville."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-farm-fix-meth-lab",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-final-chapter-hog-stars-garage",
+      "category": "robbery-spots",
+      "x": 55.9,
+      "y": 33.66,
+      "name": {
+        "en": "Final Chapter: Hog Stars Garage",
+        "zh-TW": "Final Chapter: Hog Stars Garage",
+        "zh-CN": "Final Chapter: Hog Stars Garage",
+        "ja": "Final Chapter: Hog Stars Garage",
+        "es": "Final Chapter: Hog Stars Garage"
+      },
+      "area": "Ambrosia",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Ambrosia.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Ambrosia。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Ambrosia。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Ambrosia）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Ambrosia."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-final-chapter-hog-stars-garage",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fishing-shacks",
+      "category": "robbery-spots",
+      "x": 43.78,
+      "y": 76.17,
+      "name": {
+        "en": "Fishing Shacks",
+        "zh-TW": "Fishing Shacks",
+        "zh-CN": "Fishing Shacks",
+        "ja": "Fishing Shacks",
+        "es": "Fishing Shacks"
+      },
+      "area": "Grassrivers",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Grassrivers.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Grassrivers。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Grassrivers。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Grassrivers）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Grassrivers."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-fishing-shacks",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-gas-station-meth-front",
+      "category": "robbery-spots",
+      "x": 51.63,
+      "y": 39.87,
+      "name": {
+        "en": "Gas Station Meth Front",
+        "zh-TW": "Gas Station Meth Front",
+        "zh-CN": "Gas Station Meth Front",
+        "ja": "Gas Station Meth Front",
+        "es": "Gas Station Meth Front"
+      },
+      "area": "Emerald Springs",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Emerald Springs.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Emerald Springs。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Emerald Springs。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Emerald Springs）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Emerald Springs."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-gas-station-meth-front",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-irons-building-supply",
+      "category": "robbery-spots",
+      "x": 54.13,
+      "y": 34.16,
+      "name": {
+        "en": "Irons Building Supply",
+        "zh-TW": "Irons Building Supply",
+        "zh-CN": "Irons Building Supply",
+        "ja": "Irons Building Supply",
+        "es": "Irons Building Supply"
+      },
+      "area": "Ambrosia",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Ambrosia.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Ambrosia。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Ambrosia。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Ambrosia）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Ambrosia."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-irons-building-supply",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-janjak-s-garage",
+      "category": "robbery-spots",
+      "x": 66.38,
+      "y": 47.97,
+      "name": {
+        "en": "JanJak’s Garage",
+        "zh-TW": "JanJak’s Garage",
+        "zh-CN": "JanJak’s Garage",
+        "ja": "JanJak’s Garage",
+        "es": "JanJak’s Garage"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-janjak-s-garage",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-june-warehouse",
+      "category": "robbery-spots",
+      "x": 29.84,
+      "y": 36.19,
+      "name": {
+        "en": "June Warehouse",
+        "zh-TW": "June Warehouse",
+        "zh-CN": "June Warehouse",
+        "ja": "June Warehouse",
+        "es": "June Warehouse"
+      },
+      "area": "Port Gellhorn",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Port Gellhorn. Kolt & Associates storage site, west of the Delights strip club. Kolt & Associates Vatra SMG variant, Vapid Truth & Justice Caracara. No safe code listed.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Port Gellhorn。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Port Gellhorn。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Port Gellhorn）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Port Gellhorn."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-june-warehouse",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+          "label": {
+            "en": "Loot and safe code: keengamer guide",
+            "zh-TW": "戰利品與保險箱密碼：keengamer 攻略",
+            "zh-CN": "战利品与保险箱密码：keengamer 攻略",
+            "ja": "戦利品と金庫コード：keengamer 攻略",
+            "es": "Botín y código de la caja: guía de keengamer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-la-cascara-motel",
+      "category": "robbery-spots",
+      "x": 27.32,
+      "y": 34.18,
+      "name": {
+        "en": "La Cascara Motel",
+        "zh-TW": "La Cascara Motel",
+        "zh-CN": "La Cascara Motel",
+        "ja": "La Cascara Motel",
+        "es": "La Cascara Motel"
+      },
+      "area": "Port Gellhorn",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Port Gellhorn. Kolt & Associates, western waterfront south of the Draper Island bridge. Scrapper VF5C SMG (guarded top-floor room), safe in barred top-floor room (code 6969), locked Vapid Firebug Dominator outside. Appears on map after reading the Brooks Boatworks wall map or June Warehouse notepad.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Port Gellhorn。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Port Gellhorn。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Port Gellhorn）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Port Gellhorn."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-cascara-motel",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+          "label": {
+            "en": "Loot and safe code: keengamer guide",
+            "zh-TW": "戰利品與保險箱密碼：keengamer 攻略",
+            "zh-CN": "战利品与保险箱密码：keengamer 攻略",
+            "ja": "戦利品と金庫コード：keengamer 攻略",
+            "es": "Botín y código de la caja: guía de keengamer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-la-polilla-negra-watson-bay-safehouse",
+      "category": "robbery-spots",
+      "x": 43.28,
+      "y": 68.68,
+      "name": {
+        "en": "La Polilla Negra: Watson Bay Safehouse",
+        "zh-TW": "La Polilla Negra: Watson Bay Safehouse",
+        "zh-CN": "La Polilla Negra: Watson Bay Safehouse",
+        "ja": "La Polilla Negra: Watson Bay Safehouse",
+        "es": "La Polilla Negra: Watson Bay Safehouse"
+      },
+      "area": "Watson Bay",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Watson Bay.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Watson Bay。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Watson Bay。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Watson Bay）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Watson Bay."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-polilla-negra-watson-bay-safehouse",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-leonida-carrier-warehouse",
+      "category": "robbery-spots",
+      "x": 58.86,
+      "y": 50.52,
+      "name": {
+        "en": "Leonida Carrier Warehouse",
+        "zh-TW": "Leonida Carrier Warehouse",
+        "zh-CN": "Leonida Carrier Warehouse",
+        "ja": "Leonida Carrier Warehouse",
+        "es": "Leonida Carrier Warehouse"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-leonida-carrier-warehouse",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-m7-compound",
+      "category": "robbery-spots",
+      "x": 57.93,
+      "y": 71.03,
+      "name": {
+        "en": "M7: Nova Auto Junkyard",
+        "zh-TW": "M7: Nova Auto Junkyard",
+        "zh-CN": "M7: Nova Auto Junkyard",
+        "ja": "M7: Nova Auto Junkyard",
+        "es": "M7: Nova Auto Junkyard"
+      },
+      "area": "Hamlet",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Hamlet.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Hamlet。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Hamlet。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Hamlet）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Hamlet."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-m7-compound",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-manatee-motel",
+      "category": "robbery-spots",
+      "x": 54.19,
+      "y": 74.58,
+      "name": {
+        "en": "Manatee Motel",
+        "zh-TW": "Manatee Motel",
+        "zh-CN": "Manatee Motel",
+        "ja": "Manatee Motel",
+        "es": "Manatee Motel"
+      },
+      "area": "Grassrivers",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Grassrivers.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Grassrivers。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Grassrivers。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Grassrivers）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Grassrivers."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-manatee-motel",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-palmer-fishing-warehouse",
+      "category": "robbery-spots",
+      "x": 37.83,
+      "y": 69.67,
+      "name": {
+        "en": "Palmer Fishing Warehouse",
+        "zh-TW": "Palmer Fishing Warehouse",
+        "zh-CN": "Palmer Fishing Warehouse",
+        "ja": "Palmer Fishing Warehouse",
+        "es": "Palmer Fishing Warehouse"
+      },
+      "area": "Bobcat Key",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Bobcat Key.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Bobcat Key。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Bobcat Key。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Bobcat Key）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Bobcat Key."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-palmer-fishing-warehouse",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-ptt-youngin-illegal-goods-store",
+      "category": "robbery-spots",
+      "x": 63.3,
+      "y": 63.07,
+      "name": {
+        "en": "PTT Youngin$: Illegal Goods Store",
+        "zh-TW": "PTT Youngin$: Illegal Goods Store",
+        "zh-CN": "PTT Youngin$: Illegal Goods Store",
+        "ja": "PTT Youngin$: Illegal Goods Store",
+        "es": "PTT Youngin$: Illegal Goods Store"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-ptt-youngin-illegal-goods-store",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-robbery-opportunity-m7",
+      "category": "robbery-spots",
+      "x": 65.74,
+      "y": 18.4,
+      "name": {
+        "en": "M7 Weed Grow",
+        "zh-TW": "M7 Weed Grow",
+        "zh-CN": "M7 Weed Grow",
+        "ja": "M7 Weed Grow",
+        "es": "M7 Weed Grow"
+      },
+      "area": "East Lummox County",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in East Lummox County.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 East Lummox County。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 East Lummox County。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（East Lummox County）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en East Lummox County."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-m7",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-slator-towing-inc",
+      "category": "robbery-spots",
+      "x": 65.24,
+      "y": 60.71,
+      "name": {
+        "en": "Slator Towing Inc",
+        "zh-TW": "Slator Towing Inc",
+        "zh-CN": "Slator Towing Inc",
+        "ja": "Slator Towing Inc",
+        "es": "Slator Towing Inc"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-slator-towing-inc",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-sound4sond-studio",
+      "category": "robbery-spots",
+      "x": 72.49,
+      "y": 44.38,
+      "name": {
+        "en": "Sound4Sound Studio",
+        "zh-TW": "Sound4Sound Studio",
+        "zh-CN": "Sound4Sound Studio",
+        "ja": "Sound4Sound Studio",
+        "es": "Sound4Sound Studio"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Vice City。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Vice City。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Vice City）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-sound4sond-studio",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-sunrise-rv-park",
+      "category": "robbery-spots",
+      "x": 50.94,
+      "y": 76.44,
+      "name": {
+        "en": "Sunrise RV Park",
+        "zh-TW": "Sunrise RV Park",
+        "zh-CN": "Sunrise RV Park",
+        "ja": "Sunrise RV Park",
+        "es": "Sunrise RV Park"
+      },
+      "area": "Grassrivers",
+      "description": {
+        "en": "A gang or criminal site you can raid for cash and valuables in free roam, in Grassrivers.",
+        "zh-TW": "可以在自由模式突襲、拿走現金和貴重物品的幫派或犯罪據點，位於 Grassrivers。",
+        "zh-CN": "可以在自由模式突袭、拿走现金和贵重物品的帮派或犯罪据点，位于 Grassrivers。",
+        "ja": "フリーローミングで現金や貴重品を奪えるギャング・犯罪拠点（Grassrivers）。",
+        "es": "Un sitio de bandas o criminales que puedes asaltar en modo libre por dinero y objetos de valor, en Grassrivers."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-sunrise-rv-park",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-buck-s-jewelry-pawn",
+      "category": "robbery-spots",
+      "x": 30.37,
+      "y": 38.65,
+      "name": {
+        "en": "Buck’s Jewelry & Pawn",
+        "zh-TW": "Buck’s Jewelry & Pawn",
+        "zh-CN": "Buck’s Jewelry & Pawn",
+        "ja": "Buck’s Jewelry & Pawn",
+        "es": "Buck’s Jewelry & Pawn"
+      },
+      "area": "Port Gellhorn",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Port Gellhorn.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Port Gellhorn。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Port Gellhorn。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Port Gellhorn）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Port Gellhorn."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-buck-s-jewelry-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-casa-de-empeno",
+      "category": "robbery-spots",
+      "x": 87.66,
+      "y": 48.87,
+      "name": {
+        "en": "Casa De Empeno",
+        "zh-TW": "Casa De Empeno",
+        "zh-CN": "Casa De Empeno",
+        "ja": "Casa De Empeno",
+        "es": "Casa De Empeno"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice Beach。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice Beach）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-casa-de-empeno",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-dorado-pawn-shop",
+      "category": "robbery-spots",
+      "x": 66.92,
+      "y": 50.45,
+      "name": {
+        "en": "Dorado Pawn Shop",
+        "zh-TW": "Dorado Pawn Shop",
+        "zh-CN": "Dorado Pawn Shop",
+        "ja": "Dorado Pawn Shop",
+        "es": "Dorado Pawn Shop"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-dorado-pawn-shop",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-down-town-pawn",
+      "category": "robbery-spots",
+      "x": 69.86,
+      "y": 49.47,
+      "name": {
+        "en": "Down Town Pawn",
+        "zh-TW": "Down Town Pawn",
+        "zh-CN": "Down Town Pawn",
+        "ja": "Down Town Pawn",
+        "es": "Down Town Pawn"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-down-town-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-ernesto-s-pawn",
+      "category": "robbery-spots",
+      "x": 63.63,
+      "y": 64.41,
+      "name": {
+        "en": "Ernesto’s Pawn",
+        "zh-TW": "Ernesto’s Pawn",
+        "zh-CN": "Ernesto’s Pawn",
+        "ja": "Ernesto’s Pawn",
+        "es": "Ernesto’s Pawn"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-ernesto-s-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fast-cash",
+      "category": "robbery-spots",
+      "x": 66.95,
+      "y": 52.85,
+      "name": {
+        "en": "Fast Cash",
+        "zh-TW": "Fast Cash",
+        "zh-CN": "Fast Cash",
+        "ja": "Fast Cash",
+        "es": "Fast Cash"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-fast-cash",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-hamlet-pawn-shop",
+      "category": "robbery-spots",
+      "x": 57.43,
+      "y": 72.13,
+      "name": {
+        "en": "Hamlet Pawn",
+        "zh-TW": "Hamlet Pawn",
+        "zh-CN": "Hamlet Pawn",
+        "ja": "Hamlet Pawn",
+        "es": "Hamlet Pawn"
+      },
+      "area": "Hamlet",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Hamlet.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Hamlet。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Hamlet。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Hamlet）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Hamlet."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-hamlet-pawn-shop",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-joyeria-empenos",
+      "category": "robbery-spots",
+      "x": 62.94,
+      "y": 65.05,
+      "name": {
+        "en": "Joyeria Empenos",
+        "zh-TW": "Joyeria Empenos",
+        "zh-CN": "Joyeria Empenos",
+        "ja": "Joyeria Empenos",
+        "es": "Joyeria Empenos"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-joyeria-empenos",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-la-perle-pawn-shop",
+      "category": "robbery-spots",
+      "x": 70.89,
+      "y": 45.71,
+      "name": {
+        "en": "La Perle Pawn Shop",
+        "zh-TW": "La Perle Pawn Shop",
+        "zh-CN": "La Perle Pawn Shop",
+        "ja": "La Perle Pawn Shop",
+        "es": "La Perle Pawn Shop"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-la-perle-pawn-shop",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-salton-pawn-shop",
+      "category": "robbery-spots",
+      "x": 65.1,
+      "y": 57.01,
+      "name": {
+        "en": "Salton Pawn Shop",
+        "zh-TW": "Salton Pawn Shop",
+        "zh-CN": "Salton Pawn Shop",
+        "ja": "Salton Pawn Shop",
+        "es": "Salton Pawn Shop"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-salton-pawn-shop",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-vice-city-pawn",
+      "category": "robbery-spots",
+      "x": 70.6,
+      "y": 48.17,
+      "name": {
+        "en": "Vice City Pawn",
+        "zh-TW": "Vice City Pawn",
+        "zh-CN": "Vice City Pawn",
+        "ja": "Vice City Pawn",
+        "es": "Vice City Pawn"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-vice-city-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-white-sands-jewelry-pawn",
+      "category": "robbery-spots",
+      "x": 67.13,
+      "y": 48.44,
+      "name": {
+        "en": "White Sand Jewelry Pawn",
+        "zh-TW": "White Sand Jewelry Pawn",
+        "zh-CN": "White Sand Jewelry Pawn",
+        "ja": "White Sand Jewelry Pawn",
+        "es": "White Sand Jewelry Pawn"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A pawn shop you can rob in free roam (display cases and the back-room safe), in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的當鋪（展示櫃和後面的保險箱），位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的当铺（展示柜和后面的保险箱），位于 Vice City。",
+        "ja": "フリーローミングで襲える質屋（ショーケースと奥の金庫）（Vice City）。",
+        "es": "Una casa de empeños que puedes robar en modo libre (vitrinas y caja fuerte trasera), en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/pawn-shops-white-sands-jewelry-pawn",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-druthers-state-bank",
+      "category": "robbery-spots",
+      "x": 65.52,
+      "y": 39.95,
+      "name": {
+        "en": "Druthers State Bank",
+        "zh-TW": "Druthers State Bank",
+        "zh-CN": "Druthers State Bank",
+        "ja": "Druthers State Bank",
+        "es": "Druthers State Bank"
+      },
+      "area": "Belville",
+      "description": {
+        "en": "A bank you can rob in free roam, in Belville.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Belville。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Belville。",
+        "ja": "フリーローミングで襲える銀行（Belville）。",
+        "es": "Un banco que puedes robar en modo libre, en Belville."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-druthers-state-bank",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-downtown",
+      "category": "robbery-spots",
+      "x": 70.21,
+      "y": 54.86,
+      "name": {
+        "en": "Fleeca, Downtown",
+        "zh-TW": "Fleeca, Downtown",
+        "zh-CN": "Fleeca, Downtown",
+        "ja": "Fleeca, Downtown",
+        "es": "Fleeca, Downtown"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-downtown",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-key-lento",
+      "category": "robbery-spots",
+      "x": 56.47,
+      "y": 84.76,
+      "name": {
+        "en": "Fleeca, Key Lento",
+        "zh-TW": "Fleeca, Key Lento",
+        "zh-CN": "Fleeca, Key Lento",
+        "ja": "Fleeca, Key Lento",
+        "es": "Fleeca, Key Lento"
+      },
+      "area": "Key Lento",
+      "description": {
+        "en": "A bank you can rob in free roam, in Key Lento.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Key Lento。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Key Lento。",
+        "ja": "フリーローミングで襲える銀行（Key Lento）。",
+        "es": "Un banco que puedes robar en modo libre, en Key Lento."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-key-lento",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-ocean-beach",
+      "category": "robbery-spots",
+      "x": 87.04,
+      "y": 53.73,
+      "name": {
+        "en": "Fleeca, Ocean Beach (South)",
+        "zh-TW": "Fleeca, Ocean Beach (South)",
+        "zh-CN": "Fleeca, Ocean Beach (South)",
+        "ja": "Fleeca, Ocean Beach (South)",
+        "es": "Fleeca, Ocean Beach (South)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-ocean-beach",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-ocean-beach-north",
+      "category": "robbery-spots",
+      "x": 87.82,
+      "y": 51.43,
+      "name": {
+        "en": "Fleeca, Ocean Beach (North)",
+        "zh-TW": "Fleeca, Ocean Beach (North)",
+        "zh-CN": "Fleeca, Ocean Beach (North)",
+        "ja": "Fleeca, Ocean Beach (North)",
+        "es": "Fleeca, Ocean Beach (North)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-ocean-beach-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-peacock-bay",
+      "category": "robbery-spots",
+      "x": 66.4,
+      "y": 62.47,
+      "name": {
+        "en": "Fleeca, Peacock Bay",
+        "zh-TW": "Fleeca, Peacock Bay",
+        "zh-CN": "Fleeca, Peacock Bay",
+        "ja": "Fleeca, Peacock Bay",
+        "es": "Fleeca, Peacock Bay"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-peacock-bay",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-sw-4th-street",
+      "category": "robbery-spots",
+      "x": 85.76,
+      "y": 44.91,
+      "name": {
+        "en": "Fleeca, Washington Beach",
+        "zh-TW": "Fleeca, Washington Beach",
+        "zh-CN": "Fleeca, Washington Beach",
+        "ja": "Fleeca, Washington Beach",
+        "es": "Fleeca, Washington Beach"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-sw-4th-street",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-tequesta",
+      "category": "robbery-spots",
+      "x": 68.67,
+      "y": 59.49,
+      "name": {
+        "en": "Fleeca, Tequesta",
+        "zh-TW": "Fleeca, Tequesta",
+        "zh-CN": "Fleeca, Tequesta",
+        "ja": "Fleeca, Tequesta",
+        "es": "Fleeca, Tequesta"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-tequesta",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-fleeca-vcia",
+      "category": "robbery-spots",
+      "x": 63.18,
+      "y": 56.42,
+      "name": {
+        "en": "Fleeca, VCIA",
+        "zh-TW": "Fleeca, VCIA",
+        "zh-CN": "Fleeca, VCIA",
+        "ja": "Fleeca, VCIA",
+        "es": "Fleeca, VCIA"
+      },
+      "area": "Vice-Dale County",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice-Dale County.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice-Dale County。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice-Dale County。",
+        "ja": "フリーローミングで襲える銀行（Vice-Dale County）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice-Dale County."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-fleeca-vcia",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-gibson-brothers-bank",
+      "category": "robbery-spots",
+      "x": 26.81,
+      "y": 52.62,
+      "name": {
+        "en": "Gibson Brothers Bank",
+        "zh-TW": "Gibson Brothers Bank",
+        "zh-CN": "Gibson Brothers Bank",
+        "ja": "Gibson Brothers Bank",
+        "es": "Gibson Brothers Bank"
+      },
+      "area": "Capri",
+      "description": {
+        "en": "A bank you can rob in free roam, in Capri.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Capri。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Capri。",
+        "ja": "フリーローミングで襲える銀行（Capri）。",
+        "es": "Un banco que puedes robar en modo libre, en Capri."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-gibson-brothers-bank",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-bayside",
+      "category": "robbery-spots",
+      "x": 72.81,
+      "y": 45.9,
+      "name": {
+        "en": "Lombank, Bayside",
+        "zh-TW": "Lombank, Bayside",
+        "zh-CN": "Lombank, Bayside",
+        "ja": "Lombank, Bayside",
+        "es": "Lombank, Bayside"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-bayside",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-downtown",
+      "category": "robbery-spots",
+      "x": 71.17,
+      "y": 55.54,
+      "name": {
+        "en": "Lombank, Downtown",
+        "zh-TW": "Lombank, Downtown",
+        "zh-CN": "Lombank, Downtown",
+        "ja": "Lombank, Downtown",
+        "es": "Lombank, Downtown"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-downtown",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-ocean-beach-central",
+      "category": "robbery-spots",
+      "x": 85.11,
+      "y": 52.21,
+      "name": {
+        "en": "Lombank, Ocean Beach (Central)",
+        "zh-TW": "Lombank, Ocean Beach (Central)",
+        "zh-CN": "Lombank, Ocean Beach (Central)",
+        "ja": "Lombank, Ocean Beach (Central)",
+        "es": "Lombank, Ocean Beach (Central)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-ocean-beach-central",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-ocean-beach-north",
+      "category": "robbery-spots",
+      "x": 87.49,
+      "y": 47.39,
+      "name": {
+        "en": "Lombank, Ocean Beach (North)",
+        "zh-TW": "Lombank, Ocean Beach (North)",
+        "zh-CN": "Lombank, Ocean Beach (North)",
+        "ja": "Lombank, Ocean Beach (North)",
+        "es": "Lombank, Ocean Beach (North)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-ocean-beach-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-ocean-beach-south",
+      "category": "robbery-spots",
+      "x": 86.8,
+      "y": 53.82,
+      "name": {
+        "en": "Lombank, Ocean Beach (South)",
+        "zh-TW": "Lombank, Ocean Beach (South)",
+        "zh-CN": "Lombank, Ocean Beach (South)",
+        "ja": "Lombank, Ocean Beach (South)",
+        "es": "Lombank, Ocean Beach (South)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-ocean-beach-south",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-lombank-peacock-bay",
+      "category": "robbery-spots",
+      "x": 66.05,
+      "y": 63.0,
+      "name": {
+        "en": "Lombank, Peacock Bay",
+        "zh-TW": "Lombank, Peacock Bay",
+        "zh-CN": "Lombank, Peacock Bay",
+        "ja": "Lombank, Peacock Bay",
+        "es": "Lombank, Peacock Bay"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-lombank-peacock-bay",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-ambrosia",
+      "category": "robbery-spots",
+      "x": 55.95,
+      "y": 32.08,
+      "name": {
+        "en": "Shorefront, Ambrosia",
+        "zh-TW": "Shorefront, Ambrosia",
+        "zh-CN": "Shorefront, Ambrosia",
+        "ja": "Shorefront, Ambrosia",
+        "es": "Shorefront, Ambrosia"
+      },
+      "area": "Ambrosia",
+      "description": {
+        "en": "A bank you can rob in free roam, in Ambrosia.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Ambrosia。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Ambrosia。",
+        "ja": "フリーローミングで襲える銀行（Ambrosia）。",
+        "es": "Un banco que puedes robar en modo libre, en Ambrosia."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-ambrosia",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-downtown",
+      "category": "robbery-spots",
+      "x": 69.93,
+      "y": 55.12,
+      "name": {
+        "en": "Shorefront, Downtown",
+        "zh-TW": "Shorefront, Downtown",
+        "zh-CN": "Shorefront, Downtown",
+        "ja": "Shorefront, Downtown",
+        "es": "Shorefront, Downtown"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-downtown",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-ocean-beach-north",
+      "category": "robbery-spots",
+      "x": 87.6,
+      "y": 48.25,
+      "name": {
+        "en": "Shorefront, Ocean Beach (North)",
+        "zh-TW": "Shorefront, Ocean Beach (North)",
+        "zh-CN": "Shorefront, Ocean Beach (North)",
+        "ja": "Shorefront, Ocean Beach (North)",
+        "es": "Shorefront, Ocean Beach (North)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-ocean-beach-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-ocean-beach-south",
+      "category": "robbery-spots",
+      "x": 86.56,
+      "y": 52.82,
+      "name": {
+        "en": "Shorefront, Ocean Beach (South)",
+        "zh-TW": "Shorefront, Ocean Beach (South)",
+        "zh-CN": "Shorefront, Ocean Beach (South)",
+        "ja": "Shorefront, Ocean Beach (South)",
+        "es": "Shorefront, Ocean Beach (South)"
+      },
+      "area": "Vice Beach",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice Beach.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice Beach。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice Beach。",
+        "ja": "フリーローミングで襲える銀行（Vice Beach）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice Beach."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-ocean-beach-south",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-rockridge",
+      "category": "robbery-spots",
+      "x": 65.78,
+      "y": 49.97,
+      "name": {
+        "en": "Shorefront, Rockridge",
+        "zh-TW": "Shorefront, Rockridge",
+        "zh-CN": "Shorefront, Rockridge",
+        "ja": "Shorefront, Rockridge",
+        "es": "Shorefront, Rockridge"
+      },
+      "area": "Vice City",
+      "description": {
+        "en": "A bank you can rob in free roam, in Vice City.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Vice City。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Vice City。",
+        "ja": "フリーローミングで襲える銀行（Vice City）。",
+        "es": "Un banco que puedes robar en modo libre, en Vice City."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-rockridge",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-shorefront-watson-bay",
+      "category": "robbery-spots",
+      "x": 39.91,
+      "y": 70.36,
+      "name": {
+        "en": "Shorefront, Watson Bay",
+        "zh-TW": "Shorefront, Watson Bay",
+        "zh-CN": "Shorefront, Watson Bay",
+        "ja": "Shorefront, Watson Bay",
+        "es": "Shorefront, Watson Bay"
+      },
+      "area": "Watson Bay",
+      "description": {
+        "en": "A bank you can rob in free roam, in Watson Bay.",
+        "zh-TW": "可以在自由模式搶劫的銀行，位於 Watson Bay。",
+        "zh-CN": "可以在自由模式抢劫的银行，位于 Watson Bay。",
+        "ja": "フリーローミングで襲える銀行（Watson Bay）。",
+        "es": "Un banco que puedes robar en modo libre, en Watson Bay."
+      },
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/banks-shorefront-watson-bay",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
         }
       ]
     }
