@@ -80,3 +80,19 @@ test("video deep links resolve against catalog ids and preserve filter namespace
   assert.deepEqual(parseCatalogState(reopened, "va", options), cold);
   assert.equal(parseCatalogState(closed, "va", options).videoId, undefined);
 });
+
+test("146-地圖v3: language filter starts on the page language; 'all' is explicit in the URL", async () => {
+  const { catalogDefaultLang, parseCatalogState, serializeCatalogState } = await import("../src/lib/video-ask-catalog-state.ts");
+  const options = { lang: ["en", "ja", "zh"], cat: [], defaultLang: catalogDefaultLang("zh-TW", ["en", "ja", "zh"]) };
+  assert.equal(options.defaultLang, "zh");
+  assert.equal(catalogDefaultLang("ko", ["en", "zh"]), undefined);
+  const fresh = parseCatalogState(new URLSearchParams(""), "va", options);
+  assert.deepEqual(fresh.lang, ["zh"]);
+  assert.equal(serializeCatalogState(new URLSearchParams(""), "va", fresh, "zh").toString(), "", "default stays out of the URL");
+  const all = { ...fresh, lang: [] };
+  const url = serializeCatalogState(new URLSearchParams(""), "va", all, "zh");
+  assert.equal(url.toString(), "va.lang=all");
+  assert.deepEqual(parseCatalogState(url, "va", options).lang, []);
+  assert.deepEqual(parseCatalogState(new URLSearchParams("va.lang=ja"), "va", options).lang, ["ja"]);
+  assert.deepEqual(parseCatalogState(new URLSearchParams(""), "va", { ...options, defaultLang: undefined }).lang, []);
+});

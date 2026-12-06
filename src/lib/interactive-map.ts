@@ -73,6 +73,18 @@ const pin = z.object({
   query: z.string().max(120).optional().describe("Search phrase for related videos in the list view, used when listAnchor is set."),
   href: link.optional().describe("Optional written guide for this pin."),
   terms: z.string().max(500).optional().describe("Extra search words (aliases, other spellings)."),
+  related: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/)).max(50).optional()
+    .describe("Ids of other pins that happen here (e.g. the missions at a place); listed on the card and clickable."),
+  activities: z.array(z.object({
+    name: localizedName,
+    text: localizedText.optional(),
+    href: link.optional(),
+  })).max(30).optional().describe("Things that happen here without a pin of their own."),
+  links: z.array(z.object({
+    href: link,
+    label: localizedName,
+    official: z.boolean().optional(),
+  })).max(10).optional().describe("Source pages; official ones (the rights holder's site) are shown first."),
 });
 
 const ownVideo = z.object({
@@ -81,8 +93,9 @@ const ownVideo = z.object({
   channel: z.string().max(120).default(""),
   duration: z.number().int().min(0).max(86400).describe("Length in seconds."),
   views: z.number().int().min(0).optional().describe("View count when you picked it; shown nowhere, kept for re-ranking."),
-  lang: z.string().max(16).optional(),
+  lang: z.string().max(16).optional().describe("Spoken language, e.g. en, zh, ja, es; shown as a badge and used by the language filter."),
   embeddable: z.boolean().default(true),
+  official: z.boolean().optional().describe("From the rights holder's own channel; listed first with an Official badge."),
 });
 
 export const interactiveMapSchema = z.object({
@@ -115,11 +128,35 @@ export function pinVideoIds(item: MapPin): string[] {
 }
 
 /** The map file's own videos, in the shape pins render (thumbnail and link derived from the id). */
-export function mapOwnVideos(map: InteractiveMap): Record<string, { id: string; title: string; channel: string; thumb: string; url: string; embeddable: boolean; duration: number; lang: string }> {
+export function mapOwnVideos(map: InteractiveMap): Record<string, { id: string; title: string; channel: string; thumb: string; url: string; embeddable: boolean; duration: number; lang: string; views?: number; official?: boolean }> {
   return Object.fromEntries((map.videos ?? []).map(item => [item.id, {
     id: item.id, title: item.title, channel: item.channel, duration: item.duration, embeddable: item.embeddable, lang: item.lang ?? "",
+    ...(item.views !== undefined ? { views: item.views } : {}), ...(item.official ? { official: true } : {}),
     thumb: `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${item.id}`,
   }]));
+}
+
+/** Card order: official first, then most viewed; ties keep the author's order. */
+export function rankPinVideos<T extends { id: string }>(entries: readonly T[], info: (id: string) => { views?: number; official?: boolean } | undefined): T[] {
+  return entries.map((entry, i) => ({ entry, i, meta: info(entry.id) }))
+    .sort((a, b) => Number(!!b.meta?.official) - Number(!!a.meta?.official) || (b.meta?.views ?? -1) - (a.meta?.views ?? -1) || a.i - b.i)
+    .map(item => item.entry);
+}
+
+/** Primary language subtag, the key for language badges and filters (zh-TW → zh). */
+export function videoLanguage(lang: string | undefined): string {
+  return (lang ?? "").toLowerCase().split(/[-_]/)[0];
+}
+
+/**
+ * Category filter: an empty selection shows everything. Clicking a category
+ * while everything shows narrows to it; later clicks add or remove; removing
+ * the last one shows everything again.
+ */
+export function toggleCategory(selection: ReadonlySet<string>, code: string): Set<string> {
+  const next = new Set(selection);
+  if (next.has(code)) next.delete(code); else next.add(code);
+  return next;
 }
 
 /** Zoom from which names are drawn; clustering stops at or before it so each pin can carry its name. */
@@ -159,6 +196,7 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
   (data.videos ?? []).forEach((item, i) => {
     if (!cites.has(item.id)) warnings.push({ path: `videos[${i}]`, message: `no pin cites "${item.id}"` });
   });
+  const pinIds = new Set(data.pins.map(item => item.id));
   const ids = new Set<string>();
   data.pins.forEach((item, i) => {
     const at = `pins[${i}]`;
@@ -166,6 +204,10 @@ export function validateInteractiveMap(value: unknown, videoIds?: ReadonlySet<st
     ids.add(item.id);
     if (!codes.has(item.category)) warnings.push({ path: `${at}.category`, message: `"${item.category}" is not a code in categories[]; the pin is not shown` });
     if (!item.name.en) warnings.push({ path: `${at}.name`, message: "add an \"en\" name; it is the fallback for other locales" });
+    for (const id of item.related ?? []) {
+      if (id === item.id) warnings.push({ path: `${at}.related`, message: "a pin cannot relate to itself" });
+      else if (!pinIds.has(id)) warnings.push({ path: `${at}.related`, message: `"${id}" is not a pin id` });
+    }
     if (!item.description || !Object.values(item.description).some(text => text.trim())) {
       warnings.push({ path: `${at}.description`, message: "add a short description; visitors see an empty card" });
     }

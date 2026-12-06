@@ -218,3 +218,32 @@ test("map-level videos[]: pins may cite videos outside the catalog", async () =>
   const catalogCopy = { ...mapOwnVideos(parsed).ddddddddddd, title: "From catalog" };
   assert.equal(withOwnVideos(parsed, { ddddddddddd: catalogCopy }).ddddddddddd.title, "From catalog", "catalog wins");
 });
+
+test("146-地圖v3: category filter, related pins, video ranking and language keys", async () => {
+  const { toggleCategory, rankPinVideos, videoLanguage } = await import("../src/lib/interactive-map.ts");
+  // Empty selection = all; first click narrows to that layer; more clicks add/remove; last removal = all again.
+  let selection: Set<string> = new Set();
+  selection = toggleCategory(selection, "food");
+  assert.deepEqual([...selection], ["food"]);
+  selection = toggleCategory(selection, "labs");
+  assert.deepEqual([...selection].sort(), ["food", "labs"]);
+  selection = toggleCategory(toggleCategory(selection, "food"), "labs");
+  assert.equal(selection.size, 0);
+
+  const info: Record<string, { views?: number; official?: boolean }> = { a: { views: 10 }, b: { views: 900 }, c: { official: true, views: 5 }, d: {} };
+  assert.deepEqual(rankPinVideos([{ id: "a" }, { id: "d" }, { id: "b" }, { id: "c" }], id => info[id]).map(item => item.id), ["c", "b", "a", "d"]);
+  assert.equal(videoLanguage("zh-TW"), "zh");
+  assert.equal(videoLanguage(undefined), "");
+
+  const base = minimal();
+  const map = { ...base, pins: [
+    { ...base.pins[0], related: ["lab-a", "nope", "cafe"], activities: [{ name: { en: "Open mic" } }], links: [{ href: "https://example.com/cafe", label: { en: "Official page" }, official: true }] },
+    ...base.pins.slice(1),
+  ] };
+  const result = validateInteractiveMap(map);
+  assert.ok(result.valid);
+  const messages = result.warnings.map(item => `${item.path}: ${item.message}`);
+  assert.ok(messages.some(text => text.includes("\"nope\" is not a pin id")));
+  assert.ok(messages.some(text => text.includes("cannot relate to itself")));
+  assert.ok(!messages.some(text => text.includes("lab-a")));
+});

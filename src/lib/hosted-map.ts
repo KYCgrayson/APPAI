@@ -5,11 +5,11 @@ import { mapOwnVideos, parseInteractiveMap, pinVideoIds, type InteractiveMap } f
 import { loadBundledVideoCatalog } from "./hosted-video-catalog.ts";
 import type { StaticVideo } from "./video-ask-static.ts";
 
-export type MapVideo = Pick<StaticVideo, "id" | "title" | "channel" | "thumb" | "url" | "embeddable" | "duration" | "lang">;
+export type MapVideo = Pick<StaticVideo, "id" | "title" | "channel" | "thumb" | "url" | "embeddable" | "duration" | "lang"> & { views?: number; official?: boolean };
 
 export function compactMapVideo(item: StaticVideo): MapVideo {
-  const { id, title, channel, thumb, url, embeddable, duration, lang } = item;
-  return { id, title, channel, thumb, url, embeddable, duration, lang };
+  const { id, title, channel, thumb, url, embeddable, duration, lang, views } = item;
+  return { id, title, channel, thumb, url, embeddable, duration, lang, views };
 }
 
 /** Only the videos some pin cites, so the page does not ship the whole catalog. */
