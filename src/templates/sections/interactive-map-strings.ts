@@ -28,6 +28,7 @@ export interface InteractiveMapStrings {
   originalName: string;
   startsAt: string;
   playFrom: string;
+  videosFailed: string;
 }
 
 const en: InteractiveMapStrings = {
@@ -60,6 +61,7 @@ const en: InteractiveMapStrings = {
   originalName: "English name: {name}",
   startsAt: "from {time}",
   playFrom: "Play the source video from {time}",
+  videosFailed: "This pin's videos could not load. Try again later.",
 };
 
 const strings: Record<string, InteractiveMapStrings> = {
@@ -73,7 +75,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "地圖載入中…", loadError: "地圖載入失敗，下方清單仍可使用。",
     mapLabel: "互動地圖。拖曳移動，用 + 和 − 或滑鼠滾輪縮放。每個標示點也都列在清單裡。",
     zoomIn: "放大", zoomOut: "縮小", copyLink: "複製連結", copied: "已複製連結",
-    backToList: "全部標示點", keyPoints: "重點", originalName: "英文原名：{name}", startsAt: "從 {time} 開始", playFrom: "從 {time} 播放來源影片",
+    backToList: "全部標示點", keyPoints: "重點", originalName: "英文原名：{name}", startsAt: "從 {time} 開始", playFrom: "從 {time} 播放來源影片", videosFailed: "這個點的影片載入失敗，請稍後再試。",
   },
   "zh-CN": {
     mapView: "地图", listView: "视频列表", search: "搜索地图", searchPlaceholder: "搜索地点或任务",
@@ -84,7 +86,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "地图加载中…", loadError: "地图加载失败，下方列表仍可使用。",
     mapLabel: "互动地图。拖动移动，用 + 和 − 或鼠标滚轮缩放。每个标记点也都列在列表里。",
     zoomIn: "放大", zoomOut: "缩小", copyLink: "复制链接", copied: "已复制链接",
-    backToList: "全部标记点", keyPoints: "重点", originalName: "英文原名：{name}", startsAt: "从 {time} 开始", playFrom: "从 {time} 播放来源视频",
+    backToList: "全部标记点", keyPoints: "重点", originalName: "英文原名：{name}", startsAt: "从 {time} 开始", playFrom: "从 {time} 播放来源视频", videosFailed: "这个点的视频加载失败，请稍后再试。",
   },
   ja: {
     mapView: "マップ", listView: "動画リスト", search: "マップを検索", searchPlaceholder: "場所やミッションを検索",
@@ -95,7 +97,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "マップを読み込み中…", loadError: "マップを読み込めませんでした。下のリストは使えます。",
     mapLabel: "インタラクティブマップ。ドラッグで移動、+ と − またはホイールでズーム。すべてのピンはリストにもあります。",
     zoomIn: "拡大", zoomOut: "縮小", copyLink: "リンクをコピー", copied: "コピーしました",
-    backToList: "ピン一覧", keyPoints: "ポイント", originalName: "英語名：{name}", startsAt: "{time} から", playFrom: "出典動画を {time} から再生",
+    backToList: "ピン一覧", keyPoints: "ポイント", originalName: "英語名：{name}", startsAt: "{time} から", playFrom: "出典動画を {time} から再生", videosFailed: "このピンの動画を読み込めませんでした。後でもう一度お試しください。",
   },
   es: {
     mapView: "Mapa", listView: "Lista de vídeos", search: "Buscar en el mapa", searchPlaceholder: "Busca lugares y misiones",
@@ -106,7 +108,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     loading: "Cargando mapa…", loadError: "No se pudo cargar el mapa. La lista de abajo sigue funcionando.",
     mapLabel: "Mapa interactivo. Arrastra para moverte; usa + y − o la rueda para hacer zoom. Todos los puntos están también en la lista.",
     zoomIn: "Acercar", zoomOut: "Alejar", copyLink: "Copiar enlace", copied: "Enlace copiado",
-    backToList: "Todos los puntos", keyPoints: "Claves", originalName: "Nombre en inglés: {name}", startsAt: "desde {time}", playFrom: "Reproducir el vídeo fuente desde {time}",
+    backToList: "Todos los puntos", keyPoints: "Claves", originalName: "Nombre en inglés: {name}", startsAt: "desde {time}", playFrom: "Reproducir el vídeo fuente desde {time}", videosFailed: "No se pudieron cargar los vídeos de este punto. Inténtalo más tarde.",
   },
 };
 

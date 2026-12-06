@@ -107,7 +107,7 @@
       "name": {
         "en": "Gone Fishing",
         "zh-TW": "出門獵魚",
-        "zh-CN": "钓鱼去",
+        "zh-CN": "Gone Fishing",
         "ja": "ちょっとした釣り",
         "es": "Gone Fishing"
       },
@@ -187,7 +187,7 @@
       "name": {
         "en": "Don Gone",
         "zh-TW": "阿唐的消失",
-        "zh-CN": "唐走了",
+        "zh-CN": "Don Gone",
         "ja": "さらばドニー",
         "es": "Don Gone"
       },
@@ -259,7 +259,7 @@
       "name": {
         "en": "Clear Skies",
         "zh-TW": "萬里無雲",
-        "zh-CN": "晴空万里",
+        "zh-CN": "Clear Skies",
         "ja": "視界良好",
         "es": "Clear Skies"
       },
@@ -369,7 +369,7 @@
       "name": {
         "en": "What's in the Bag?",
         "zh-TW": "袋子裡裝什麼？",
-        "zh-CN": "包里有什么？",
+        "zh-CN": "What's in the Bag?",
         "ja": "バッグの中身は何だ？",
         "es": "What's in the Bag?"
       },
@@ -429,7 +429,7 @@
       "name": {
         "en": "Afternoon Delight",
         "zh-TW": "午後歡豔",
-        "zh-CN": "午后欢愉",
+        "zh-CN": "Afternoon Delight",
         "ja": "ディライツ狂騒曲",
         "es": "Afternoon Delight"
       },
@@ -575,7 +575,7 @@
       "name": {
         "en": "Dubious Provenance",
         "zh-TW": "來歷不明",
-        "zh-CN": "可疑来源",
+        "zh-CN": "Dubious Provenance",
         "ja": "出処不明",
         "es": "Dubious Provenance"
       },
@@ -752,8 +752,8 @@
       "name": {
         "en": "Bricked Up",
         "zh-TW": "Bricked Up",
-        "zh-CN": "憋坏了",
-        "ja": "八方塞がり",
+        "zh-CN": "Bricked Up",
+        "ja": "Bricked Up",
         "es": "Bricked Up"
       },
       "area": "Rockridge",
@@ -783,7 +783,7 @@
       "name": {
         "en": "Clonin' Keys, Makin' Gs",
         "zh-TW": "Clonin' Keys, Makin' Gs",
-        "zh-CN": "克隆钥匙，赚大钱",
+        "zh-CN": "Clonin' Keys, Makin' Gs",
         "ja": "Clonin' Keys, Makin' Gs",
         "es": "Clonin' Keys, Makin' Gs"
       },
@@ -1193,7 +1193,7 @@
       "y": 33.52,
       "name": {
         "en": "Thrillbilly Mud Club",
-        "zh-TW": "Thrillbilly 泥地越野俱樂部",
+        "zh-TW": "Thrillbilly Mud Club",
         "zh-CN": "Thrillbilly Mud Club",
         "ja": "Thrillbilly Mud Club",
         "es": "Thrillbilly Mud Club"
@@ -1973,17 +1973,6 @@
         },
         {
           "text": {
-            "en": "Next to the safe, a notepad holds the safe code for Brooks Boatworks, one of the biggest jobs there ($5,300 to $7,900).",
-            "zh-TW": "保險箱旁有張便條紙，寫著 Brooks Boatworks 的保險箱密碼，那是當地最大的案子之一（5,300 至 7,900 美元）。",
-            "zh-CN": "保险箱旁有张便条纸，写着 Brooks Boatworks 的保险箱密码，那是当地最大的案子之一（5,300 至 7,900 美元）。",
-            "ja": "金庫の隣のメモ帳に、ブルックス・ボートワークスの金庫の暗証番号が書いてある。この周辺で最大級の仕事で、5,300〜7,900ドル。",
-            "es": "Junto a la caja fuerte hay una libreta con la clave de la caja de Brooks Boatworks, uno de los mayores trabajos de la zona (5.300 a 7.900 $)."
-          },
-          "video": "rzbNsTljYZI",
-          "t": 578
-        },
-        {
-          "text": {
             "en": "Read notices, maps and writing inside robbery spots (some reveal a new robbery), and look for the 'all key valuables found' tick before leaving.",
             "zh-TW": "在搶劫地點內多讀公告、地圖與牆上文字（有些會在地圖上新增搶案），離開前確認有「已找到所有關鍵貴重物品」的勾勾。",
             "zh-CN": "在抢劫地点内多读公告、地图与墙上文字（有些会在地图上新增抢案），离开前确认有“已找到所有关键贵重物品”的勾。",
@@ -2037,11 +2026,11 @@
       "notes": [
         {
           "text": {
-            "en": "Steal a car and bring it here to sell for roughly $700 to $1,000, more if it is undamaged; Moses only buys cars without a tracker, and there is a daily limit.",
-            "zh-TW": "偷車送來這裡可賣約 700 至 1,000 美元，車況完好賣更多；Moses 只收沒有追蹤器的車，而且每天有數量上限。",
-            "zh-CN": "偷车送来这里可卖约 700 至 1,000 美元，车况完好卖更多；Moses 只收没有追踪器的车，而且每天有数量上限。",
-            "ja": "盗んだ車を持ち込むと700〜1,000ドルほどで売れ、無傷ならより高い。モーゼスはトラッカーなしの車しか買い取らず、1日の売却数に上限がある。",
-            "es": "Roba un coche y véndelo aquí por unos 700 a 1.000 $, más si no está dañado; Moses solo compra coches sin rastreador y hay un límite diario."
+            "en": "Steal a car and bring it here to sell for roughly $700 to $1,000, more if it is undamaged; Moses only buys cars without a tracker.",
+            "zh-TW": "偷車送來這裡可賣約 700 至 1,000 美元，車況完好賣更多；Moses 只收沒有追蹤器的車。",
+            "zh-CN": "偷车送来这里可卖约 700 至 1,000 美元，车况完好卖更多；Moses 只收没有追踪器的车。",
+            "ja": "盗んだ車を持ち込むと700〜1,000ドルほどで売れ、無傷ならより高い。モーゼスはトラッカーなしの車しか買い取らない。",
+            "es": "Roba un coche y véndelo aquí por unos 700 a 1.000 $, más si no está dañado; Moses solo compra coches sin rastreador."
           },
           "video": "baCa1XytGPM",
           "t": 24
@@ -2186,17 +2175,6 @@
           },
           "video": "RbH6LN1MYHA",
           "t": 692
-        },
-        {
-          "text": {
-            "en": "A second wrecked boat on an island to the north-west has the Smuggler Ghost shotgun nearby.",
-            "zh-TW": "西北方另一座島上的破船附近，還有一把 Smuggler Ghost 霰彈槍。",
-            "zh-CN": "西北方另一座岛上的破船附近，还有一把 Smuggler Ghost 霰弹枪。",
-            "ja": "そこから北西の島にも壊れた小舟があり、近くにショットガン「スマグラー・ゴースト」が落ちている。",
-            "es": "En otra isla al noroeste hay un segundo barco naufragado con la escopeta Smuggler Ghost cerca."
-          },
-          "video": "RbH6LN1MYHA",
-          "t": 718
         },
         {
           "text": {

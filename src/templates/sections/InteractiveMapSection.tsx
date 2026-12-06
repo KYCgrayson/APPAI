@@ -51,7 +51,7 @@ interface Props {
 type LoadState =
   | { status: "loading" }
   | { status: "error" }
-  | { status: "ready"; map: InteractiveMap; videos: Record<string, MapVideo> };
+  | { status: "ready"; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed?: boolean };
 
 function escapeHtml(text: string) {
   return text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
@@ -115,7 +115,7 @@ async function fetchJson(url: string) {
   return response.json() as Promise<unknown>;
 }
 
-async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Record<string, MapVideo> }> {
+async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed?: boolean }> {
   const map = parseInteractiveMap(await fetchJson(url));
   if (!map) throw new Error("invalid map");
   let videos: Record<string, MapVideo> = {};
@@ -126,7 +126,8 @@ async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Reco
       videos = Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
         [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang }]));
     } catch {
-      /* pins still work without their videos */
+      // Pins still work without their videos; the card says the videos did not load.
+      return { map, videos, videosFailed: true };
     }
   }
   return { map, videos };
@@ -166,6 +167,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
 
   const map = state.status === "ready" ? state.map : null;
   const videos = state.status === "ready" ? state.videos : {};
+  const videosFailed = state.status === "ready" && !!state.videosFailed;
 
   const index = useMemo(() => {
     if (!map) return [];
@@ -197,7 +199,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (fly && leaflet && target) {
       const marker = leaflet.markers.get(target.id);
       if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
-      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom)), { duration: 0.6 });
+      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom + map!.image.overzoom)), { duration: 0.6 });
     }
   }, [map]);
 
@@ -310,6 +312,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         frame = requestAnimationFrame(() => {
           const on = leaflet.getZoom() >= labelZoom - 0.01;
           element.dataset.labels = on ? "on" : "off";
+          // Leaflet rebuilds marker elements after a cluster round-trip; keep the selection mark.
+          for (const [id, marker] of markers) marker.getElement()?.classList.toggle("is-selected", id === selectedRef.current);
           if (on) placeLabels(priority, new Map([...markers].map(([id, marker]) => [id, marker.getElement()])), selectedRef.current);
         });
       };
@@ -335,7 +339,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
     flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
-    if (target) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom)));
+    if (target) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
   }, [mapStatus, selected, map]);
 
   // Show only pins that pass the layer and search filters.
@@ -355,6 +359,16 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   // Desktop: the pin panel replaces the left column, so move focus into it;
   // Escape closes it. (The phone drawer handles both itself.)
   const panelOpen = desktop && !!selected;
+  const closeRef = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    if (!panelOpen) return;
+    // Escape also works after the visitor has moved on to the map.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector("[role=dialog]")) closeRef.current();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [panelOpen]);
   useEffect(() => {
     if (!panelOpen) return;
     panelRef.current?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
@@ -364,6 +378,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     const target = returnRef.current;
     requestAnimationFrame(() => { if (target?.isConnected) target.focus({ preventScroll: true }); });
   }, [select]);
+  useEffect(() => { closeRef.current = closePanel; }, [closePanel]);
 
   const toggle = (code: string) => setHidden(current => {
     const next = new Set(current);
@@ -472,7 +487,6 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         </div>
         {map && selectedPin && desktop && (
           <div ref={panelRef} role="region" aria-label={mapText(selectedPin.name, locale)}
-            onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); closePanel(); } }}
             className={`appai-map-detail flex min-h-0 flex-col overflow-hidden rounded-2xl border ${panel}`}>
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-inherit px-2 py-1">
               <button type="button" onClick={closePanel} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-gray-500/15 focus-visible:outline-2">
@@ -484,7 +498,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
-              <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+              <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
             </div>
           </div>
         )}
@@ -493,15 +507,15 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       {map && selectedPin && !desktop && (
         <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
-          <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
+          <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor} />
         </HostedSheet>
       )}
     </section>
   );
 }
 
-function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
-  pin: MapPin; map: InteractiveMap; videos: Record<string, MapVideo>; t: InteractiveMapStrings;
+function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor }: {
+  pin: MapPin; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed: boolean; t: InteractiveMapStrings;
   locale: string; darkMode: boolean; listAnchor?: string;
 }) {
   const category = map.categories.find(item => item.code === pin.category);
@@ -557,9 +571,9 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
                   {mapText(note.text, locale)}{" "}
                   {note.video && videos[note.video] ? (
                     <button type="button" onClick={() => play(note.video!, note.t)}
-                      aria-label={fill(t.playFrom, { time: durationLabel(note.t ?? 0) })}
+                      aria-label={note.t ? fill(t.playFrom, { time: durationLabel(note.t) }) : fill(t.play, { title: videos[note.video].title })}
                       className={`whitespace-nowrap rounded px-1 text-sm font-medium underline underline-offset-2 hover:bg-gray-500/15 focus-visible:outline-2 ${muted}`}>
-                      ▶ {durationLabel(note.t ?? 0)}
+                      ▶{note.t ? ` ${durationLabel(note.t)}` : ""}
                     </button>
                   ) : note.href ? (
                     <a href={note.href} target="_blank" rel="noopener noreferrer" className={`text-sm underline underline-offset-2 ${muted}`}>↗</a>
@@ -576,7 +590,7 @@ function PinDetail({ pin, map, videos, t, locale, darkMode, listAnchor }: {
       )}
       <div className="space-y-3 border-t border-inherit pt-4">
         <h4 className="font-semibold">{t.videos}{entries.length > 0 && <span className={`ml-1.5 font-normal ${muted}`}>{entries.length}</span>}</h4>
-        {entries.length === 0 && <p className={`text-sm ${muted}`}>{t.noVideos}</p>}
+        {entries.length === 0 && <p className={`text-sm ${muted}`}>{videosFailed && pinVideoIds(pin).length ? t.videosFailed : t.noVideos}</p>}
         <ul ref={listRef} className="space-y-5">
           {entries.map(entry => (
             <PinVideo key={entry.id} entry={entry} item={videos[entry.id]} t={t} muted={muted} locale={locale}
