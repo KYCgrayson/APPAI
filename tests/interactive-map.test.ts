@@ -250,6 +250,18 @@ test("146-地圖v3: category filter, related pins, video ranking and language ke
   assert.ok(!messages.some(text => text.includes("lab-a")));
 });
 
+test("rankPinVideos puts pinned entries first, in their own order", async () => {
+  const { rankPinVideos } = await import("../src/lib/interactive-map.ts");
+  const info: Record<string, { views?: number; official?: boolean }> = {
+    officialHigh: { official: true, views: 99999 },
+    pinnedLow: { views: 3 },
+    plain: { views: 50 },
+    pinnedOther: { views: 4 },
+  };
+  const ranked = rankPinVideos([{ id: "officialHigh" }, { id: "pinnedLow", pinned: true }, { id: "plain" }, { id: "pinnedOther", pinned: true }], id => info[id]);
+  assert.deepEqual(ranked.map(item => item.id), ["pinnedLow", "pinnedOther", "officialHigh", "plain"]);
+});
+
 test("localizeMap keeps one locale plus en, and every name", async () => {
   const { localizeMap } = await import("../src/lib/interactive-map.ts");
   const map = parseInteractiveMap(gtaMap)!;

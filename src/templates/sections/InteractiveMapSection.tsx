@@ -775,7 +775,7 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
       ids.add(note.video);
       listed.push({ id: note.video, t: note.t });
     }
-    // Official first, then most viewed.
+    // Pinned first, then official, then most viewed.
     return rankPinVideos(listed.filter(entry => videos[entry.id]), id => videos[id]);
   }, [pin, videos]);
   const [playing, setPlaying] = useState<{ id: string; t?: number; n: number } | null>(null);

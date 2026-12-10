@@ -11061,13 +11061,28 @@
             "es": "Lo que te llevas: la SMG Scrapper VF5C en la habitación vigilada del último piso, la caja fuerte en la habitación con rejas del último piso (código 6969) y la Vapid Firebug Dominator bloqueada en el exterior; unos 13,435 $ en total."
           },
           "href": "https://www.youtube.com/watch?v=11Qo9eGWhcI"
+        },
+        {
+          "text": {
+            "en": "Safe codes of the three Kolt locations: 0300, 6969 and 6823.",
+            "zh-TW": "三個 Kolt 據點的保險箱密碼：0300、6969 和 6823。",
+            "zh-CN": "三个 Kolt 据点的保险箱密码：0300、6969 和 6823。",
+            "ja": "3つの Kolt 拠点の金庫の暗証番号：0300、6969、6823。",
+            "es": "Los códigos de las cajas fuertes de las tres ubicaciones de Kolt: 0300, 6969 y 6823."
+          },
+          "video": "kv-qhSDrB8g",
+          "t": 0
         }
       ],
       "related": [
         "brooks-boatworks"
       ],
       "videos": [
-        "11Qo9eGWhcI"
+        {
+          "id": "11Qo9eGWhcI",
+          "pinned": true
+        },
+        "kv-qhSDrB8g"
       ],
       "links": [
         {
@@ -11971,6 +11986,29 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Port Gellhorn）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Port Gellhorn."
       },
+      "notes": [
+        {
+          "text": {
+            "en": "What you take: the Scrapper VF5C SMG in the guarded top-floor room, the safe in the barred top-floor room (code 6969) and the locked Vapid Firebug Dominator outside; about $13,435 in all.",
+            "zh-TW": "能拿到：頂樓守衛房的 Scrapper VF5C 衝鋒槍、頂樓鐵窗房的保險箱（密碼 6969）、門外上鎖的 Vapid Firebug Dominator；全部戰利品合計約 $13,435。",
+            "zh-CN": "能拿到：顶楼守卫房的 Scrapper VF5C 冲锋枪、顶楼铁窗房的保险箱（密码 6969）、门外上锁的 Vapid Firebug Dominator；全部战利品合计约 $13,435。",
+            "ja": "入手できるもの：屋上階の見張り番のいる部屋の Scrapper VF5C サブマシンガン、鉄格子の部屋の金庫（暗証番号 6969）、外の施錠された Vapid Firebug Dominator。総戦利品は約 $13,435。",
+            "es": "Lo que te llevas: la SMG Scrapper VF5C en la habitación vigilada del último piso, la caja fuerte en la habitación con rejas del último piso (código 6969) y la Vapid Firebug Dominator bloqueada en el exterior; unos 13,435 $ en total."
+          },
+          "video": "11Qo9eGWhcI"
+        },
+        {
+          "text": {
+            "en": "Safe codes of the three Kolt locations: 0300, 6969 and 6823.",
+            "zh-TW": "三個 Kolt 據點的保險箱密碼：0300、6969 和 6823。",
+            "zh-CN": "三个 Kolt 据点的保险箱密码：0300、6969 和 6823。",
+            "ja": "3つの Kolt 拠点の金庫の暗証番号：0300、6969、6823。",
+            "es": "Los códigos de las cajas fuertes de las tres ubicaciones de Kolt: 0300, 6969 y 6823."
+          },
+          "video": "kv-qhSDrB8g",
+          "t": 0
+        }
+      ],
       "videos": [
         "11Qo9eGWhcI"
       ],

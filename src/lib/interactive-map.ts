@@ -65,6 +65,7 @@ const pinVideo = z.union([
     id: youtubeId,
     t: seconds.optional().describe("Second where this video starts covering the pin; playback starts there."),
     note: localizedText.optional().describe("Why this video, e.g. \"vault puzzle from 2:10\"."),
+    pinned: z.boolean().optional().describe("Show this video first on the pin's card, before the official and view-count ranking; no badge marks it."),
   }),
 ]);
 const pinNote = z.object({
@@ -153,9 +154,9 @@ export function shapeExtent(item: MapPin & { x: number; y: number }, aspect: num
   const ry = shape.radius * aspect;
   return { minX: item.x - shape.radius, minY: item.y - ry, maxX: item.x + shape.radius, maxY: item.y + ry };
 }
-export interface MapPinVideo { id: string; t?: number; note?: Record<string, string> }
+export interface MapPinVideo { id: string; t?: number; note?: Record<string, string>; pinned?: boolean }
 
-/** A pin's videos as {id, t?, note?}, whichever form the file used. */
+/** A pin's videos as {id, t?, note?, pinned?}, whichever form the file used. */
 export function pinVideos(item: MapPin): MapPinVideo[] {
   return (item.videos ?? []).map(entry => typeof entry === "string" ? { id: entry } : entry);
 }
@@ -209,10 +210,14 @@ export function localizeMap(map: InteractiveMap, locale: string): InteractiveMap
   };
 }
 
-/** Card order: official first, then most viewed; ties keep the author's order. */
-export function rankPinVideos<T extends { id: string }>(entries: readonly T[], info: (id: string) => { views?: number; official?: boolean } | undefined): T[] {
+/** Card order: pinned first (in the author's order), then official first, then most viewed; ties keep the author's order. */
+export function rankPinVideos<T extends { id: string; pinned?: boolean }>(entries: readonly T[], info: (id: string) => { views?: number; official?: boolean } | undefined): T[] {
   return entries.map((entry, i) => ({ entry, i, meta: info(entry.id) }))
-    .sort((a, b) => Number(!!b.meta?.official) - Number(!!a.meta?.official) || (b.meta?.views ?? -1) - (a.meta?.views ?? -1) || a.i - b.i)
+    .sort((a, b) => Number(b.entry.pinned === true) - Number(a.entry.pinned === true)
+      || (a.entry.pinned === true && b.entry.pinned === true ? a.i - b.i : 0)
+      || Number(!!b.meta?.official) - Number(!!a.meta?.official)
+      || (b.meta?.views ?? -1) - (a.meta?.views ?? -1)
+      || a.i - b.i)
     .map(item => item.entry);
 }
 
