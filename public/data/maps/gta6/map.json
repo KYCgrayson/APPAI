@@ -1949,6 +1949,14 @@
       "duration": 1334,
       "views": 2601,
       "lang": "ja"
+    },
+    {
+      "id": "11Qo9eGWhcI",
+      "title": "GTA 6 La Cascara Motel 搶劫（第二章）：完整路線、最快逃脫路線，全部戰利品、保險箱密碼 6969",
+      "channel": "葛瑞森科技話AI",
+      "duration": 656,
+      "views": 11,
+      "embeddable": true
     }
   ],
   "labelZoom": 2,
@@ -11011,6 +11019,95 @@
       ]
     },
     {
+      "id": "heist-la-cascara-motel",
+      "category": "heists",
+      "x": 27.32,
+      "y": 34.18,
+      "shape": {
+        "type": "circle",
+        "radius": 0.6
+      },
+      "name": {
+        "en": "La Cascara Motel",
+        "zh-TW": "La Cascara 汽車旅館",
+        "zh-CN": "La Cascara 汽车旅馆",
+        "ja": "ラ・カスカラ・モーテル",
+        "es": "La Cascara Motel"
+      },
+      "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Chapter 2",
+        "zh-TW": "第 2 章",
+        "zh-CN": "第 2 章",
+        "ja": "第2章",
+        "es": "Capítulo 2"
+      },
+      "description": {
+        "en": "A Kolt & Associates motel on Port Gellhorn's western waterfront, south of the Draper Island bridge, robbed in Chapter 2. It appears on the map after reading the Brooks Boatworks wall map or the June Warehouse notepad.",
+        "zh-TW": "Port Gellhorn 西側海濱、Draper Island 大橋南側的 Kolt & Associates 汽車旅館，第 2 章可以洗劫。讀過 Brooks Boatworks 的牆上手繪地圖或 June Warehouse 的筆記後，才會出現在地圖上。",
+        "zh-CN": "Port Gellhorn 西侧滨海、Draper Island 大桥南侧的 Kolt & Associates 汽车旅馆，第 2 章可以抢劫。读过 Brooks Boatworks 的墙上手绘地图或 June Warehouse 的笔记后，才会出现在地图上。",
+        "ja": "Port Gellhorn の西側海浜、Draper Island 橋の南にある Kolt & Associates のモーテル。第2章で襲撃できる。Brooks Boatworks の壁の地図または June Warehouse のメモを読むと、マップに表示される。",
+        "es": "Un motel de Kolt & Associates en el waterfront occidental de Port Gellhorn, al sur del puente de Draper Island, que se asalta en el capítulo 2. Aparece en el mapa tras leer el mapa de la pared en Brooks Boatworks o la libreta de June Warehouse."
+      },
+      "order": 2216,
+      "chapter": "chapter-2",
+      "notes": [
+        {
+          "text": {
+            "en": "What you take: the Scrapper VF5C SMG in the guarded top-floor room, the safe in the barred top-floor room (code 6969) and the locked Vapid Firebug Dominator outside; about $13,435 in all.",
+            "zh-TW": "能拿到：頂樓守衛房的 Scrapper VF5C 衝鋒槍、頂樓鐵窗房的保險箱（密碼 6969）、門外上鎖的 Vapid Firebug Dominator；全部戰利品合計約 $13,435。",
+            "zh-CN": "能拿到：顶楼守卫房的 Scrapper VF5C 冲锋枪、顶楼铁窗房的保险箱（密码 6969）、门外上锁的 Vapid Firebug Dominator；全部战利品合计约 $13,435。",
+            "ja": "入手できるもの：屋上階の見張り番のいる部屋の Scrapper VF5C サブマシンガン、鉄格子の部屋の金庫（暗証番号 6969）、外の施錠された Vapid Firebug Dominator。総戦利品は約 $13,435。",
+            "es": "Lo que te llevas: la SMG Scrapper VF5C en la habitación vigilada del último piso, la caja fuerte en la habitación con rejas del último piso (código 6969) y la Vapid Firebug Dominator bloqueada en el exterior; unos 13,435 $ en total."
+          },
+          "video": "11Qo9eGWhcI"
+        },
+        {
+          "text": {
+            "en": "Safe codes of the three Kolt locations: 0300, 6969 and 6823.",
+            "zh-TW": "三個 Kolt 據點的保險箱密碼：0300、6969 和 6823。",
+            "zh-CN": "三个 Kolt 据点的保险箱密码：0300、6969 和 6823。",
+            "ja": "3つの Kolt 拠点の金庫の暗証番号：0300、6969、6823。",
+            "es": "Los códigos de las cajas fuertes de las tres ubicaciones de Kolt: 0300, 6969 y 6823."
+          },
+          "video": "kv-qhSDrB8g",
+          "t": 0
+        }
+      ],
+      "related": [
+        "brooks-boatworks"
+      ],
+      "videos": [
+        {
+          "id": "11Qo9eGWhcI",
+          "pinned": true
+        },
+        "kv-qhSDrB8g"
+      ],
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-cascara-motel",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+          "label": {
+            "en": "Loot and safe code: keengamer guide",
+            "zh-TW": "戰利品與保險箱密碼：keengamer 攻略",
+            "zh-CN": "战利品与保险箱密码：keengamer 攻略",
+            "ja": "戦利品と金庫コード：keengamer 攻略",
+            "es": "Botín y código de la caja: guía de keengamer"
+          }
+        }
+      ]
+    },
+    {
       "id": "hit-thrillbilly-mud-club",
       "category": "heists",
       "x": 48.2,
@@ -11889,6 +11986,32 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Port Gellhorn）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Port Gellhorn."
       },
+      "notes": [
+        {
+          "text": {
+            "en": "What you take: the Scrapper VF5C SMG in the guarded top-floor room, the safe in the barred top-floor room (code 6969) and the locked Vapid Firebug Dominator outside; about $13,435 in all.",
+            "zh-TW": "能拿到：頂樓守衛房的 Scrapper VF5C 衝鋒槍、頂樓鐵窗房的保險箱（密碼 6969）、門外上鎖的 Vapid Firebug Dominator；全部戰利品合計約 $13,435。",
+            "zh-CN": "能拿到：顶楼守卫房的 Scrapper VF5C 冲锋枪、顶楼铁窗房的保险箱（密码 6969）、门外上锁的 Vapid Firebug Dominator；全部战利品合计约 $13,435。",
+            "ja": "入手できるもの：屋上階の見張り番のいる部屋の Scrapper VF5C サブマシンガン、鉄格子の部屋の金庫（暗証番号 6969）、外の施錠された Vapid Firebug Dominator。総戦利品は約 $13,435。",
+            "es": "Lo que te llevas: la SMG Scrapper VF5C en la habitación vigilada del último piso, la caja fuerte en la habitación con rejas del último piso (código 6969) y la Vapid Firebug Dominator bloqueada en el exterior; unos 13,435 $ en total."
+          },
+          "video": "11Qo9eGWhcI"
+        },
+        {
+          "text": {
+            "en": "Safe codes of the three Kolt locations: 0300, 6969 and 6823.",
+            "zh-TW": "三個 Kolt 據點的保險箱密碼：0300、6969 和 6823。",
+            "zh-CN": "三个 Kolt 据点的保险箱密码：0300、6969 和 6823。",
+            "ja": "3つの Kolt 拠点の金庫の暗証番号：0300、6969、6823。",
+            "es": "Los códigos de las cajas fuertes de las tres ubicaciones de Kolt: 0300, 6969 y 6823."
+          },
+          "video": "kv-qhSDrB8g",
+          "t": 0
+        }
+      ],
+      "videos": [
+        "11Qo9eGWhcI"
+      ],
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-cascara-motel",
