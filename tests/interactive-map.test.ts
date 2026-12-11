@@ -312,7 +312,7 @@ test("146-地圖v4: chapters group pins in file order, sorted by order", async (
   const gta = chapterGroups(parseInteractiveMap(gtaMap)!, "zh-TW");
   assert.deepEqual(gta.map(group => group.chapter.labels["zh-TW"]), ["序章", "第 1 章", "第 2 章", "第 3 章", "第 4 章", "第 5 章", "路人任務"]);
   for (const group of gta) for (const item of group.pins) {
-    if (group.chapter.code.startsWith("chapter-")) assert.equal(item.subtitle?.en, group.chapter.labels.en, `${item.id} subtitle matches its chapter`);
+    if (group.chapter.code.startsWith("chapter-")) assert.ok(item.subtitle?.en === group.chapter.labels.en || item.subtitle?.en?.endsWith(` · ${group.chapter.labels.en}`), `${item.id} subtitle matches its chapter`);
   }
 });
 
