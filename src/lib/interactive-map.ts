@@ -247,6 +247,12 @@ export function pinInSelection(item: MapPin, selection: ReadonlySet<string>): bo
   return !selection.size || pinLayers(item).some(code => selection.has(code));
 }
 
+/** Search reaches layers that start switched off (hidden), so a query finds their pins without turning the layer on first. */
+export function pinInSearchScope(item: MapPin, selection: ReadonlySet<string>, hiddenCodes: ReadonlySet<string>, query: string): boolean {
+  if (pinInSelection(item, selection)) return true;
+  return query.trim() !== "" && pinLayers(item).some(code => hiddenCodes.has(code));
+}
+
 /** Zoom from which names are drawn; clustering stops at or before it so each pin can carry its name. */
 export function mapLabelZoom(map: InteractiveMap): number {
   return Math.min(map.labelZoom ?? map.image.maxZoom - 1, map.image.maxZoom + map.image.overzoom);

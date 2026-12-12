@@ -361,3 +361,26 @@ test("146-搶案2: alsoIn puts a pin under more than one layer", async () => {
   assert.ok(!pinInSelection(map.pins[1], new Set(["food"])));
   assert.match(validateInteractiveMap(map).warnings.map(item => item.message).join(" "), /"nope" is not a code in categories/);
 });
+
+test("146-特殊車輛: search reaches pins in layers that start hidden", async () => {
+  const { pinInSearchScope } = await import("../src/lib/interactive-map.ts");
+  const base = minimal();
+  const map = parseInteractiveMap({
+    ...base,
+    categories: [base.categories[0], { ...base.categories[1], hidden: true }],
+    pins: [{ ...base.pins[0], name: { en: "Beer Monster" }, description: { en: "d" } }, { ...base.pins[1], category: "labs", name: { en: "Hidden" }, description: { en: "h" } }],
+  })!;
+  const [normal, hiddenPin] = map.pins;
+  const selection = new Set(["food"]);
+  const hiddenCodes = new Set(["labs"]);
+  // Empty query: only the selected (visible) layer stays; hidden-layer pins drop out.
+  assert.ok(pinInSearchScope(normal, selection, hiddenCodes, ""));
+  assert.ok(!pinInSearchScope(hiddenPin, selection, hiddenCodes, ""));
+  // Any query reaches hidden layers without switching them on first.
+  assert.ok(pinInSearchScope(normal, selection, hiddenCodes, "Beer Monster"));
+  assert.ok(pinInSearchScope(normal, selection, hiddenCodes, "x"));
+  assert.ok(pinInSearchScope(hiddenPin, selection, hiddenCodes, "x"));
+  // Empty selection shows everything.
+  assert.ok(pinInSearchScope(normal, new Set(), hiddenCodes, ""));
+  assert.ok(pinInSearchScope(hiddenPin, new Set(), hiddenCodes, ""));
+});
