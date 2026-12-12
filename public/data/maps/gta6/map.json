@@ -2044,6 +2044,18 @@
       "icon": "🛒"
     },
     {
+      "code": "gang-operations",
+      "labels": {
+        "en": "Gang hideouts (Illegal Operations)",
+        "zh-TW": "幫派據點（非法據點）",
+        "zh-CN": "帮派据点（非法据点）",
+        "ja": "ギャング拠点（違法オペレーション）",
+        "es": "Operaciones ilegales de bandas"
+      },
+      "color": "#0f766e",
+      "icon": "☠"
+    },
+    {
       "code": "robbery-spots",
       "labels": {
         "en": "Robbery spots",
@@ -5122,11 +5134,11 @@
       },
       "area": "Port Gellhorn",
       "subtitle": {
-        "en": "Chapter 2",
-        "zh-TW": "第 2 章",
-        "zh-CN": "第 2 章",
-        "ja": "第2章",
-        "es": "Capítulo 2"
+        "en": "Kolts & Associates · #4 · Chapter 2",
+        "zh-TW": "Kolts & Associates · #4 · 第 2 章",
+        "zh-CN": "Kolts & Associates · #4 · 第 2 章",
+        "ja": "Kolts & Associates · #4 · 第2章",
+        "es": "Kolts & Associates · #4 · Capítulo 2"
       },
       "order": 2220,
       "chapter": "chapter-2",
@@ -5200,7 +5212,7 @@
         "hit-thrillbilly-mud-club"
       ],
       "alsoIn": [
-        "robbery-spots"
+        "gang-operations"
       ],
       "links": [
         {
@@ -10947,11 +10959,11 @@
       },
       "area": "Port Gellhorn",
       "subtitle": {
-        "en": "Chapter 2",
-        "zh-TW": "第 2 章",
-        "zh-CN": "第 2 章",
-        "ja": "第2章",
-        "es": "Capítulo 2"
+        "en": "Kolts & Associates · #7 · Chapter 2",
+        "zh-TW": "Kolts & Associates · #7 · 第 2 章",
+        "zh-CN": "Kolts & Associates · #7 · 第 2 章",
+        "ja": "Kolts & Associates · #7 · 第2章",
+        "es": "Kolts & Associates · #7 · Capítulo 2"
       },
       "description": {
         "en": "A Kolt & Associates compound in Port Gellhorn, robbed in Chapter 2: a high-security robbery with a warehouse safe. Not a gta.wiki heist mission; guides list it under robberies.",
@@ -11003,7 +11015,7 @@
         "kv-qhSDrB8g"
       ],
       "alsoIn": [
-        "robbery-spots"
+        "gang-operations"
       ],
       "links": [
         {
@@ -11036,11 +11048,11 @@
       },
       "area": "Port Gellhorn",
       "subtitle": {
-        "en": "Chapter 2",
-        "zh-TW": "第 2 章",
-        "zh-CN": "第 2 章",
-        "ja": "第2章",
-        "es": "Capítulo 2"
+        "en": "Kolts & Associates · #6 · Chapter 2",
+        "zh-TW": "Kolts & Associates · #6 · 第 2 章",
+        "zh-CN": "Kolts & Associates · #6 · 第 2 章",
+        "ja": "Kolts & Associates · #6 · 第2章",
+        "es": "Kolts & Associates · #6 · Capítulo 2"
       },
       "description": {
         "en": "A Kolt & Associates motel on Port Gellhorn's western waterfront, south of the Draper Island bridge, robbed in Chapter 2. It appears on the map after reading the Brooks Boatworks wall map or the June Warehouse notepad.",
@@ -11083,6 +11095,9 @@
           "pinned": true
         },
         "kv-qhSDrB8g"
+      ],
+      "alsoIn": [
+        "gang-operations"
       ],
       "links": [
         {
@@ -11364,7 +11379,7 @@
     },
     {
       "id": "spot-backroom-weed-front",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 30.99,
       "y": 37.56,
       "name": {
@@ -11375,6 +11390,13 @@
         "es": "Backroom Weed Front"
       },
       "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Other Criminals · #38",
+        "zh-TW": "Other Criminals · #38",
+        "zh-CN": "Other Criminals · #38",
+        "ja": "Other Criminals · #38",
+        "es": "Other Criminals · #38"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Port Gellhorn.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Port Gellhorn。",
@@ -11382,6 +11404,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Port Gellhorn）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Port Gellhorn."
       },
+      "order": 7038,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-backroom-weed-front",
@@ -11397,7 +11420,7 @@
     },
     {
       "id": "spot-carter-mining-boathouse",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 48.06,
       "y": 10.98,
       "name": {
@@ -11408,6 +11431,13 @@
         "es": "Carter Mining Boathouse"
       },
       "area": "Bonanza",
+      "subtitle": {
+        "en": "Other Criminals · #39",
+        "zh-TW": "Other Criminals · #39",
+        "zh-CN": "Other Criminals · #39",
+        "ja": "Other Criminals · #39",
+        "es": "Other Criminals · #39"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Bonanza.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Bonanza。",
@@ -11415,6 +11445,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Bonanza）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Bonanza."
       },
+      "order": 7039,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-carter-mining-boathouse",
@@ -11430,7 +11461,7 @@
     },
     {
       "id": "spot-casa-guardia",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 67.33,
       "y": 52.04,
       "name": {
@@ -11441,6 +11472,13 @@
         "es": "Casa Guardia"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "The Guardia Brothers · #25",
+        "zh-TW": "The Guardia Brothers · #25",
+        "zh-CN": "The Guardia Brothers · #25",
+        "ja": "The Guardia Brothers · #25",
+        "es": "The Guardia Brothers · #25"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -11448,6 +11486,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7025,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-casa-guardia",
@@ -11463,7 +11502,7 @@
     },
     {
       "id": "spot-chatfield-storage-logistics",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 76.03,
       "y": 52.06,
       "name": {
@@ -11474,6 +11513,13 @@
         "es": "Chatfield Storage & Logistics"
       },
       "area": "Vice Beach",
+      "subtitle": {
+        "en": "Other Criminals · #33",
+        "zh-TW": "Other Criminals · #33",
+        "zh-CN": "Other Criminals · #33",
+        "ja": "Other Criminals · #33",
+        "es": "Other Criminals · #33"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice Beach.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice Beach。",
@@ -11481,6 +11527,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice Beach）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice Beach."
       },
+      "order": 7033,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-chatfield-storage-logistics",
@@ -11496,7 +11543,7 @@
     },
     {
       "id": "spot-cigar-import-front",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 67.78,
       "y": 47.68,
       "name": {
@@ -11507,6 +11554,13 @@
         "es": "Cigar Import Front"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "Other Criminals · #32",
+        "zh-TW": "Other Criminals · #32",
+        "zh-CN": "Other Criminals · #32",
+        "ja": "Other Criminals · #32",
+        "es": "Other Criminals · #32"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -11514,6 +11568,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7032,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-cigar-import-front",
@@ -11529,7 +11584,7 @@
     },
     {
       "id": "spot-criminals-industrial-weed-grow",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 37.94,
       "y": 59.83,
       "name": {
@@ -11540,6 +11595,13 @@
         "es": "Criminals: Industrial Weed Grow"
       },
       "area": "North Mariana County",
+      "subtitle": {
+        "en": "Other Criminals · #29",
+        "zh-TW": "Other Criminals · #29",
+        "zh-CN": "Other Criminals · #29",
+        "ja": "Other Criminals · #29",
+        "es": "Other Criminals · #29"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in North Mariana County.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 North Mariana County。",
@@ -11547,6 +11609,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（North Mariana County）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en North Mariana County."
       },
+      "order": 7029,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-industrial-weed-grow",
@@ -11562,7 +11625,7 @@
     },
     {
       "id": "spot-criminals-mill-station-radar-base",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 40.68,
       "y": 66.72,
       "name": {
@@ -11573,6 +11636,13 @@
         "es": "Criminals: Mill Station Radar Base"
       },
       "area": "Grassrivers",
+      "subtitle": {
+        "en": "Other Criminals · #28",
+        "zh-TW": "Other Criminals · #28",
+        "zh-CN": "Other Criminals · #28",
+        "ja": "Other Criminals · #28",
+        "es": "Other Criminals · #28"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Grassrivers.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Grassrivers。",
@@ -11580,6 +11650,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Grassrivers）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Grassrivers."
       },
+      "order": 7028,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-mill-station-radar-base",
@@ -11595,7 +11666,7 @@
     },
     {
       "id": "spot-criminals-ocean-beach-lab",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 87.89,
       "y": 50.97,
       "name": {
@@ -11606,6 +11677,13 @@
         "es": "Criminals: Ocean Beach Lab"
       },
       "area": "Vice Beach",
+      "subtitle": {
+        "en": "Other Criminals · #34",
+        "zh-TW": "Other Criminals · #34",
+        "zh-CN": "Other Criminals · #34",
+        "ja": "Other Criminals · #34",
+        "es": "Other Criminals · #34"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice Beach.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice Beach。",
@@ -11613,6 +11691,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice Beach）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice Beach."
       },
+      "order": 7034,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-ocean-beach-lab",
@@ -11628,7 +11707,7 @@
     },
     {
       "id": "spot-criminals-vespucci-mansion",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 78.68,
       "y": 47.92,
       "name": {
@@ -11639,6 +11718,13 @@
         "es": "Criminals: Vespucci Mansion"
       },
       "area": "Vice Beach",
+      "subtitle": {
+        "en": "Other Criminals · #35",
+        "zh-TW": "Other Criminals · #35",
+        "zh-CN": "Other Criminals · #35",
+        "ja": "Other Criminals · #35",
+        "es": "Other Criminals · #35"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice Beach.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice Beach。",
@@ -11646,6 +11732,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice Beach）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice Beach."
       },
+      "order": 7035,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-vespucci-mansion",
@@ -11661,7 +11748,7 @@
     },
     {
       "id": "spot-criminals-walker-farm",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 42.3,
       "y": 33.22,
       "name": {
@@ -11672,6 +11759,13 @@
         "es": "Criminals: Walker Farm"
       },
       "area": "Frogswater",
+      "subtitle": {
+        "en": "Other Criminals · #37",
+        "zh-TW": "Other Criminals · #37",
+        "zh-CN": "Other Criminals · #37",
+        "ja": "Other Criminals · #37",
+        "es": "Other Criminals · #37"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Frogswater.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Frogswater。",
@@ -11679,6 +11773,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Frogswater）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Frogswater."
       },
+      "order": 7037,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-criminals-walker-farm",
@@ -11694,7 +11789,7 @@
     },
     {
       "id": "spot-exotic-animals-front",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 58.07,
       "y": 83.91,
       "name": {
@@ -11705,6 +11800,13 @@
         "es": "Exotic Animals Front"
       },
       "area": "Key Lento",
+      "subtitle": {
+        "en": "Other Criminals · #27",
+        "zh-TW": "Other Criminals · #27",
+        "zh-CN": "Other Criminals · #27",
+        "ja": "Other Criminals · #27",
+        "es": "Other Criminals · #27"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Key Lento.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Key Lento。",
@@ -11712,6 +11814,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Key Lento）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Key Lento."
       },
+      "order": 7027,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-exotic-animals-front",
@@ -11727,7 +11830,7 @@
     },
     {
       "id": "spot-farm-fix-meth-lab",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 66.85,
       "y": 35.37,
       "name": {
@@ -11738,6 +11841,13 @@
         "es": "Farm Fix Meth Lab"
       },
       "area": "Belville",
+      "subtitle": {
+        "en": "Final Chapter · #13",
+        "zh-TW": "Final Chapter · #13",
+        "zh-CN": "Final Chapter · #13",
+        "ja": "Final Chapter · #13",
+        "es": "Final Chapter · #13"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Belville.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Belville。",
@@ -11745,6 +11855,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Belville）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Belville."
       },
+      "order": 7013,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-farm-fix-meth-lab",
@@ -11760,7 +11871,7 @@
     },
     {
       "id": "spot-final-chapter-hog-stars-garage",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 55.9,
       "y": 33.66,
       "name": {
@@ -11771,6 +11882,13 @@
         "es": "Final Chapter: Hog Stars Garage"
       },
       "area": "Ambrosia",
+      "subtitle": {
+        "en": "Final Chapter · #15",
+        "zh-TW": "Final Chapter · #15",
+        "zh-CN": "Final Chapter · #15",
+        "ja": "Final Chapter · #15",
+        "es": "Final Chapter · #15"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Ambrosia.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Ambrosia。",
@@ -11778,6 +11896,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Ambrosia）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Ambrosia."
       },
+      "order": 7015,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-final-chapter-hog-stars-garage",
@@ -11793,7 +11912,7 @@
     },
     {
       "id": "spot-fishing-shacks",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 43.78,
       "y": 76.17,
       "name": {
@@ -11804,6 +11923,13 @@
         "es": "Fishing Shacks"
       },
       "area": "Grassrivers",
+      "subtitle": {
+        "en": "Kingfishers · #1",
+        "zh-TW": "Kingfishers · #1",
+        "zh-CN": "Kingfishers · #1",
+        "ja": "Kingfishers · #1",
+        "es": "Kingfishers · #1"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Grassrivers.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Grassrivers。",
@@ -11811,6 +11937,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Grassrivers）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Grassrivers."
       },
+      "order": 7001,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-fishing-shacks",
@@ -11826,7 +11953,7 @@
     },
     {
       "id": "spot-gas-station-meth-front",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 51.63,
       "y": 39.87,
       "name": {
@@ -11837,6 +11964,13 @@
         "es": "Gas Station Meth Front"
       },
       "area": "Emerald Springs",
+      "subtitle": {
+        "en": "Other Criminals · #36",
+        "zh-TW": "Other Criminals · #36",
+        "zh-CN": "Other Criminals · #36",
+        "ja": "Other Criminals · #36",
+        "es": "Other Criminals · #36"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Emerald Springs.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Emerald Springs。",
@@ -11844,6 +11978,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Emerald Springs）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Emerald Springs."
       },
+      "order": 7036,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-gas-station-meth-front",
@@ -11859,7 +11994,7 @@
     },
     {
       "id": "spot-irons-building-supply",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 54.13,
       "y": 34.16,
       "name": {
@@ -11870,6 +12005,13 @@
         "es": "Irons Building Supply"
       },
       "area": "Ambrosia",
+      "subtitle": {
+        "en": "Final Chapter · #16",
+        "zh-TW": "Final Chapter · #16",
+        "zh-CN": "Final Chapter · #16",
+        "ja": "Final Chapter · #16",
+        "es": "Final Chapter · #16"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Ambrosia.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Ambrosia。",
@@ -11877,6 +12019,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Ambrosia）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Ambrosia."
       },
+      "order": 7016,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-irons-building-supply",
@@ -11892,7 +12035,7 @@
     },
     {
       "id": "spot-janjak-s-garage",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 66.38,
       "y": 47.97,
       "name": {
@@ -11903,6 +12046,13 @@
         "es": "JanJak’s Garage"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "San4San · #20",
+        "zh-TW": "San4San · #20",
+        "zh-CN": "San4San · #20",
+        "ja": "San4San · #20",
+        "es": "San4San · #20"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -11910,6 +12060,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7020,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-janjak-s-garage",
@@ -11925,7 +12076,7 @@
     },
     {
       "id": "spot-june-warehouse",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 29.84,
       "y": 36.19,
       "name": {
@@ -11936,6 +12087,13 @@
         "es": "June Warehouse"
       },
       "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Kolts & Associates · #5",
+        "zh-TW": "Kolts & Associates · #5",
+        "zh-CN": "Kolts & Associates · #5",
+        "ja": "Kolts & Associates · #5",
+        "es": "Kolts & Associates · #5"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Port Gellhorn. Kolt & Associates storage site, west of the Delights strip club. Kolt & Associates Vatra SMG variant, Vapid Truth & Justice Caracara. No safe code listed.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Port Gellhorn。",
@@ -11943,6 +12101,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Port Gellhorn）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Port Gellhorn."
       },
+      "order": 7005,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-june-warehouse",
@@ -11967,77 +12126,8 @@
       ]
     },
     {
-      "id": "spot-la-cascara-motel",
-      "category": "robbery-spots",
-      "x": 27.32,
-      "y": 34.18,
-      "name": {
-        "en": "La Cascara Motel",
-        "zh-TW": "La Cascara Motel",
-        "zh-CN": "La Cascara Motel",
-        "ja": "La Cascara Motel",
-        "es": "La Cascara Motel"
-      },
-      "area": "Port Gellhorn",
-      "description": {
-        "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Port Gellhorn. Kolt & Associates, western waterfront south of the Draper Island bridge. Scrapper VF5C SMG (guarded top-floor room), safe in barred top-floor room (code 6969), locked Vapid Firebug Dominator outside. Appears on map after reading the Brooks Boatworks wall map or June Warehouse notepad.",
-        "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Port Gellhorn。",
-        "zh-CN": "gtaboss.gg 列为抢劫地点的帮派或犯罪据点，位于 Port Gellhorn。",
-        "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Port Gellhorn）。",
-        "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Port Gellhorn."
-      },
-      "notes": [
-        {
-          "text": {
-            "en": "What you take: the Scrapper VF5C SMG in the guarded top-floor room, the safe in the barred top-floor room (code 6969) and the locked Vapid Firebug Dominator outside; about $13,435 in all.",
-            "zh-TW": "能拿到：頂樓守衛房的 Scrapper VF5C 衝鋒槍、頂樓鐵窗房的保險箱（密碼 6969）、門外上鎖的 Vapid Firebug Dominator；全部戰利品合計約 $13,435。",
-            "zh-CN": "能拿到：顶楼守卫房的 Scrapper VF5C 冲锋枪、顶楼铁窗房的保险箱（密码 6969）、门外上锁的 Vapid Firebug Dominator；全部战利品合计约 $13,435。",
-            "ja": "入手できるもの：屋上階の見張り番のいる部屋の Scrapper VF5C サブマシンガン、鉄格子の部屋の金庫（暗証番号 6969）、外の施錠された Vapid Firebug Dominator。総戦利品は約 $13,435。",
-            "es": "Lo que te llevas: la SMG Scrapper VF5C en la habitación vigilada del último piso, la caja fuerte en la habitación con rejas del último piso (código 6969) y la Vapid Firebug Dominator bloqueada en el exterior; unos 13,435 $ en total."
-          },
-          "video": "11Qo9eGWhcI"
-        },
-        {
-          "text": {
-            "en": "Safe codes of the three Kolt locations: 0300, 6969 and 6823.",
-            "zh-TW": "三個 Kolt 據點的保險箱密碼：0300、6969 和 6823。",
-            "zh-CN": "三个 Kolt 据点的保险箱密码：0300、6969 和 6823。",
-            "ja": "3つの Kolt 拠点の金庫の暗証番号：0300、6969、6823。",
-            "es": "Los códigos de las cajas fuertes de las tres ubicaciones de Kolt: 0300, 6969 y 6823."
-          },
-          "video": "kv-qhSDrB8g",
-          "t": 0
-        }
-      ],
-      "videos": [
-        "11Qo9eGWhcI"
-      ],
-      "links": [
-        {
-          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-cascara-motel",
-          "label": {
-            "en": "gtaboss.gg (location)",
-            "zh-TW": "gtaboss.gg（位置）",
-            "zh-CN": "gtaboss.gg（位置）",
-            "ja": "gtaboss.gg（位置）",
-            "es": "gtaboss.gg (ubicación)"
-          }
-        },
-        {
-          "href": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
-          "label": {
-            "en": "Loot and safe code: keengamer guide",
-            "zh-TW": "戰利品與保險箱密碼：keengamer 攻略",
-            "zh-CN": "战利品与保险箱密码：keengamer 攻略",
-            "ja": "戦利品と金庫コード：keengamer 攻略",
-            "es": "Botín y código de la caja: guía de keengamer"
-          }
-        }
-      ]
-    },
-    {
       "id": "spot-la-polilla-negra-watson-bay-safehouse",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 43.28,
       "y": 68.68,
       "name": {
@@ -12048,6 +12138,13 @@
         "es": "La Polilla Negra: Watson Bay Safehouse"
       },
       "area": "Watson Bay",
+      "subtitle": {
+        "en": "La Polilla Negra · #12",
+        "zh-TW": "La Polilla Negra · #12",
+        "zh-CN": "La Polilla Negra · #12",
+        "ja": "La Polilla Negra · #12",
+        "es": "La Polilla Negra · #12"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Watson Bay.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Watson Bay。",
@@ -12055,6 +12152,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Watson Bay）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Watson Bay."
       },
+      "order": 7012,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-la-polilla-negra-watson-bay-safehouse",
@@ -12070,7 +12168,7 @@
     },
     {
       "id": "spot-leonida-carrier-warehouse",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 58.86,
       "y": 50.52,
       "name": {
@@ -12081,6 +12179,13 @@
         "es": "Leonida Carrier Warehouse"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "Other Criminals · #31",
+        "zh-TW": "Other Criminals · #31",
+        "zh-CN": "Other Criminals · #31",
+        "ja": "Other Criminals · #31",
+        "es": "Other Criminals · #31"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -12088,6 +12193,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7031,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-leonida-carrier-warehouse",
@@ -12103,7 +12209,7 @@
     },
     {
       "id": "spot-m7-compound",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 57.93,
       "y": 71.03,
       "name": {
@@ -12114,6 +12220,13 @@
         "es": "M7: Nova Auto Junkyard"
       },
       "area": "Hamlet",
+      "subtitle": {
+        "en": "M7 · #9",
+        "zh-TW": "M7 · #9",
+        "zh-CN": "M7 · #9",
+        "ja": "M7 · #9",
+        "es": "M7 · #9"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Hamlet.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Hamlet。",
@@ -12121,6 +12234,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Hamlet）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Hamlet."
       },
+      "order": 7009,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-m7-compound",
@@ -12136,7 +12250,7 @@
     },
     {
       "id": "spot-manatee-motel",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 54.19,
       "y": 74.58,
       "name": {
@@ -12147,6 +12261,13 @@
         "es": "Manatee Motel"
       },
       "area": "Grassrivers",
+      "subtitle": {
+        "en": "Kingfishers · #3",
+        "zh-TW": "Kingfishers · #3",
+        "zh-CN": "Kingfishers · #3",
+        "ja": "Kingfishers · #3",
+        "es": "Kingfishers · #3"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Grassrivers.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Grassrivers。",
@@ -12154,6 +12275,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Grassrivers）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Grassrivers."
       },
+      "order": 7003,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-manatee-motel",
@@ -12169,7 +12291,7 @@
     },
     {
       "id": "spot-palmer-fishing-warehouse",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 37.83,
       "y": 69.67,
       "name": {
@@ -12180,6 +12302,13 @@
         "es": "Palmer Fishing Warehouse"
       },
       "area": "Bobcat Key",
+      "subtitle": {
+        "en": "La Polilla Negra · #11",
+        "zh-TW": "La Polilla Negra · #11",
+        "zh-CN": "La Polilla Negra · #11",
+        "ja": "La Polilla Negra · #11",
+        "es": "La Polilla Negra · #11"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Bobcat Key.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Bobcat Key。",
@@ -12187,6 +12316,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Bobcat Key）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Bobcat Key."
       },
+      "order": 7011,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-palmer-fishing-warehouse",
@@ -12213,6 +12343,13 @@
         "es": "PTT Youngin$: Illegal Goods Store"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "Ultimate Edition only",
+        "zh-TW": "豪華版限定",
+        "zh-CN": "豪华版限定",
+        "ja": "アルティメット・エディション限定",
+        "es": "Solo Ultimate Edition"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -12235,7 +12372,7 @@
     },
     {
       "id": "spot-robbery-opportunity-m7",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 65.74,
       "y": 18.4,
       "name": {
@@ -12246,6 +12383,13 @@
         "es": "M7 Weed Grow"
       },
       "area": "East Lummox County",
+      "subtitle": {
+        "en": "M7 · #10",
+        "zh-TW": "M7 · #10",
+        "zh-CN": "M7 · #10",
+        "ja": "M7 · #10",
+        "es": "M7 · #10"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in East Lummox County.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 East Lummox County。",
@@ -12253,6 +12397,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（East Lummox County）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en East Lummox County."
       },
+      "order": 7010,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-m7",
@@ -12268,7 +12413,7 @@
     },
     {
       "id": "spot-slator-towing-inc",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 65.24,
       "y": 60.71,
       "name": {
@@ -12279,6 +12424,13 @@
         "es": "Slator Towing Inc"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "Other Criminals · #30",
+        "zh-TW": "Other Criminals · #30",
+        "zh-CN": "Other Criminals · #30",
+        "ja": "Other Criminals · #30",
+        "es": "Other Criminals · #30"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -12286,6 +12438,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7030,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-slator-towing-inc",
@@ -12301,7 +12454,7 @@
     },
     {
       "id": "spot-sound4sond-studio",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 72.49,
       "y": 44.38,
       "name": {
@@ -12312,6 +12465,13 @@
         "es": "Sound4Sound Studio"
       },
       "area": "Vice City",
+      "subtitle": {
+        "en": "San4San · #17",
+        "zh-TW": "San4San · #17",
+        "zh-CN": "San4San · #17",
+        "ja": "San4San · #17",
+        "es": "San4San · #17"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Vice City.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Vice City。",
@@ -12319,6 +12479,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Vice City）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Vice City."
       },
+      "order": 7017,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-sound4sond-studio",
@@ -12334,7 +12495,7 @@
     },
     {
       "id": "spot-sunrise-rv-park",
-      "category": "robbery-spots",
+      "category": "gang-operations",
       "x": 50.94,
       "y": 76.44,
       "name": {
@@ -12345,6 +12506,13 @@
         "es": "Sunrise RV Park"
       },
       "area": "Grassrivers",
+      "subtitle": {
+        "en": "Kingfishers · #2",
+        "zh-TW": "Kingfishers · #2",
+        "zh-CN": "Kingfishers · #2",
+        "ja": "Kingfishers · #2",
+        "es": "Kingfishers · #2"
+      },
       "description": {
         "en": "A gang or criminal site listed as a robbery location by gtaboss.gg, in Grassrivers.",
         "zh-TW": "gtaboss.gg 列為搶劫地點的幫派或犯罪據點，位於 Grassrivers。",
@@ -12352,6 +12520,7 @@
         "ja": "gtaboss.gg が強盗スポットとして載せているギャング・犯罪拠点（Grassrivers）。",
         "es": "Un sitio de bandas o criminales que gtaboss.gg lista como lugar para robar, en Grassrivers."
       },
+      "order": 7002,
       "links": [
         {
           "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-sunrise-rv-park",
@@ -12361,6 +12530,505 @@
             "zh-CN": "gtaboss.gg（位置）",
             "ja": "gtaboss.gg（位置）",
             "es": "gtaboss.gg (ubicación)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-kolts-stash-house",
+      "category": "gang-operations",
+      "x": 30.8,
+      "y": 32.35,
+      "name": {
+        "en": "Stash House",
+        "zh-TW": "Stash House",
+        "zh-CN": "Stash House",
+        "ja": "Stash House",
+        "es": "Stash House"
+      },
+      "area": "Port Gellhorn",
+      "subtitle": {
+        "en": "Kolts & Associates · #8",
+        "zh-TW": "Kolts & Associates · #8",
+        "zh-CN": "Kolts & Associates · #8",
+        "ja": "Kolts & Associates · #8",
+        "es": "Kolts & Associates · #8"
+      },
+      "description": {
+        "en": "Kolts & Associates illegal operation in Port Gellhorn, northwest of Wasteland Off-Road.",
+        "zh-TW": "Kolts & Associates 的非法據點，位於 Port Gellhorn，在 Wasteland Off-Road 西北邊。",
+        "zh-CN": "Kolts & Associates 的非法据点，位于 Port Gellhorn，在 Wasteland Off-Road 西北边。",
+        "ja": "Kolts & Associates の違法オペレーション拠点。Port Gellhorn 内にあり、Wasteland Off-Road の北西に位置する。",
+        "es": "Operación ilegal de Kolts & Associates en Port Gellhorn, al noroeste de Wasteland Off-Road."
+      },
+      "order": 7008,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-kolt-associates",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://libertycity.net/map/gta6/3191-stash-house.html",
+          "label": {
+            "en": "libertycity.net (name)",
+            "zh-TW": "libertycity.net（名稱）",
+            "zh-CN": "libertycity.net（名称）",
+            "ja": "libertycity.net（名称）",
+            "es": "libertycity.net (nombre)"
+          }
+        },
+        {
+          "href": "https://gamingpromax.com/gta-6-port-gellhorn-stash-house-robbery-guide/",
+          "label": {
+            "en": "gamingpromax.com (guide)",
+            "zh-TW": "gamingpromax.com（攻略）",
+            "zh-CN": "gamingpromax.com（攻略）",
+            "ja": "gamingpromax.com（攻略）",
+            "es": "gamingpromax.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-final-chapter-biker-hideout",
+      "category": "gang-operations",
+      "x": 61.15,
+      "y": 34.4,
+      "name": {
+        "en": "Biker Hideout",
+        "zh-TW": "Biker Hideout",
+        "zh-CN": "Biker Hideout",
+        "ja": "Biker Hideout",
+        "es": "Biker Hideout"
+      },
+      "area": "Ambrosia",
+      "subtitle": {
+        "en": "Final Chapter · #14",
+        "zh-TW": "Final Chapter · #14",
+        "zh-CN": "Final Chapter · #14",
+        "ja": "Final Chapter · #14",
+        "es": "Final Chapter · #14"
+      },
+      "description": {
+        "en": "Final Chapter illegal operation: a roadside bar in Leonard County beside Ambrosia, on the road out toward Waning Sands.",
+        "zh-TW": "Final Chapter 的非法據點：Leonard County、Ambrosia 旁的路邊酒吧，在往 Waning Sands 的路上。",
+        "zh-CN": "Final Chapter 的非法据点：Leonard County、Ambrosia 旁的路边酒吧，在往 Waning Sands 的路上。",
+        "ja": "Final Chapter の違法オペレーション：Ambrosia の隣、Leonard County の路辺のバー。Waning Sands 方面へ向かう道沿いにある。",
+        "es": "Operación ilegal de Final Chapter: un bar a pie de carretera en Leonard County, junto a Ambrosia, en la ruta que sale hacia Waning Sands."
+      },
+      "order": 7014,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://libertycity.net/map/gta6/4028-final-chapter-compound.html",
+          "label": {
+            "en": "libertycity.net (Final Chapter compound)",
+            "zh-TW": "libertycity.net（Final Chapter compound）",
+            "zh-CN": "libertycity.net（Final Chapter compound）",
+            "ja": "libertycity.net（Final Chapter compound）",
+            "es": "libertycity.net (Final Chapter compound)"
+          }
+        },
+        {
+          "href": "https://insider-gaming.com/gta-6-biker-hideout-all-key-valuables/",
+          "label": {
+            "en": "insider-gaming.com (guide)",
+            "zh-TW": "insider-gaming.com（攻略）",
+            "zh-CN": "insider-gaming.com（攻略）",
+            "ja": "insider-gaming.com（攻略）",
+            "es": "insider-gaming.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-san4san-la-perle-trap-house",
+      "category": "gang-operations",
+      "x": 69.74,
+      "y": 45.45,
+      "name": {
+        "en": "La Perle Trap House",
+        "zh-TW": "La Perle Trap House",
+        "zh-CN": "La Perle Trap House",
+        "ja": "La Perle Trap House",
+        "es": "La Perle Trap House"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "San4San · #18",
+        "zh-TW": "San4San · #18",
+        "zh-CN": "San4San · #18",
+        "ja": "San4San · #18",
+        "es": "San4San · #18"
+      },
+      "description": {
+        "en": "San4San illegal operation: a trap house in the La Perle district of Vice City.",
+        "zh-TW": "San4San 的非法據點：Vice City La Perle 區的一間毒窟（trap house）。",
+        "zh-CN": "San4San 的非法据点：Vice City La Perle 区的一间毒窟（trap house）。",
+        "ja": "San4San の違法オペレーション：Vice City の La Perle地区にあるトラップハウス。",
+        "es": "Operación ilegal de San4San: una trap house en el distrito La Perle de Vice City."
+      },
+      "order": 7018,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-san4san-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://insider-gaming.com/gta-6-la-perle-trap-house-all-key-valuables/",
+          "label": {
+            "en": "insider-gaming.com (guide)",
+            "zh-TW": "insider-gaming.com（攻略）",
+            "zh-CN": "insider-gaming.com（攻略）",
+            "ja": "insider-gaming.com（攻略）",
+            "es": "insider-gaming.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-san4san-illegal-sneaker-trade",
+      "category": "gang-operations",
+      "x": 68.26,
+      "y": 46.53,
+      "name": {
+        "en": "Illegal Sneaker Trade",
+        "zh-TW": "Illegal Sneaker Trade",
+        "zh-CN": "Illegal Sneaker Trade",
+        "ja": "Illegal Sneaker Trade",
+        "es": "Illegal Sneaker Trade"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "San4San · #19",
+        "zh-TW": "San4San · #19",
+        "zh-CN": "San4San · #19",
+        "ja": "San4San · #19",
+        "es": "San4San · #19"
+      },
+      "description": {
+        "en": "San4San illegal operation run out of Drip Drops, a sneaker store in the Jules Shopping Mall on Del Rio Boulevard, La Perle.",
+        "zh-TW": "San4San 的非法據點，在 La Perle 區 Del Rio Boulevard 上 Jules Shopping Mall 裡的球鞋店 Drip Drops。",
+        "zh-CN": "San4San 的非法据点，在 La Perle 区 Del Rio Boulevard 上 Jules Shopping Mall 里的球鞋店 Drip Drops。",
+        "ja": "San4San の違法オペレーション。La Perle の Del Rio Boulevard にある Jules Shopping Mall 内のスニーカー店 Drip Drops を拠点にしている。",
+        "es": "Operación ilegal de San4San que opera desde Drip Drops, una tienda de zapatillas en el Jules Shopping Mall de Del Rio Boulevard, La Perle."
+      },
+      "order": 7019,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-san4san-central",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://beebom.com/gta-6-illegal-sneaker-trade-drip-drops-safe-code/",
+          "label": {
+            "en": "beebom.com (guide)",
+            "zh-TW": "beebom.com（攻略）",
+            "zh-CN": "beebom.com（攻略）",
+            "ja": "beebom.com（攻略）",
+            "es": "beebom.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-san4san-parlor-apartments",
+      "category": "gang-operations",
+      "x": 65.91,
+      "y": 50.48,
+      "name": {
+        "en": "Parlor Apartments",
+        "zh-TW": "Parlor Apartments",
+        "zh-CN": "Parlor Apartments",
+        "ja": "Parlor Apartments",
+        "es": "Parlor Apartments"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "San4San · #21",
+        "zh-TW": "San4San · #21",
+        "zh-CN": "San4San · #21",
+        "ja": "San4San · #21",
+        "es": "San4San · #21"
+      },
+      "description": {
+        "en": "San4San illegal operation in an apartment building in the south of Rockridge, a couple of blocks from the Vice City Gun & Pawn Ammu-Nation.",
+        "zh-TW": "San4San 的非法據點，在 Rockridge 南部的一棟公寓裡，離 Vice City Gun & Pawn（Ammu-Nation）幾條街。",
+        "zh-CN": "San4San 的非法据点，在 Rockridge 南部的一栋公寓里，离 Vice City Gun & Pawn（Ammu-Nation）几条街。",
+        "ja": "San4San の違法オペレーション拠点で、Rockridge 南部の集合住宅にある。Vice City Gun & Pawn（Ammu-Nation）から数ブロックの場所。",
+        "es": "Operación ilegal de San4San en un edificio de apartamentos en la parte sur de Rockridge, a unas calles del Vice City Gun & Pawn Ammu-Nation."
+      },
+      "order": 7021,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-san4san-south",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://insider-gaming.com/gta-6-parlor-apartments-all-key-valuables/",
+          "label": {
+            "en": "insider-gaming.com (guide)",
+            "zh-TW": "insider-gaming.com（攻略）",
+            "zh-CN": "insider-gaming.com（攻略）",
+            "ja": "insider-gaming.com（攻略）",
+            "es": "insider-gaming.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-ptt-youngin-southside-trap-house",
+      "category": "gang-operations",
+      "x": 63.24,
+      "y": 64.79,
+      "name": {
+        "en": "Southside Trap House",
+        "zh-TW": "Southside Trap House",
+        "zh-CN": "Southside Trap House",
+        "ja": "Southside Trap House",
+        "es": "Southside Trap House"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "PTT Youngin$ · #22",
+        "zh-TW": "PTT Youngin$ · #22",
+        "zh-CN": "PTT Youngin$ · #22",
+        "ja": "PTT Youngin$ · #22",
+        "es": "PTT Youngin$ · #22"
+      },
+      "description": {
+        "en": "PTT Youngin$ illegal operation: a house in Southside, Vice City, beside the Xero Car Wash and south of Kamar Devon Community Center.",
+        "zh-TW": "PTT Youngin$ 的非法據點：Vice City Southside 區的一間房子，在 Xero 洗車場旁、Kamar Devon Community Center 南邊。",
+        "zh-CN": "PTT Youngin$ 的非法据点：Vice City Southside 区的一间房子，在 Xero 洗车场旁、Kamar Devon Community Center 南边。",
+        "ja": "PTT Youngin$ の違法オペレーション：Vice City の Southsideにある住宅。Xero Car Wash の隣で、Kamar Devon Community Center の南にある。",
+        "es": "Operación ilegal de PTT Youngin$: una casa en Southside, Vice City, junto al Xero Car Wash y al sur del Kamar Devon Community Center."
+      },
+      "order": 7022,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-ptt-youngin-south",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://www.magicgameworld.com/gta-6-southside-trap-house-guide-kitchen-watch-location-and-back-door-route/",
+          "label": {
+            "en": "magicgameworld.com (guide)",
+            "zh-TW": "magicgameworld.com（攻略）",
+            "zh-CN": "magicgameworld.com（攻略）",
+            "ja": "magicgameworld.com（攻略）",
+            "es": "magicgameworld.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-ptt-youngin-kamar-devon-community-center",
+      "category": "gang-operations",
+      "x": 63.47,
+      "y": 63.84,
+      "name": {
+        "en": "Kamar Devon Community Center",
+        "zh-TW": "Kamar Devon Community Center",
+        "zh-CN": "Kamar Devon Community Center",
+        "ja": "Kamar Devon Community Center",
+        "es": "Kamar Devon Community Center"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "PTT Youngin$ · #23",
+        "zh-TW": "PTT Youngin$ · #23",
+        "zh-CN": "PTT Youngin$ · #23",
+        "ja": "PTT Youngin$ · #23",
+        "es": "PTT Youngin$ · #23"
+      },
+      "description": {
+        "en": "PTT Youngin$ illegal operation in a community center in Southside, Vice City.",
+        "zh-TW": "PTT Youngin$ 的非法據點，在 Vice City Southside 區的一間社區中心。",
+        "zh-CN": "PTT Youngin$ 的非法据点，在 Vice City Southside 区的一间社区中心。",
+        "ja": "PTT Youngin$ の違法オペレーション拠点で、Vice City の Southsideにあるコミュニティセンター。",
+        "es": "Operación ilegal de PTT Youngin$ en un centro comunitario de Southside, Vice City."
+      },
+      "order": 7023,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-ptt-youngin-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://libertycity.net/map/gta6/1602-kamar-devon-community-center.html",
+          "label": {
+            "en": "libertycity.net (name)",
+            "zh-TW": "libertycity.net（名稱）",
+            "zh-CN": "libertycity.net（名称）",
+            "ja": "libertycity.net（名称）",
+            "es": "libertycity.net (nombre)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-guardia-saber-shipping-yard",
+      "category": "gang-operations",
+      "x": 65.31,
+      "y": 53.08,
+      "name": {
+        "en": "Saber Shipping Yard",
+        "zh-TW": "Saber Shipping Yard",
+        "zh-CN": "Saber Shipping Yard",
+        "ja": "Saber Shipping Yard",
+        "es": "Saber Shipping Yard"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "The Guardia Brothers · #24",
+        "zh-TW": "The Guardia Brothers · #24",
+        "zh-CN": "The Guardia Brothers · #24",
+        "ja": "The Guardia Brothers · #24",
+        "es": "The Guardia Brothers · #24"
+      },
+      "description": {
+        "en": "The Guardia Brothers illegal operation by the water between Salton and Little Cuba, close to Saber Shipping Facility.",
+        "zh-TW": "The Guardia Brothers 的非法據點，在 Salton 和 Little Cuba 之間的水邊，離 Saber Shipping Facility 很近。",
+        "zh-CN": "The Guardia Brothers 的非法据点，在 Salton 和 Little Cuba 之间的水边，在 Saber Shipping Facility 附近。",
+        "ja": "The Guardia Brothers の違法オペレーション拠点。Salton と Little Cuba の間の水辺にあり、Saber Shipping Facility の近く。",
+        "es": "Operación ilegal de The Guardia Brothers junto al agua, entre Salton y Little Cuba, cerca de Saber Shipping Facility."
+      },
+      "order": 7024,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-the-guardia-brothers-south",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://libertycity.net/map/gta6/3193-saber-shipping-yard.html",
+          "label": {
+            "en": "libertycity.net (name)",
+            "zh-TW": "libertycity.net（名稱）",
+            "zh-CN": "libertycity.net（名称）",
+            "ja": "libertycity.net（名称）",
+            "es": "libertycity.net (nombre)"
+          }
+        },
+        {
+          "href": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+          "label": {
+            "en": "insider-gaming.com (guide)",
+            "zh-TW": "insider-gaming.com（攻略）",
+            "zh-CN": "insider-gaming.com（攻略）",
+            "ja": "insider-gaming.com（攻略）",
+            "es": "insider-gaming.com (guía)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spot-guardia-saber-shipping-facility",
+      "category": "gang-operations",
+      "x": 64.47,
+      "y": 51.09,
+      "name": {
+        "en": "Saber Shipping Facility",
+        "zh-TW": "Saber Shipping Facility",
+        "zh-CN": "Saber Shipping Facility",
+        "ja": "Saber Shipping Facility",
+        "es": "Saber Shipping Facility"
+      },
+      "area": "Vice City",
+      "subtitle": {
+        "en": "The Guardia Brothers · #26",
+        "zh-TW": "The Guardia Brothers · #26",
+        "zh-CN": "The Guardia Brothers · #26",
+        "ja": "The Guardia Brothers · #26",
+        "es": "The Guardia Brothers · #26"
+      },
+      "description": {
+        "en": "The Guardia Brothers illegal operation by the water in the northeast of Salton, near Saber Shipping Yard.",
+        "zh-TW": "The Guardia Brothers 的非法據點，在 Salton 東北部的水邊，靠近 Saber Shipping Yard。",
+        "zh-CN": "The Guardia Brothers 的非法据点，在 Salton 东北部的水边，靠近 Saber Shipping Yard。",
+        "ja": "The Guardia Brothers の違法オペレーション拠点。Salton 北東部の水辺にあり、Saber Shipping Yard の近く。",
+        "es": "Operación ilegal de The Guardia Brothers junto al agua en la parte noreste de Salton, cerca de Saber Shipping Yard."
+      },
+      "order": 7026,
+      "links": [
+        {
+          "href": "https://www.gtaboss.gg/gta-6/map/illegal-operations-robbery-opportunity-the-guardia-brothers-north",
+          "label": {
+            "en": "gtaboss.gg (location)",
+            "zh-TW": "gtaboss.gg（位置）",
+            "zh-CN": "gtaboss.gg（位置）",
+            "ja": "gtaboss.gg（位置）",
+            "es": "gtaboss.gg (ubicación)"
+          }
+        },
+        {
+          "href": "https://libertycity.net/map/gta6/3192-saber-shipping-facility.html",
+          "label": {
+            "en": "libertycity.net (name)",
+            "zh-TW": "libertycity.net（名稱）",
+            "zh-CN": "libertycity.net（名称）",
+            "ja": "libertycity.net（名称）",
+            "es": "libertycity.net (nombre)"
+          }
+        },
+        {
+          "href": "https://insider-gaming.com/gta-6-saber-shipping-facility-all-key-valuables/",
+          "label": {
+            "en": "insider-gaming.com (guide)",
+            "zh-TW": "insider-gaming.com（攻略）",
+            "zh-CN": "insider-gaming.com（攻略）",
+            "ja": "insider-gaming.com（攻略）",
+            "es": "insider-gaming.com (guía)"
           }
         }
       ]
