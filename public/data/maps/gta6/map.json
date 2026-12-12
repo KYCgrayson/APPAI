@@ -14243,7 +14243,7 @@
         "zh-TW": "位於 Starfish Island 南部 Sabal Circle 上 Andrew Node 有大門的豪宅車庫內。",
         "zh-CN": "位于 Starfish Island 南部 Sabal Circle 上 Andrew Node 有大门的豪宅车库内。",
         "ja": "Starfish Island 南部の Sabal Circle にある Andrew Node の門付き別荘のガレージ内。",
-        "es": "En el garaje de la mansión con portón de Andrew Node, en Sabal Circle, al sur de Starfish Island."
+        "es": "En el garaje de la mansión con portón de Andrew Node, en Sabal Circle, en el sur de Starfish Island."
       },
       "notes": [
         {
@@ -14312,7 +14312,7 @@
         "en": "To reach the Atlantic Volatus, step into its hangar at VCIA, Vice City's international airport.",
         "zh-TW": "要找到 Atlantic Volatus，就走進它在 Vice City 國際機場 VCIA 的機庫。",
         "zh-CN": "要找到 Atlantic Volatus，就走进它在 Vice City 国际机场 VCIA 的机库。",
-        "ja": "Atlantic Volatus にたどり着くには、Vice City の国際空港 VCIA にある専用格納庫に入る。",
+        "ja": "Atlantic Volatus にたどり着くには、Vice City の国際空港 VCIA にある機体の格納庫に入る。",
         "es": "Para llegar al Atlantic Volatus, entra en su hangar del VCIA, el aeropuerto internacional de Vice City."
       },
       "notes": [
@@ -14576,9 +14576,9 @@
         {
           "text": {
             "en": "gtaboss: Have the Key Cloner before visiting Dante Fresh's mansion on west Starfish Island.",
-            "zh-TW": "gtaboss：拜訪 Starfish Island 西端的 Dante Fresh 大宅之前，先取得 Key Cloner。",
-            "zh-CN": "gtaboss：拜访 Starfish Island 西端的 Dante Fresh 大宅之前，先取得 Key Cloner。",
-            "ja": "gtaboss：Starfish Island 西端の Dante Fresh の別荘を訪問する前に、Key Cloner を持っておく。",
+            "zh-TW": "gtaboss：拜訪 Starfish Island 西部的 Dante Fresh 大宅之前，先取得 Key Cloner。",
+            "zh-CN": "gtaboss：拜访 Starfish Island 西部的 Dante Fresh 大宅之前，先取得 Key Cloner。",
+            "ja": "gtaboss：Starfish Island 西部の Dante Fresh の別荘を訪問する前に、Key Cloner を持っておく。",
             "es": "gtaboss: Ten el Key Cloner antes de visitar la mansión de Dante Fresh en el oeste de Starfish Island."
           },
           "href": "https://www.gtaboss.gg/gta-6/vehicles/pegassi-dantes-vitello"
@@ -14706,8 +14706,8 @@
         {
           "text": {
             "en": "gtaboss: Once Chapter 3 gives you the Key Cloner, head to the Rialto Islands and visit a private luxury villa on northern Vespucci Island.",
-            "zh-TW": "gtaboss：第 3 章取得 Key Cloner 後，前往 Rialto Islands，拜訪 Vespucci Island 北端的一棟私人豪華別墅。",
-            "zh-CN": "gtaboss：第 3 章取得 Key Cloner 后，前往 Rialto Islands，拜访 Vespucci Island 北端的一栋私人豪华别墅。",
+            "zh-TW": "gtaboss：第 3 章取得 Key Cloner 後，前往 Rialto Islands，拜訪 Vespucci Island 北部的一棟私人豪華別墅。",
+            "zh-CN": "gtaboss：第 3 章取得 Key Cloner 后，前往 Rialto Islands，拜访 Vespucci Island 北部的一栋私人豪华别墅。",
             "ja": "gtaboss：第3章で Key Cloner を手に入れたら、Rialto Islands へ向かい、Vespucci Island 北部の私有の高級別邸を訪問する。",
             "es": "gtaboss: Cuando el capítulo 3 te dé el Key Cloner, ve a los Rialto Islands y visita una villa de lujo privada en el norte de Vespucci Island."
           },
@@ -14757,10 +14757,10 @@
       },
       "description": {
         "en": "Once you reach Chapter 4 and unlock the Y Hotel safehouse apartment, exiting the building brings a guest to the front entrance valet stand in this Furia.",
-        "zh-TW": "到達第 4 章並解鎖 Y Hotel 安全屋公寓後，走出大樓就會看到有房客把這輛 Furia 開到正門的代客泊車區。",
-        "zh-CN": "到达第 4 章并解锁 Y Hotel 安全屋公寓后，走出大楼就会看到有房客把这辆 Furia 开到正门的代客泊车区。",
+        "zh-TW": "到達第 4 章並解鎖 Y Hotel 安全屋公寓後，走出大樓就會看到有客人把這輛 Furia 開到正門的代客泊車區。",
+        "zh-CN": "到达第 4 章并解锁 Y Hotel 安全屋公寓后，走出大楼就会看到有客人把这辆 Furia 开到正门的代客泊车区。",
         "ja": "第4章に到達して Y Hotel の隠れ家アパートを解放してから建物を出ると、客がこの Furia で正面玄関のバレーパーキング受付に乗り付ける。",
-        "es": "Una vez que llegues al capítulo 4 y desbloquees el apartamento que sirve de refugio en el Y Hotel, al salir del edificio verás a un huésped llegar en este Furia al puesto de aparcacoches de la entrada principal."
+        "es": "Una vez que llegues al capítulo 4 y desbloquees el apartamento que sirve de refugio en el Y Hotel, al salir del edificio verás a un invitado llegar en este Furia al puesto de aparcacoches de la entrada principal."
       },
       "notes": [
         {
@@ -14830,7 +14830,7 @@
         "zh-TW": "Dragonfly Volatus 停在 Downtown Vice City 一棟高樓屋頂的直升機停機坪上，撬開艙門即可登機。",
         "zh-CN": "Dragonfly Volatus 停在 Downtown Vice City 一栋高楼楼顶的直升机停机坪上，撬开舱门就能登机。",
         "ja": "Downtown Vice City の高層ビルの屋上ヘリパッドに停まる Dragonfly Volatus は、ドアをこじ開けて乗り込める。",
-        "es": "El Dragonfly Volatus está en el helipuerto de la azotea de un rascacielos de Downtown Vice City y puedes subir si fuerzas la puerta."
+        "es": "El Dragonfly Volatus está en el helipuerto de la azotea de un edificio alto de Downtown Vice City y puedes subir si fuerzas la puerta."
       },
       "notes": [
         {
@@ -14947,10 +14947,10 @@
       },
       "description": {
         "en": "Parked outside the condemned yellow two-story condo in Salton, beside a real estate agent talking on his phone.",
-        "zh-TW": "停在 Salton 一棟待拆的黃色兩層公寓外，旁邊有個正在講手機的房產仲介。",
-        "zh-CN": "停在 Salton 一栋待拆的黄色两层公寓外，旁边有个正在讲手机的房产中介。",
-        "ja": "Salton にある取り壊し予定の黄色い2階建てマンションの外で、電話中の不動産業者のそばに停まっている。",
-        "es": "Está aparcado fuera del edificio amarillo de apartamentos de dos plantas en Salton, destinado a demolición, junto a un agente inmobiliario que habla por teléfono."
+        "zh-TW": "停在 Salton 一棟被判定為危樓的黃色兩層公寓外，旁邊有個正在講手機的房產仲介。",
+        "zh-CN": "停在 Salton 一栋被判定为危楼的黄色两层公寓外，旁边有个正在讲手机的房产中介。",
+        "ja": "Salton にある使用禁止となった黄色い2階建てマンションの外で、電話中の不動産業者のそばに停まっている。",
+        "es": "Está aparcado fuera del edificio amarillo de apartamentos de dos plantas en Salton, declarado en ruina, junto a un agente inmobiliario que habla por teléfono."
       },
       "notes": [
         {
@@ -15622,8 +15622,8 @@
         {
           "text": {
             "en": "gtaboss: Unlock the Cut-Off Tool in Chapter 3 first, then head to the restricted eastern dockyard at Port Vice City.",
-            "zh-TW": "gtaboss：先在第 3 章解鎖 Cut-Off Tool，再前往 Port Vice City 管制區的東側碼頭。",
-            "zh-CN": "gtaboss：先在第 3 章解锁 Cut-Off Tool，再前往 Port Vice City 管制区的东侧码头。",
+            "zh-TW": "gtaboss：先在第 3 章解鎖 Cut-Off Tool，再前往 Port Vice City 東側的管制碼頭。",
+            "zh-CN": "gtaboss：先在第 3 章解锁 Cut-Off Tool，再前往 Port Vice City 东侧的管制码头。",
             "ja": "gtaboss：まず第3章で Cut-Off Tool を解除し、その後 Port Vice City の立ち入り禁止の東部埠頭へ向かう。",
             "es": "gtaboss: Desbloquea primero la Cut-Off Tool en el capítulo 3 y luego ve al muelle este restringido de Port Vice City."
           },
@@ -15673,10 +15673,10 @@
       },
       "description": {
         "en": "Northern Belville, Leonard County, inside a house's detached garage.",
-        "zh-TW": "位於 Leonard County 的 Northern Belville，一棟房子的獨立車庫內。",
-        "zh-CN": "位于 Leonard County 的 Northern Belville，一栋房子的独立车库内。",
-        "ja": "Leonard County の Northern Belville にある一軒家の離れガレージの中。",
-        "es": "En Northern Belville, Leonard County, dentro del garaje independiente de una casa."
+        "zh-TW": "位於 Leonard County 的 Belville 北部，一棟房子的獨立車庫內。",
+        "zh-CN": "位于 Leonard County 的 Belville 北部，一栋房子的独立车库内。",
+        "ja": "Leonard County の Belville 北部にある一軒家の離れガレージの中。",
+        "es": "En el norte de Belville, Leonard County, dentro del garaje independiente de una casa."
       },
       "notes": [
         {
@@ -15692,8 +15692,8 @@
         {
           "text": {
             "en": "gtaboss: Reach Chapter 3 to unlock the Key Cloner, then head to a house in northern Belville, Leonard County.",
-            "zh-TW": "gtaboss：到達第 3 章解鎖 Key Cloner，再前往 Leonard County 的 Belville 北端一棟房子。",
-            "zh-CN": "gtaboss：到达第 3 章解锁 Key Cloner，再前往 Leonard County 的 Belville 北端一栋房子。",
+            "zh-TW": "gtaboss：到達第 3 章解鎖 Key Cloner，再前往 Leonard County 的 Belville 北部一棟房子。",
+            "zh-CN": "gtaboss：到达第 3 章解锁 Key Cloner，再前往 Leonard County 的 Belville 北部一栋房子。",
             "ja": "gtaboss：第3章に到達して Key Cloner を解除し、その後 Leonard County の Belville 北部の一軒家へ向かう。",
             "es": "gtaboss: Llega al capítulo 3 para desbloquear el Key Cloner y luego ve a una casa en el norte de Belville, Leonard County."
           },
@@ -15746,7 +15746,7 @@
         "zh-TW": "Vice Beach 的 Ocean Beach 公園北端，停在住宅公寓後方的露天空地上。",
         "zh-CN": "Vice Beach 的 Ocean Beach 公园北端，停在住宅公寓后方的露天空地上。",
         "ja": "Vice Beach の Ocean Beach 公園の北端、住宅コンドの裏の屋外の空き地に駐車されている。",
-        "es": "En el extremo norte del parque de Ocean Beach en Vice Beach, aparcado al aire libre en el patio abierto detrás de los condos residenciales."
+        "es": "En el extremo norte del parque de Ocean Beach en Vice Beach, aparcado al aire libre en el terreno abierto detrás de los condos residenciales."
       },
       "notes": [
         {
@@ -15863,8 +15863,8 @@
       },
       "description": {
         "en": "Inside a southern Ocean Beach parking garage, up the ramp on one of the upper decks.",
-        "zh-TW": "在 Ocean Beach 南部一座停車場大樓內，沿坡道往上，在其中一層。",
-        "zh-CN": "在 Ocean Beach 南部一座停车楼内，沿坡道往上，在其中一层。",
+        "zh-TW": "在 Ocean Beach 南部一座停車場大樓內，沿坡道往上，在上面幾層的其中一層。",
+        "zh-CN": "在 Ocean Beach 南部一座停车楼内，沿坡道往上，在上面几层的其中一层。",
         "ja": "Ocean Beach 南部の駐車場の屋内、スロープを上がった上層フロアの 1 つにある。",
         "es": "Dentro de un aparcamiento del sur de Ocean Beach, subiendo la rampa en una de las plantas superiores."
       },
@@ -15986,7 +15986,7 @@
         "zh-TW": "Vice Beach 的 Ocean Beach 公園北側、棒球場旁一個上鎖的 SCOOP 貨櫃裡放著這輛房車；用第 3 章的 Cut-Off Tool 剪斷掛鎖。",
         "zh-CN": "Vice Beach 的 Ocean Beach 公园北侧、棒球场旁一个上锁的 SCOOP 货柜里放着这辆轿车；用第 3 章的 Cut-Off Tool 剪断挂锁。",
         "ja": "Vice Beach の Ocean Beach 公園北側、野球場のそばにある南京錠付き SCOOP コンテナにこのセダンが入っている；第3章の Cut-Off Tool で南京錠を切断する。",
-        "es": "Un contenedor SCOOP con candado junto al campo de béisbol al norte del parque de Ocean Beach en Vice Beach guarda este sedán; corta el candado con la Cut-Off Tool del capítulo 3."
+        "es": "Un contenedor SCOOP con candado junto al campo de béisbol en el lado norte del parque de Ocean Beach en Vice Beach guarda este sedán; corta el candado con la Cut-Off Tool del capítulo 3."
       },
       "notes": [
         {
@@ -16072,8 +16072,8 @@
         {
           "text": {
             "en": "gtaboss: Wait until Chapter 3 gives you the Key Cloner, then head for Vice City's Tequesta Retreat and bypass the lock outside Akio Hotel's front entrance.",
-            "zh-TW": "gtaboss：等第 3 章取得 Key Cloner 後，前往 Vice City 的 Tequesta Retreat，在 Akio Hotel 正門外繞過門鎖。",
-            "zh-CN": "gtaboss：等第 3 章拿到 Key Cloner 后，前往 Vice City 的 Tequesta Retreat，在 Akio Hotel 正门外绕过门锁。",
+            "zh-TW": "gtaboss：等第 3 章取得 Key Cloner 後，前往 Vice City 的 Tequesta Retreat，在 Akio Hotel 正門外繞過鎖。",
+            "zh-CN": "gtaboss：等第 3 章拿到 Key Cloner 后，前往 Vice City 的 Tequesta Retreat，在 Akio Hotel 正门外绕过锁。",
             "ja": "gtaboss：第3章で Key Cloner を手に入れてから Vice City の Tequesta Retreat へ向かい、Akio Hotel の正面入口の外でロックを解除する。",
             "es": "gtaboss: Espera a recibir el Key Cloner en el capítulo 3, ve a Tequesta Retreat en Vice City y sortea la cerradura frente a la entrada principal del Akio Hotel."
           },
@@ -16212,8 +16212,8 @@
         {
           "text": {
             "en": "gtaboss: Infiltrate the armed gang compound in northeastern Little Cuba, Vice City, on foot through the side yard, back wall, or exterior scaffolding and roof.",
-            "zh-TW": "gtaboss：徒步潛入 Vice City 的 Little Cuba 東北端有武裝的幫派園區，走側院、後牆，或外側鷹架與屋頂。",
-            "zh-CN": "gtaboss：徒步潜入 Vice City 的 Little Cuba 东北端有武装的帮派园区，走侧院、后墙，或外侧脚手架与屋顶。",
+            "zh-TW": "gtaboss：徒步潛入 Vice City 的 Little Cuba 東北部有武裝的幫派園區，走側院、後牆，或外側鷹架與屋頂。",
+            "zh-CN": "gtaboss：徒步潜入 Vice City 的 Little Cuba 东北部有武装的帮派园区，走侧院、后墙，或外侧脚手架与屋顶。",
             "ja": "gtaboss：Vice City の Little Cuba 北東部にある武装ギャングの敷地へ、横庭、裏の塀、または外側の足場と屋根を経由して徒歩で潜入する。",
             "es": "gtaboss: Infíltrate a pie en el recinto de una banda armada en el noreste de Little Cuba, Vice City, por el patio lateral, el muro trasero o el andamio exterior y el tejado."
           },
@@ -17337,7 +17337,7 @@
         "en": "Maibatsu Sanchez provided by Billy for use in a high-speed robbery, with a custom livery and mods.",
         "zh-TW": "Billy 提供、用於高速搶案的 Maibatsu Sanchez，附自訂塗裝與改裝。",
         "zh-CN": "Billy 提供、用于高速抢劫案的 Maibatsu Sanchez，附自定义涂装与改装。",
-        "ja": "Billy が高速での強盗に使うために用意した、専用の外装デザインと改造を施した Maibatsu Sanchez。",
+        "ja": "Billy が高速での強盗に使うために用意した、カスタム塗装と改造を施した Maibatsu Sanchez。",
         "es": "Maibatsu Sanchez proporcionado por Billy para un robo a alta velocidad, con librea y mods personalizados."
       },
       "notes": [
@@ -17572,9 +17572,9 @@
       },
       "description": {
         "en": "Out in the open beside a Wild Hog Point residence.",
-        "zh-TW": "在 Wild Hog Point 一戶住宅旁的空地上。",
-        "zh-CN": "在 Wild Hog Point 一处住宅旁的空地上。",
-        "ja": "Wild Hog Point の住宅のそばの屋外の空き地にある。",
+        "zh-TW": "在 Wild Hog Point 一戶住宅旁的露天處。",
+        "zh-CN": "在 Wild Hog Point 一处住宅旁的露天处。",
+        "ja": "Wild Hog Point の住宅のそばの屋外にある。",
         "es": "Al aire libre, junto a una vivienda de Wild Hog Point."
       },
       "notes": [
@@ -17749,8 +17749,8 @@
       },
       "description": {
         "en": "At Krystal Inc. Electronics off SW 13th St, inside northern Southside's Illegal Goods Store warehouse held by PTT Youngin$, this Ultimate Edition bike rests beside the back office by the roll-up shutters.",
-        "zh-TW": "這輛 Ultimate Edition 機車停在 Southside 北部、SW 13th St 旁的 Krystal Inc. Electronics 內，由 PTT Youngin$ 控制的 Illegal Goods Store 倉庫裡，靠近後方辦公室旁的捲門。",
-        "zh-CN": "这辆 Ultimate Edition 摩托车停在 Southside 北部、SW 13th St 旁的 Krystal Inc. Electronics 内，由 PTT Youngin$ 控制的 Illegal Goods Store 仓库里，靠近后方办公室旁的卷帘门。",
+        "zh-TW": "這輛 Ultimate Edition 機車停在 Southside 北部、SW 13th St 旁的 Krystal Inc. Electronics 內，由 PTT Youngin$ 控制的 Illegal Goods Store 倉庫裡，位置就在捲門附近的後方辦公室旁。",
+        "zh-CN": "这辆 Ultimate Edition 摩托车停在 Southside 北部、SW 13th St 旁的 Krystal Inc. Electronics 内，由 PTT Youngin$ 控制的 Illegal Goods Store 仓库里，位置就在卷帘门附近的后方办公室旁。",
         "ja": "この Ultimate Edition のバイクは、Southside 北部の SW 13th St 近くにある Krystal Inc. Electronics で、PTT Youngin$ が押さえている Illegal Goods Store の倉庫内、奥の事務所脇のシャッター付近に停まっている。",
         "es": "En Krystal Inc. Electronics junto a SW 13th St, dentro del almacén de Illegal Goods Store del norte de Southside controlado por PTT Youngin$, esta moto de Ultimate Edition descansa junto a la oficina trasera, cerca de las persianas."
       },
@@ -17829,10 +17829,10 @@
       },
       "description": {
         "en": "Kept within a garage near Mount Kalaga, close to Killtelligence Provisions.",
-        "zh-TW": "收在 Mount Kalaga 附近、Killtelligence Provisions 旁的車庫裡。",
-        "zh-CN": "收在 Mount Kalaga 附近、Killtelligence Provisions 旁的车库里。",
-        "ja": "Mount Kalaga の近く、Killtelligence Provisions のそばのガレージに収められている。",
-        "es": "Guardado en un garaje cerca de Mount Kalaga, junto a Killtelligence Provisions."
+        "zh-TW": "收在 Mount Kalaga 附近、靠近 Killtelligence Provisions的車庫裡。",
+        "zh-CN": "收在 Mount Kalaga 附近、靠近 Killtelligence Provisions的车库里。",
+        "ja": "Mount Kalaga の近く、Killtelligence Provisions の近くのガレージに収められている。",
+        "es": "Guardado en un garaje cerca de Mount Kalaga, cerca de Killtelligence Provisions."
       },
       "notes": [
         {
@@ -17891,7 +17891,7 @@
         "en": "Inside a shuttered barn garage at a Kelly County farmhouse, east of Port Gellhorn, this Rebel sits behind a Vapid '65 Dominator left out front.",
         "zh-TW": "這輛 Rebel 停在 Kelly County 的 Port Gellhorn 以東一處農舍的穀倉車庫內，車庫的捲門關著，外面正前方停著一輛 Vapid '65 Dominator。",
         "zh-CN": "这辆 Rebel 停在 Kelly County 的 Port Gellhorn 以东一处农舍的谷仓车库内，车库的卷帘门关着，外面正前方停着一辆 Vapid '65 Dominator。",
-        "ja": "Kelly County、Port Gellhorn の東にある農家のシャッターを閉じた納屋ガレージ内、この Rebel は外に置いてある Vapid '65 Dominator の後ろにある。",
+        "ja": "Kelly County、Port Gellhorn の東にある農家のシャッターを閉じた納屋ガレージ内、この Rebel は正面の外に置いてある Vapid '65 Dominator の後ろにある。",
         "es": "Este Rebel está en el garaje del granero de una casa de campo de Kelly County, al este de Port Gellhorn, con la persiana cerrada y detrás del Vapid '65 Dominator que dejaron delante."
       },
       "notes": [
@@ -18009,8 +18009,8 @@
       },
       "description": {
         "en": "Parked in the yard of a blue-gray house just west of Grayson Station, beside a second dark pickup.",
-        "zh-TW": "停在 Grayson Station 正西邊一棟藍灰色房子的院子裡，旁邊還有另一輛深色皮卡。",
-        "zh-CN": "停在 Grayson Station 正西边一栋蓝灰色房子的院子里，旁边还有另一辆深色皮卡。",
+        "zh-TW": "停在 Grayson Station 西邊不遠處一棟藍灰色房子的院子裡，旁邊還有另一輛深色皮卡。",
+        "zh-CN": "停在 Grayson Station 西边不远处一栋蓝灰色房子的院子里，旁边还有另一辆深色皮卡。",
         "ja": "Grayson Station のすぐ西の青灰色の家の中庭に駐車、そばにもう 1 台の暗いピックアップトラックがある。",
         "es": "Aparcado en el patio de una casa azul grisácea justo al oeste de Grayson Station, junto a una segunda pick-up oscura."
       },
@@ -18249,10 +18249,10 @@
       },
       "description": {
         "en": "Inside a lockup shed, with neither an alarm nor a tracker.",
-        "zh-TW": "在一個上鎖的倉庫小屋內，沒有警報也沒有追蹤器。",
-        "zh-CN": "在一个上锁的仓库小屋内，没有警报也没有追踪器。",
-        "ja": "施錠した納屋の中にあり、警報もトラッカーも無い。",
-        "es": "Dentro de un cobertizo cerrado con llave, sin alarma ni rastreador."
+        "zh-TW": "在一個儲物棚屋內，沒有警報也沒有追蹤器。",
+        "zh-CN": "在一个储物棚屋内，没有警报也没有追踪器。",
+        "ja": "保管用の物置の中にあり、警報もトラッカーも無い。",
+        "es": "Dentro de un cobertizo de almacenamiento, sin alarma ni rastreador."
       },
       "notes": [
         {
@@ -18642,7 +18642,7 @@
         "zh-TW": "車停在 Stockyard 的 Sound4Sound Studio 內白色攝影背景上，Robbery Opportunity 標記就在這個標記旁邊。",
         "zh-CN": "车停在 Stockyard 的 Sound4Sound Studio 内白色摄影背景上，Robbery Opportunity 标记就在这个标记旁边。",
         "ja": "Stockyard の Sound4Sound Studio 内の白い撮影用背景の上に停まっており、このマーカーの隣に Robbery Opportunity マーカーがある。",
-        "es": "Aparcado sobre el fondo blanco de fotos dentro del Sound4Sound Studio en Stockyard, junto al marcador de Robbery Opportunity."
+        "es": "Aparcado sobre el fondo blanco de fotos dentro del Sound4Sound Studio en Stockyard. El marcador de Robbery Opportunity está junto al de este vehículo."
       },
       "notes": [
         {
@@ -19038,8 +19038,8 @@
       },
       "description": {
         "en": "Down a mural-lined alleyway in Vice City's Stockyard district.",
-        "zh-TW": "位於 Vice City 的 Stockyard 區一條畫滿壁畫的巷子裡。",
-        "zh-CN": "位于 Vice City 的 Stockyard 区一条画满壁画的巷子里。",
+        "zh-TW": "位於 Vice City 的 Stockyard 區一條兩旁有壁畫的巷子裡。",
+        "zh-CN": "位于 Vice City 的 Stockyard 区一条两旁有壁画的巷子里。",
         "ja": "Vice City の Stockyard 地区にある壁画が並ぶ路地の中にある。",
         "es": "En un callejón bordeado de murales en el distrito Stockyard de Vice City."
       },
@@ -19304,8 +19304,8 @@
       },
       "description": {
         "en": "Inside a closed garage at northeast La Perle's fire station, by the La Perle Trap House.",
-        "zh-TW": "La Perle 東北端消防局的關閉車庫內，就在 La Perle Trap House 旁邊。",
-        "zh-CN": "La Perle 东北端消防局的关闭车库内，就在 La Perle Trap House 旁边。",
+        "zh-TW": "La Perle 東北部消防局的關閉車庫內，就在 La Perle Trap House 旁邊。",
+        "zh-CN": "La Perle 东北部消防局的关闭车库内，就在 La Perle Trap House 旁边。",
         "ja": "La Perle 北東部にある消防署の閉まったガレージ内で、すぐ近くに La Perle Trap House がある。",
         "es": "Dentro de un garaje cerrado de la estación de bomberos del noreste de La Perle, junto a La Perle Trap House."
       },
@@ -19364,10 +19364,10 @@
       },
       "description": {
         "en": "Southeastern Leaf Links, inside a gated mansion garage with a white door on Delamore Drive.",
-        "zh-TW": "位於 Leaf Links 東南部 Delamore Drive 上一棟有大門的豪宅內，車庫門是白色的。",
-        "zh-CN": "位于 Leaf Links 东南部 Delamore Drive 上一栋有大门的豪宅内，车库门是白色的。",
+        "zh-TW": "位於 Leaf Links 東南部 Delamore Drive 上，停在一棟有大門的豪宅車庫內，車庫門是白色的。",
+        "zh-CN": "位于 Leaf Links 东南部 Delamore Drive 上，停在一栋有大门的豪宅车库内，车库门是白色的。",
         "ja": "Leaf Links 南東部の Delamore Drive にある門付きの邸宅で、白いドアのガレージ内にある。",
-        "es": "En el sureste de Leaf Links, dentro del garaje de una mansión con portón en Delamore Drive, con una puerta blanca."
+        "es": "En el sureste de Leaf Links, dentro del garaje de puerta blanca de una mansión con portón en Delamore Drive."
       },
       "notes": [
         {
@@ -19794,8 +19794,8 @@
       },
       "description": {
         "en": "In the yard of a northern Key Lento house, across the road from stilt homes on the water.",
-        "zh-TW": "Key Lento 北端一棟房子的院子裡，馬路對面是水上高腳屋。",
-        "zh-CN": "Key Lento 北端一栋房子的院子里，马路对面是水上高脚屋。",
+        "zh-TW": "Key Lento 北部一棟房子的院子裡，馬路對面是水上高腳屋。",
+        "zh-CN": "Key Lento 北部一栋房子的院子里，马路对面是水上高脚屋。",
         "ja": "Key Lento 北部の家の中庭にあり、道路の向かい側に水上の杭建ての家がある。",
         "es": "En el patio de una casa del norte de Key Lento, al otro lado de la carretera con respecto a las casas sobre pilotes en el agua."
       },
@@ -20013,8 +20013,8 @@
         {
           "text": {
             "en": "gtaboss: Finish Cal's fishing challenges as Jason, then speak with Joey at southwestern Key Lento's Coastal Auto Care and drive the car out of the rear yard.",
-            "zh-TW": "gtaboss：用 Jason 完成 Cal 的釣魚挑戰，再和 Key Lento 西南端 Coastal Auto Care 的 Joey 談話，把車從後院開出來。",
-            "zh-CN": "gtaboss：用 Jason 完成 Cal 的钓鱼挑战，再和 Key Lento 西南端 Coastal Auto Care 的 Joey 谈话，把车从后院开出来。",
+            "zh-TW": "gtaboss：用 Jason 完成 Cal 的釣魚挑戰，再和 Key Lento 西南部 Coastal Auto Care 的 Joey 談話，把車從後院開出來。",
+            "zh-CN": "gtaboss：用 Jason 完成 Cal 的钓鱼挑战，再和 Key Lento 西南部 Coastal Auto Care 的 Joey 谈话，把车从后院开出来。",
             "ja": "gtaboss：Jason として Cal の釣りチャレンジを完了し、その後 Key Lento 南西部の Coastal Auto Care の Joey に話しかけて、裏庭から車を持ち出す。",
             "es": "gtaboss: Termina los retos de pesca de Cal como Jason, luego habla con Joey en Coastal Auto Care, en el suroeste de Key Lento, y saca el coche del patio trasero."
           },
@@ -20064,8 +20064,8 @@
       },
       "description": {
         "en": "In a repair bay at Slator Towing Inc. in southern Salton, an illegal chop shop (ignore the green car in the next bay).",
-        "zh-TW": "Salton 南端 Slator Towing Inc. 的維修工位裡，那是一間非法拆車場（忽略旁邊工位的綠色車）。",
-        "zh-CN": "Salton 南端 Slator Towing Inc. 的维修工位里，那是一间非法拆车场（忽略旁边工位的绿色车）。",
+        "zh-TW": "Salton 南部 Slator Towing Inc. 的維修工位裡，那是一間非法拆車場（忽略旁邊工位的綠色車）。",
+        "zh-CN": "Salton 南部 Slator Towing Inc. 的维修工位里，那是一间非法拆车场（忽略旁边工位的绿色车）。",
         "ja": "Salton 南部の Slator Towing Inc. の整備ベイ内にあり、ここは不法解体屋（隣のベイの緑の車は無視）。",
         "es": "En una bahía de reparación de Slator Towing Inc. en el sur de Salton, un taller ilegal de desguace (ignora el coche verde de la bahía siguiente)."
       },
@@ -20083,8 +20083,8 @@
         {
           "text": {
             "en": "gtaboss: Armed guards hold Slator Towing Inc. in southern Salton, an illegal chop shop.",
-            "zh-TW": "gtaboss：武裝守衛盤據 Salton 南端的非法拆車場 Slator Towing Inc.。",
-            "zh-CN": "gtaboss：武装守卫盘踞 Salton 南端的非法拆车场 Slator Towing Inc.。",
+            "zh-TW": "gtaboss：武裝守衛盤據 Salton 南部的非法拆車場 Slator Towing Inc.。",
+            "zh-CN": "gtaboss：武装守卫盘踞 Salton 南部的非法拆车场 Slator Towing Inc.。",
             "ja": "gtaboss：武装ガードが Salton 南部の不法解体屋 Slator Towing Inc. を押さえている。",
             "es": "gtaboss: Guardas armados controlan Slator Towing Inc. en el sur de Salton, un taller ilegal de desguace."
           },
@@ -20134,10 +20134,10 @@
       },
       "description": {
         "en": "'69 Bravado Gauntlet Custom, augmented with modern upgrades.",
-        "zh-TW": "'69 Bravado Gauntlet Custom，加裝了現代化改裝零件。",
-        "zh-CN": "'69 Bravado Gauntlet Custom，加装了现代化改装件。",
+        "zh-TW": "'69 Bravado Gauntlet Custom，經過現代化升級。",
+        "zh-CN": "'69 Bravado Gauntlet Custom，经过现代化升级。",
         "ja": "現代的なアップグレードを施した '69 年式の Bravado Gauntlet Custom。",
-        "es": "Bravado Gauntlet Custom del '69, mejorada con piezas de tuning modernas."
+        "es": "Bravado Gauntlet Custom del '69, con mejoras modernas."
       },
       "notes": [
         {
@@ -20259,7 +20259,7 @@
         "en": "East edge of Capri, by the Nehrling River: a house's driveway or front yard.",
         "zh-TW": "Capri 東緣、Nehrling River 旁：一戶房子的車道或前院。",
         "zh-CN": "Capri 东缘、Nehrling River 旁：一户房子的车道或前院。",
-        "ja": "Capri の東端、Nehrling River のそば：一軒家のアプローチや前庭。",
+        "ja": "Capri の東縁、Nehrling River のそば：一軒家のアプローチや前庭。",
         "es": "En el borde este de Capri, junto al Nehrling River, está en la entrada para coches o en el patio delantero de una casa."
       },
       "notes": [
@@ -20393,7 +20393,7 @@
         "zh-TW": "Ambrosia 西邊的 Frogswater，環路上的一棟破舊房子後的木頭獨立車庫藏著這輛車。",
         "zh-CN": "Ambrosia 西边的 Frogswater，环路上一栋破旧房子后的木头独立车库藏着这辆车。",
         "ja": "Ambrosia の西の Frogswater、ループ道路のぼろ家の裏手の離れの木製ガレージにこの車が隠されている。",
-        "es": "Frogswater, al oeste de Ambrosia, esconde este coche en un garaje de madera independiente detrás de una casa derruida en la carretera en anillo."
+        "es": "Frogswater, al oeste de Ambrosia, esconde este coche en un garaje de madera independiente detrás de una casa destartalada en la carretera en anillo."
       },
       "notes": [
         {
@@ -20462,7 +20462,7 @@
         "en": "La Cascara Motel, an abandoned complex on Port Gellhorn's west side, has this car parked out front along its east side.",
         "zh-TW": "Port Gellhorn 西側已廢棄的 La Cascara Motel，這輛車就停在前面、沿著東側。",
         "zh-CN": "Port Gellhorn 西侧已废弃的 La Cascara Motel，这辆车就停在前面的东侧。",
-        "ja": "Port Gellhorn 西部の廃墟となった La Cascara Motel で、この車は建物の東側に沿った正面の屋外に停まっている。",
+        "ja": "Port Gellhorn 西側にある使われなくなった La Cascara Motel で、この車は建物の東側に沿った正面の屋外に停まっている。",
         "es": "Este coche está aparcado delante, a lo largo del lado este de La Cascara Motel, un complejo abandonado en el oeste de Port Gellhorn."
       },
       "notes": [
@@ -20481,7 +20481,7 @@
             "en": "gtaboss: Sneak past or fight off the Kolt & Associates gang guarding the abandoned La Cascara Motel on Port Gellhorn's west side, then check the east side out front.",
             "zh-TW": "gtaboss：潛過或打退守著 Port Gellhorn 西側廢棄 La Cascara Motel 的 Kolt & Associates 幫派，再到東側前面查看。",
             "zh-CN": "gtaboss：潜过或打退守着 Port Gellhorn 西侧废弃 La Cascara Motel 的 Kolt & Associates 帮派，再到东侧前面查看。",
-            "ja": "gtaboss：Port Gellhorn 西部の廃墟、La Cascara Motel を見張る Kolt & Associates に気づかれずに通り抜けるか撃退してから、東側に沿った正面の屋外を確認する。",
+            "ja": "gtaboss：Port Gellhorn 西側にある使われなくなった La Cascara Motel を見張る Kolt & Associates に気づかれずに通り抜けるか撃退してから、東側に沿った正面の屋外を確認する。",
             "es": "gtaboss: Pasa sin que te vea la banda Kolt & Associates que vigila La Cascara Motel, un complejo abandonado en el oeste de Port Gellhorn, o repélela, y después revisa la parte delantera por el lado este."
           },
           "href": "https://www.gtaboss.gg/gta-6/vehicles/vapid-firebug-dominator"
@@ -21831,7 +21831,7 @@
         "en": "South of the bridge leading to Corsair Key, along Dolphin Drive, northeastern Key Lento's abandoned waterfront party house hides this car inside its ground-floor garage.",
         "zh-TW": "這輛車藏在 Key Lento 東北部一棟廢棄海濱派對別墅的一樓車庫內，地點在通往 Corsair Key 的橋南方，沿 Dolphin Drive。",
         "zh-CN": "这辆车藏在 Key Lento 东北部一栋废弃海滨派对别墅的一楼车库内，地点在通往 Corsair Key 的桥南方，沿 Dolphin Drive。",
-        "ja": "Corsair Key に通じる橋の南、Key Lento 北東部の Dolphin Drive 沿いにある廃墟となった海辺のパーティーハウスで、1階のガレージにこの車が隠されている。",
+        "ja": "Corsair Key に通じる橋の南、Key Lento 北東部の Dolphin Drive 沿いにある使われなくなった海辺のパーティーハウスで、1階のガレージにこの車が隠されている。",
         "es": "Al sur del puente que lleva a Corsair Key, a lo largo de Dolphin Drive, la casa de fiesta abandonada frente al agua del noreste de Key Lento esconde este coche dentro de su garaje de la planta baja."
       },
       "notes": [
@@ -22545,8 +22545,8 @@
       },
       "description": {
         "en": "Parked in the open outside a Watson Bay home.",
-        "zh-TW": "停在 Watson Bay 一戶民宅外的空地上。",
-        "zh-CN": "停在 Watson Bay 一处民宅外的空地上。",
+        "zh-TW": "露天停在 Watson Bay 一戶民宅外。",
+        "zh-CN": "露天停在 Watson Bay 一处民宅外。",
         "ja": "Watson Bay の住宅の外の屋外に駐車されている。",
         "es": "Está aparcado al aire libre junto a una vivienda de Watson Bay."
       },
@@ -23332,9 +23332,9 @@
       },
       "description": {
         "en": "Osprey's DriveShaft Journey stands at a house on the northeastern edge of Mariana County's Watson Bay.",
-        "zh-TW": "Osprey 的 DriveShaft Journey 停在 Mariana County 的 Watson Bay 東北緣一棟房子旁。",
-        "zh-CN": "Osprey 的 DriveShaft Journey 停在 Mariana County 的 Watson Bay 东北缘一栋房子旁。",
-        "ja": "Osprey の DriveShaft Journey は Mariana County の Watson Bay の北東端の家のある場所にある。",
+        "zh-TW": "Osprey 的 DriveShaft Journey 停在 Mariana County 的 Watson Bay 東北緣一棟房子處。",
+        "zh-CN": "Osprey 的 DriveShaft Journey 停在 Mariana County 的 Watson Bay 东北缘一栋房子处。",
+        "ja": "Osprey の DriveShaft Journey は Mariana County の Watson Bay の北東縁の家のある場所にある。",
         "es": "El DriveShaft Journey de Osprey está en una casa en el borde noreste de Watson Bay, Mariana County."
       },
       "notes": [
@@ -24328,8 +24328,8 @@
       },
       "description": {
         "en": "Just north of Capri in South Kelly County, outside the abandoned Smush! juice stand.",
-        "zh-TW": "在 South Kelly County Capri 正北方，廢棄的 Smush! 果汁攤外。",
-        "zh-CN": "在 South Kelly County Capri 正北方，废弃的 Smush! 果汁摊外。",
+        "zh-TW": "在 South Kelly County Capri 以北不遠處，廢棄的 Smush! 果汁攤外。",
+        "zh-CN": "在 South Kelly County Capri 以北不远处，废弃的 Smush! 果汁摊外。",
         "ja": "South Kelly County の Capri のすぐ北、廃棄された Smush! ジュース屋の外にある。",
         "es": "Justo al norte de Capri, en South Kelly County, fuera del puesto de zumo Smush! abandonado."
       },
@@ -24388,7 +24388,7 @@
         "zh-TW": "Calder Torlan 配備了獨特的金色船體與裝置。",
         "zh-CN": "Calder Torlan 配备了独特的金色船体和装置。",
         "ja": "特徴的なゴールドの船体と装備を施された Calder Torlan。",
-        "es": "Calder Torlan equipado con un casco y unos accesorios dorados muy característicos."
+        "es": "Calder Torlan equipado con un casco y unos accesorios dorados distintivos."
       },
       "notes": [
         {
@@ -24495,10 +24495,10 @@
       },
       "description": {
         "en": "Indoors at Vice City International Airport's Section A (Storage A) lockup; starting it takes a hotwire.",
-        "zh-TW": "在 Vice City International Airport 的 Section A（Storage A）上鎖庫房內，得接線才能啟動。",
-        "zh-CN": "在 Vice City International Airport 的 Section A（Storage A）上锁库房内，需要接线才能启动。",
-        "ja": "Vice City International Airport の Section A（Storage A）の鍵のかかった保管庫内にあり、始動には直結が必要。",
-        "es": "Está dentro del almacén cerrado con llave de la Section A (Storage A) de Vice City International Airport y solo arranca al hacerle un puente."
+        "zh-TW": "在 Vice City International Airport 的 Section A（Storage A）庫房內，得接線才能啟動。",
+        "zh-CN": "在 Vice City International Airport 的 Section A（Storage A）库房内，需要接线才能启动。",
+        "ja": "Vice City International Airport の Section A（Storage A）の保管庫内にあり、始動には直結が必要。",
+        "es": "Está dentro del almacén de la Section A (Storage A) de Vice City International Airport y solo arranca al hacerle un puente."
       },
       "notes": [
         {
@@ -24625,8 +24625,8 @@
       },
       "description": {
         "en": "Just north of Lake Leonida in North Leonard County, Freddie's fenced doomsday bunker is guarded by electrified fencing, proximity landmines, and explosive drones.",
-        "zh-TW": "Freddie 的末日地堡位於 North Leonard County 的 Lake Leonida 正北方，有通電的圍欄、感應式地雷和爆炸無人機守衛。",
-        "zh-CN": "Freddie 的末日地堡位于 North Leonard County 的 Lake Leonida 正北面，有通电的围栏、感应式地雷和爆炸无人机守卫。",
+        "zh-TW": "Freddie 的末日地堡位於 North Leonard County 的 Lake Leonida 以北不遠處，有通電的圍欄、感應式地雷和爆炸無人機守衛。",
+        "zh-CN": "Freddie 的末日地堡位于 North Leonard County 的 Lake Leonida 以北不远处，有通电的围栏、感应式地雷和爆炸无人机守卫。",
         "ja": "North Leonard County の Lake Leonida のすぐ北、Freddie のフェンス付き終末シェルターは、電気の通ったフェンス、近接地雷、爆発型ドローンに守られている。",
         "es": "Justo al norte de Lake Leonida, en North Leonard County, el búnker del apocalipsis vallado de Freddie está vigilado por vallas electrificadas, minas de proximidad y drones explosivos."
       },
@@ -24644,8 +24644,8 @@
         {
           "text": {
             "en": "gtaboss: Infiltrate Freddie's fenced bunker compound in North Leonard County (just above Lake Leonida).",
-            "zh-TW": "gtaboss：潛入 North Leonard County 的 Freddie 地堡園區，外有圍欄，就在 Lake Leonida 正北方。",
-            "zh-CN": "gtaboss：潜入 North Leonard County 的 Freddie 地堡园区，外有围栏，就在 Lake Leonida 正北面。",
+            "zh-TW": "gtaboss：潛入 North Leonard County 的 Freddie 地堡園區，外有圍欄，就在 Lake Leonida 以北不遠處。",
+            "zh-CN": "gtaboss：潜入 North Leonard County 的 Freddie 地堡园区，外有围栏，就在 Lake Leonida 以北不远处。",
             "ja": "gtaboss：North Leonard County の Freddie のフェンス付きバンカー施設に潜入する（Lake Leonida のすぐ北）。",
             "es": "gtaboss: Infíltrate en el recinto de búnker cercado de Freddie en North Leonard County (justo al norte de Lake Leonida)."
           },
@@ -25035,8 +25035,8 @@
       },
       "description": {
         "en": "Along Casanova Island's south road in the Rialto Islands, kept indoors in a gated house's garage.",
-        "zh-TW": "位於 Rialto Islands 中 Casanova Island 的南側道路旁，停放在一棟圍籬住宅的室內車庫裡。",
-        "zh-CN": "位于 Rialto Islands 中 Casanova Island 的南侧道路旁，停放在一栋围栏住宅的室内车库里。",
+        "zh-TW": "位於 Rialto Islands 中 Casanova Island 的南側道路旁，停放在一棟有大門的住宅車庫裡。",
+        "zh-CN": "位于 Rialto Islands 中 Casanova Island 的南侧道路旁，停放在一栋有大门的住宅车库里。",
         "ja": "Rialto Islands の Casanova Island 南側の道路沿いで、ゲート付き住宅のガレージ内に屋内保管されている。",
         "es": "A lo largo de la carretera sur de Casanova Island en los Rialto Islands, guardada dentro del garaje de una casa con portón."
       },
@@ -25105,8 +25105,8 @@
       },
       "description": {
         "en": "Standing in the open at the front of a Rialto Islands mansion.",
-        "zh-TW": "停在 Rialto Islands 一棟豪宅正前方的空地上。",
-        "zh-CN": "停在 Rialto Islands 一栋豪宅正前方的空地上。",
+        "zh-TW": "露天停放在 Rialto Islands 一棟豪宅前。",
+        "zh-CN": "露天停放在 Rialto Islands 一栋豪宅前。",
         "ja": "Rialto Islands の豪邸の正面の屋外に停まっている。",
         "es": "Aparcado a la intemperie frente a una mansión en los Rialto Islands."
       },
@@ -25314,7 +25314,7 @@
         {
           "text": {
             "en": "gtaboss: With Chapter 3's Key Cloner unlocked, go to a large mansion on the south side of Leaf Links and head around the house to its closed garage.",
-            "zh-TW": "gtaboss：解鎖第 3 章的 Key Cloner 後，前往 Leaf Links 南側的一棟大豪宅，繞到房屋側面車庫門關著的地方。",
+            "zh-TW": "gtaboss：解鎖第 3 章的 Key Cloner 後，前往 Leaf Links 南側的一棟大豪宅，繞過房屋，前往那間關著門的車庫。",
             "zh-CN": "gtaboss：解锁第三章的 Key Cloner 后，前往 Leaf Links 南侧的一栋大型豪宅，绕到房屋侧面紧闭的车库。",
             "ja": "gtaboss：第3章の Key Cloner を解放したら、Leaf Links 南側の大きな邸宅へ行き、建物の脇に回ってドアの閉まったガレージに向かう。",
             "es": "gtaboss: Con el Key Cloner del Capítulo 3 desbloqueado, ve a una gran mansión en el lado sur de Leaf Links y rodea la casa hasta su garaje cerrado."
@@ -25695,8 +25695,8 @@
       },
       "description": {
         "en": "At a house in Belville, stored inside the garage.",
-        "zh-TW": "在 Belville 的一間房子裡，存放在車庫內。",
-        "zh-CN": "在 Belville 的一栋房子里，存放在车库内。",
+        "zh-TW": "存放在 Belville 一戶住宅的車庫內。",
+        "zh-CN": "存放在 Belville 一户住宅的车库内。",
         "ja": "Belville の一軒家で、ガレージ内に保管されている。",
         "es": "En una casa de Belville, guardado dentro del garaje."
       },
@@ -26036,7 +26036,7 @@
             "en": "gtaboss: A Key Cloner may be needed for its modern security.",
             "zh-TW": "gtaboss：它的現代化安全系統可能需要 Key Cloner。",
             "zh-CN": "gtaboss：它的现代化安全系统可能需要 Key Cloner。",
-            "ja": "gtaboss：最新のセキュリティ対策に Key Cloner が必要かもしれない。",
+            "ja": "gtaboss：現代的なセキュリティ対策に Key Cloner が必要かもしれない。",
             "es": "gtaboss: Puede que necesites un Key Cloner para su sistema de seguridad moderno."
           },
           "href": "https://www.gtaboss.gg/gta-6/vehicles/pfister-pink-licorice-astron"
@@ -26335,7 +26335,7 @@
       },
       "description": {
         "en": "A gray roll-up door in south La Perle, in the lot beside Auntie's Place, marked by a small pink bow next to the keypad.",
-        "zh-TW": "在 La Perle 南側的一扇灰色捲門，位於 Auntie's Place 旁邊的停車場內，按鍵旁有個粉色小蝴蝶結作為標記。",
+        "zh-TW": "在 La Perle 南部的一扇灰色捲門，位於 Auntie's Place 旁邊的停車場內，按鍵旁有個粉色小蝴蝶結作為標記。",
         "zh-CN": "在 La Perle 南部的一扇灰色卷帘门，位于 Auntie's Place 旁边的停车场内，键盘旁有个粉色小蝴蝶结作为标记。",
         "ja": "La Perle 南部の Auntie's Place に隣接する駐車場にある灰色のシャッターで、キーパッド脇の小さなピンクのリボンが目印だ。",
         "es": "Una puerta enrollable gris en el sur de La Perle, en el aparcamiento junto a Auntie's Place, señalada por un pequeño lazo rosa junto al teclado."
@@ -27357,10 +27357,10 @@
       },
       "description": {
         "en": "Moored off the far tip of the wooden dock outside Pelican Valley's abandoned research outpost in Mariana County.",
-        "zh-TW": "停泊在 Mariana County 境內 Pelican Valley 廢棄研究站外那座木棧橋的末端。",
+        "zh-TW": "停泊在 Mariana County 境內 Pelican Valley 廢棄研究站外那座木棧橋的遠端外側。",
         "zh-CN": "停泊在 Mariana County 的 Pelican Valley 废弃研究站外，木码头最远的一端旁。",
-        "ja": "Mariana County の Pelican Valley にある廃棄された研究拠点の外側、木の桟橋の突き出た端に係留されている。",
-        "es": "Atracado en el extremo del muelle de madera frente al puesto de investigación abandonado de Pelican Valley, en Mariana County."
+        "ja": "Mariana County の Pelican Valley にある廃棄された研究拠点の外側、木の桟橋の先端の沖側に係留されている。",
+        "es": "Atracado junto al extremo más alejado del muelle de madera frente al puesto de investigación abandonado de Pelican Valley, en Mariana County."
       },
       "notes": [
         {
@@ -28758,10 +28758,10 @@
       },
       "description": {
         "en": "At the southeast edge of Belpoint in Mariana County, resting on the beach beside a white wooden two-story house with a tall tower rising behind it.",
-        "zh-TW": "位於 Mariana County 的 Belpoint 東南端，停在沙灘上，旁邊是一棟白色木造兩層小屋，後方聳立著一座高塔。",
-        "zh-CN": "位于 Mariana County 的 Belpoint 东南端，停在沙滩上，旁边是一栋白色木质两层小屋，后方耸立着一座高塔。",
-        "ja": "Mariana County の Belpoint 南東端にあり、白い木造の 2 階建ての家と、その背後にそびえる高い塔のそばのビーチに置かれている。",
-        "es": "En el extremo sureste de Belpoint, en Mariana County, descansando en la playa junto a una casa blanca de madera de dos plantas con una torre alta alzándose detrás."
+        "zh-TW": "位於 Mariana County 的 Belpoint 東南緣，停在沙灘上，旁邊是一棟白色木造兩層房屋，後方聳立著一座高塔。",
+        "zh-CN": "位于 Mariana County 的 Belpoint 东南缘，停在沙滩上，旁边是一栋白色木质两层房屋，后方耸立着一座高塔。",
+        "ja": "Mariana County の Belpoint 南東縁にあり、背後に高い塔がそびえる白い木造2階建ての家のそばのビーチに置かれている。",
+        "es": "En el borde sureste de Belpoint, en Mariana County, descansando en la playa junto a una casa blanca de madera de dos plantas con una torre alta alzándose detrás."
       },
       "notes": [
         {
@@ -29621,7 +29621,7 @@
         "zh-TW": "停在 Fort Acid 的海濱，位於一棟房子戶外的木製階梯旁。",
         "zh-CN": "停在 Fort Acid 的海滨，位于一栋房子户外的木制楼梯旁。",
         "ja": "Fort Acid の水辺で、民家の屋外の木製階段のそばに停まっている。",
-        "es": "Aparcada en el paseo marítimo de Fort Acid, junto a las escaleras de madera exteriores de una casa."
+        "es": "Aparcada junto al agua de Fort Acid, junto a las escaleras de madera exteriores de una casa."
       },
       "notes": [
         {
@@ -29795,8 +29795,8 @@
       },
       "description": {
         "en": "Moored to a villa dock on the Rialto Islands waterfront.",
-        "zh-TW": "停泊在 Rialto Islands 海濱別墅的碼頭上。",
-        "zh-CN": "停泊在 Rialto Islands 海滨别墅的码头上。",
+        "zh-TW": "停泊在 Rialto Islands 海濱別墅的碼頭旁。",
+        "zh-CN": "停泊在 Rialto Islands 海滨别墅的码头旁。",
         "ja": "Rialto Islands の海浜にあるヴィラの桟橋に停泊している。",
         "es": "Amarrado en el muelle de una villa en la zona costera de Rialto Islands."
       },
@@ -29868,7 +29868,7 @@
         "zh-TW": "停在碎石地上，緊靠著彩繪的 Fort Acid 圍籬。",
         "zh-CN": "停在碎石地上，紧靠着彩绘的 Fort Acid 围栏。",
         "ja": "塗装された Fort Acid のフェンスに沿って、砂利の上に駐車している。",
-        "es": "Aparcado sobre la grava, junto a la valla pintada de Fort Acid."
+        "es": "Aparcado sobre la grava, pegada a la valla pintada de Fort Acid."
       },
       "notes": [
         {
@@ -30245,7 +30245,7 @@
             "en": "gtaboss: Have a Key Cloner ready because its modern security may need one to unlock the car, then check inside the Panos Plaza parking garage in Bayside.",
             "zh-TW": "gtaboss：先準備好 Key Cloner，因為它的新式防鎖可能需要用它才能解鎖車輛，接著到 Bayside 的 Panos Plaza 停車場裡找。",
             "zh-CN": "gtaboss：先准备好 Key Cloner，因为它的新式防盗锁可能需要用它才能解锁车辆，然后到 Bayside 的 Panos Plaza 停车场里找。",
-            "ja": "gtaboss：最新式のセキュリティは解錠に Key Cloner が必要な場合があるので、用意しておき、その後 Bayside の Panos Plaza 駐車場の中を確認しよう。",
+            "ja": "gtaboss：現代的なセキュリティは解錠に Key Cloner が必要な場合があるので、用意しておき、その後 Bayside の Panos Plaza 駐車場の中を確認しよう。",
             "es": "gtaboss: Ten listo un Key Cloner, porque su moderna seguridad puede requerirlo para abrir el coche; después búscalo dentro del aparcamiento de Panos Plaza en Bayside."
           },
           "href": "https://www.gtaboss.gg/gta-6/vehicles/ubermacht-pop-art-cypher"
@@ -30604,8 +30604,8 @@
       },
       "description": {
         "en": "Indoors at Key Lento's boat repair warehouse, New Wave Customs, accessible from Chapter 1.",
-        "zh-TW": "位於 Key Lento 的船隻維修倉庫 New Wave Customs 室內，從第一章即可取得。",
-        "zh-CN": "位于 Key Lento 的船只维修仓库 New Wave Customs 室内，从第一章即可取得。",
+        "zh-TW": "位於 Key Lento 的船隻維修倉庫 New Wave Customs 室內，從第 1 章起就能進入。",
+        "zh-CN": "位于 Key Lento 的船只维修仓库 New Wave Customs 室内，从第 1 章起就能进入。",
         "ja": "Key Lento のボート修理倉庫 New Wave Customs の屋内にあり、第1章からアクセスできる。",
         "es": "En el interior del almacén de reparación de barcos New Wave Customs de Key Lento, accesible desde el capítulo 1."
       },
@@ -31041,8 +31041,8 @@
       },
       "description": {
         "en": "Under a hangar roof at VCIA, Vice City's international airport.",
-        "zh-TW": "在 VCIA（Vice City 的國際機場）的機庫屋簷下。",
-        "zh-CN": "在 VCIA（Vice City 的国际机场）的机库棚下。",
+        "zh-TW": "在 VCIA（Vice City 的國際機場）的機庫屋頂下。",
+        "zh-CN": "在 VCIA（Vice City 的国际机场）的机库屋顶下。",
         "ja": "Vice City の国際空港である VCIA の格納庫の屋根の下。",
         "es": "Bajo el techo de un hangar en VCIA, el aeropuerto internacional de Vice City."
       },
@@ -31163,7 +31163,7 @@
         "en": "Outside Stockyard's Pay 'n' Spray, close to Marco Wholesale Footwear.",
         "zh-TW": "位於 Stockyard 的 Pay 'n' Spray 外面，靠近 Marco Wholesale Footwear。",
         "zh-CN": "位于 Stockyard 的 Pay 'n' Spray 外面，靠近 Marco Wholesale Footwear。",
-        "ja": "Stockyard の Pay 'n' Spray の外、Marco Wholesale Footwear のすぐ近くにある。",
+        "ja": "Stockyard の Pay 'n' Spray の外、Marco Wholesale Footwear の近くにある。",
         "es": "Fuera del Pay 'n' Spray de Stockyard, cerca de Marco Wholesale Footwear."
       },
       "notes": [
@@ -31433,7 +31433,7 @@
         "en": "Along the northernmost island's coast in southern Gambit Bay, beside the small island linked to livestreamer Merman Ray.",
         "zh-TW": "位於 Gambit Bay 南部最北側島嶼的海岸邊，緊鄰與實況主 Merman Ray 相關的小島。",
         "zh-CN": "位于 Gambit Bay 南部最北岛屿的海岸边，紧邻与主播 Merman Ray 相关的小岛。",
-        "ja": "Gambit Bay 南部の最北端の島の海岸沿いで、配信者 Merman Ray 関連の小さな島のそば。",
+        "ja": "Gambit Bay 南部の最も北にある島の海岸沿いで、配信者 Merman Ray 関連の小さな島のそば。",
         "es": "A lo largo de la costa de la isla más al norte en el sur de Gambit Bay, junto a la pequeña isla vinculada al streamer Merman Ray."
       },
       "notes": [
@@ -31911,7 +31911,7 @@
       },
       "description": {
         "en": "A red shipping container blocks the SCOOP container holding this car in the restricted cargo yard on southwest Draper Island, where dockworkers alert police.",
-        "zh-TW": "在 Draper Island 西南側的管制貨櫃場中，一個紅色貨櫃擋住了裝有這輛車的 SCOOP 貨櫃，碼頭工人會通報警方。",
+        "zh-TW": "在 Draper Island 西南部的管制貨場中，一個紅色貨櫃擋住了裝有這輛車的 SCOOP 貨櫃，碼頭工人會通報警方。",
         "zh-CN": "在 Draper Island 西南部的管制货场内，一个红色集装箱挡住了装有这辆车的 SCOOP 集装箱，码头工人会报警。",
         "ja": "Draper Island 南西部の立入制限のある貨物ヤードでは、赤いコンテナが車の入った SCOOP コンテナを塞いでおり、荷役作業員が警察に通報する。",
         "es": "Un contenedor rojo bloquea el contenedor SCOOP que guarda este coche en el patio de carga restringido del suroeste de Draper Island, donde los estibadores avisan a la policía."
@@ -31930,7 +31930,7 @@
         {
           "text": {
             "en": "gtaboss: Bring the Chapter 3 Cut-Off Tool to the restricted cargo yard on southwest Draper Island, where workers alert police.",
-            "zh-TW": "gtaboss：帶著 Chapter 3 的 Cut-Off Tool 前往 Draper Island 西南側的管制貨櫃場，那裡的工人會通報警方。",
+            "zh-TW": "gtaboss：帶著 Chapter 3 的 Cut-Off Tool 前往 Draper Island 西南部的管制貨場，那裡的工人會通報警方。",
             "zh-CN": "gtaboss：带上第 3 章的 Cut-Off Tool 前往 Draper Island 西南部的管制货场，那里的工人会报警。",
             "ja": "gtaboss：第3章の Cut-Off Tool を持って Draper Island 南西部の立入制限のある貨物ヤードに向かうと、作業員が警察に通報する。",
             "es": "gtaboss: Lleva el Cut-Off Tool del Capítulo 3 al patio de carga restringido del suroeste de Draper Island, donde los trabajadores avisan a la policía."
@@ -32113,7 +32113,7 @@
         "en": "Outside near Washington Beach's Paradiso nightclub, where Jason returns from the hidden Malibu Club sequence.",
         "zh-TW": "位於 Washington Beach 的 Paradiso 夜店外圍附近，也就是 Jason 從隱藏的 Malibu Club 橋段返回時的位置。",
         "zh-CN": "位于 Washington Beach 的 Paradiso 夜店附近的户外，Jason 经历隐藏的 Malibu Club 剧情后会回到这里。",
-        "ja": "Jason が隠しイベント Malibu Club から戻ってくる場所で、Washington Beach にあるナイトクラブ Paradiso のすぐ外にある。",
+        "ja": "Jason が隠しイベント Malibu Club から戻ってくる場所で、Washington Beach にあるナイトクラブ Paradiso の外の近くにある。",
         "es": "Fuera, cerca de la discoteca Paradiso en Washington Beach, adonde Jason regresa tras la secuencia oculta de Malibu Club."
       },
       "notes": [
