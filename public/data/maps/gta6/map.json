@@ -14362,8 +14362,12 @@
         "ja": "Avalanche Supervolito",
         "es": "Avalanche Supervolito"
       },
-      "subtitle": {
-        "en": "Ultra-Luxe · #3/19"
+            "subtitle": {
+        "en": "Ultra-Luxe · #3/19 · No fixed location (area only)",
+        "zh-TW": "Ultra-Luxe · #3/19 · 沒有固定地點（只有區域）",
+        "zh-CN": "Ultra-Luxe · #3/19 · 没有固定地点（只有区域）",
+        "ja": "Ultra-Luxe · #3/19 · 固定位置なし（エリアのみ）",
+        "es": "Ultra-Luxe · #3/19 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "One-off Buckingham Supervolito with a custom design, found on the roof of Neo Paloma apartments in Tequesta.",
@@ -16538,8 +16542,12 @@
         "ja": "Yago's Elegy",
         "es": "Yago's Elegy"
       },
-      "subtitle": {
-        "en": "Street Racer · #16/16"
+            "subtitle": {
+        "en": "Street Racer · #16/16 · No fixed location (mission reward)",
+        "zh-TW": "Street Racer · #16/16 · 沒有固定地點（任務獎勵）",
+        "zh-CN": "Street Racer · #16/16 · 没有固定地点（任务奖励）",
+        "ja": "Street Racer · #16/16 · 固定位置なし（ミッション報酬）",
+        "es": "Street Racer · #16/16 · Sin ubicación fija (recompensa de misión)"
       },
       "description": {
         "en": "'90 Annis Elegy with an anime-inspired design.",
@@ -16779,8 +16787,12 @@
         "ja": "Burning Cypher",
         "es": "Burning Cypher"
       },
-      "subtitle": {
-        "en": "Stock Car · #3/7"
+            "subtitle": {
+        "en": "Stock Car · #3/7 · No fixed location (area only)",
+        "zh-TW": "Stock Car · #3/7 · 沒有固定地點（只有區域）",
+        "zh-CN": "Stock Car · #3/7 · 没有固定地点（只有区域）",
+        "ja": "Stock Car · #3/7 · 固定位置なし（エリアのみ）",
+        "es": "Stock Car · #3/7 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Übermacht Cypher found in a shipping container in Port Gellhorn.",
@@ -17330,8 +17342,12 @@
         "ja": "Highwayman Sanchez",
         "es": "Highwayman Sanchez"
       },
-      "subtitle": {
-        "en": "Race Bikes · #4/11"
+            "subtitle": {
+        "en": "Race Bikes · #4/11 · No fixed location (random spawn)",
+        "zh-TW": "Race Bikes · #4/11 · 沒有固定地點（隨機出現）",
+        "zh-CN": "Race Bikes · #4/11 · 没有固定地点（随机出现）",
+        "ja": "Race Bikes · #4/11 · 固定位置なし（ランダム出現）",
+        "es": "Race Bikes · #4/11 · Sin ubicación fija (aparece al azar)"
       },
       "description": {
         "en": "Maibatsu Sanchez provided by Billy for use in a high-speed robbery, with a custom livery and mods.",
@@ -17377,8 +17393,12 @@
         "ja": "KD's SFB 1000",
         "es": "KD's SFB 1000"
       },
-      "subtitle": {
-        "en": "Race Bikes · #5/11"
+            "subtitle": {
+        "en": "Race Bikes · #5/11 · No fixed location (mission reward)",
+        "zh-TW": "Race Bikes · #5/11 · 沒有固定地點（任務獎勵）",
+        "zh-CN": "Race Bikes · #5/11 · 没有固定地点（任务奖励）",
+        "ja": "Race Bikes · #5/11 · 固定位置なし（ミッション報酬）",
+        "es": "Race Bikes · #5/11 · Sin ubicación fija (recompensa de misión)"
       },
       "description": {
         "en": "Unique Nagasaki SFB 1000 used to rescue Dre'Quan and KD from Cash City.",
@@ -17694,8 +17714,12 @@
         "ja": "Smokescreen Carbon RS",
         "es": "Smokescreen Carbon RS"
       },
-      "subtitle": {
-        "en": "Race Bikes · #10/11"
+            "subtitle": {
+        "en": "Race Bikes · #10/11 · No fixed location (area only)",
+        "zh-TW": "Race Bikes · #10/11 · 沒有固定地點（只有區域）",
+        "zh-CN": "Race Bikes · #10/11 · 没有固定地点（只有区域）",
+        "ja": "Race Bikes · #10/11 · 固定位置なし（エリアのみ）",
+        "es": "Race Bikes · #10/11 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Enhanced Nagasaki Carbon RS with a unique livery.",
@@ -20129,8 +20153,12 @@
         "ja": "Bullion Gauntlet",
         "es": "Bullion Gauntlet"
       },
-      "subtitle": {
-        "en": "Ripped & Shredded · #5/13"
+            "subtitle": {
+        "en": "Ripped & Shredded · #5/13 · No fixed location (area only)",
+        "zh-TW": "Ripped & Shredded · #5/13 · 沒有固定地點（只有區域）",
+        "zh-CN": "Ripped & Shredded · #5/13 · 没有固定地点（只有区域）",
+        "ja": "Ripped & Shredded · #5/13 · 固定位置なし（エリアのみ）",
+        "es": "Ripped & Shredded · #5/13 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "'69 Bravado Gauntlet Custom, augmented with modern upgrades.",
@@ -20785,8 +20813,12 @@
         "ja": "Beast Chino",
         "es": "Beast Chino"
       },
-      "subtitle": {
-        "en": "Retro · #2/20"
+            "subtitle": {
+        "en": "Retro · #2/20 · No fixed location (area only)",
+        "zh-TW": "Retro · #2/20 · 沒有固定地點（只有區域）",
+        "zh-CN": "Retro · #2/20 · 没有固定地点（只有区域）",
+        "ja": "Retro · #2/20 · 固定位置なし（エリアのみ）",
+        "es": "Retro · #2/20 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Custom '65 Dundreary Chino found at a luxury resort by Lake Tallaloko.",
@@ -22134,8 +22166,12 @@
         "ja": "Bret's Rebel",
         "es": "Bret's Rebel"
       },
-      "subtitle": {
-        "en": "All-Terrain · #3/17"
+            "subtitle": {
+        "en": "All-Terrain · #3/17 · No fixed location (mission reward)",
+        "zh-TW": "All-Terrain · #3/17 · 沒有固定地點（任務獎勵）",
+        "zh-CN": "All-Terrain · #3/17 · 没有固定地点（任务奖励）",
+        "ja": "All-Terrain · #3/17 · 固定位置なし（ミッション報酬）",
+        "es": "All-Terrain · #3/17 · Sin ubicación fija (recompensa de misión)"
       },
       "description": {
         "en": "'84 Karin Rebel modified for hunting by Bret, and gifted in return for services to Killtelligence Provisions.",
@@ -22597,8 +22633,12 @@
         "ja": "Muckspreader Bandito",
         "es": "Muckspreader Bandito"
       },
-      "subtitle": {
-        "en": "All-Terrain · #10/17"
+            "subtitle": {
+        "en": "All-Terrain · #10/17 · No fixed location (area only)",
+        "zh-TW": "All-Terrain · #10/17 · 沒有固定地點（只有區域）",
+        "zh-CN": "All-Terrain · #10/17 · 没有固定地点（只有区域）",
+        "ja": "All-Terrain · #10/17 · 固定位置なし（エリアのみ）",
+        "es": "All-Terrain · #10/17 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Heavily customized '77 BF Bandito with massive rear tires and extra thrust.",
@@ -22714,8 +22754,12 @@
         "ja": "Sandblasted Cliffhanger",
         "es": "Sandblasted Cliffhanger"
       },
-      "subtitle": {
-        "en": "All-Terrain · #12/17"
+            "subtitle": {
+        "en": "All-Terrain · #12/17 · No fixed location (area only)",
+        "zh-TW": "All-Terrain · #12/17 · 沒有固定地點（只有區域）",
+        "zh-CN": "All-Terrain · #12/17 · 没有固定地点（只有区域）",
+        "ja": "All-Terrain · #12/17 · 固定位置なし（エリアのみ）",
+        "es": "All-Terrain · #12/17 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "'72 Western Cliffhanger, modded for speed with a brushed metal finish.",
@@ -24380,8 +24424,12 @@
         "ja": "Ambergris Torlan",
         "es": "Ambergris Torlan"
       },
-      "subtitle": {
-        "en": "Blinged Up · #1/15"
+            "subtitle": {
+        "en": "Blinged Up · #1/15 · No fixed location (area only)",
+        "zh-TW": "Blinged Up · #1/15 · 沒有固定地點（只有區域）",
+        "zh-CN": "Blinged Up · #1/15 · 没有固定地点（只有区域）",
+        "ja": "Blinged Up · #1/15 · 固定位置なし（エリアのみ）",
+        "es": "Blinged Up · #1/15 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Calder Torlan outfitted with a distinctive golden hull and fixtures.",
@@ -27769,8 +27817,12 @@
         "ja": "AudaCity Sanchez",
         "es": "AudaCity Sanchez"
       },
-      "subtitle": {
-        "en": "Leonida Man · #1/30"
+            "subtitle": {
+        "en": "Leonida Man · #1/30 · No fixed location (random spawn)",
+        "zh-TW": "Leonida Man · #1/30 · 沒有固定地點（隨機出現）",
+        "zh-CN": "Leonida Man · #1/30 · 没有固定地点（随机出现）",
+        "ja": "Leonida Man · #1/30 · 固定位置なし（ランダム出現）",
+        "es": "Leonida Man · #1/30 · Sin ubicación fija (aparece al azar)"
       },
       "description": {
         "en": "Maibatsu Sanchez with a promotional DacityCoin livery, used in one of Papa Audacity's stunts.",
@@ -27816,8 +27868,12 @@
         "ja": "AudaCity Sandking",
         "es": "AudaCity Sandking"
       },
-      "subtitle": {
-        "en": "Leonida Man · #2/30"
+            "subtitle": {
+        "en": "Leonida Man · #2/30 · No fixed location (not given)",
+        "zh-TW": "Leonida Man · #2/30 · 沒有固定地點（來源沒寫）",
+        "zh-CN": "Leonida Man · #2/30 · 没有固定地点（来源没写）",
+        "ja": "Leonida Man · #2/30 · 固定位置なし（出典に記載なし）",
+        "es": "Leonida Man · #2/30 · Sin ubicación fija (sin dato)"
       },
       "description": {
         "en": "A Off-Road-class vehicle in the Leonida Man collection.",
@@ -28333,8 +28389,12 @@
         "ja": "Cellerica Caddy",
         "es": "Cellerica Caddy"
       },
-      "subtitle": {
-        "en": "Leonida Man · #10/30"
+            "subtitle": {
+        "en": "Leonida Man · #10/30 · No fixed location (random spawn)",
+        "zh-TW": "Leonida Man · #10/30 · 沒有固定地點（隨機出現）",
+        "zh-CN": "Leonida Man · #10/30 · 没有固定地点（随机出现）",
+        "ja": "Leonida Man · #10/30 · 固定位置なし（ランダム出現）",
+        "es": "Leonida Man · #10/30 · Sin ubicación fija (aparece al azar)"
       },
       "description": {
         "en": "Custom Maibatsu Caddy used by the Cellerica organization for transportation around their campus in Bellville.",
@@ -29670,8 +29730,12 @@
         "ja": "Ahol Blista",
         "es": "Ahol Blista"
       },
-      "subtitle": {
-        "en": "Fine Art · #2/17"
+            "subtitle": {
+        "en": "Fine Art · #2/17 · No fixed location (mission reward)",
+        "zh-TW": "Fine Art · #2/17 · 沒有固定地點（任務獎勵）",
+        "zh-CN": "Fine Art · #2/17 · 没有固定地点（任务奖励）",
+        "ja": "Fine Art · #2/17 · 固定位置なし（ミッション報酬）",
+        "es": "Fine Art · #2/17 · Sin ubicación fija (recompensa de misión)"
       },
       "description": {
         "en": "One-of-a-kind '85 Dinka Blista with a unique Ahol Sniffs Glue design.",
@@ -30846,8 +30910,12 @@
         "ja": "Lacewing Maverick",
         "es": "Lacewing Maverick"
       },
-      "subtitle": {
-        "en": "Law & Order · #4/5"
+            "subtitle": {
+        "en": "Law & Order · #4/5 · No fixed location (area only)",
+        "zh-TW": "Law & Order · #4/5 · 沒有固定地點（只有區域）",
+        "zh-CN": "Law & Order · #4/5 · 没有固定地点（只有区域）",
+        "ja": "Law & Order · #4/5 · 固定位置なし（エリアのみ）",
+        "es": "Law & Order · #4/5 · Sin ubicación fija (solo zona)"
       },
       "description": {
         "en": "Uncommon Buckingham Maverick, found on a rooftop in Crosstown.",

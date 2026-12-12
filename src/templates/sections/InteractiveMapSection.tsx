@@ -17,6 +17,7 @@ import {
   pinInSelection,
   pinLayers,
   pinMatches,
+  pinInSearchScope,
   pinSearchText,
   pinVideoIds,
   pinVideos,
@@ -200,8 +201,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       .map(item => ({ pin: item, text: pinSearchText(item, categoryOf) }));
   }, [map, locale]);
 
-  const visible = useMemo(() => index.filter(({ pin, text }) => pinInSelection(pin, only) && pinMatches(text, query)).map(({ pin }) => pin),
-    [index, only, query]);
+  const hiddenCodes = useMemo(() => new Set(map?.categories.filter(item => item.hidden).map(item => item.code) ?? []), [map]);
+  const visible = useMemo(() => index.filter(({ pin, text }) => pinInSearchScope(pin, only, hiddenCodes, query) && pinMatches(text, query)).map(({ pin }) => pin),
+    [index, only, hiddenCodes, query]);
   const visibleIds = useMemo(() => new Set(visible.map(item => item.id)), [visible]);
   const placedTotal = useMemo(() => index.filter(({ pin }) => isPlaced(pin)).length, [index]);
   const visiblePlaced = visible.filter(isPlaced);
