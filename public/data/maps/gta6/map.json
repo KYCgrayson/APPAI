@@ -13557,25 +13557,25 @@
       "notes": [
         {
           "text": {
-            "en": "Enter from the weakest spot on the compound's perimeter — a section with only a single guard patrolling. Takedown that guard silently and slip inside undetected before moving to the valuables.",
-            "zh-TW": "從圍欄防守最弱的缺口進入——該處只有一名守衛巡邏。無聲放倒他，趁機潛入，然後前往目標物品位置。",
-            "zh-CN": "从围栏防守最弱的缺口进入——该处只有一名守卫巡逻。无声放倒他，趁机潜入，然后前往目标物品位置。",
-            "ja": "複合施設の防衛が最も弱い隙から侵入する。見張りは一人だけなので、静かに倒して密入局し、 valuables の場所へ向かう。",
-            "es": "Entra por el punto más débil del perímetro del complejo: solo hay un guardia patrullando. Tumba ese guardia en silencio y cuela dentro sin ser detectado antes de dirigirte a los objetos de valor."
+            "en": "Enter through the weakest spot on the compound's perimeter, where only a single guard stands watch. Takedown that guard quietly and move around the compound undetected to avoid raising the alarm.",
+            "zh-TW": "從圍欄防守最弱的一側進入，該處只有一名警衛站崗。無聲放倒該名警衛，然後潛行繞過整個據點，避免觸發警報。",
+            "zh-CN": "从围栏防守最弱的一侧进入，该处只有一名警卫站岗。无声放倒该名警卫，然后潜行绕过整个据点，避免触发警报。",
+            "ja": "複合施設の防衛が最も弱い外周から侵入する。見張りは警備員一人だけだ。静かに倒してから複合施設内を潜り、警報を発報させないこと。",
+            "es": "Entra por el punto más débil del perímetro del complejo, donde solo hay un guardia. Elimínalo silenciosamente y muévete por el complejo sin ser detectado para no activar la alarma."
           },
           "video": "JBRUQw47ZKw",
           "t": 51
         },
         {
           "text": {
-            "en": "Be very careful not to shoot any of the parked cars during the stealth run — if a car is damaged or destroyed the alarm will go off and the entire operation is blown.",
-            "zh-TW": "潛入過程中切勿射擊任何停放的車輛——一旦車輛受損或被摧毀，警報就會觸發，整個行動就會暴露。",
-            "zh-CN": "潜入过程中切勿射击任何停放的车辆——一旦车辆受损或被摧毁，警报就会触发，整个行动就会暴露。",
-            "ja": "ステルス中に駐車された車を撃たないよう十分に注意すること。車が損傷または破壊されるとアラームが鳴り、作戦全体が露見する。",
-            "es": "Ten mucho cuidado de no disparar a ningún coche aparcado durante la incursión sigilosa: si un coche es dañado o destruido, se activará la alarma y toda la operación quedará comprometida."
+            "en": "The office safe code is 5800, found on a laptop with a privacy screen inside a shipping container out on the compound. Head back to the main office to enter the code and open the safe.",
+            "zh-TW": "辦公室保險箱密碼為5800，可在據點內一個貨櫃中找到，筆記型電腦裝有防窺片。拿到密碼後回到主辦公室輸入密碼開啟保險箱。",
+            "zh-CN": "办公室保险箱密码为5800，可在据点内一个货柜中找到，笔记本电脑装有防窥片。拿到密码后回到主办公室输入密码打开保险箱。",
+            "ja": "事務所の金庫の暗証番号は5800。複合施設内にある貨物コンテナの中の、プライバシーフィルター付きのノートパソコンで見つけられる。暗証番号を入手後、本部事務所に戻って金庫を開けること。",
+            "es": "El código de la caja fuerte de la oficina es 5800, encontrado en un portátil con filtro de privacidad dentro de un contenedor marítimo en el complejo. Vuelve a la oficina principal para introducir el código."
           },
-          "video": "a8s85zJT1lk",
-          "t": 890
+          "video": "JBRUQw47ZKw",
+          "t": 271
         }
       ]
     },
@@ -14081,8 +14081,8 @@
         {
           "text": {
             "en": "Enter Walker Farm by breaking through the perimeter fence to begin the infiltration of this high-security illegal operation.",
-            "zh-TW": "穿過週籬笆進入Walker農場，開始潛入這個高安全性非法行動。",
-            "zh-CN": "穿过外围篱笆进入Walker农场，开始潜入这个高安全性非法行动。",
+            "zh-TW": "穿過週界圍籬進入Walker農場，開始潛入這處高安全性非法行動據點。",
+            "zh-CN": "穿过外围围栏进入Walker农场，开始潜入这处高安全性非法行动据点。",
             "ja": "外周フェンスを突破してWalker農場に侵入し、高セキュリティの違法オペレーションを開始する。",
             "es": "Entra a Walker Farm rompiendo la valla perimetral para comenzar la infiltración de esta operación ilegal de alta seguridad."
           },
@@ -14091,36 +14091,14 @@
         },
         {
           "text": {
-            "en": "The key valuable is a hidden locked safe located inside the farm; find and open it to maximize your take value of $6,900–$7,900.",
-            "zh-TW": "關鍵物品是農場內隱藏的上鎖保險箱；找到並打開它，以最大化你$6,900–$7,900的收益價值。",
-            "zh-CN": "关键物品是农场内隐藏的上锁保险箱；找到并打开它，以最大化你$6,900–$7,900的收益价值。",
-            "ja": "重要な valuables は農場内の隠し金庫。見つけて開き、$6,900〜$7,900 の取り値を最大化しよう。",
-            "es": "El valioso clave es una caja fuerte oculta dentro de la granja; encuéntrala y ábrela para maximizar tu botín de $6,900–$7,900."
-          },
-          "video": "tHBNRT63NhI",
-          "t": 180
-        },
-        {
-          "text": {
             "en": "Collect mushrooms from the underground mushroom-growing facility hidden inside the farm, then grab cash and supplies before escaping.",
-            "zh-TW": "從農場內隱藏的地下蘑菇種植設施收集蘑菇，然後在逃脫前拿走現金和物資。",
-            "zh-CN": "从农场内隐藏的地下蘑菇种植设施收集蘑菇，然后在逃脱前拿走现金和物资。",
-            "ja": "農場内に隠された地下キノコ栽培施設でキノコを回収し、脱出前に現金と物資を入手する。",
+            "zh-TW": "從農場內隱藏的地下蘑菇種植設施收集蘑菇，然後在逃離前拿取現金和物資。",
+            "zh-CN": "从农场内隐藏的地下蘑菇种植设施收集蘑菇，然后在逃离前拿取现金和物资。",
+            "ja": "農場内に隠された地下キノコ栽培施設でキノコを回収し、脱出前に現金と物資を入手しよう。",
             "es": "Recoge hongos de la instalación subterránea de cultivo oculta dentro de la granja, luego toma dinero y suministros antes de escapar."
           },
           "video": "tHBNRT63NhI",
           "t": 215
-        },
-        {
-          "text": {
-            "en": "After clearing the farm and collecting valuables, make your escape from the area and cash in the mushrooms to complete the operation.",
-            "zh-TW": "清理農場並收集貴重物品後，從該區域逃脫，並用蘑菇變現以完成行動。",
-            "zh-CN": "清理农场并收集贵重物品后，从该区域逃脱，并用蘑菇变现以完成行动。",
-            "ja": "農場を制圧し貴重品を回収した後、エリアから脱出しキノコを換金してオペレーションを完了する。",
-            "es": "Tras limpiar la granja y recoger los valiosos, escapa del área y vende los hongos para completar la operación."
-          },
-          "video": "tHBNRT63NhI",
-          "t": 290
         }
       ]
     },
@@ -14532,36 +14510,25 @@
       "notes": [
         {
           "text": {
-            "en": "For a stealth approach, put on a mask and hat, equip a suppressed gun, and enter through the unlocked front door. When opening the back room door, use the suppressed gun because guards in the lobby might hear it.",
-            "zh-TW": "潛入時，戴上面具和帽子，裝備消音武器，從未上鎖的前門進入。打開後門時使用消音武器，因為大廳的守衛可能會聽到聲響。",
-            "zh-CN": "潜入时，戴上面具和帽子，装备消音武器，从已解锁的前门进入。打开后门时使用消音武器，因为大厅的守卫可能会听到声响。",
-            "ja": "ステルスで侵入するには、マスクと帽子を装着し、 suppression付きの銃を装備して、解錠された正面のドアから入る。裏の部屋のドアを開く際は suppression付きの銃を使い、ロビーの警備員が聞こえる可能性があるため注意。",
-            "es": "Para un enfoque sigiloso, ponte una máscara y un sombrero, equipa un arma supresora y entra por la puerta frontal sin llave. Al abrir la puerta de la sala trasera, usa el arma supresora porque los guardias del vestíbulo podrían oírla."
+            "en": "For a stealth approach: put on a mask and hat, equip a suppressed gun, and enter through the unlocked front door. When opening the back room door, use focus and take out the standing guards first — save the seated one for last since he reacts slower.",
+            "zh-TW": "潛行方式：戴上面具和帽子，裝備消音手槍，從未上鎖的前門進入。打開後房間門時使用專注，先對付站著的守衛——留坐著的守衛最後對付，因為他反應較慢。",
+            "zh-CN": "潜行方式：戴上面具和帽子，装备消音手枪，从未上锁的前门进入。打开后房间门时使用专注，先对付站着的守卫——留坐着的守卫最后对付，因为他反应较慢。",
+            "ja": "ステルス攻略：マスクと帽子を装着し、抑圧された銃を装備して、解錠された正面のドアから侵入する。裏の部屋のドアを開ける際はフォーカスを使い、立っている警備員を先に倒す。座っている警備員は反応が遅いので最後にする。",
+            "es": "Para sigilo: ponte máscara y gorra, equipa un arma supresora y entra por la puerta frontal sin llave. Al abrir la puerta de la sala trasera, usa el enfoque y elimina primero a los guardias de pie — deja al que está sentado para el final porque reacciona más lento."
           },
           "video": "vXwjZvM6nLk",
           "t": 119
         },
         {
           "text": {
-            "en": "When taking out guards in the back room, use focus mode and eliminate the standing guards first. Save the seated guard for last since he takes longer to react, allowing you to neutralize everyone without alerting others.",
-            "zh-TW": "在後房間對付守衛時，使用專注模式並先消滅站著的守衛。把坐著的守衛留到最後，因為他反應較慢，這樣你可以在不驚動其他人的情況下消滅所有人。",
-            "zh-CN": "在后房间对付守卫时，使用专注模式并先消灭站着的守卫。把坐着的守卫留到最后，因为他反应较慢，这样你可以在不惊动其他人的情况下消灭所有人。",
-            "ja": "裏の部屋で警備員を倒す際は、フォーカスモードを使い、立っている警備員を先に排除する。座っている警備員は反応が遅いので最後にし、他に通知されずに全員を無力化できる。",
-            "es": "Al eliminar a los guardias en la sala trasera, usa el modo enfoque y elimina primero a los guardias de pie. Deja al guardia sentado para el final ya que tarda más en reaccionar, neutralizándolos sin alertar a otros."
+            "en": "There are two safes to loot: one in the back room area and another in the office within the back room. Open both for cash. You can also loot the bodies of the guards you've taken down.",
+            "zh-TW": "有兩個保險箱可以搜刮：一個在後方房間區域，另一個在後方房間的辦公室裡。兩個都打開取得現金。你也可以搜刮你擊倒的守衛的屍體。",
+            "zh-CN": "有两个保险箱可以搜刮：一个在后方房间区域，另一个在后方房间的办公室里。两个都打开取得现金。你也可以搜刮你击倒的守卫的尸体。",
+            "ja": "金庫は2つある：裏の部屋のエリアにもう1つ、そして裏の部屋のオフィスにもう1つ。両方開けて現金を入手する。倒した警備員の死体からも略奪できる。",
+            "es": "Hay dos cajas fuertes que saquear: una en el área de la sala trasera y otra en la oficina dentro de la sala trasera. Abre ambas para conseguir dinero. También puedes saquear los cuerpos de los guardias que hayas tumbado."
           },
           "video": "vXwjZvM6nLk",
-          "t": 179
-        },
-        {
-          "text": {
-            "en": "Sell the stolen goods to Tyrone, not Dunk. Tyrone pays $3,320 for the full value while Dunk only pays $1,120, so Tyrone gives nearly triple the payout for the same loot.",
-            "zh-TW": "把贓物賣給Tyrone，不要賣給Dunk。Tyrone對全部贓物支付$3,320，而Dunk只付$1,120，所以Tyrone的回報幾乎是Dunk的三倍。",
-            "zh-CN": "把赃物卖给Tyrone，不要卖给Dunk。Tyrone对全部赃物支付$3,320，而Dunk只付$1,120，所以Tyrone的回报几乎是Dunk的三倍。",
-            "ja": "盗んだ品物はDunkではなくTyroneに売ろう。Tyroneは全価値で$3,320を払うが、Dunkは$1,120しか払わない。同じ略奪品に対してTyroneはほぼ3倍の報酬を与える。",
-            "es": "Vende las mercancías robadas a Tyrone, no a Dunk. Tyrone paga $3,320 por el valor completo mientras que Dunk solo paga $1,120, así que Tyrone da casi el triple de recompensa por el mismo botín."
-          },
-          "video": "vXwjZvM6nLk",
-          "t": 278
+          "t": 217
         }
       ]
     },
@@ -14616,11 +14583,11 @@
       "notes": [
         {
           "text": {
-            "en": "Infiltrate via the exterior ladder to the rooftop skylight or hop the broken rear fence at the supply yard. Silently neutralize patrolling bikers inside while staying out of sight of remaining guards.",
-            "zh-TW": "透過外部梯子攀爬至屋頂天窗潛入，或跳過 Supply Yard 後方破損的圍欄。無聲消滅內部巡邏的騎士，同時避開其餘守衛的視線。",
-            "zh-CN": "通过外部梯子攀爬至屋顶天窗潜入，或跳过 Supply Yard 后方破损的围栏。无声消灭内部巡逻的骑士，同时避开其余守卫的视线。",
-            "ja": "外装はしごから屋上の天窓に侵入するか、裏庭の壊れたフェンスを越えて潜入。内部を巡回するバイカーを无声で排除し、残りのガードの視界を避けること。",
-            "es": "Infiltra por la escalera exterior hasta la trampilla del techo o salta la valla rota trasera del patio. Neutraliza en silencio a los moteros que patrullan sin ser visto por los demás guardias."
+            "en": "Infiltrate via the exterior ladder to the rooftop skylight or hop the broken rear fence near the railway tracks in western Ambrosia. Silently neutralize patrolling bikers inside while staying out of sight of remaining guards.",
+            "zh-TW": "透過外部梯子攀爬至屋頂天窗，或跳過西部安布羅西亞鐵軌附近後方的破損圍籬潛入。無聲消滅內部巡邏的騎士，同時避免被其餘守衛發現。",
+            "zh-CN": "通过外部梯子攀爬至屋顶天窗，或跳过西部安布罗西亚铁轨附近后方的破损围栏潜入。无声消灭内部巡逻的骑士，同时避免被其余守卫发现。",
+            "ja": "西部アンブロシアの鉄道跡付近にある外側のはしごから屋上の天窓に侵入するか、裏の壊れたフェンスを越えて潜入。内部を巡回するバイカーを音もなく排除し、残りのガードに気づかれないようにする。",
+            "es": "Infiltra por la escalera exterior hasta el trampabán del techo o salta la valla rota trasera junto a las vías del tren en el oeste de Ambrosia. Neutraliza sigilosamente a los moteros y evita ser visto por los demás guardias."
           },
           "video": "Oc_8WX4R3uo",
           "t": 0
@@ -14628,10 +14595,10 @@
         {
           "text": {
             "en": "After looting the safe and shotgun, head to the cocaine den directly beneath the upper office to collect narcotics supplies. A Western Nightblade motorcycle for Moses is also on-site—grab it before escaping the compound.",
-            "zh-TW": "搜刮保險箱和霰彈槍後，前往上層辦公室正下方的古柯鹼巢穴收集毒品物資。現場還有一輛 Western Nightblade 摩托車可供 Moses 使用——撤離前別忘了騎走。",
-            "zh-CN": "搜刮保险箱和霰弹枪后，前往上层办公室正下方的可卡因巢穴收集毒品物资。现场还有一辆 Western Nightblade 摩托车可供 Moses 使用——撤离前别忘了骑走。",
-            "ja": "金庫とショットガンの略奪後、2階オフィスの直下にあるコカインの巣に移動して麻薬物資を回収。その場にMoses用のWestern Nightbladeバイクもあるので、脱出前に受け取ること。",
-            "es": "Tras saquear la caja fuerte y la escopeta, dirígete al almacén de cocaína bajo la oficina superior para recoger narcóticos. También hay una moto Western Nightblade para Moses en el lugar—recógela antes de escapar."
+            "zh-TW": "搜刮保險箱和霰彈槍後，前往上層辦公室正下方的古柯鹼巢穴收集毒品物資。現場還有 Moses 的 Western Nightblade 摩托車——撤離前別忘了騎走它。",
+            "zh-CN": "搜刮保险箱和霰弹枪后，前往上层办公室正下方的可卡因巢穴收集毒品物资。现场还有 Moses 的 Western Nightblade 摩托车——撤离前别忘了骑走它。",
+            "ja": "金庫とショットガン回収後、上層オフィスの直下にあるコカインの巣に移動して麻薬物資を回収。現場には Moses 用の Western Nightblade バイクもある—脱出前に受け取ろう。",
+            "es": "Tras saquear la caja fuerte y la escopeta, dirígete al almacén de cocaína bajo la oficina superior para recoger narcóticos. También hay una moto Western Nightblade para Moses—recógela antes de escapar."
           },
           "video": "77f0vD331Ew",
           "t": 190
@@ -15073,25 +15040,47 @@
       "notes": [
         {
           "text": {
-            "en": "For a stealth approach, jump the northwest wall where there's an opening. Use a silenced assault rifle and silenced pistol with full focus. Wait for one of the five guards to leave, then take out the remaining four silently.",
-            "zh-TW": "若要潛入，可從西北方的圍牆缺口跳入。使用裝有消音器的突擊步槍和手槍，並開啟專注模式。等待五名守衛中有一人離開後，再無聲地解決剩下四人。",
-            "zh-CN": "若要潜入，可从西北方的围墙缺口跳入。使用装有消音器的突击步枪和手枪，并开启专注模式。等待五名守卫中有一人离开后，再无声地解决剩下四人。",
-            "ja": "ステルス侵入には北西の壁の隙間からジャンプ。サイレンサー付きアサルトライフルと拳銃を使い、フォーカスモードを有効に。守卫が5人から4人になるのを待ち、静かに排除する。",
-            "es": "Para entrar sigilosamente, salta el muro noroeste por donde hay una abertura. Usa un rifle de asalto y una pistola silenciados con enfoque total. Espera a que uno de los cinco guardias se aleje y elimina a los cuatro restantes."
+            "en": "The safe code for M7 Nova Auto Junkyard is 7777, written on top of the safe itself — look for it on the wall just above the lock before entering the PIN.",
+            "zh-TW": "M7 諾瓦廢車場的安全箱密碼是 7777，就寫在安全箱頂部——輸入 PIN 碼前，先在鎖上方的牆壁上找到它。",
+            "zh-CN": "M7 诺瓦废车场的安全箱密码是 7777，就写在安全箱顶部——输入 PIN 码前，先在锁上方的墙壁上找到它。",
+            "ja": "M7ノヴァ廃車場の金庫の暗証番号は7777で、金庫の真上に書かれています。PINを入力する前に、錠の上の壁を確認してください。",
+            "es": "El código de la caja fuerte de M7 Nova Auto Junkyard es 7777, escrito justo encima de la caja: búscalo en la pared sobre la cerradura antes de introducir el PIN."
+          },
+          "video": "dnl22w1-Tgc",
+          "t": 71
+        },
+        {
+          "text": {
+            "en": "For a stealth entry, jump the northwest (western) wall where there's an opening — you won't be spotted. Bring a silenced assault rifle and silenced pistol with full focus buffed to take out guards silently.",
+            "zh-TW": "潛入時，跳過西北（西側）牆壁的缺口——不會被發現。攜帶裝有消音器的突擊步槍和手槍，並疊滿專注增益，無聲擊倒守衛。",
+            "zh-CN": "潜入时，跳过西北（西侧）墙壁的缺口——不会被发现。携带装有消音器的突击步枪和手枪，并叠满专注增益，无声击倒守卫。",
+            "ja": "ステルス侵入には北西（西側）の壁の隙間をジャンプ——発見されません。サイレンサー付きアサルトライフルと拳銃、フルフォーカスで静かに警備員を排除しましょう。",
+            "es": "Para entrar sigilosamente, salta el muro noroeste (oeste) donde hay una abertura: no te verán. Lleva un rifle de asalto y una pistola silenciados con enfoque completo para eliminar guardias sin ser detectado."
           },
           "video": "4Ws8uiySCYY",
           "t": 68
         },
         {
           "text": {
-            "en": "Inside the building, grab the drug-deal stash bag worth about $7,000 and collect the crystal stash worth around $3,000. The safe code 7777 is also written on a nearby license plate.",
-            "zh-TW": "進入建築物後，取得價值約 $7,000 的毒品交易現金袋，以及價值約 $3,000 的結晶藏匿物。保險箱密碼 7777 也寫在附近的車牌上。",
-            "zh-CN": "进入建筑物后，取得价值约 $7,000 的毒品交易现金袋，以及价值约 $3,000 的结晶藏匿物。保险箱密码 7777 也写在附近的车牌上。",
-            "ja": "建物内では、約$7,000の麻薬取引のスタッシュバッグと約$3,000の結晶スタッシュを回収。金庫の暗証番号7777は近くのナンバープレートにも書かれている。",
-            "es": "Dentro del edificio, coge la bolsa de la droga que vale unos $7,000 y el cristal que vale unos $3,000. El código 7777 también está escrito en una matrícula cercana."
+            "en": "Inside the building, grab the drug-deal stash bag worth about $7,000 and collect the crystal stash worth around $3,000. The Bravado Gauntlet Hellfire is in the back — open the gate before stealing it.",
+            "zh-TW": "建築物內，拿走價值約 $7,000 的毒品交易藏錢袋，以及價值約 $3,000 的晶體藏匿物。Bravado Gauntlet Hellfire 在後方——偷車前先打開大門。",
+            "zh-CN": "建筑物内，拿走价值约 $7,000 的毒品交易藏钱袋，以及价值约 $3,000 的晶体藏匿物。Bravado Gauntlet Hellfire 在后方——偷车前先打开大门。",
+            "ja": "建物内では約$7,000の麻薬取引の隠し金袋と約$3,000のクリスタルを回収。Bravado Gauntlet Hellfireは奥にあります。盗む前にゲートを開けてください。",
+            "es": "Dentro del edificio, coge la bolsa de la droga (~$7,000) y el cristal (~$3,000). El Bravado Gauntlet Hellfire está atrás: abre la puerta antes de robarlo."
           },
           "video": "4Ws8uiySCYY",
           "t": 261
+        },
+        {
+          "text": {
+            "en": "To escape, shoot the button to open the garage door, then grab the key valuable car (Albany Teniete Manana) to drive out. The final key valuable — the gold Marabunta Grande KZ-59 — is near the group of gang members outside.",
+            "zh-TW": "逃脫時，射擊按鈕打開車庫門，然後拿走關鍵車輛（Albany Teniete Manana）駕車離開。最後一件關鍵物品——金色 Marabunta Grande KZ-59——在室外幫派成員附近。",
+            "zh-CN": "逃脱时，射击按钮打开车库门，然后拿走关键车辆（Albany Teniete Manana）驾车离开。最后一件关键物品——金色 Marabunta Grande KZ-59——在室外帮派成员附近。",
+            "ja": "脱出には、ボタンを撃ってガレージのドアを開け、重要な車（Albany Teniete Manana）を入手して退出。最後の重要品——ゴールドのMarabunta Grande KZ-59——は屋外のギャングの仲間の近くにあります。",
+            "es": "Para escapar, dispara al botón para abrir la puerta del garaje y coge el coche clave (Albany Teniete Manana). La última valiosa — la KZ-59 dorada Marabunta Grande — está junto a los gángsters afuera."
+          },
+          "video": "ZtHomxhpB4U",
+          "t": 206
         }
       ]
     },
@@ -15148,36 +15137,36 @@
       "notes": [
         {
           "text": {
-            "en": "Upon arriving, look for the hotel room door that is already open — head straight into that room first. Inside you will find the safe, cash, and a flare gun. You can choose to go in stealth or take out all enemies before.",
-            "zh-TW": "抵達後，尋找已經敞開的飯店房門——直接進入該房間。裡面有保險箱、現金和信號槍。你可以選擇潛入或在進入前消滅所有敵人。",
-            "zh-CN": "抵达后，寻找已经敞开的酒店房门——直接进入该房间。里面有保险箱、现金和信号枪。你可以选择潜入或在进入前消灭所有敌人。",
-            "ja": "到着後、すでに開いているホテルの部屋のドアを探して中に入る。中に金庫、現金、信号銃がある。侵入前に stealth で入るか、敵を全員倒すか選べる。",
-            "es": "Al llegar, busca la puerta de la habitación del hotel que ya está abierta: entra directo en ella. Dentro hay una caja fuerte, dinero y una pistola de bengalas. Puedes entrar sigilosamente o eliminar a todos los enemigos."
+            "en": "Upon arrival, look for the hotel room door that is already open on the main building and head straight into it. Inside you will find the safe, cash, and a flare gun. This is the first room to clear.",
+            "zh-TW": "抵達後，尋找主建築上已敞開的飯店房門並直接進入。房內有保險箱、現金和信號槍。這是第一個需要清理的房間。",
+            "zh-CN": "抵达后，寻找主建筑上已敞开的饭店房门并直接进入。房内有保险箱、现金和信号枪。这是第一个需要清理的房间。",
+            "ja": "到着後、建物正面に開いたホテルの部屋のドアを見つけ、そのまま中に入る。中には金庫、現金、信号銃がある。最初にクリアすべき部屋だ。",
+            "es": "Al llegar, busca la puerta de la habitación del hotel que ya está abierta en el edificio principal y entra directamente. Dentro encontrarás la caja fuerte, dinero y una pistola de bengalas."
           },
           "video": "ouhOBUIwXMU",
           "t": 29
         },
         {
           "text": {
-            "en": "To fully clear the base for 100% completion, you must loot both the sniper rifle and open the safe. The sniper is in a second hotel room — keep going past the first room to find it.",
-            "zh-TW": "要完全清除該據點以達成100%完成度，你必須拾取狙擊步槍並打開保險箱。狙擊步槍在第二間飯店房間——越過第一間房間繼續找。",
-            "zh-CN": "要完全清除该据点以达成100%完成度，你必须拾取狙击步枪并打开保险箱。狙击步枪在第二间酒店房间——越过第一间房间继续找。",
-            "ja": "ベースを100%クリアするには、スナイパーライフルの回収と金庫を開ける必要がある。スナイパーは2つ目のホテルの部屋にある。1つ目の部屋を越えて先に進もう。",
-            "es": "Para completar la base al 100%, debes recoger el rifle de francotirador y abrir la caja fuerte. El rifle está en una segunda habitación del hotel: sigue más allá de la primera habitación para encontrarlo."
+            "en": "To 100% clear the base you must loot both the safe and the sniper rifle. The unique weapon (Kingfishers Laird 350 Sniper) is in the adjacent hotel room next to the first one. Grabbing both items clears the operation.",
+            "zh-TW": "要100%清理據點，必須搜刮保險箱和狙擊步槍。獨特武器（Kingfishers Laird 350狙擊槍）位於第一個房間旁邊的飯店房間內。拾取兩者即可清除該行動。",
+            "zh-CN": "要100%清理据点，必须搜刮保险箱和狙击步枪。独特武器（Kingfishers Laird 350狙击枪）位于第一个房间旁边的饭店房间内。拾取两者即可清除该行动。",
+            "ja": "ベースを100%クリアするには、金庫とスナイパーライフルの両方を略奪する必要がある。固有武器（Kingfishers Laird 350スナイパー）は最初の部屋の隣のホテル部屋にある。両方を回収するとオペレーションがクリアされる。",
+            "es": "Para limpiar la base al 100% debes saquear tanto la caja fuerte como el rifle de francotirador. El arma única (Kingfishers Laird 350 Sniper) está en la habitación de hotel adyacente a la primera."
           },
           "video": "ouhOBUIwXMU",
           "t": 52
         },
         {
           "text": {
-            "en": "This location rewards a unique weapon — a sniper rifle — that can be obtained very early in the game. Every gang operation base has a special weapon; at Manatee Motel it is the sniper.",
-            "zh-TW": "此據點獎勵一把獨特武器——狙擊步槍——可在遊戲極早期獲得。每個幫派據點都有一把特殊武器；在Manatee Motel是狙擊步槍。",
-            "zh-CN": "此据点奖励一把独特武器——狙击步枪——可在游戏极早期获得。每个帮派据点都有一把特殊武器；在Manatee Motel是狙击步枪。",
-            "ja": "この場所はユニーク武器であるスナイパーライフルが手に入る。ゲーム序盤で非常に早く入手可能。すべてのギャングベースに特殊武器があり、マナティーモテルではスナイパーだ。",
-            "es": "Esta ubicación recompensa con un arma única: un rifle de francotirador, que se puede obtener muy temprano en el juego. Cada base de banda tiene un arma especial; en el Manatee Motel es el rifle de francotirador."
+            "en": "The safe at Manatee Motel can be forced open directly—no combination code is needed. Walk up to it and pry it open to pocket the cash stack and secure your first Key Valuable.",
+            "zh-TW": "海牛汽車旅館的保險箱可以直接撬開，無需輸入組合密碼。走到保險箱前直接撬開即可拿到現金堆並獲得第一個關鍵物品。",
+            "zh-CN": "海牛汽车旅馆的保险箱可以直接撬开，无需输入组合密码。走到保险箱前直接撬开即可拿到现金堆并获得第一个关键物品。",
+            "ja": "マナティーモテルの金庫は暗証番号なしで直接こじ開けられる。金庫に近づいてこじ開ければ、現金の束と最初のキーバリューアブルを入手できる。",
+            "es": "La caja fuerte del Manatee Motel se puede abrir a la fuerza directamente, sin necesidad de código de combinación. Acércate y abrála para obtener el montón de dinero y tu primer objeto valioso."
           },
-          "video": "ouhOBUIwXMU",
-          "t": 9
+          "video": "fBDArhzq4Us",
+          "t": 3
         }
       ]
     },
@@ -15455,22 +15444,22 @@
       "notes": [
         {
           "text": {
-            "en": "Grab a tow truck (preferably the pickup), take free sticky bombs from Yasmani, blow the ATM open with one, then ride to where it lands instead of dragging it across the road — dragging scatters cash and yields far less.",
-            "zh-TW": "取得一輛拖車（最好選皮卡），從 Yasmani 處拿免費黏彈，用黏彈炸開 ATM，然後前往 ATM 掉落位置拾取現金，而非拖行——拖行會使現金散落，收益大幅減少。",
-            "zh-CN": "找一辆拖车（最好选皮卡），从 Yasmani 处拿免费黏弹，用黏弹炸开 ATM，然后前往 ATM 掉落位置拾取现金，而非拖行——拖行会使现金散落，收益大幅减少。",
-            "ja": "tow truck（トラック、できればピックアップ）を入手し、Yasmaniから無料のステッキーボムを受け取る。ATMをボムで吹き飛ばし、引きずらずに落下地点へ向かって現金を拾う。引きずると現金が散らばり収益が大幅に減る。",
-            "es": "Coge un camón de grúa (preferiblemente la pickup), toma bombs adhesivas gratis de Yasmani, voltea el cajero con una y ve al lugar donde cae en vez de arrastrarlo: arrastrarlo dispersa el efectivo y da mucha menos recomp."
+            "en": "Stop as soon as the ATM is out of the wall, preferably out of sight. Get out, throw a quick sticky bomb on it, and the cash stays in one pile instead of scattering across the road.",
+            "zh-TW": "ATM一離開牆壁就立刻停車，最好停在看不見的地方。下車後丟一顆黏彈，現金就會集中在同一堆，不會散落整條路。",
+            "zh-CN": "ATM一离开墙壁就立刻停车，最好停在看不见的地方。下车后扔一颗黏弹，现金就会集中在同一堆，不会散落整条路。",
+            "ja": "ATMが壁から離れたらすぐに停車し、視界に入らない場所に止める。降りて粘弾を投げれば、現金が道路に散らばらず一つの山に残る。",
+            "es": "Detente en cuanto el cajero salga de la pared, preferiblemente fuera de vista. Baja, lanza un bombazo adhesivo y el dinero queda en un solo montón en vez de esparcirse."
           },
           "video": "kAcDI1DgP7M",
-          "t": 683
+          "t": 300
         },
         {
           "text": {
-            "en": "Pulling out an ATM is a crime the instant anyone sees it — you'll get two stars immediately. The longer you drag the ATM, the more police find you, so blow it open close to the wall and escape quickly.",
-            "zh-TW": "一旦有人目擊，拔出 ATM 即構成犯罪——你會立刻獲得兩顆星。拖行的時間越長，越多警察找到你，因此應在靠近牆壁處炸開 ATM 並迅速逃離。",
-            "zh-CN": "一旦有人目击，拔出 ATM 即构成犯罪——你会立刻获得两颗星。拖行的时间越长，越多警察找到你，因此应在靠近墙壁处炸开 ATM 并迅速逃离。",
-            "ja": "誰かに目撃された瞬間にATMを引き抜くと犯罪になり、即2つ星が付く。引きずる時間が長いほど警察に発見されるため、壁際のすぐそばで吹き飛ばし素早く逃げよう。",
-            "es": "Sacar un cajero es un crimen en cuanto alguien lo ve: recibirás dos estrellas al instante. Cuanto más lo arrastres, más policía te encuentra, así que voltéalo cerca de la pared y escapa rápido."
+            "en": "Pulling out an ATM is a crime as soon as someone sees it — you instantly get two stars. The longer you drag the ATM, the more cops find you, so blow it open close to the wall.",
+            "zh-TW": "只要有人看見你拖ATM就會立刻觸發犯罪，馬上得到兩顆星。拖得越久，警察找到你的越多，所以要在靠近牆壁的地方就把ATM炸開。",
+            "zh-CN": "只要有人看见你拖ATM就会立刻触发犯罪，马上得到两颗星。拖得越久，警察找到你的越多，所以要在靠近墙壁的地方就把ATM炸开。",
+            "ja": "ATMを引き出すと誰かに目撃された瞬間に犯罪になり、即座に2つ星が付く。引きずる時間が長いほど警官に見つかるので、壁のすぐ近くで爆発させよう。",
+            "es": "Sacar un cajero es delito en cuanto alguien lo ve: recibes dos estrellas al instante. Cuanto más lo arrastres, más policía te encuentra, así que explótalo cerca de la pared."
           },
           "video": "kAcDI1DgP7M",
           "t": 587
@@ -15530,47 +15519,36 @@
       "notes": [
         {
           "text": {
-            "en": "When taking out the guards outside, avoid shooting from the front angle — it triggers the white car alarm behind them and alerts the whole area.",
-            "zh-TW": "擊倒外部守衛時，避免從正面角度射擊——會觸發身後白色車輛的警報，驚動整個區域。",
-            "zh-CN": "击倒外部守卫时，避免从正面角度射击——会触发身后白色车辆的警报，惊动整个区域。",
-            "ja": "外のガードを倒す際、正面から撃つと背後の白い車のアラームが鳴り、エリア全体に警告が行く。",
-            "es": "Al eliminar a los guardias de afuera, evita disparar desde el ángulo frontal: activa la alarma del coche blanco de detrás y alerta a toda el área."
+            "en": "When approaching from the front, avoid shooting near the two guards outside — gunfire from that angle triggers the white car alarm behind them, alerting the entire compound.",
+            "zh-TW": "從正面接近時，避免在外面兩名警衛附近開槍——從那個角度射擊會觸發他們身後白色汽車的警報器，驚動整個據點。",
+            "zh-CN": "从正面接近时，避免在外面两名守卫附近开枪——从那个角度射击会触发他们身后白色汽车的警报器，惊动整个据点。",
+            "ja": "正面から接近する際、外の警備兵2人の近くで撃たないこと——あの角度から撃つと背後の白い車のアラームが鳴り、拠点全体に警告が行く。",
+            "es": "Al acercarte por el frente, evita disparar cerca de los dos guardias de afuera — los disparos desde ese ángulo activan la alarma del coche blanco detrás de ellos, alertando a todo el complejo."
           },
           "video": "XPJsf1KpozM",
           "t": 56
         },
         {
           "text": {
-            "en": "The safe at Sound4Sound Studio does not require a code this time — you can open it without finding a combination. Also grab the sticky bombs inside the container nearby.",
-            "zh-TW": "Sound4Sound Studio 的保險箱這次不需要密碼——無需尋找組合即可打開。同時記得從附近的容器中拿取黏彈。",
-            "zh-CN": "Sound4Sound Studio 的保险箱这次不需要密码——无需寻找组合即可打开。同时记得从附近的容器中拿取黏弹。",
-            "ja": "Sound4Sound Studioの金庫は今回はコード不要——暗証番号なしで開けられる。近くのコンテナからsticky爆弾も拾おう。",
-            "es": "La caja fuerte de Sound4Sound Studio no requiere código esta vez: se abre sin combinación. Recoge también los explosivos adhesivos del contenedor cercano."
+            "en": "The safe in the Sound4Sound Studio storage room does not require a combination code — just use the Break Open prompt. While you're in the room, grab the sticky bombs from the container for use at other bases.",
+            "zh-TW": "Sound4Sound 錄音室儲藏室的保險箱不需要密碼——直接使用「強行開啟」提示即可。在房間裡時，順手從容器中拿取黏彈，供其他據點使用。",
+            "zh-CN": "Sound4Sound 录音室储藏室的保险箱不需要密码——直接使用「强行开启」提示即可。在房间里时，顺手从容器中拿取黏弹，供其他据点使用。",
+            "ja": "Sound4Soundスタジオの倉庫の金庫は暗証番号不要——「強制的に開ける」プロンプトを使用するだけ。部屋にいる間に、コンテナからスタッキーボムも回収しておこう。他の拠点でも役立つ。",
+            "es": "La caja fuerte en la sala de almacenamiento del estudio Sound4Sound no requiere código — solo usa la opción de Forzar Apertura. Mientras estés ahí, recoge los explosivos adhesivos del contenedor para usarlos en otras bases."
           },
           "video": "7yHd6y8e4kc",
           "t": 73
         },
         {
           "text": {
-            "en": "After grabbing the weapon and safe inside the studio, take the Buckingham Bourbon Windsor parked outside. Register it at the nearby paint spray shop across the street so you never lose it.",
-            "zh-TW": "在錄音室拿到武器和保險箱後，開走停在外面的 Buckingham Bourbon Windsor。到對面的烤漆噴漆店登記，確保不會遺失。",
-            "zh-CN": "在录音室拿到武器和保险箱后，开走停在外面的 Buckingham Bourbon Windsor。到对面的喷漆店登记，确保不会遗失。",
-            "ja": "スタジオで武器と金庫を入手後、外に停まっている Buckingham Bourbon Windsor を持っていけ。向かいのペイイントスプレーショップで登録すれば紛失しない。",
-            "es": "Tras conseguir el arma y la caja fuerte en el estudio, llévate el Buckingham Bourbon Windsor de fuera. Regístralo en el taller de pintura enfrente para no perderlo."
+            "en": "To find the operation, head to the northeast section of Vice City into the Stockyard sub-area. The Sound4Sound Studio is located underneath the freeway — look for the hidden base entrance there.",
+            "zh-TW": "要找這個據點，前往 Vice City 東北部進入 Stockyard 子區域。Sound4Sound 錄音室位於高速公路下方——在那裡尋找隱藏據點的入口。",
+            "zh-CN": "要找这个据点，前往 Vice City 东北部进入 Stockyard 子区域。Sound4Sound 录音室位于高速公路下方——在那里寻找隐藏据点的入口。",
+            "ja": "この拠点を見つけるには、Vice City 北東部の Stockyard エリアへ向かう。Sound4Soundスタジオは高速道路の地下にある——そこで隠された拠点入口を探すのだ。",
+            "es": "Para encontrar la operación, dirígete a la sección noreste de Vice City hasta el sub-área de Stockyard. El estudio Sound4Sound está debajo de la autopista — busca la entrada de la base oculta allí."
           },
           "video": "7yHd6y8e4kc",
-          "t": 103
-        },
-        {
-          "text": {
-            "en": "The Buckingham Bourbon Windsor can be sold for $22,000 or more depending on the buyer you take it to, or you can keep it parked outside your hotel as a collectible vehicle.",
-            "zh-TW": "Buckingham Bourbon Windsor 可根據買家不同以 $22,000 或更高的價格出售，也可以選擇停在飯店外作為收藏車輛保留。",
-            "zh-CN": "Buckingham Bourbon Windsor 可根据买家不同以 $22,000 或更高的价格出售，也可以选择停在酒店外作为收藏车辆保留。",
-            "ja": "Buckingham Bourbon Windsorは買い手次第で$22,000以上で売却可能。またはホテルの外に駐車してコレクション用として保管也可。",
-            "es": "El Buckingham Bourbon Windsor se puede vender por $22,000 o más según el comprador, o guardar como vehículo de colección aparcado frente a tu hotel."
-          },
-          "video": "XPJsf1KpozM",
-          "t": 372
+          "t": 121
         }
       ]
     },
@@ -15626,47 +15604,47 @@
       "notes": [
         {
           "text": {
-            "en": "Safe code 6769: found on a notepad inside the middle house's safe. Use this code to open the final safe in the dock house at the east side of the compound.",
-            "zh-TW": "保險箱密碼 6769：在中間房屋保險箱內的筆記本上找到。使用此密碼打開compound東側碼頭房屋中的最後一個保險箱。",
-            "zh-CN": "保险箱密码 6769：在中间房屋保险箱内的笔记本上找到。使用此密码打开园区东侧码头房屋中的最后一个保险箱。",
-            "ja": "金庫コード6769：中央の家の中にある金庫内のメモに記されています。このコードで複合施設の東側にある桟橋の家最後の金庫を開けられます。",
-            "es": "Código de caja fuerte 6769: encontrado en una nota dentro de la caja fuerte de la casa del centro. Usa este código para abrir la última caja fuerte en la casa del muelle."
+            "en": "Read the notepad beside the first safe in the office near the entrance to get the combination 6769; you will need this code to open the locked safe down at the docks.",
+            "zh-TW": "閱讀入口附近辦公室第一個保險箱旁的筆記本，取得組合密碼 6769；你需要這個密碼才能打開碼頭下方的上鎖保險箱。",
+            "zh-CN": "阅读入口附近办公室第一个保险箱旁的笔记本，获取组合密码 6769；你需要这个密码才能打开码头下方的上锁保险箱。",
+            "ja": "入口付近の事務所の金庫の隣のメモを読み、暗証番号6769を入手する。埠頭の施錠された金庫を開くためにこの番号が必要になる。",
+            "es": "Lee el bloc de notas junto a la primera caja fuerte en la oficina cerca de la entrada para obtener la combinación 6769; necesitarás este código para abrir la caja fuerte cerrada en los muelles."
+          },
+          "video": "MsrHQcJkTgM",
+          "t": 97
+        },
+        {
+          "text": {
+            "en": "After collecting all key valuables, escape by vehicle or by taking one of the hover boats at the docks; police only arrive after you have all collectibles, so grab a boat as your getaway.",
+            "zh-TW": "收集完所有關鍵物品後，駕駛車輛或搭乘碼頭的一艘氣墊船逃離；警方只在你拿到所有收集品後才會出現，所以先搶一艘船作為逃生工具。",
+            "zh-CN": "收集完所有关键物品后，驾驶车辆或搭乘码头的一艘气垫船逃离；警方只在你拿到所有收集品后才会出现，所以先抢一艘船作为逃生工具。",
+            "ja": "すべての重要品を回収した後、車両または埠頭のハバーボートで脱出する。警察はすべての収集品を入手した後にのみ到着するため、ボートを確保しておこう。",
+            "es": "Tras recoger todos los objetos clave, escapa en vehículo o tomando uno de los botes hover en los muelles; la policía solo llega después de conseguir todo, así que agarra un bote como getaway."
           },
           "video": "4J45PnYoujY",
-          "t": 68
+          "t": 159
         },
         {
           "text": {
-            "en": "Kingfisher's Oculus Revolver: a unique, powerful weapon found in the trailer/caravan. Make sure to keep at least one weapon slot open so you can pick it up and carry it out.",
-            "zh-TW": "翠鳥左輪手槍：在拖車/房車中找到的一把獨特強力武器。確保至少留一個武器欄位，以便拾取並帶走它。",
-            "zh-CN": "翠鸟左轮手枪：在拖车/房车中找到的一把独特强力武器。确保至少留一个武器栏位，以便拾取并带走它。",
-            "ja": "キングフィッシャーのオキュラスリボルバー：トレーラーに見つかるユニークで強力な武器。武器スロットを最低1つ空けておいて取得しましょう。",
-            "es": "Revólver Oculus del Kingfisher: un arma única y poderosa encontrada en el remolque. Asegúrate de tener al menos un espacio de arma libre para recogerla."
+            "en": "For stealth, enter from the left side perimeter instead of the main front entrance; going through the front triggers enemies to swarm aggressively, making stealth nearly impossible.",
+            "zh-TW": "潛行時，請從左側外圍進入而非正面主要入口；走正面會導致敵人瘋狂湧現，幾乎無法潛行。",
+            "zh-CN": "潜行时，请从左侧外围进入而非正面主要入口；走正面会导致敌人疯狂涌现，几乎无法潜行。",
+            "ja": "ステルスでは正面のメイン入口ではなく左側の外周から侵入する。正面から入ると敵が群がってきて、ステルスはほぼ不可能になる。",
+            "es": "Para sigilo, entra por el perímetro lateral izquierdo en vez de la entrada principal frontal; entrar por el frente hace que los enemigos acudan en enjambres, haciendo el sigilo casi imposible."
           },
-          "video": "4J45PnYoujY",
-          "t": 110
+          "video": "IUICm7gClZw",
+          "t": 18
         },
         {
           "text": {
-            "en": "Escape route: head to the dock side of the compound. The dock house contains the third key valuable safe (code 6769). After looting, escape by vehicle or grab a hover boat at the dock.",
-            "zh-TW": "撤離路線：前往compound的碼頭側。碼頭房屋內含第三個關鍵物品保險箱（密碼6769）。搜刮後，駕駛車輛或搭乘碼頭旁的汽艇撤離。",
-            "zh-CN": "撤离路线：前往园区的码头侧。码头房屋内含第三个关键物品保险箱（密码6769）。搜刮后，驾驶车辆或搭乘码头旁的汽艇撤离。",
-            "ja": "脱出ルート：複合施設の桟橋側へ向かう。桟橋の家には3番目のキーバリュアブル金庫（コード6769）があります。略奪後、車両または桟橋のハバーボートで脱出。",
-            "es": "Ruta de escape: dirígete al lado del muelle del compound. La casa del muelle contiene la tercera caja fuerte (código 6769). Escapa en vehículo o toma un bote hover."
+            "en": "The Kingfisher's Akula revolver is found in an open case on the bed inside the orange-and-white RV near the waterfront; also check near the sink in that RV for a small safe with extra cash.",
+            "zh-TW": "金鰲魚的 Akula 左輪手槍放在靠近水邊的橙白色房車內床上的打開箱中；同時檢查該房車水槽附近的小保險箱，可獲得額外現金。",
+            "zh-CN": "翠鸟的 Akula 左轮手枪放在靠近水边的橙白色房车内的床上的打开箱中；同时检查该房车水槽附近的小保险箱，可获得额外现金。",
+            "ja": "キングフィッシャーのアクラ・リボルバーは、水辺のオレンジと白のRVのベッド上の開いたケースに入っている。そのRVのシンクの近くにも追加キャッシュのある小さな金庫があるので確認しよう。",
+            "es": "El revólver Kingfisher's Akula está en un estuche abierto sobre la cama dentro de la autocaravana naranja y blanca junto al muelle; revisa también cerca del fregadero para una caja fuerte pequeña con efectivo extra."
           },
-          "video": "ID4TLiyNS6o",
-          "t": 182
-        },
-        {
-          "text": {
-            "en": "Security is HIGH with about 10 enemies. Bring a weapon and armor before entering. The base is far from the main city, so no police backup or wanted level is triggered during the fight.",
-            "zh-TW": "安全等級高，約有10名敵人。進入前請攜帶武器和護甲。此基地遠離主城，因此戰鬥期間不會觸發警方增援或通緝等級。",
-            "zh-CN": "安全等级高，约有10名敌人。进入前请携带武器和护甲。此基地远离主城，因此战斗期间不会触发警方增援或通缉等级。",
-            "ja": "セキュリティは高で約10人の敵がいます。侵入前に武器とアーマーを携行してください。基地は都市から遠く、戦闘中に警察の増援やwantedレベルは発生しません。",
-            "es": "Seguridad ALTA con unos 10 enemigos. Lleva arma y armadura antes de entrar. La base está lejos de la ciudad, así que no hay refuerzos policiales ni nivel de búsqueda."
-          },
-          "video": "ID4TLiyNS6o",
-          "t": 54
+          "video": "MsrHQcJkTgM",
+          "t": 122
         }
       ]
     },
@@ -15935,11 +15913,11 @@
       "notes": [
         {
           "text": {
-            "en": "Enter the trap house from the rear/back entrance rather than the front. Bait any guards outside first, then circle around and sneak in through the back to catch the San4San gang off guard.",
-            "zh-TW": "從後門進入陷阱屋，而非前門。先引開外面的守衛，然後繞到後面偷偷進入，讓San4San幫派措手不及。",
-            "zh-CN": "从后门进入陷阱屋，而非前门。先引开外面的守卫，然后绕到后面偷偷进入，让San4San帮派措手不及。",
-            "ja": "表玄関ではなく裏口から侵入する。外の看守を囮に引き出し、裏から忍び込んでSan4San一味を油断させる。",
-            "es": "Entra por la parte trasera en vez del frente. Señala a los guardias de afuera, luego rodea y entra sigilosamente por detrás para tomar al grupo San4San desprevenido."
+            "en": "Enter the trap house from the rear/back entrance rather than the front. Bait any guards outside first, then circle around and sneak in from behind to take out the San4San crew undetected.",
+            "zh-TW": "從後方入口進入陷阱屋，而非正門。先引開外面的守衛，然後繞到後面偷偷潛入，在不被發現的情況下消滅 San4San 幫派成員。",
+            "zh-CN": "从后方入口进入陷阱屋，而非正门。先引开外面的守卫，然后绕到后面偷偷潜入，在不被发现的情况下消灭 San4San 帮派成员。",
+            "ja": "正門ではなく裏口から陷阱ハウスに侵入する。外のガードを囮に引きつけ、その後裏に回りこっそり侵入し、San4San の一味を発見されずに排除する。",
+            "es": "Entra a la trapería por la entrada trasera en vez de la frontal. Señala a los guardias de afuera, luego rodea y cuela sin ser visto para eliminar a la banda San4San."
           },
           "video": "UNaz-tzP_uw",
           "t": 64
@@ -15947,32 +15925,21 @@
         {
           "text": {
             "en": "Head into the house and go straight into the bedroom to find the first key valuable: a unique suppressed SMG (Wortham Chromium W-10). This weapon helps with future stealth missions.",
-            "zh-TW": "進入房屋後直接前往臥室，找到第一個關鍵物品：一把獨特的消音衝鋒槍（Wortham Chromium W-10）。這把武器對未來的潛行任務非常有幫助。",
-            "zh-CN": "进入房屋后直接前往卧室，找到第一个关键物品：一把独特的消音冲锋枪（Wortham Chromium W-10）。这把武器对未来的潜行任务非常有帮助。",
-            "ja": "家に入り、そのまま寝室へ向かい、最初の重要アイテムである独特の抑制器付きSMG（Wortham Chromium W-10）を見つけてください。この武器は今後のステルスミッションに役立ちます。",
-            "es": "Entra en la casa y ve directo al dormitorio para encontrar el primer valioso clave: un SMG supresor único (Wortham Chromium W-10). Esta arma ayuda en futuras misiones sigilosas."
+            "zh-TW": "進入屋內後直接前往臥室，找到第一個關鍵物品：一把獨特的消音衝鋒槍（Wortham Chromium W-10）。這把武器對未來的潛行任務非常有幫助。",
+            "zh-CN": "进入屋内后直接前往卧室，找到第一个关键物品：一把独特的消音冲锋枪（Wortham Chromium W-10）。这把武器对未来的潜行任务非常有帮助。",
+            "ja": "家に入り、そのまま寝室へ向かい、最初の重要アイテムである独特の抑音SMG（Wortham Chromium W-10）を見つけてください。この武器は今後のステルスミッションに役立ちます。",
+            "es": "Entra en la casa y ve directo al dormitorio para encontrar el primer valioso clave: un SMG supresor único (Wortham Chromium W-10). Este arma ayuda en futuras misiones sigilosas."
           },
           "video": "OzRotGcoU40",
           "t": 51
         },
         {
           "text": {
-            "en": "Before leaving, collect the second key valuable: a unique yellow Pegassi Charred Toros parked out front. Take the yellow one specifically — it is a special unique version you can register to your garage.",
-            "zh-TW": "離開前收集第二個關鍵物品：停在前面的一輛獨特黃色Pegassi Charred Toros。務必拿黃色那輛——它是特殊的獨特版本，可以登記到你的車庫。",
-            "zh-CN": "离开前收集第二个关键物品：停在前面的独特黄色Pegassi Charred Toros。务必拿黄色那辆——它是特殊的独特版本，可以登记到你的车库。",
-            "ja": "出発前に2つ目の重要アイテムを回収：前に駐車された独特の黄色いPegassi Charred Toros。必ず黄色い方を選びましょう。ガレージに登録できる特別なバージョンです。",
-            "es": "Antes de irte, recoge el segundo valioso clave: un Pegassi Charred Toros amarillo único aparcado delante. Toma específicamente el amarillo — es una versión especial única que puedes registrar en tu garaje."
-          },
-          "video": "OzRotGcoU40",
-          "t": 56
-        },
-        {
-          "text": {
-            "en": "Approach undetected and clear the building stealthily until the last second. After collecting all valuables (cash, narcotics, SMG, and the Charred Toros), make a clean getaway in the unique vehicle.",
-            "zh-TW": "無聲接近並潛行清理建築物直到最後一刻。收集所有貴重物品（現金、毒品、SMG和Charred Toros）後，駕駛獨特車輛乾淨利落地撤離。",
-            "zh-CN": "无声接近并潜行清理建筑物直到最后一刻。收集所有贵重物品（现金、毒品、SMG和Charred Toros）后，驾驶独特车辆干净利落地撤离。",
-            "ja": "最後の瞬間まで stealth で建物を攻略する。すべての貴重品（現金、麻薬、SMG、Charred Toros）を回収後、独特の車両でスムーズに脱出する。",
-            "es": "Acércate sin ser detectado y limpia el edificio sigilosamente hasta el último segundo. Tras recoger todos los valiosos (efectivo, narcóticos, SMG y el Charred Toros), escapa limpiamente en el vehículo único."
+            "en": "Approach undetected and clear the building stealthily until the last second. After collecting cash, narcotics, the SMG and the vehicle, make a clean getaway — the operation rewards a stealth-first playstyle.",
+            "zh-TW": "在不被發現的情況下接近，直到最後一秒都以潛行方式清理建築。收集現金、毒品、SMG 和車輛後，乾淨利落地撤離——這個行動獎勵潛行為主的玩法風格。",
+            "zh-CN": "在不被发现的情况下接近，直到最后一秒都以潜行方式清理建筑。收集现金、毒品、SMG 和车辆后，干净利落地撤离——这个行动奖励潜行为主的玩法风格。",
+            "ja": "最後の瞬間までステルスで建物を攻略する。現金、麻薬、SMG、車両を回収後、スムーズに脱出する——このオペレーションはステルス重視のプレイスタイルに報酬を出す。",
+            "es": "Acércate sin ser detectado y limpia el edificio en sigilo hasta el último segundo. Tras recoger dinero, narcóticos, el SMG y el vehículo, escapa limpiamente — la operación premia el sigilo."
           },
           "video": "UNaz-tzP_uw",
           "t": 13
@@ -16119,47 +16086,47 @@
       "notes": [
         {
           "text": {
-            "en": "The hidden safe in the back of the first-floor room does not require a code—just open it freely for a payout.",
-            "zh-TW": "一樓房間後方的隱藏保險箱不需要密碼，直接打開即可獲得豐厚回報。",
-            "zh-CN": "一楼房间后方的隐藏保险箱不需要密码，直接打开即可获得丰厚回报。",
-            "ja": "1階の部屋の奥にある隠し金庫は暗証番号不要で、そのまま開ければ大金が手に入る。",
-            "es": "La caja fuerte oculta al fondo de la habitación en la planta baja no requiere código; ábrela directamente para obtener una buena recompensa."
+            "en": "All rewards are on the first floor of the Parlor Apartments tower. You can clear the operation stealthily or go in loud — both approaches work.",
+            "zh-TW": "Parlor Apartments 大樓的所有獎勵物品都在一樓。你可以潛行清除，也可以正面強攻——兩種方式都可行。",
+            "zh-CN": "Parlor Apartments 大楼的所有奖励物品都在一楼。你可以潜行清除，也可以正面强攻——两种方式都可行。",
+            "ja": "Parlor Apartments の報酬はすべて1階にある。ステルスで攻略しても、正面から突入してもクリア可能。",
+            "es": "Todas las recompensas están en la primera planta del edificio Parlor Apartments. Puedes despejar la operación sigilosamente o entrar a la fuerza; ambos funcionan."
+          },
+          "video": "lFbenYiHC8k",
+          "t": 23
+        },
+        {
+          "text": {
+            "en": "In the back of the first-floor room you'll find a hidden safe that does not require a code — just open it for a payout. Also grab the unique weapon at the front of the room.",
+            "zh-TW": "在一樓房間的後方會找到一個不需要密碼的隱藏保險箱——直接打開即可獲得收益。同時別忘了拿取房間前方的獨特武器。",
+            "zh-CN": "在一楼房间的后方会找到一个不需要密码的隐藏保险箱——直接打开即可获得收益。同时别忘了拿取房间前方的独特武器。",
+            "ja": "1階の部屋の奥にコード不要の隠し金庫がある。そのまま開けて報酬を入手。部屋の前方にあるユニーク武器も忘れずに取得しよう。",
+            "es": "Al fondo de la habitación de la primera planta hay una caja fuerte oculta que no requiere código: ábrela para obtener la recompensa. Recoge también el arma única al frente."
           },
           "video": "lFbenYiHC8k",
           "t": 48
         },
         {
           "text": {
-            "en": "Approach the Parlor Apartments complex from the back to begin your stealth run, using the roof to snipe a hidden NPC before taking out ground-floor guards.",
-            "zh-TW": "從後方接近公寓大樓開始潛行任務，先利用屋頂狙擊隱藏的NPC，再消滅一樓的守衛。",
-            "zh-CN": "从后方接近公寓大楼开始潜行任务，先利用屋顶狙击隐藏的NPC，再消灭一楼的守卫。",
-            "ja": "裏からアパートに接近してステルス開始。屋根から隠れたNPCをスナイプし、1階の警備員を排除する。",
-            "es": "Acércate al complejo por la parte trasera para iniciar el sigilo: usa el techo para eliminar a un NPC oculto antes de acabar con los guardias en la planta baja."
+            "en": "For a 100% stealth clear, approach the complex from the back. Use the roof to snipe a hidden NPC first, then take out two guards on the ground floor before infiltrating.",
+            "zh-TW": "要100%潛行通關，請從後方接近建築群。先利用屋頂狙擊隱藏的NPC，然後在潛入前消滅地面層的兩名守衛。",
+            "zh-CN": "要100%潜行通关，请从后方接近建筑群。先利用屋顶狙击隐藏的NPC，然后在潜入前消灭地面层的两名守卫。",
+            "ja": "100%ステルス攻略には裏口から接近しよう。まず屋上から隠れたNPCをスナイプし、その後に1階の警備兵2人を排除してから潜入する。",
+            "es": "Para un sigilo 100%, acércate al complejo por la parte trasera. Usa el techo para eliminar primero a un NPC oculto y luego neutraliza a dos guardias en la planta baja antes de infiltrarte."
           },
           "video": "kvUeiMuEgKQ",
           "t": 51
         },
         {
           "text": {
-            "en": "Switch to a silenced SMG or assault rifle before breaching the building—shots don't need to be precise and enemies will be incapacitated, preserving stealth.",
-            "zh-TW": "突破大樓前切換為裝消音器的衝鋒槍或突擊步槍，射擊不需要精準，敵人會直接失去行動能力，保持潛行。",
-            "zh-CN": "突破大楼前切换为装消音器的冲锋枪或突击步枪，射击不需要精准，敌人会直接失去行动能力，保持潜行。",
-            "ja": "建物に侵入する前に消音器付きSMGやアサルトライフルに切り替えろ。精密な射撃は不要で、敵は即無効化されステルスが維持される。",
-            "es": "Cambia a un SMG o rifle de asalto con silenciador antes de entrar al edificio: los disparos no necesitan precisión y los enemigos quedan incapacitados, manteniendo el sigilo."
+            "en": "Switch to a silenced assault rifle or SMG for the close-quarters phase inside. When grabbing illegal goods or opening the safe, enemies may ambush you — keep enough Focus Mode ready to handle them.",
+            "zh-TW": "室內近戰階段請切換為裝有消音器的突擊步槍或衝鋒槍。拿取違禁品或打開保險箱時，敵人可能會突襲你——請預留足夠的專注模式來應對。",
+            "zh-CN": "室内近战阶段请切换为装有消音器的突击步枪或冲锋枪。拿取违禁品或打开保险箱时，敌人可能会突袭你——请预留足够的专注模式来应对。",
+            "ja": "屋内の近接フェーズでは消音アサルトライフルやSMGに切り替えよう。違法物資の取得や金庫を開ける際、敵の奇襲がある——対処できるようフォーカスモードを十分に温存しておけ。",
+            "es": "Cámbiate a un rifle de asalto o SMG con silenciador para la fase cercana. Al recoger mercancía ilegal o abrir la caja fuerte, los enemigos pueden emboscarte: mantén suficiente Modo Concentración preparado."
           },
           "video": "kvUeiMuEgKQ",
           "t": 262
-        },
-        {
-          "text": {
-            "en": "Loot the left side of the building for drugs, a cash counter, and a safe with a big payout—then fence the loot via Jason while waiting for other robberies to reset.",
-            "zh-TW": "搜刮大樓左側的毒品、現金計數器和大額保險箱，然後讓Jason銷贓，同時等待其他搶劫任務冷卻重置。",
-            "zh-CN": "搜刮大楼左侧的毒品、现金计数器和大额保险箱，然后让Jason销赃，同时等待其他抢劫任务冷却重置。",
-            "ja": "建物の左側にある麻薬、現金カウンター、大金庫を略奪し、Jasonに売却while他の強盗任務のリセットを待つ。",
-            "es": "Saquea el lado izquierdo del edificio: drogas, un contador de efectivo y una caja fuerte con gran recompensa. Luego encárgale a Jason vender el botín mientras esperas el reinicio de otros robos."
-          },
-          "video": "kvUeiMuEgKQ",
-          "t": 427
         }
       ]
     },
@@ -16397,44 +16364,22 @@
       "notes": [
         {
           "text": {
-            "en": "Entry route: hit the jump onto the railroad tracks near the facility and drop down into the base from above to get inside quickly.",
-            "zh-TW": "進入路線：在設施附近跳上火車軌道，然後從上方降落到基地內，這樣可以快速進入。",
-            "zh-CN": "进入路线：在设施附近跳上铁路轨道，然后从上方降落到基地内，这样可以快速进入。",
-            "ja": "侵入ルート：施設付近の線路にジャンプし、上から基地内へ降りて素早く侵入する。",
-            "es": "Ruta de entrada: salta sobre las vías del tren cerca de la instalación y deja caer desde arriba para entrar rápido en la base."
-          },
-          "video": "IgaodRUmTxs",
-          "t": 17
-        },
-        {
-          "text": {
-            "en": "Stay stealth by knocking out enemies with melee (square button) instead of killing them; equip a weapon first to deal more damage per hit.",
-            "zh-TW": "保持潛行：用近戰攻擊（方形按鈕）擊暈敵人而非殺死他們；先裝備武器可以增加每次攻擊的傷害。",
-            "zh-CN": "保持潜行：用近战攻击（方形按钮）击晕敌人而非杀死他们；先装备武器可以增加每次攻击的伤害。",
-            "ja": "近接攻撃（四角ボタン）で敵を気絶させて stealth を維持。先に武器を装備するとダメージが上がる。",
-            "es": "Mantente sigiloso noqueando enemigos con ataque cuerpo a cuerpo (botón cuadrado); equipa un arma antes para infligir más daño por golpe."
-          },
-          "video": "IgaodRUmTxs",
-          "t": 25
-        },
-        {
-          "text": {
-            "en": "Loot the first warehouse you see — it contains three key valuables (marked by three question marks on the map). Each yellow objective area also drops a unique gold weapon saved to your weapon locker.",
-            "zh-TW": "搜刮你看到的第一個倉庫——裡面有三個關鍵物品（地圖上以三個問號標示）。每個黃色目標區域也會掉落一把獨特的金色武器，會保存到武器儲藏室。",
-            "zh-CN": "搜刮你看到的第一个仓库——里面有三个关键物品（地图上以三个问号标示）。每个黄色目标区域也会掉落一把独特的金色武器，会保存到武器储藏室。",
-            "ja": "最初に見える倉庫を略奪する——中に重要物品が3つある（マップに？が3つ表示）。各黄色目標エリアにはユニークな金の武器もドロップし、武器ロッカーに保存される。",
-            "es": "Saquea el primer almacén que ve: contiene tres objetos clave (tres signos de interrogación en el mapa). Cada zona objetivo amarilla también suelta un arma dorada única guardada en tu armero."
+            "en": "Loot the first warehouse: three key valuables are marked by question marks on the map. Go upstairs for the gold VF-5 weapon and a watch, then inspect the map on the desk to reveal the safe code.",
+            "zh-TW": "搜刮第一座倉庫：地圖上三個問號標示關鍵物品。上樓拿金色 VF-5 武器和手錶，然後查看桌上地圖獲取保險箱密碼。",
+            "zh-CN": "搜刮第一座仓库：地图上三个问号标示关键物品。上楼拿金色 VF-5 武器和手表，然后查看桌上地图获取保险箱密码。",
+            "ja": "最初の倉庫を探索：マップ上の？マーク3箇所が重要物品。2階へ上がり金のVF-5と時計を入手し、机のマップを調べて金庫の暗証番号を確認する。",
+            "es": "Saquea el primer almacén: tres objetos clave marcados con signos de interrogación en el mapa. Sube para conseguir el arma VF-5 dorada y un reloj, luego inspecciona el mapa del escritorio para ver el código de la caja fuerte."
           },
           "video": "IgaodRUmTxs",
           "t": 41
         },
         {
           "text": {
-            "en": "There is a safe in the warehouse — get the code from the map you inspect, or use a sticky bomb to blow it open if you don't want to find the code.",
-            "zh-TW": "倉庫裡有一個保險箱——從你查看地圖上取得密碼，或者如果不找密碼可以用黏彈炸開。",
-            "zh-CN": "仓库里有一个保险箱——从你查看的地图上取得密码，或者如果不找密码可以用黏弹炸开。",
-            "ja": "倉庫に金庫がある。調べるマップからコードを入手するか、コードを探すのが面倒ならスタッキーボムで吹き飛ばせる。",
-            "es": "Hay una caja fuerte en el almacén: obtén el código del mapa que inspeccionas, o usa una bomba adhesiva para abrirla sin buscar el código."
+            "en": "The safe code is shown on the map you inspect in the warehouse office; alternatively, use a sticky bomb to blow it open without needing the code.",
+            "zh-TW": "保險箱密碼在倉庫辦公室查看地圖時顯示；或者使用黏彈炸開保險箱，無需輸入密碼。",
+            "zh-CN": "保险箱密码在仓库办公室查看地图时显示；或者使用黏弹炸开保险箱，无需输入密码。",
+            "ja": "金庫の暗証番号は倉庫事務所のマップを調べることで確認できる。またはスタッキーボムで吹き飛ばせば暗証番号不要で開けられる。",
+            "es": "El código de la caja fuerte se muestra al inspeccionar el mapa en la oficina del almacén; alternativamente, usa una bomba adhesiva para abrirla sin necesidad del código."
           },
           "video": "IgaodRUmTxs",
           "t": 113
@@ -16510,43 +16455,43 @@
         {
           "text": {
             "en": "The main gate is locked on arrival. Hop over the compound wall and press the button on the inside of the gate to open it, then loot the vehicle inside as the first key item.",
-            "zh-TW": "抵達時大門是鎖住的。翻過圍牆，按大門內側的按鈕開門，然後搜刮裡面的車輛作為第一個關鍵物品。",
-            "zh-CN": "抵达时大门是锁住的。翻过围墙，按大门内侧的按钮开门，然后搜刮里面的车辆作为第一个关键物品。",
-            "ja": "到着時にメインゲートは施錠されています。塀を越えてゲート内側のボタンを押し、中の車両を最初のキーアイテムとして略奪しましょう。",
-            "es": "La puerta principal está cerrada al llegar. Salta el muro y pulsa el botón en el interior de la puerta para abrirla, luego saquea el vehículo dentro como primer objeto clave."
+            "zh-TW": "抵達時大門是鎖上的。翻越圍牆，按大門內側的按鈕開門，然後搜刮裡面的車輛作為第一個關鍵物品。",
+            "zh-CN": "抵达时大门是锁上的。翻越围墙，按大门内侧的按钮开门，然后搜刮里面的车辆作为第一个关键物品。",
+            "ja": "到着時はメインゲートが施錠されている。塀を越えて内部のボタンを押し、ゲート内の車両を最初のキーアイテムとして略奪する。",
+            "es": "La puerta principal está cerrada al llegar. Salta el muro, pulsa el botón en el interior de la puerta para abrirla y saquea el vehículo dentro como primer objeto clave."
           },
           "video": "ovAsUrCaPkU",
           "t": 15
         },
         {
           "text": {
-            "en": "If you don't have the safe combination, blast charges are on the floor in a white box in the garage, right next to the unique Guardian pistol. Plant a charge on the safe and press right on the D-pad to detonate it.",
-            "zh-TW": "如果沒有保險箱密碼，車庫裡白色箱子地板上有多餘的炸藥，就在獨特的手槍 Guardian 旁邊。在保險箱上放置炸藥，按方向鍵右鍵引爆。",
-            "zh-CN": "如果没有保险箱密码，车库里白色箱子地板上有多余的炸药，就在独特的手枪 Guardian 旁边。在保险箱上放置炸药，按方向键右键引爆。",
-            "ja": "セーフの暗証番号がない場合、ガレージの白い箱の床に爆薬があります。ユニークなGuardianピストルのすぐ隣です。セーフに爆薬を置き、D-padの右で起爆しましょう。",
-            "es": "Si no tienes la combinación de la caja fuerte, hay cargas explosivas en el suelo de una caja blanca en el garaje, junto a la pistola Guardian única. Coloca una carga y pulsa a la derecha en la cruceta para detonar."
+            "en": "Inside the warehouse there is a safe. You can find the combination by looting nearby, or pick up blast charges from a white box on the floor in the garage next to the unique Guardian pistol to blow it open.",
+            "zh-TW": "倉庫內有一個保險箱。你可以透過搜刮附近區域找到密碼，或在車庫地板上白色箱子裡拿取炸藥，放在旁邊的 Guardian 手槍旁炸開保險箱。",
+            "zh-CN": "仓库内有一个保险箱。你可以通过搜刮附近区域找到密码，或在车库地板上白色箱子里拿取炸药，放在旁边的 Guardian 手枪旁炸开保险箱。",
+            "ja": "倉庫内に金庫がある。付近を略奪して暗証番号を見つけるか、車庫の床の白い箱から爆薬を拾い、ユニークなGuardianピストルの隣に置いて吹き飛ばせる。",
+            "es": "Dentro del almacén hay una caja fuerte. Puedes encontrar la combinación saqueando los alrededores, o recoger cargas explosivas de una caja blanca en el suelo del garaje junto a la pistola Guardian única para abrirla."
           },
           "video": "ovAsUrCaPkU",
-          "t": 108
+          "t": 57
         },
         {
           "text": {
             "en": "This facility is the best starting point for all three Guardia Brothers robberies. A hidden board inside reveals the safe combinations for all three locations, which then appear on your map.",
-            "zh-TW": "這個地點是完成所有三個 Guardia Brothers 搶劫任務的最佳起點。內部有一塊隱藏看板，揭示所有三個地點的保險箱密碼，之後會標記在地圖上。",
-            "zh-CN": "这个地点是完成所有三个 Guardia Brothers 抢劫任务的最佳起点。内部有一块隐藏看板，揭示所有三个地点的保险箱密码，之后会标记在地图上。",
-            "ja": "この施設は3つのGuardia Brothers強盗すべてを完了する最適な出発点です。内部の隠しボードに全3か所のセーフ暗証番号が記されており、マップに表示されます。",
-            "es": "Esta instalación es el mejor punto de partida para los tres robos de los Guardia Brothers. Un panel oculto dentro revela las combinaciones de las cajas fuertes de las tres ubicaciones, que aparecen en el mapa."
+            "zh-TW": "這個設施是完成所有三個 Guardia Brothers 搶劫任務的最佳起點。內部有一塊隱藏看板，揭示所有三個地點的保險箱密碼，之後會顯示在地圖上。",
+            "zh-CN": "这个设施是完成所有三个 Guardia Brothers 抢劫任务的最佳起点。内部有一块隐藏看板，揭示所有三个地点的保险箱密码，之后会显示在地图上。",
+            "ja": "この施設は3つのGuardia Brothers強盗すべてを完了する最佳の開始地点だ。内部の隠しボードに全3か所の金庫の暗証番号が記されており、マップに表示される。",
+            "es": "Esta instalación es el mejor punto de partida para los tres robos de los Guardia Brothers. Un panel oculto dentro revela las combinaciones de las cajas fuertes de las tres ubicaciones, que luego aparecen en el mapa."
           },
           "video": "FUqsrRXYJ0o",
           "t": 15
         },
         {
           "text": {
-            "en": "After clearing all guards, sweep up all cocaine and cash on the ground floor first, then head upstairs for the main valuables including the unique VF5 SMG and the safe room.",
-            "zh-TW": "清除所有守衛後，先搜刮一樓所有古柯鹼和現金，然後上樓拿主要財物，包括獨特的 VF5 衝鋒槍和保險箱房間。",
-            "zh-CN": "清除所有守卫后，先搜刮一楼所有可卡因和现金，然后上楼拿主要财物，包括独特的 VF5 冲锋枪和保险箱房间。",
-            "ja": "全ガードを排除した後、まず1階のコカインと現金をすべて略奪し、その後2階のユニークなVF5 SMGやセーフルームなどの主要 valuables を回収しましょう。",
-            "es": "Tras eliminar a todos los guardias, saquea primero toda la cocaína y el dinero en la planta baja, luego sube para los valuables principales, incluida la VF5 SMG única y la sala fuerte."
+            "en": "After clearing all guards undetected, sweep up all cocaine and cash on the ground floor first, then head upstairs to collect the remaining valuables including the luxury watch and narcotics.",
+            "zh-TW": "無聲清除所有守衛後，先搜刮一樓所有古柯鹼和現金，然後上樓收集剩餘的貴重物品，包括名牌手錶和毒品。",
+            "zh-CN": "无声清除所有守卫后，先搜刮一楼所有可卡因和现金，然后上楼收集剩余的贵重物品，包括名牌手表和毒品。",
+            "ja": "すべてを無感知で排除した後、まず1階のすべてのコカインと現金を略奪し、その後2階に上がって高級腕時計や麻薬などの残りの貴重品を回収する。",
+            "es": "Tras eliminar a todos los guardas sin ser detectado, saquea primero toda la cocaína y el efectivo en la planta baja, luego sube para recoger las valuables restantes, incluido el reloj de lujo y los narcóticos."
           },
           "video": "FUqsrRXYJ0o",
           "t": 239
