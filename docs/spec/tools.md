@@ -384,7 +384,7 @@ A zoomable, draggable map made from your own picture (a game map, campus, venue,
 | `image.overzoom` | integer 0–4 | Extra zoom levels past `maxZoom` (default 2); native tiles are scaled up, so small print stays readable |
 | `image.preview` | URL | Small whole image (≤512 px) shown before tiles load and without JavaScript |
 | `image.background` | `#rrggbb` | Colour around the image (e.g. the sea) |
-| `categories[]` | `{code, labels, color?, icon?, hidden?, showNames?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off; `showNames: false` keeps this layer's names off the map |
+| `categories[]` | `{code, labels, color?, icon?, hidden?, showNames?}` | 1–60 layers. `code` `^[a-z0-9][a-z0-9-]*$`; `icon` one emoji or symbol drawn in the pin; `hidden: true` starts the layer off (maps bundled on appai.info serve a hidden layer's pins in a separate file that loads only when a visitor switches the layer on, and keep a small search index so search still finds them; your own map file stays one file); `showNames: false` keeps this layer's names off the map |
 | `chapters[]` | ≤60 of `{code, labels}` | Optional ordered groups (story chapters, acts, seasons) shown as tabs under the map. `code` `^[a-z0-9][a-z0-9-]*$`; `labels` locale → tab name, e.g. `{"en": "Chapter 1", "zh-TW": "第 1 章"}`. Chapters with no pin are not shown |
 | `pins[]` | object | Up to 2000 |
 | `pins[].id` | string | `^[a-z0-9][a-z0-9-]*$`, unique; share links use `?im.pin=<id>` |

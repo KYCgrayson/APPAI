@@ -119,6 +119,9 @@ const ownVideo = z.object({
   official: z.boolean().optional().describe("From the rights holder's own channel; listed first with an Official badge."),
 });
 
+export const mapPinSchema = pin;
+export const mapOwnVideoSchema = ownVideo;
+
 export const interactiveMapSchema = z.object({
   format: z.literal(INTERACTIVE_MAP_FORMAT),
   topic: z.string().max(80),

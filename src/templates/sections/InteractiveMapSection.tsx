@@ -31,8 +31,17 @@ import {
   type MapPin,
   type MapPinVideo,
 } from "@/lib/interactive-map";
+import {
+  lazyLayerCodes,
+  parseMapLayerFile,
+  parseMapSearchIndex,
+  searchEntryMatches,
+  type MapLayerManifest,
+  type MapSearchEntry,
+  type MapSearchIndex,
+} from "@/lib/map-layers";
 import type { MapVideo } from "@/lib/hosted-map";
-import { parseStaticVideoCatalog } from "@/lib/video-ask-static";
+import { parseStaticVideoCatalog, type StaticVideoCatalog } from "@/lib/video-ask-static";
 import { youtubeEmbedUrl } from "@/lib/video-ask";
 import { HostedSheet } from "@/templates/shared/HostedSheet";
 import { fill, interactiveMapStrings, type InteractiveMapStrings } from "./interactive-map-strings";
@@ -57,7 +66,7 @@ interface Props {
   themeColor: string;
   darkMode?: boolean;
   locale?: string;
-  initial?: { map: InteractiveMap; videos: Record<string, MapVideo> };
+  initial?: { map: InteractiveMap; videos: Record<string, MapVideo>; layers?: MapLayerManifest };
 }
 
 type LoadState =
@@ -133,6 +142,17 @@ async function fetchJson(url: string) {
   return response.json() as Promise<unknown>;
 }
 
+/** Parses a video catalog; lazy layers reuse one cached promise per page. */
+async function parseVideoCatalog(url: string): Promise<StaticVideoCatalog | null> {
+  return parseStaticVideoCatalog(await fetchJson(url));
+}
+
+/** Catalog entries in the compact shape pins render, limited to ids some pin cites. */
+function citedCatalogVideos(catalog: StaticVideoCatalog | null, wanted: ReadonlySet<string>): Record<string, MapVideo> {
+  return Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
+    [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang, views: item.views }]));
+}
+
 async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed?: boolean }> {
   const map = parseInteractiveMap(await fetchJson(url));
   if (!map) throw new Error("invalid map");
@@ -141,9 +161,7 @@ async function loadMap(url: string): Promise<{ map: InteractiveMap; videos: Reco
   let videos: Record<string, MapVideo> = Object.fromEntries(Object.entries(mapOwnVideos(map)).filter(([id]) => wanted.has(id)));
   if (map.videoCatalog && wanted.size) {
     try {
-      const catalog = parseStaticVideoCatalog(await fetchJson(map.videoCatalog));
-      videos = { ...videos, ...Object.fromEntries((catalog?.videos ?? []).filter(item => wanted.has(item.id)).map(item =>
-        [item.id, { id: item.id, title: item.title, channel: item.channel, thumb: item.thumb, url: item.url, embeddable: item.embeddable, duration: item.duration, lang: item.lang, views: item.views }])) };
+      videos = { ...videos, ...citedCatalogVideos(await parseVideoCatalog(map.videoCatalog), wanted) };
     } catch {
       // Pins still work without their videos; the card says the videos did not load.
       return { map, videos, videosFailed: true };
@@ -160,13 +178,27 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const [only, setOnly] = useState<ReadonlySet<string>>(() => initialSelection(initial?.map));
   const [selected, setSelected] = useState<string | null>(null);
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
+  // Lazy layers: the manifest ships with `initial`; pins/videos load on demand.
+  const manifest = initial?.layers ?? null;
+  const [extraPins, setExtraPins] = useState<MapPin[]>([]);
+  const [extraVideos, setExtraVideos] = useState<Record<string, MapVideo>>({});
+  const [videosError, setVideosError] = useState(false);
+  const [layerStatus, setLayerStatus] = useState<Record<string, "loading" | "done" | "error">>({});
+  const [searchIndex, setSearchIndex] = useState<MapSearchIndex | null>(null);
+  const [pendingOpen, setPendingOpen] = useState<{ id: string; from: HTMLElement | null; shared: boolean } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const leafletRef = useRef<{
     map: LeafletMap; cluster: MarkerClusterGroup; markers: Map<string, Marker>; relabel: () => void;
     toLatLng: (item: MapPin) => [number, number];
     // Pins drawn as areas (pins[].shape): the outline and its bounds.
     shapes: Map<string, { path: Path; bounds: LatLngBounds }>; areas: LayerGroup;
+    // Draws pins the map does not have yet (lazy layers arriving after creation).
+    addPins: (pins: readonly MapPin[]) => void;
   } | null>(null);
+  const layerStatusRef = useRef<Record<string, "loading" | "done" | "error">>({});
+  const extraVideosRef = useRef<Record<string, MapVideo>>({});
+  const catalogRef = useRef<Promise<StaticVideoCatalog | null> | null>(null);
+  const searchIndexRef = useRef<Promise<MapSearchIndex | null> | null>(null);
   const selectedRef = useRef<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktop();
@@ -189,9 +221,18 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     return () => { cancelled = true; };
   }, [initial, sourceUrl]);
 
-  const map = state.status === "ready" ? state.map : null;
-  const videos = state.status === "ready" ? state.videos : NO_VIDEOS;
-  const videosFailed = state.status === "ready" && !!state.videosFailed;
+  // state.map stays the stable BASE map; the component works on base + lazy pins.
+  const base = state.status === "ready" ? state.map : null;
+  const map = useMemo(() => {
+    if (!base) return null;
+    if (!extraPins.length) return base;
+    return { ...base, pins: [...base.pins, ...extraPins] };
+  }, [base, extraPins]);
+  // Leaflet and the deferred openers read the latest merged map from here.
+  const mapRef = useRef<InteractiveMap | null>(null);
+  mapRef.current = map;
+  const videos = useMemo(() => (state.status === "ready" ? { ...state.videos, ...extraVideos } : NO_VIDEOS), [state, extraVideos]);
+  const videosFailed = state.status === "ready" && (!!state.videosFailed || videosError);
 
   const index = useMemo(() => {
     if (!map) return [];
@@ -205,7 +246,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const visible = useMemo(() => index.filter(({ pin, text }) => pinInSearchScope(pin, only, hiddenCodes, query) && pinMatches(text, query)).map(({ pin }) => pin),
     [index, only, hiddenCodes, query]);
   const visibleIds = useMemo(() => new Set(visible.map(item => item.id)), [visible]);
-  const placedTotal = useMemo(() => index.filter(({ pin }) => isPlaced(pin)).length, [index]);
+  const computedPlacedTotal = useMemo(() => index.filter(({ pin }) => isPlaced(pin)).length, [index]);
+  const placedTotal = manifest?.totalPlaced ?? computedPlacedTotal;
   const visiblePlaced = visible.filter(isPlaced);
   const visibleUnplaced = visible.filter(item => !isPlaced(item));
   const counts = useMemo(() => {
@@ -213,6 +255,92 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     for (const { pin } of index) for (const code of pinLayers(pin)) result.set(code, (result.get(code) ?? 0) + 1);
     return result;
   }, [index]);
+  const mapPinIds = useMemo(() => new Set((map?.pins ?? []).map(item => item.id)), [map]);
+  // Lazy pins the query matches but their layer has not loaded: offered as light rows.
+  const hits = useMemo(() => {
+    if (!map || !searchIndex || !query.trim()) return [] as MapSearchEntry[];
+    return searchIndex.entries.filter(entry => {
+      if (mapPinIds.has(entry.id) || layerStatus[entry.layer] === "done") return false;
+      const labels = Object.values(map.categories.find(item => item.code === entry.layer)?.labels ?? {});
+      return searchEntryMatches(entry, query, labels);
+    });
+  }, [map, searchIndex, query, mapPinIds, layerStatus]);
+  const hitsPlaced = hits.filter(entry => entry.placed).length;
+  const hitsUnplaced = hits.length - hitsPlaced;
+
+  const setLayer = useCallback((code: string, status: "loading" | "done" | "error" | undefined) => {
+    const next = { ...layerStatusRef.current };
+    if (status) next[code] = status; else delete next[code];
+    layerStatusRef.current = next;
+    setLayerStatus(next);
+  }, []);
+
+  // Load one lazy layer's file: append its pins (de-duplicated by id) and merge
+  // the videos it carries, pulling catalog entries the new pins cite if needed.
+  const ensureLayer = useCallback((code: string): Promise<void> => {
+    const ref = manifest?.layers[code];
+    if (!ref || !base) return Promise.resolve();
+    const status = layerStatusRef.current[code];
+    if (status === "loading" || status === "done") return Promise.resolve();
+    setLayer(code, "loading");
+    return (async () => {
+      try {
+        const file = parseMapLayerFile(await fetchJson(ref.url));
+        if (!file) throw new Error("invalid layer file");
+        const baseIds = new Set(base.pins.map(item => item.id));
+        setExtraPins(current => {
+          const have = new Set(current.map(item => item.id));
+          const added = file.pins.filter(item => !have.has(item.id) && !baseIds.has(item.id));
+          return added.length ? [...current, ...added] : current;
+        });
+        let next: Record<string, MapVideo> = { ...extraVideosRef.current };
+        if (file.videos) next = { ...mapOwnVideos({ ...base, videos: file.videos }), ...next };
+        if (base.videoCatalog) {
+          const wanted = new Set(file.pins.flatMap(pinVideoIds));
+          const known = state.status === "ready" ? { ...state.videos, ...next } : next;
+          if ([...wanted].some(id => !known[id])) {
+            try {
+              catalogRef.current ??= parseVideoCatalog(base.videoCatalog);
+              next = { ...next, ...citedCatalogVideos(await catalogRef.current, wanted) };
+            } catch {
+              // Pins still work without their videos; the card says the videos did not load.
+              setVideosError(true);
+            }
+          }
+        }
+        extraVideosRef.current = next;
+        setExtraVideos(next);
+        setLayer(code, "done");
+      } catch {
+        setLayer(code, "error");
+      }
+    })();
+  }, [manifest, base, state, setLayer]);
+
+  // The search index over all lazy pins, fetched once per page.
+  const loadSearchIndex = useCallback((): Promise<MapSearchIndex | null> => {
+    if (!manifest) return Promise.resolve(null);
+    searchIndexRef.current ??= fetchJson(manifest.search)
+      .then(value => parseMapSearchIndex(value))
+      .catch(() => null);
+    return searchIndexRef.current.then(index => {
+      if (index) setSearchIndex(index);
+      return index;
+    });
+  }, [manifest]);
+
+  // Layers the selection needs load on demand; an empty selection means everything.
+  useEffect(() => {
+    if (!manifest || !base) return;
+    for (const code of only.size ? [...only] : lazyLayerCodes(base)) {
+      if (!(code in layerStatusRef.current)) void ensureLayer(code);
+    }
+  }, [only, manifest, base, ensureLayer]);
+
+  // Typing reaches lazy pins before their layers load.
+  useEffect(() => {
+    if (manifest && query.trim()) void loadSearchIndex();
+  }, [query, manifest, loadSearchIndex]);
 
   // Video language, chosen once at the top for every pin. Default: the page
   // language when some video speaks it, else all. Official videos always show.
@@ -237,16 +365,37 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     const search = params.toString();
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`);
     const leaflet = leafletRef.current;
-    const target = id && map?.pins.find(item => item.id === id);
-    if (fly && leaflet && target && isPlaced(target)) {
+    const current = mapRef.current;
+    const target = id && current?.pins.find(item => item.id === id);
+    if (fly && leaflet && current && target && isPlaced(target)) {
       const marker = leaflet.markers.get(target.id);
       const shape = leaflet.shapes.get(target.id);
       // An area flies to show all of it.
-      if (shape) leaflet.map.flyToBounds(shape.bounds, { padding: [48, 48], maxZoom: map!.image.maxZoom + map!.image.overzoom, duration: 0.6 });
+      if (shape) leaflet.map.flyToBounds(shape.bounds, { padding: [48, 48], maxZoom: current.image.maxZoom + current.image.overzoom, duration: 0.6 });
       else if (marker && leaflet.cluster.hasLayer(marker)) leaflet.cluster.zoomToShowLayer(marker);
-      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map!) + 0.75, map!.image.maxZoom + map!.image.overzoom)), { duration: 0.6 });
+      else leaflet.map.flyTo(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(current) + 0.75, current.image.maxZoom + current.image.overzoom)), { duration: 0.6 });
     }
-  }, [map]);
+  }, []);
+
+  // Open a pin by id: loaded pins open at once; lazy ones load their layer first.
+  const openPin = useCallback((id: string, { from }: { from?: HTMLElement | null } = {}) => {
+    const pin = mapRef.current?.pins.find(item => item.id === id);
+    if (pin) {
+      // A filtered-out pin would open with no marker: add its layers to the selection.
+      setOnly(cur => (cur.size && !pinInSelection(pin, cur) ? new Set([...cur, ...pinLayers(pin)]) : cur));
+      select(id, { fly: isPlaced(pin), from });
+      return;
+    }
+    if (!manifest) return;
+    void (async () => {
+      const index = await loadSearchIndex();
+      const entry = index?.entries.find(item => item.id === id);
+      if (!entry) return;
+      setOnly(cur => (cur.size ? new Set([...cur, entry.layer]) : cur));
+      await ensureLayer(entry.layer);
+      setPendingOpen({ id, from: from ?? null, shared: false });
+    })();
+  }, [manifest, loadSearchIndex, ensureLayer, select]);
 
   // Open a shared pin link once the map data is known.
   const sharedPinChecked = useRef(false);
@@ -254,16 +403,27 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     if (!map || sharedPinChecked.current) return;
     sharedPinChecked.current = true;
     const id = new URLSearchParams(window.location.search).get(PIN_PARAM);
-    if (id && map.pins.some(item => item.id === id)) {
+    if (!id) return;
+    if (map.pins.some(item => item.id === id)) {
       leafletSelected.current = true;
       setSelected(id);
+      return;
     }
-  }, [map]);
+    if (!manifest) return;
+    void (async () => {
+      const index = await loadSearchIndex();
+      const entry = index?.entries.find(item => item.id === id);
+      if (!entry) return;
+      setOnly(cur => (cur.size ? new Set([...cur, entry.layer]) : cur));
+      await ensureLayer(entry.layer);
+      setPendingOpen({ id, from: null, shared: true });
+    })();
+  }, [map, manifest, loadSearchIndex, ensureLayer]);
 
   // Leaflet lives outside React: create it once per map file.
   useEffect(() => {
     const element = containerRef.current;
-    if (!map || !element) return;
+    if (!base || !element) return;
     let disposed = false;
     let created: LeafletMap | undefined;
     (async () => {
@@ -272,9 +432,9 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       (window as unknown as { L: typeof L }).L = L;
       await import("leaflet.markercluster");
       if (disposed) return;
-      const { width, height, maxZoom, tileSize, tiles, overzoom } = map.image;
+      const { width, height, maxZoom, tileSize, tiles, overzoom } = base.image;
       const topZoom = maxZoom + overzoom;
-      const labelZoom = mapLabelZoom(map);
+      const labelZoom = mapLabelZoom(base);
       // Continuous zoom (zoomSnap 0) so wheel, trackpad and pinch glide instead of
       // jumping in steps. Past maxZoom Leaflet scales the native tiles up.
       const leaflet = L.map(element, {
@@ -296,10 +456,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       // leaving almost no zoom. Sharpness comes from zooming in instead.
       L.tileLayer(tiles, { bounds, tileSize, minZoom: 0, maxZoom: topZoom, maxNativeZoom: maxZoom, noWrap: true, keepBuffer: 3 }).addTo(leaflet);
       L.control.zoom({ position: "topright", zoomInTitle: t.zoomIn, zoomOutTitle: t.zoomOut }).addTo(leaflet);
-      if (map.attribution) {
-        const text = escapeHtml(map.attribution.text);
+      if (base.attribution) {
+        const text = escapeHtml(base.attribution.text);
         L.control.attribution({ prefix: false, position: "bottomright" })
-          .addAttribution(map.attribution.href ? `<a href="${escapeHtml(map.attribution.href)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text)
+          .addAttribution(base.attribution.href ? `<a href="${escapeHtml(base.attribution.href)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text)
           .addTo(leaflet);
       }
       leaflet.fitBounds(bounds);
@@ -380,11 +540,11 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
           let from = 0;
           const stops = [...tally].map(([code, n]) => {
             const to = from + n / total * 360;
-            const stop = `${categoryColor(map.categories, code)} ${from}deg ${to}deg`;
+            const stop = `${categoryColor(base.categories, code)} ${from}deg ${to}deg`;
             from = to;
             return stop;
           });
-          const fill = tally.size === 1 ? categoryColor(map.categories, [...tally.keys()][0]) : "#111827";
+          const fill = tally.size === 1 ? categoryColor(base.categories, [...tally.keys()][0]) : "#111827";
           const ring = tally.size === 1 ? "linear-gradient(#fff,#fff)" : `conic-gradient(${stops.join(",")})`;
           return L.divIcon({
             className: "appai-map-cluster",
@@ -415,42 +575,46 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       const areas = L.layerGroup().addTo(leaflet);
       const shapes = new Map<string, { path: Path; bounds: LatLngBounds }>();
       const toLatLngXY = (x: number, y: number) => project(x / 100 * width, y / 100 * height);
-      for (const item of map.pins) {
-        if (!isPlaced(item) || !item.shape || !map.categories.some(entry => entry.code === item.category)) continue;
-        const color = categoryColor(map.categories, item.category);
-        const extent = shapeExtent(item, width / height)!;
-        const bounds = L.latLngBounds(toLatLngXY(extent.minX, extent.maxY), toLatLngXY(extent.maxX, extent.minY));
-        // Approximate areas are dashed so they never read as an exact footprint.
-        const style = { color, weight: 2, opacity: 0.9, fillColor: color, fillOpacity: item.approximate ? 0.1 : 0.18, dashArray: item.approximate ? "6 5" : undefined, className: "appai-map-area" };
-        const path = item.shape.type === "polygon"
-          ? L.polygon(item.shape.points.map(([x, y]) => toLatLngXY(x, y)), style)
-          // CRS.Simple measures in map units: radius % of width → pixels at maxZoom → units.
-          : L.circle(toLatLngXY(item.x, item.y), { ...style, radius: item.shape.radius / 100 * width / 2 ** maxZoom });
-        path.bindTooltip(escapeHtml(mapText(item.name, locale)), { sticky: true, direction: "top", className: "appai-map-area-tip" });
-        path.on("click", () => select(item.id, { from: null }));
-        shapes.set(item.id, { path, bounds });
-      }
-      for (const item of map.pins) {
-        // Entries without x/y are listed only ("no location yet").
-        if (!isPlaced(item)) continue;
-        const category = map.categories.find(entry => entry.code === item.category);
-        if (!category) continue;
-        const name = mapText(item.name, locale);
-        const color = categoryColor(map.categories, item.category);
-        const label = category.showNames === false ? "" : `<span class="appai-map-pin-label">${escapeHtml(name)}</span>`;
-        const icon = L.divIcon({
-          className: "appai-map-pin",
-          html: `<span class="appai-map-pin-dot" style="--pin:${color}">${escapeHtml(category.icon ?? "")}</span>${label}`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-        });
-        const marker = L.marker(toLatLng(item), { icon, title: name, alt: name, keyboard: true, riseOnHover: true });
-        marker.on("click", () => select(item.id, { from: marker.getElement() ?? null }));
-        markers.set(item.id, marker);
-        categoryOf.set(marker, item.category);
-      }
-      // Label priority: category order, then story order (same as the list).
-      const priority = sortedPins(map.pins, map.categories, locale).map(item => item.id);
+      // Lazy pins arrive after creation: addPins() draws whatever is missing
+      // (never touching the view) and refreshes the label priority list.
+      let priority: string[] = [];
+      const addPins = (pins: readonly MapPin[]) => {
+        for (const item of pins) {
+          // Entries without x/y are listed only ("no location yet"); drawn ids are skipped.
+          if (!isPlaced(item) || markers.has(item.id) || shapes.has(item.id)) continue;
+          const category = base.categories.find(entry => entry.code === item.category);
+          if (!category) continue;
+          if (item.shape) {
+            const shapeColor = categoryColor(base.categories, item.category);
+            const extent = shapeExtent(item, width / height)!;
+            const bounds = L.latLngBounds(toLatLngXY(extent.minX, extent.maxY), toLatLngXY(extent.maxX, extent.minY));
+            // Approximate areas are dashed so they never read as an exact footprint.
+            const style = { color: shapeColor, weight: 2, opacity: 0.9, fillColor: shapeColor, fillOpacity: item.approximate ? 0.1 : 0.18, dashArray: item.approximate ? "6 5" : undefined, className: "appai-map-area" };
+            const path = item.shape.type === "polygon"
+              ? L.polygon(item.shape.points.map(([x, y]) => toLatLngXY(x, y)), style)
+              // CRS.Simple measures in map units: radius % of width → pixels at maxZoom → units.
+              : L.circle(toLatLngXY(item.x, item.y), { ...style, radius: item.shape.radius / 100 * width / 2 ** maxZoom });
+            path.bindTooltip(escapeHtml(mapText(item.name, locale)), { sticky: true, direction: "top", className: "appai-map-area-tip" });
+            path.on("click", () => select(item.id, { from: null }));
+            shapes.set(item.id, { path, bounds });
+          }
+          const name = mapText(item.name, locale);
+          const color = categoryColor(base.categories, item.category);
+          const label = category.showNames === false ? "" : `<span class="appai-map-pin-label">${escapeHtml(name)}</span>`;
+          const icon = L.divIcon({
+            className: "appai-map-pin",
+            html: `<span class="appai-map-pin-dot" style="--pin:${color}">${escapeHtml(category.icon ?? "")}</span>${label}`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+          });
+          const marker = L.marker(toLatLng(item), { icon, title: name, alt: name, keyboard: true, riseOnHover: true });
+          marker.on("click", () => select(item.id, { from: marker.getElement() ?? null }));
+          markers.set(item.id, marker);
+          categoryOf.set(marker, item.category);
+        }
+        // Label priority: category order, then story order (same as the list).
+        priority = sortedPins(pins, base.categories, locale).map(item => item.id);
+      };
       let frame = 0;
       const relabel = () => {
         cancelAnimationFrame(frame);
@@ -465,7 +629,8 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
       leaflet.on("zoomend moveend resize", relabel);
       cluster.on("animationend", relabel);
       leaflet.on("unload", () => cancelAnimationFrame(frame));
-      leafletRef.current = { map: leaflet, cluster, markers, toLatLng, relabel, shapes, areas };
+      leafletRef.current = { map: leaflet, cluster, markers, toLatLng, relabel, shapes, areas, addPins };
+      addPins(mapRef.current?.pins ?? []);
       setMapStatus("ready");
     })().catch(() => { if (!disposed) setMapStatus("error"); });
     return () => {
@@ -475,20 +640,44 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
     };
     // Strings and select are stable enough per map; recreate only when the file changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map]);
+  }, [base]);
 
   // A shared link opens its pin: centre the map on it once Leaflet is up.
   const flownToShared = useRef(false);
   useEffect(() => {
     const leaflet = leafletRef.current;
     if (mapStatus !== "ready" || !leaflet || flownToShared.current || !selected || !map) return;
-    flownToShared.current = true;
     const target = map.pins.find(item => item.id === selected);
+    if (!target) return;
     const shape = target ? leaflet.shapes.get(target.id) : undefined;
+    // A lazy pin can be selected before its marker exists: wait, do not burn the one-shot.
+    if (!shape && !leaflet.markers.has(target.id)) return;
+    flownToShared.current = true;
     // An area opens fitted, like choosing it from the list.
     if (shape) leaflet.map.fitBounds(shape.bounds, { padding: [48, 48], maxZoom: map.image.maxZoom + map.image.overzoom });
-    else if (target && isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
+    else if (isPlaced(target)) leaflet.map.setView(leaflet.toLatLng(target), Math.max(leaflet.map.getZoom(), Math.min(mapLabelZoom(map) + 0.5, map.image.maxZoom + map.image.overzoom)));
   }, [mapStatus, selected, map]);
+
+  // Lazy pins join the merged map after Leaflet exists: draw what is new.
+  useEffect(() => {
+    if (map && mapStatus === "ready") leafletRef.current?.addPins(map.pins);
+  }, [map, mapStatus]);
+
+  // A pin opened before its layer loaded: open it once its marker exists.
+  useEffect(() => {
+    if (!pendingOpen || !map || mapStatus !== "ready") return;
+    const pin = map.pins.find(item => item.id === pendingOpen.id);
+    if (!pin) return;
+    const leaflet = leafletRef.current;
+    if (leaflet && isPlaced(pin) && !leaflet.markers.has(pin.id) && !leaflet.shapes.has(pin.id)) return;
+    if (pendingOpen.shared) {
+      leafletSelected.current = true;
+      setSelected(pin.id);
+    } else {
+      select(pin.id, { fly: true, from: pendingOpen.from });
+    }
+    setPendingOpen(null);
+  }, [pendingOpen, map, mapStatus, select]);
 
   // Show only pins that pass the layer and search filters.
   useEffect(() => {
@@ -537,18 +726,22 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   }, [select]);
   useEffect(() => { closeRef.current = closePanel; }, [closePanel]);
 
-  const toggle = (code: string) => setOnly(current => toggleCategory(current, code));
-  // A related pin whose layer is filtered out would open with no marker: show all layers first.
-  const openRelated = (id: string) => {
-    const target = map?.pins.find(item => item.id === id);
-    if (target && !pinInSelection(target, only)) setOnly(new Set());
-    select(id, { fly: true });
+  const toggle = (code: string) => {
+    // Tapping a failed layer again retries it.
+    if (layerStatusRef.current[code] === "error") setLayer(code, undefined);
+    setOnly(current => toggleCategory(current, code));
+  };
+  // "All" shows everything and retries every failed layer.
+  const showAllLayers = () => {
+    for (const code of Object.keys(layerStatusRef.current).filter(item => layerStatusRef.current[item] === "error")) setLayer(code, undefined);
+    setOnly(new Set());
   };
 
   // From the chapter list: make sure the pin is not filtered away, open it, and bring the map into view.
   const openFromChapter = (item: MapPin, from: HTMLElement) => {
     if (!visibleIds.has(item.id)) {
-      setOnly(new Set());
+      // A filtered-out pin would open with no marker: add its layers to the selection.
+      setOnly(cur => (cur.size ? new Set([...cur, ...pinLayers(item)]) : cur));
       setQuery("");
     }
     select(item.id, { fly: isPlaced(item), from });
@@ -559,6 +752,12 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
   const panel = darkMode ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-white";
   const selectedPin = selected ? map?.pins.find(item => item.id === selected) : undefined;
   const height = data.height ?? 720;
+
+  // A card citing lazy pins needs the search index to list them.
+  useEffect(() => {
+    if (!manifest || !selectedPin) return;
+    if ((selectedPin.related ?? []).some(id => !mapPinIds.has(id))) void loadSearchIndex();
+  }, [selectedPin, mapPinIds, manifest, loadSearchIndex]);
 
   return (
     <section className="appai-map mx-auto max-w-7xl px-4 py-12 sm:px-6" data-dark={darkMode} style={{ "--map-accent": themeColor } as React.CSSProperties}>
@@ -622,12 +821,15 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
               </legend>
               {/* Tap a layer to show only it; tap more to add them; "All" shows everything. */}
               <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible">
-                <button type="button" aria-pressed={!only.size} onClick={() => setOnly(new Set())}
+                <button type="button" aria-pressed={!only.size} onClick={showAllLayers}
                   className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm font-medium lg:min-h-9 lg:px-2.5 focus-visible:outline-2 ${!only.size ? (darkMode ? "border-gray-100 bg-gray-100 text-gray-950" : "border-gray-900 bg-gray-900 text-white") : darkMode ? "border-gray-600" : "border-gray-300"}`}>
                   <span>{t.showAll}</span>
-                  <span className="tabular-nums opacity-75">{index.length}</span>
+                  <span className="tabular-nums opacity-75">{manifest?.totalPins ?? index.length}</span>
                 </button>
-                {map.categories.filter(item => counts.get(item.code)).map(item => {
+                {map.categories.map(item => {
+                  // A lazy chip keeps the manifest's full-map count before and after loading.
+                  const count = manifest?.layers[item.code]?.count ?? counts.get(item.code) ?? 0;
+                  if (!count) return null;
                   const on = only.has(item.code);
                   const color = categoryColor(map.categories, item.code);
                   return (
@@ -636,11 +838,17 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                       style={on ? { borderColor: color, boxShadow: `inset 0 0 0 1px ${color}` } : undefined}>
                       <span aria-hidden="true" className="grid size-5 place-items-center rounded-full text-[11px] text-white" style={{ backgroundColor: color }}>{item.icon}</span>
                       <span>{mapText(item.labels, locale)}</span>
-                      <span className={`tabular-nums ${muted}`}>{counts.get(item.code)}</span>
+                      <span className={`tabular-nums ${muted}`}>{count}</span>
                     </button>
                   );
                 })}
               </div>
+              {Object.values(layerStatus).includes("loading") && (
+                <p role="status" className={`mt-2 text-xs ${muted}`}>{t.layerLoading}</p>
+              )}
+              {Object.values(layerStatus).includes("error") && (
+                <p role="alert" className={`mt-2 text-xs ${muted}`}>{t.layerError}</p>
+              )}
             </fieldset>
           )}
         </div>
@@ -648,10 +856,10 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
           {map && (
             <>
               <p role="status" className={`mb-1 text-sm ${muted}`}>
-                {fill(t.pinCount, { shown: visiblePlaced.length, total: placedTotal })}
-                {visibleUnplaced.length > 0 && ` · ${fill(t.unplacedCount, { count: visibleUnplaced.length })}`}
+                {fill(t.pinCount, { shown: visiblePlaced.length + hitsPlaced, total: placedTotal })}
+                {visibleUnplaced.length + hitsUnplaced > 0 && ` · ${fill(t.unplacedCount, { count: visibleUnplaced.length + hitsUnplaced })}`}
               </p>
-              {visible.length === 0 ? (
+              {visible.length === 0 && hits.length === 0 ? (
                 <p className="text-sm">{t.noMatches}</p>
               ) : (
                 <ul className="max-h-[28rem] min-h-0 flex-1 overflow-y-auto divide-y divide-gray-500/20 lg:max-h-none">
@@ -682,6 +890,22 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
                       </Fragment>
                     );
                   })}
+                  {/* Lazy pins the query matches, offered until their layer loads. */}
+                  {hits.map(entry => (
+                    <li key={`s-${entry.id}`}>
+                      <button type="button" onClick={event => openPin(entry.id, { from: event.currentTarget })}
+                        className="flex min-h-11 w-full items-start gap-2 py-2 text-left hover:bg-gray-500/10 focus-visible:outline-2">
+                        <span aria-hidden="true" className={`mt-1 size-3 shrink-0 rounded-full ${entry.placed ? "" : "border-2 bg-transparent"}`}
+                          style={entry.placed ? { backgroundColor: categoryColor(map.categories, entry.layer) } : { borderColor: categoryColor(map.categories, entry.layer) }} />
+                        <span className="min-w-0">
+                          <span className="block font-medium">{entry.names[0]}</span>
+                          <span className={`block text-xs ${muted}`}>
+                            {[mapText(map.categories.find(category => category.code === entry.layer)?.labels, locale), entry.area].filter(Boolean).join(" · ")}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               )}
             </>
@@ -702,7 +926,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <h3 tabIndex={-1} className="mb-3 text-xl font-bold leading-snug outline-none">{mapText(selectedPin.name, locale)}</h3>
               <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            language={language} onOpenPin={openRelated} />
+            language={language} searchIndex={searchIndex} onOpenPin={openPin} />
             </div>
           </div>
         )}
@@ -748,7 +972,7 @@ export function InteractiveMapSection({ data, themeColor, darkMode = false, loca
         <HostedSheet title={mapText(selectedPin.name, locale)} closeLabel={t.close} darkMode={darkMode}
           onClose={() => select(null)} returnFocus={() => returnRef.current}>
           <PinDetail key={selectedPin.id} pin={selectedPin} map={map} videos={videos} videosFailed={videosFailed} t={t} locale={locale} darkMode={darkMode} listAnchor={data.listAnchor}
-            language={language} onOpenPin={openRelated} />
+            language={language} searchIndex={searchIndex} onOpenPin={openPin} />
         </HostedSheet>
       )}
     </section>
@@ -760,9 +984,9 @@ function languageBadge(lang: string) {
   return LANGUAGE_BADGES[lang] ?? lang.toUpperCase();
 }
 
-function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor, language, onOpenPin }: {
+function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAnchor, language, searchIndex, onOpenPin }: {
   pin: MapPin; map: InteractiveMap; videos: Record<string, MapVideo>; videosFailed: boolean; t: InteractiveMapStrings;
-  locale: string; darkMode: boolean; listAnchor?: string; language: string; onOpenPin: (id: string) => void;
+  locale: string; darkMode: boolean; listAnchor?: string; language: string; searchIndex: MapSearchIndex | null; onOpenPin: (id: string) => void;
 }) {
   const category = map.categories.find(item => item.code === pin.category);
   const muted = darkMode ? "text-gray-300" : "text-gray-600";
@@ -788,7 +1012,16 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
   const speaks = (id: string) => [language, ""].includes(videoLanguage(videos[id].lang));
   const fallback = !!language && entries.length > 0 && !entries.some(entry => !videos[entry.id].official && speaks(entry.id));
   const shown = !language || fallback ? entries : entries.filter(entry => videos[entry.id].official || speaks(entry.id) || entry.id === playing?.id);
-  const related = (pin.related ?? []).map(id => map.pins.find(item => item.id === id)).filter((item): item is MapPin => !!item);
+  // Related pins: loaded ones in full; lazy ones as a light row until their layer loads.
+  const related: ({ pin: MapPin; entry?: undefined } | { entry: MapSearchEntry; pin?: undefined })[] = [];
+  for (const id of pin.related ?? []) {
+    const loaded = map.pins.find(item => item.id === id);
+    if (loaded) related.push({ pin: loaded });
+    else {
+      const entry = searchIndex?.entries.find(item => item.id === id);
+      if (entry) related.push({ entry });
+    }
+  }
   const links = [...(pin.links ?? [])].sort((a, b) => Number(!!b.official) - Number(!!a.official));
   const listRef = useRef<HTMLUListElement>(null);
   const play = (id: string, at?: number) => {
@@ -872,19 +1105,38 @@ function PinDetail({ pin, map, videos, videosFailed, t, locale, darkMode, listAn
         <div>
           <h4 className="mb-1 text-sm font-semibold">{t.happensHere}</h4>
           <ul className="divide-y divide-gray-500/20">
-            {related.map(item => (
-              <li key={item.id}>
-                <button type="button" onClick={() => onOpenPin(item.id)}
-                  className="flex min-h-11 w-full items-center gap-2 py-1.5 text-left hover:bg-gray-500/10 focus-visible:outline-2">
-                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, item.category) }} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{mapText(item.name, locale)}</span>
-                    <span className={`block text-xs ${muted}`}>{[mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), mapText(item.subtitle, locale)].filter(Boolean).join(" · ")}</span>
-                  </span>
-                  <span aria-hidden="true" className={muted}>›</span>
-                </button>
-              </li>
-            ))}
+            {related.map(row => {
+              if (row.entry) {
+                const entry = row.entry;
+                return (
+                  <li key={entry.id}>
+                    <button type="button" onClick={() => onOpenPin(entry.id)}
+                      className="flex min-h-11 w-full items-center gap-2 py-1.5 text-left hover:bg-gray-500/10 focus-visible:outline-2">
+                      <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, entry.layer) }} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block">{entry.names[0]}</span>
+                        <span className={`block text-xs ${muted}`}>{mapText(map.categories.find(category => category.code === entry.layer)?.labels, locale)}</span>
+                      </span>
+                      <span aria-hidden="true" className={muted}>›</span>
+                    </button>
+                  </li>
+                );
+              }
+              const item = row.pin;
+              return (
+                <li key={item.id}>
+                  <button type="button" onClick={() => onOpenPin(item.id)}
+                    className="flex min-h-11 w-full items-center gap-2 py-1.5 text-left hover:bg-gray-500/10 focus-visible:outline-2">
+                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(map.categories, item.category) }} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">{mapText(item.name, locale)}</span>
+                      <span className={`block text-xs ${muted}`}>{[mapText(map.categories.find(entry => entry.code === item.category)?.labels, locale), mapText(item.subtitle, locale)].filter(Boolean).join(" · ")}</span>
+                    </span>
+                    <span aria-hidden="true" className={muted}>›</span>
+                  </button>
+                </li>
+              );
+            })}
             {(pin.activities ?? []).map((item, i) => (
               <li key={`a${i}`} className="py-1.5">
                 <span className="block font-medium">{mapText(item.name, locale)}{item.href && <> <a href={item.href} target="_blank" rel="noopener noreferrer" className={`text-sm underline ${muted}`}>↗</a></>}</span>
