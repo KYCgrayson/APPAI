@@ -18,6 +18,8 @@ export interface InteractiveMapStrings {
   close: string;
   loading: string;
   loadError: string;
+  layerLoading: string;
+  layerError: string;
   mapLabel: string;
   zoomIn: string;
   zoomOut: string;
@@ -64,6 +66,8 @@ const en: InteractiveMapStrings = {
   close: "Close",
   loading: "Loading map…",
   loadError: "The map could not load. The list below still works.",
+  layerLoading: "Loading layer…",
+  layerError: "This layer could not load. Tap it again to retry.",
   mapLabel: "Interactive map. Drag to move, use + and − or the mouse wheel to zoom. Every pin is also in the list.",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
@@ -99,6 +103,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     videos: "攻略影片", noVideos: "目前還沒有專講這個地點的影片。", moreVideos: "搜尋相關影片：「{query}」",
     guide: "文字攻略", watch: "到 YouTube 觀看", play: "播放 {title}", close: "關閉",
     loading: "地圖載入中…", loadError: "地圖載入失敗，下方清單仍可使用。",
+    layerLoading: "圖層載入中…", layerError: "這個圖層載入失敗。再點一次即可重試。",
     mapLabel: "互動地圖。拖曳移動，用 + 和 − 或滑鼠滾輪縮放。每個標示點也都列在清單裡。",
     zoomIn: "放大", zoomOut: "縮小", copyLink: "複製連結", copied: "已複製連結",
     backToList: "全部標示點", keyPoints: "重點", originalName: "英文原名：{name}", startsAt: "從 {time} 開始", playFrom: "從 {time} 播放來源影片", videosFailed: "這個點的影片載入失敗，請稍後再試。", official: "官方", happensHere: "在這裡發生", language: "語言", allLanguages: "全部", views: "{count} 次觀看", unplacedGroup: "尚無位置", unplacedCount: "另有 {count} 個尚無位置", notOnMap: "還沒標在地圖上：目前沒有來源寫出它的位置。",
@@ -111,6 +116,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     videos: "攻略视频", noVideos: "目前还没有专讲这个地点的视频。", moreVideos: "搜索相关视频：“{query}”",
     guide: "文字攻略", watch: "到 YouTube 观看", play: "播放 {title}", close: "关闭",
     loading: "地图加载中…", loadError: "地图加载失败，下方列表仍可使用。",
+    layerLoading: "图层加载中…", layerError: "这个图层加载失败。再点一次即可重试。",
     mapLabel: "互动地图。拖动移动，用 + 和 − 或鼠标滚轮缩放。每个标记点也都列在列表里。",
     zoomIn: "放大", zoomOut: "缩小", copyLink: "复制链接", copied: "已复制链接",
     backToList: "全部标记点", keyPoints: "重点", originalName: "英文原名：{name}", startsAt: "从 {time} 开始", playFrom: "从 {time} 播放来源视频", videosFailed: "这个点的视频加载失败，请稍后再试。", official: "官方", happensHere: "在这里发生", language: "语言", allLanguages: "全部", views: "{count} 次观看", unplacedGroup: "尚无位置", unplacedCount: "另有 {count} 个尚无位置", notOnMap: "还没标在地图上：目前没有来源写出它的位置。",
@@ -123,6 +129,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     videos: "攻略動画", noVideos: "この場所だけを扱う動画はまだありません。", moreVideos: "関連動画を検索：「{query}」",
     guide: "文章ガイド", watch: "YouTube で見る", play: "{title} を再生", close: "閉じる",
     loading: "マップを読み込み中…", loadError: "マップを読み込めませんでした。下のリストは使えます。",
+    layerLoading: "レイヤーを読み込み中…", layerError: "このレイヤーを読み込めませんでした。もう一度タップしてください。",
     mapLabel: "インタラクティブマップ。ドラッグで移動、+ と − またはホイールでズーム。すべてのピンはリストにもあります。",
     zoomIn: "拡大", zoomOut: "縮小", copyLink: "リンクをコピー", copied: "コピーしました",
     backToList: "ピン一覧", keyPoints: "ポイント", originalName: "英語名：{name}", startsAt: "{time} から", playFrom: "出典動画を {time} から再生", videosFailed: "このピンの動画を読み込めませんでした。後でもう一度お試しください。", official: "公式", happensHere: "ここで起きること", language: "言語", allLanguages: "すべて", views: "{count} 回視聴", unplacedGroup: "位置未確定", unplacedCount: "位置未確定 {count} 件", notOnMap: "まだマップにありません：場所を示す出典がありません。",
@@ -135,6 +142,7 @@ const strings: Record<string, InteractiveMapStrings> = {
     videos: "Vídeos guía", noVideos: "Aún no hay un vídeo solo sobre este lugar.", moreVideos: "Buscar vídeos relacionados: «{query}»",
     guide: "Guía escrita", watch: "Ver en YouTube", play: "Reproducir {title}", close: "Cerrar",
     loading: "Cargando mapa…", loadError: "No se pudo cargar el mapa. La lista de abajo sigue funcionando.",
+    layerLoading: "Cargando capa…", layerError: "No se pudo cargar esta capa. Toca de nuevo para reintentar.",
     mapLabel: "Mapa interactivo. Arrastra para moverte; usa + y − o la rueda para hacer zoom. Todos los puntos están también en la lista.",
     zoomIn: "Acercar", zoomOut: "Alejar", copyLink: "Copiar enlace", copied: "Enlace copiado",
     backToList: "Todos los puntos", keyPoints: "Claves", originalName: "Nombre en inglés: {name}", startsAt: "desde {time}", playFrom: "Reproducir el vídeo fuente desde {time}", videosFailed: "No se pudieron cargar los vídeos de este punto. Inténtalo más tarde.", official: "Oficial", happensHere: "Pasa aquí", language: "Idioma", allLanguages: "Todos", views: "{count} visualizaciones", unplacedGroup: "Sin ubicación aún", unplacedCount: "{count} sin ubicación aún", notOnMap: "Aún no está en el mapa: ninguna fuente indica su ubicación.",

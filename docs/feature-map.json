@@ -372,6 +372,7 @@
         "tests/helpers/video-ask-catalog-fixture.ts",
         "src/lib/interactive-map.ts",
         "src/lib/hosted-map.ts",
+      "src/lib/map-layers.ts",
         "src/templates/sections/InteractiveMapSection.tsx",
         "src/templates/sections/interactive-map-strings.ts",
         "src/templates/sections/interactive-map.css",
